@@ -41,6 +41,11 @@ MANIFEST_NAME = "manifest.json"
 #: the reason. Kept short on purpose: an exemption is a decision, not a default.
 SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = ()
 
+#: The spend ledger (§3, §13). One JSON object per line, append-only, so it is
+#: not a `.json` document and the record guard does not reach it; it has its own
+#: branch and its own check in `tests/v2/test_schema_v5.py`.
+LEDGER_NAME = "budget_ledger.jsonl"
+
 
 def record_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
     """Load the v5 schema, raising if it is absent."""
@@ -57,6 +62,31 @@ def validate_record(record: Mapping[str, Any], path: Path = SCHEMA_PATH) -> None
     import jsonschema
 
     jsonschema.validate(instance=dict(record), schema=record_schema(path))
+
+
+def branch_schema(name: str, path: Path = SCHEMA_PATH) -> dict[str, Any]:
+    """Return a standalone schema that validates against one `$defs` branch.
+
+    The branch cannot simply be lifted out: its `$ref`s are rooted at `#`, so a
+    lifted `{"$ref": "#/$defs/utc"}` points at nothing and jsonschema raises
+    PointerToNowhere. Keeping `$defs` at the root and pointing the root itself at
+    the branch preserves every reference.
+    """
+    document = record_schema(path)
+    if name not in document["$defs"]:
+        raise KeyError(f"{name!r} is not a branch of schema {SCHEMA_VERSION}")
+    return {
+        "$schema": document["$schema"],
+        "$defs": document["$defs"],
+        "$ref": f"#/$defs/{name}",
+    }
+
+
+def validate_ledger_line(line: Mapping[str, Any], path: Path = SCHEMA_PATH) -> None:
+    """Validate one line of the spend ledger against its schema branch."""
+    import jsonschema
+
+    jsonschema.validate(instance=dict(line), schema=branch_schema("ledger_line", path))
 
 
 def unaccounted_records(root: Path = RESULTS_V2) -> list[str]:

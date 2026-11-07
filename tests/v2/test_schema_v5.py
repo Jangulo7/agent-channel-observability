@@ -14,13 +14,16 @@ import jsonschema
 import pytest
 
 from channels_v2.schema import (
+    LEDGER_NAME,
     MANIFEST_NAME,
     RESULTS_V2,
     SCHEMA_COVERED_RECORDS,
     SCHEMA_EXEMPT_RECORDS,
     SCHEMA_PATH,
+    branch_schema,
     record_schema,
     unaccounted_records,
+    validate_ledger_line,
     validate_record,
 )
 
@@ -89,3 +92,77 @@ def test_an_exemption_states_its_reason_in_the_source() -> None:
 
 def test_the_schema_path_points_inside_results_v2() -> None:
     assert SCHEMA_PATH.parent == RESULTS_V2
+
+
+# --------------------------------------------------------------------------- #
+# The spend ledger
+# --------------------------------------------------------------------------- #
+
+
+def test_a_branch_schema_keeps_its_references_resolvable() -> None:
+    """Lifting a branch out of $defs breaks every `$ref: #/$defs/...` inside it."""
+    schema = branch_schema("ledger_line")
+    jsonschema.Draft202012Validator.check_schema(schema)
+    jsonschema.validate(
+        instance={
+            "run_id": "t",
+            "utc": "2026-11-07T15:45:00Z",
+            "account": "openai",
+            "endpoint": "/v1/chat/completions",
+            "model": "gpt-5-nano",
+            "outcome": "ok",
+            "cost_usd": 0.0,
+            "cost_source": "cache",
+        },
+        schema=schema,
+    )
+
+
+def test_an_unknown_branch_is_refused() -> None:
+    with pytest.raises(KeyError, match="not a branch"):
+        branch_schema("no_such_branch")
+
+
+def test_a_ledger_line_with_a_bad_timestamp_is_refused() -> None:
+    with pytest.raises(jsonschema.ValidationError):
+        validate_ledger_line(
+            {
+                "run_id": "t",
+                "utc": "last Tuesday",
+                "account": "openai",
+                "endpoint": "/v1",
+                "model": "m",
+                "outcome": "ok",
+                "cost_usd": 0.0,
+                "cost_source": "c",
+            }
+        )
+
+
+def test_a_negative_cost_is_refused() -> None:
+    with pytest.raises(jsonschema.ValidationError):
+        validate_ledger_line(
+            {
+                "run_id": "t",
+                "utc": "2026-11-07T15:45:00Z",
+                "account": "openai",
+                "endpoint": "/v1",
+                "model": "m",
+                "outcome": "ok",
+                "cost_usd": -1.0,
+                "cost_source": "c",
+            }
+        )
+
+
+def test_every_committed_ledger_line_validates() -> None:
+    """The ledger is a deliverable (§13), so it is checked like any other record."""
+    ledger = RESULTS_V2 / LEDGER_NAME
+    if not ledger.is_file():
+        return
+    for number, text in enumerate(ledger.read_text(encoding="utf-8").splitlines(), 1):
+        if text.strip():
+            try:
+                validate_ledger_line(json.loads(text))
+            except Exception as exc:
+                raise AssertionError(f"{LEDGER_NAME} line {number}: {exc}") from exc

@@ -50,6 +50,28 @@
         "reason": { "type": "string", "minLength": 1 }
       }
     },
+    "ledger_line": {
+      "type": "object",
+      "description": "One line of results/v2/budget_ledger.jsonl (§3). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
+      "required": ["run_id", "utc", "account", "endpoint", "model", "outcome", "cost_usd", "cost_source"],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": { "type": "string", "minLength": 1 },
+        "utc": { "$ref": "#/$defs/utc" },
+        "account": { "type": "string", "minLength": 1 },
+        "endpoint": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "outcome": { "type": "string", "minLength": 1 },
+        "cached": { "type": "boolean" },
+        "provider_observed": { "type": ["string", "null"] },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "cost_source": { "type": "string", "minLength": 1 },
+        "prompt_tokens": { "type": "integer", "minimum": 0 },
+        "cached_prompt_tokens": { "type": "integer", "minimum": 0 },
+        "completion_tokens": { "type": "integer", "minimum": 0 },
+        "reasoning_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
     "wp_env_record": {
       "type": "object",
       "description": "WP-ENV (spec section 3a): the host inventory, the version choice with its reasons, the verification battery, and the freeze.",

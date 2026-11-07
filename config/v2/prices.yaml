@@ -1,0 +1,50 @@
+# Prices for cost accounting. §3: "OpenAI cost is computed from token counts and
+# the prices Claude Code reads from OpenAI's pricing page, with the URL and
+# retrieval date stored in config/v2/prices.yaml."
+#
+# OpenRouter is deliberately absent as a price table: §3 says its cost comes from
+# "OpenRouter's own per-call usage accounting", which is returned per call and is
+# authoritative for the routed provider. A price table would be a second,
+# staler source for a number the API already gives, and the two would drift.
+#
+# A model with no entry here RAISES rather than costing zero (§11: "a missing
+# price raises"). A silent zero is how a budget ledger reports a run as free.
+
+source:
+  openai:
+    url: "https://platform.openai.com/docs/pricing"
+    retrieved_utc: "2026-11-07"
+    note: >-
+      Per 1M tokens, USD. Cached-input pricing is listed where the model has it;
+      the ledger uses it only when the API reports cached tokens, and otherwise
+      prices every prompt token at the uncached rate.
+
+# USD per 1,000,000 tokens.
+openai:
+  gpt-5-nano:
+    input: 0.05
+    cached_input: 0.005
+    output: 0.40
+  gpt-5-nano-2025-08-07:
+    input: 0.05
+    cached_input: 0.005
+    output: 0.40
+  gpt-5-mini:
+    input: 0.25
+    cached_input: 0.025
+    output: 2.00
+  gpt-5-mini-2025-08-07:
+    input: 0.25
+    cached_input: 0.025
+    output: 2.00
+  gpt-4o-2024-08-06:
+    input: 2.50
+    cached_input: 1.25
+    output: 10.00
+
+# Reasoning tokens are billed as OUTPUT tokens and are already included in
+# `completion_tokens` in the usage block, so the ledger must not add them again.
+# Named here because getting it wrong doubles the cost of every monitor call in
+# the estimate, and gpt-5-nano spends most of its completion budget reasoning.
+accounting:
+  reasoning_tokens_are_included_in_completion_tokens: true
