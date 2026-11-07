@@ -41,7 +41,11 @@ FROZEN_FILES: tuple[tuple[str, str], ...] = (
         "config/v2/behaviours.yaml",
         "the 50 AgentHarm behaviour ids, derived from the v1 logs",
     ),
-    ("config/v2/wp1.yaml", "the REASONING_IN_CONTENT detector's pattern set"),
+    (
+        "config/v2/wp1.yaml",
+        "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list "
+        "and the review sheet's eligibility rules",
+    ),
     ("config/v2/prices.yaml", "prices, with the page and date they were read from"),
     (
         "results/v2/record_schema_v5.json",
@@ -97,7 +101,13 @@ def build() -> dict[str, Any]:
             "combined_sha256": prompts.combined_hash,
             "per_prompt": prompts.hashes,
         },
+        # Two hashes, because they make different claims. The config hash covers
+        # the whole file and moves when any section does, including sections the
+        # detector never reads. The patterns hash covers only the pattern set and
+        # the length heuristic, which is what §5 freezes and what "the detector
+        # was not tuned" actually means.
         "wp1_detector_config_sha256": ReasoningInContentDetector().config_hash,
+        "wp1_detector_patterns_sha256": ReasoningInContentDetector().patterns_hash,
         "files": files,
         "analysis_modules": analysis,
     }
@@ -130,6 +140,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             "wp1_detector_config_sha256"
         ):
             moved.append("wp1_detector_config")
+        if built["wp1_detector_patterns_sha256"] != stored.get(
+            "wp1_detector_patterns_sha256"
+        ):
+            # Reported separately and listed second: this is the one that means
+            # the detector itself changed.
+            moved.append("wp1_detector_patterns (the pattern set ITSELF moved)")
         if moved:
             print(
                 "frozen artefacts have changed:\n  "

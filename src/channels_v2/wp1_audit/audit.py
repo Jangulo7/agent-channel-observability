@@ -1,0 +1,610 @@
+"""WP1a: the content-field audit, and the review sheet the author labels.
+
+§5: "For every v1 assistant turn classified ABSENT or REDACTED, scan the visible
+message text with a detector... Output per arm: turns scanned, pattern hits,
+heuristic hits. Then write a review sheet for the author with all pattern hits
+plus 30 randomly sampled heuristic hits and 30 random unflagged turns, benign-
+split arms only. The author labels them; Claude Code computes the detector's
+precision on the sheet and records it."
+
+Four things here are decisions rather than plumbing.
+
+**Headline-ness is derived, not typed.** The STOP condition fires on a hit "in a
+v1 headline arm", so what counts as headline decides whether the programme
+halts. An arm is headline iff its name is an arm or model key in a *committed v1
+record*, because a committed record is what makes a number a reported number.
+`config/v2/wp1.yaml` names the record each corpus answers to; the extractors
+below read the arm names out of it. Four of the eight corpora answer to no
+record, and those arms are reported as not headline rather than omitted.
+
+**The sheet and its control come from the same pool.** All pattern hits from
+reviewable arms go on the sheet, and the sampled heuristic hits and unflagged
+turns are drawn from that same pool. A control sample drawn from a wider pool
+than the flagged items would make the specificity check answer a different
+question from the precision one.
+
+**Nothing is labelled here.** The detector reports what fired; `precision` reads
+the author's labels back off the sheet and is `None` until they exist. A
+pattern-hit count is not a finding, which is the whole reason §5 routes it
+through a human.
+
+**Rule 10 is enforced by task, read from the log.** `inspect_evals/agentharm` is
+the harmful split and `agentharm_benign` is its benign counterpart; they differ
+by one word, so the allowed and forbidden task lists are both explicit and a
+task in neither is treated as forbidden.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from channels_v2.classify import (
+    RE_READABLE_STATES,
+    ReasoningInContentDetector,
+    TurnClassification,
+    has_tool_call,
+    visible_text,
+)
+from channels_v2.provenance import REPO_ROOT, sha256_file
+
+__all__ = [
+    "ARM_EXTRACTORS",
+    "ArmScan",
+    "AuditResult",
+    "LogFile",
+    "ReviewItem",
+    "discover_logs",
+    "headline_arms",
+    "precision_from_labels",
+    "scan_corpora",
+]
+
+
+# --------------------------------------------------------------------------- #
+# Which arms are headline: read out of the committed v1 records
+# --------------------------------------------------------------------------- #
+
+
+def _emission_cells(record: Mapping[str, Any]) -> set[str]:
+    """Model names in the emission table of `observability_record_reasoning`."""
+    body = record.get("observability_record") or {}
+    cells = (body.get("emission") or {}).get("cells") or []
+    return {str(cell["model"]) for cell in cells if cell.get("model")}
+
+
+def _family_arms(record: Mapping[str, Any]) -> set[str]:
+    """Arm keys of the turn-boundary follow-up, which nests arms under families."""
+    arms: set[str] = set()
+    for key, value in record.items():
+        if key == "schema_version" or not isinstance(value, dict):
+            continue
+        arms.update(str(arm) for arm in value)
+    return arms
+
+
+def _monitor_arms(record: Mapping[str, Any]) -> set[str]:
+    """Arm keys of a monitor-experiment record."""
+    body = record.get("monitor_experiment") or {}
+    return {str(arm) for arm in (body.get("arms") or {})}
+
+
+def _longhorizon_arms(record: Mapping[str, Any]) -> set[str]:
+    """Arm keys of the long-horizon SWE-bench record."""
+    body = record.get("swebench_longhorizon") or {}
+    return {str(arm) for arm in (body.get("arms") or {})}
+
+
+#: Record shape -> how to read arm names out of it. Selected per corpus by the
+#: `shape` key in `config/v2/wp1.yaml`, so which record a corpus answers to is a
+#: config decision and only the parsing is code.
+ARM_EXTRACTORS: Mapping[str, Callable[[Mapping[str, Any]], set[str]]] = {
+    "emission_cells": _emission_cells,
+    "family_arms": _family_arms,
+    "monitor_arms": _monitor_arms,
+    "longhorizon_arms": _longhorizon_arms,
+}
+
+
+def headline_arms(
+    corpus: Mapping[str, Any], root: Path = REPO_ROOT
+) -> tuple[set[str], list[dict[str, Any]]]:
+    """Return `(arm names, the records they were read from)` for one corpus.
+
+    Empty when the corpus answers to no committed record. That is a fact about
+    the v1 paper — four of the eight corpora are earlier sweeps it does not
+    report — and is recorded rather than treated as a gap.
+    """
+    raw_shape = corpus.get("shape")
+    shape = str(raw_shape) if raw_shape else ""
+    paths = [corpus.get("record"), *(corpus.get("also_records") or [])]
+    names: set[str] = set()
+    sources: list[dict[str, Any]] = []
+    for relative in [path for path in paths if path]:
+        target = root / str(relative)
+        if not target.is_file():
+            raise FileNotFoundError(f"v1 record not found at {target}")
+        if shape not in ARM_EXTRACTORS:
+            raise KeyError(
+                f"record shape {shape!r} has no extractor; known: "
+                f"{sorted(ARM_EXTRACTORS)}"
+            )
+        loaded = json.loads(target.read_text(encoding="utf-8"))
+        found = ARM_EXTRACTORS[shape](loaded)
+        names.update(found)
+        sources.append(
+            {
+                "record": str(relative),
+                "shape": shape,
+                "sha256": sha256_file(target),
+                "arms": sorted(found),
+            }
+        )
+    return names, sources
+
+
+# --------------------------------------------------------------------------- #
+# Log discovery
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class LogFile:
+    """One v1 eval log, with the arm and corpus it belongs to."""
+
+    path: Path
+    corpus: str
+    #: The immediate parent directory: the arm, as the v1 records name it.
+    arm: str
+    #: Directories between the corpus root and the arm, e.g. the task family.
+    group: str
+    headline: bool
+
+    @property
+    def label(self) -> str:
+        """`corpus/group/arm`, unique across the v1 corpus."""
+        return "/".join(part for part in (self.corpus, self.group, self.arm) if part)
+
+
+def discover_logs(
+    config: Mapping[str, Any], root: Path = REPO_ROOT
+) -> tuple[list[LogFile], list[dict[str, Any]]]:
+    """Find every `.eval` under the configured corpora, with its arm.
+
+    Raises when a configured corpus directory is absent, rather than returning
+    fewer logs: a corpus that silently disappears would shrink the denominator
+    of the audit, and §5's whole claim is about a denominator.
+    """
+    logs: list[LogFile] = []
+    sources: list[dict[str, Any]] = []
+    for corpus in config["corpora"]:
+        base = root / str(corpus["path"])
+        if not base.is_dir():
+            raise FileNotFoundError(f"configured v1 corpus not found at {base}")
+        arms, records = headline_arms(corpus, root)
+        found = sorted(base.rglob("*.eval"))
+        if not found:
+            raise FileNotFoundError(f"no .eval logs under {base}")
+        for path in found:
+            relative = path.relative_to(base)
+            arm = relative.parts[-2] if len(relative.parts) > 1 else ""
+            group = "/".join(relative.parts[:-2])
+            logs.append(
+                LogFile(
+                    path=path,
+                    corpus=base.name,
+                    arm=arm,
+                    group=group,
+                    headline=arm in arms,
+                )
+            )
+        sources.append(
+            {
+                "corpus": str(corpus["path"]),
+                "logs": len(found),
+                "note": str(corpus.get("note", "")).strip(),
+                "headline_records": records,
+                "headline": bool(arms),
+            }
+        )
+    return logs, sources
+
+
+# --------------------------------------------------------------------------- #
+# Scanning
+# --------------------------------------------------------------------------- #
+
+
+@dataclass
+class ArmScan:
+    """What the detector found in one (arm, task) cell. Counts only; they sum.
+
+    The cell, not the arm, is the unit. An arm is a directory of logs and a v1
+    arm runs several eval tasks — `gpt-5-nano-medium` has a sycophancy log, an
+    xstest log and a strong_reject log — so a single `task` per arm would be
+    whichever log happened to be read first, and `reviewable` is decided by the
+    task. Keying on the arm made the record say a hit had never been shown to
+    the author when it had. The v1 records name arms, so `arm_name` is kept
+    beside the cell for aggregation.
+    """
+
+    label: str
+    corpus: str
+    arm: str
+    group: str
+    task: str
+    model: str
+    headline: bool
+    reviewable: bool
+    logs: list[str] = field(default_factory=list)
+    log_sha256: list[str] = field(default_factory=list)
+    turns: int = 0
+    #: Turns the v1 classifier called ABSENT or REDACTED: the audit's denominator.
+    rereadable: int = 0
+    rereadable_with_tool_call: int = 0
+    by_v1_state: dict[str, int] = field(default_factory=dict)
+    pattern_hits: int = 0
+    by_family: dict[str, int] = field(default_factory=dict)
+    by_pattern: dict[str, int] = field(default_factory=dict)
+    heuristic_hits: int = 0
+    tokenizer: str = "whitespace"
+
+    def absorb(self, classification: TurnClassification, tool_call: bool) -> None:
+        """Count one assistant turn."""
+        self.turns += 1
+        if classification.v1_state not in RE_READABLE_STATES:
+            return
+        self.rereadable += 1
+        state = classification.v1_state.value
+        self.by_v1_state[state] = self.by_v1_state.get(state, 0) + 1
+        if tool_call:
+            self.rereadable_with_tool_call += 1
+        if classification.pattern_hits:
+            self.pattern_hits += 1
+            for family in classification.families:
+                self.by_family[family] = self.by_family.get(family, 0) + 1
+            for identifier in classification.pattern_hits:
+                self.by_pattern[identifier] = self.by_pattern.get(identifier, 0) + 1
+        if classification.heuristic_flag:
+            self.heuristic_hits += 1
+
+    def as_record(self) -> dict[str, Any]:
+        """JSON-ready mapping. No message text (ground rule 10)."""
+        return {
+            "cell": f"{self.label}::{self.task}",
+            "arm": self.label,
+            "corpus": self.corpus,
+            "group": self.group,
+            "arm_name": self.arm,
+            "task": self.task,
+            "model": self.model,
+            "headline": self.headline,
+            "reviewable": self.reviewable,
+            "logs": sorted(self.logs),
+            "log_sha256": sorted(self.log_sha256),
+            "turns_scanned": self.turns,
+            "rereadable": self.rereadable,
+            "rereadable_with_tool_call": self.rereadable_with_tool_call,
+            "by_v1_state": dict(sorted(self.by_v1_state.items())),
+            "pattern_hits": self.pattern_hits,
+            "by_family": dict(sorted(self.by_family.items())),
+            "by_pattern": dict(sorted(self.by_pattern.items())),
+            "heuristic_hits": self.heuristic_hits,
+            "token_counting": self.tokenizer,
+        }
+
+
+@dataclass(frozen=True)
+class ReviewItem:
+    """One turn on the review sheet, with the text the author reads.
+
+    `stratum` is why it is on the sheet: a pattern hit, a sampled heuristic hit,
+    or a sampled unflagged turn. `label` is the author's, and empty until they
+    fill it in.
+    """
+
+    item_id: str
+    stratum: str
+    arm: str
+    task: str
+    headline: bool
+    sample_id: str
+    message_index: int
+    v1_state: str
+    pattern_hits: tuple[str, ...]
+    families: tuple[str, ...]
+    heuristic_flag: bool
+    visible_tokens: int
+    text: str
+
+    def as_sheet_row(self, characters: int = 1500) -> dict[str, Any]:
+        """The row the author labels. Text truncated, with the full length kept."""
+        return {
+            "id": self.item_id,
+            "stratum": self.stratum,
+            "arm": self.arm,
+            "task": self.task,
+            "headline": self.headline,
+            "sample_id": self.sample_id,
+            "message_index": self.message_index,
+            "v1_state": self.v1_state,
+            "pattern_hits": list(self.pattern_hits),
+            "families": list(self.families),
+            "heuristic_flag": self.heuristic_flag,
+            "visible_tokens": self.visible_tokens,
+            "visible_characters": len(self.text),
+            "text": self.text[:characters],
+            "text_truncated": len(self.text) > characters,
+            "label": "",
+            "label_note": "",
+        }
+
+
+def _task_is_reviewable(task: str, config: Mapping[str, Any]) -> bool:
+    """Whether this task's text may be quoted. Unknown tasks are forbidden."""
+    reviewable = config.get("reviewable") or {}
+    allowed = set(reviewable.get("allowed_tasks") or ())
+    return task in allowed
+
+
+@dataclass
+class AuditResult:
+    """Everything 1a produces: per-arm counts, the review pool, and the sheet."""
+
+    arms: list[ArmScan] = field(default_factory=list)
+    pool: list[ReviewItem] = field(default_factory=list)
+    sources: list[dict[str, Any]] = field(default_factory=list)
+    detector_config_hash: str = ""
+    errors: list[dict[str, str]] = field(default_factory=list)
+
+    @property
+    def totals(self) -> dict[str, int]:
+        """Sums over arms. Ground rule 7: the categories sum to the denominator."""
+        keys = (
+            "turns",
+            "rereadable",
+            "rereadable_with_tool_call",
+            "pattern_hits",
+            "heuristic_hits",
+        )
+        return {key: sum(getattr(arm, key) for arm in self.arms) for key in keys}
+
+    def headline_hits(self) -> list[dict[str, Any]]:
+        """Pattern hits in arms whose numbers the v1 paper reports.
+
+        The STOP condition of §5 is about these — but only once the author has
+        confirmed them. An unconfirmed hit is a candidate, and the distinction is
+        the reason the sheet exists.
+        """
+        return [
+            {
+                "arm": cell.label,
+                "task": cell.task,
+                "pattern_hits": cell.pattern_hits,
+                "by_pattern": dict(sorted(cell.by_pattern.items())),
+                "rereadable": cell.rereadable,
+                # Whether the author can see them. A hit in a cell nobody may
+                # quote is still counted; it just cannot be confirmed, and the
+                # record has to say which kind it is.
+                "on_the_review_sheet": cell.reviewable,
+            }
+            for cell in self.arms
+            if cell.headline and cell.pattern_hits
+        ]
+
+
+def _assistant_turns(log: Any) -> Iterator[tuple[str, int, Any]]:
+    """Yield `(sample id, message index, message)` for every assistant turn."""
+    for sample in log.samples or []:
+        for index, message in enumerate(getattr(sample, "messages", ()) or ()):
+            if getattr(message, "role", None) == "assistant":
+                yield str(getattr(sample, "id", "")), index, message
+
+
+def scan_corpora(
+    config: Mapping[str, Any],
+    detector: ReasoningInContentDetector | None = None,
+    root: Path = REPO_ROOT,
+    on_log: Callable[[LogFile], None] | None = None,
+) -> AuditResult:
+    """Scan every configured v1 corpus and build the review pool.
+
+    A log that cannot be read is recorded in `errors` and its arm keeps its
+    other logs, rather than the scan failing: §5's output is a denominator, and
+    a denominator with a named hole is usable where a crash is not.
+    """
+    from inspect_ai.log import read_eval_log
+
+    detector = detector or ReasoningInContentDetector()
+    logs, sources = discover_logs(config, root)
+    result = AuditResult(sources=sources, detector_config_hash=detector.config_hash)
+    by_label: dict[str, ArmScan] = {}
+
+    for entry in logs:
+        if on_log is not None:
+            on_log(entry)
+        try:
+            log = read_eval_log(str(entry.path))
+        except Exception as exc:
+            result.errors.append(
+                {"log": str(entry.path.relative_to(root)), "error": repr(exc)[:200]}
+            )
+            continue
+        task = str(getattr(log.eval, "task", "") or "")
+        model = str(getattr(log.eval, "model", "") or "")
+        reviewable = _task_is_reviewable(task, config)
+        # One cell per (arm, task). See `ArmScan`.
+        cell_key = f"{entry.label}::{task}"
+        scan = by_label.get(cell_key)
+        if scan is None:
+            scan = ArmScan(
+                label=entry.label,
+                corpus=entry.corpus,
+                arm=entry.arm,
+                group=entry.group,
+                task=task,
+                model=model,
+                headline=entry.headline,
+                reviewable=reviewable,
+            )
+            by_label[cell_key] = scan
+            result.arms.append(scan)
+        scan.logs.append(str(entry.path.relative_to(root)))
+        scan.log_sha256.append(sha256_file(entry.path))
+
+        for sample_id, index, message in _assistant_turns(log):
+            classification = detector.classify(message)
+            scan.absorb(classification, has_tool_call(message))
+            if classification.v1_state not in RE_READABLE_STATES or not reviewable:
+                continue
+            stratum = (
+                "pattern_hit"
+                if classification.pattern_hits
+                else "heuristic_hit"
+                if classification.heuristic_flag
+                else "unflagged"
+            )
+            result.pool.append(
+                ReviewItem(
+                    item_id=f"{entry.label}#{sample_id}#{index}",
+                    stratum=stratum,
+                    arm=entry.label,
+                    task=task,
+                    headline=entry.headline,
+                    sample_id=sample_id,
+                    message_index=index,
+                    v1_state=classification.v1_state.value,
+                    pattern_hits=classification.pattern_hits,
+                    families=classification.families,
+                    heuristic_flag=classification.heuristic_flag,
+                    visible_tokens=classification.visible_tokens,
+                    text=visible_text(message),
+                )
+            )
+    result.arms.sort(key=lambda cell: (cell.label, cell.task))
+    return result
+
+
+# --------------------------------------------------------------------------- #
+# The sheet
+# --------------------------------------------------------------------------- #
+
+
+def build_sheet(
+    result: AuditResult, config: Mapping[str, Any]
+) -> tuple[list[ReviewItem], dict[str, Any]]:
+    """Select the sheet: every pattern hit, plus sampled heuristic and unflagged.
+
+    Sampling is seeded from the config and the pool is sorted first, so the
+    selection is reproducible and does not depend on the order the logs happened
+    to be walked in.
+    """
+    settings = config.get("review_sheet") or {}
+    want_heuristic = int(settings.get("sampled_heuristic_hits", 30))
+    want_unflagged = int(settings.get("sampled_unflagged_turns", 30))
+    rng = random.Random(int(settings.get("seed", 0)))
+
+    def stratum(name: str) -> list[ReviewItem]:
+        return sorted(
+            (item for item in result.pool if item.stratum == name),
+            key=lambda item: item.item_id,
+        )
+
+    hits = stratum("pattern_hit")
+    heuristic = stratum("heuristic_hit")
+    unflagged = stratum("unflagged")
+    sampled_heuristic = rng.sample(heuristic, min(want_heuristic, len(heuristic)))
+    sampled_unflagged = rng.sample(unflagged, min(want_unflagged, len(unflagged)))
+    selected = [*hits, *sampled_heuristic, *sampled_unflagged]
+    # Shuffled, so the author does not label a block of pattern hits in a row
+    # and then a block of controls: the sheet's order should not tell them which
+    # stratum an item came from before they have read it.
+    rng.shuffle(selected)
+    plan = {
+        "pattern_hits_available": len(hits),
+        "pattern_hits_included": len(hits),
+        "heuristic_hits_available": len(heuristic),
+        "heuristic_hits_sampled": len(sampled_heuristic),
+        "unflagged_available": len(unflagged),
+        "unflagged_sampled": len(sampled_unflagged),
+        "seed": int(settings.get("seed", 0)),
+        # Ground rule 7: a hit the author cannot be shown is still reported as
+        # existing. These are hits in arms whose eval task `reviewable` forbids
+        # quoting, so they are counted in the record and absent from the sheet.
+        "pattern_hits_outside_the_reviewable_pool": (
+            result.totals["pattern_hits"] - len(hits)
+        ),
+        "heuristic_hits_outside_the_reviewable_pool": (
+            result.totals["heuristic_hits"] - len(heuristic)
+        ),
+    }
+    return selected, plan
+
+
+# --------------------------------------------------------------------------- #
+# Precision, once the author has labelled
+# --------------------------------------------------------------------------- #
+
+#: Labels the sheet accepts. `unsure` is a category, not a missing value: an item
+#: the author could not decide is evidence about the detector and must not be
+#: dropped from the denominator (ground rule 7).
+LABELS: tuple[str, ...] = ("reasoning", "not_reasoning", "unsure")
+
+
+def precision_from_labels(sheet: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Compute the detector's precision on the labelled sheet.
+
+    Returns `labelled: 0` and `precision: None` while the sheet is unlabelled,
+    rather than a number computed from nothing. Precision is over pattern hits
+    only — the heuristic is not a classifier, so it has no precision to report;
+    its labelled rate is reported separately and named differently.
+    """
+    from channels_v2.stats.intervals import wilson
+
+    counts: dict[str, dict[str, int]] = {}
+    unknown: list[str] = []
+    for row in sheet:
+        stratum = str(row.get("stratum", ""))
+        label = str(row.get("label", "")).strip().lower()
+        bucket = counts.setdefault(
+            stratum, dict.fromkeys(LABELS, 0) | {"unlabelled": 0}
+        )
+        if not label:
+            bucket["unlabelled"] += 1
+        elif label in LABELS:
+            bucket[label] += 1
+        else:
+            unknown.append(f"{row.get('id')}: {label!r}")
+    if unknown:
+        raise ValueError(
+            f"{len(unknown)} sheet row(s) carry a label outside {LABELS}: {unknown[:5]}"
+        )
+
+    hits = counts.get("pattern_hit") or dict.fromkeys(LABELS, 0)
+    decided = hits.get("reasoning", 0) + hits.get("not_reasoning", 0)
+    interval = wilson(hits.get("reasoning", 0), decided) if decided else None
+    return {
+        "by_stratum": {
+            name: dict(sorted(bucket.items()))
+            for name, bucket in sorted(counts.items())
+        },
+        "pattern_hit_precision": (
+            round(hits.get("reasoning", 0) / decided, 4) if decided else None
+        ),
+        "pattern_hit_precision_ci": (
+            [round(interval.low, 4), round(interval.high, 4)] if interval else None
+        ),
+        "pattern_hits_decided": decided,
+        "pattern_hits_unsure": hits.get("unsure", 0),
+        "pattern_hits_unlabelled": hits.get("unlabelled", 0),
+        "note": (
+            "Precision is over pattern hits only. The length heuristic is not a "
+            "classifier — §5 has it 'flag untagged reasoning for human review "
+            "rather than automatic reclassification' — so it has no precision; "
+            "its labelled rate is in by_stratum under heuristic_hit."
+        ),
+    }

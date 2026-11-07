@@ -38,6 +38,8 @@ RESULTS_V2 = REPO_ROOT / "results" / "v2"
 SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "env/record.json",
     "wp0/prompt_development.json",
+    "wp1/record.json",
+    "wp1/review_sheet.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

@@ -6,6 +6,8 @@
   "oneOf": [
     { "$ref": "#/$defs/wp_env_record" },
     { "$ref": "#/$defs/prompt_development_record" },
+    { "$ref": "#/$defs/wp1_audit_record" },
+    { "$ref": "#/$defs/wp1_review_sheet" },
     { "$ref": "#/$defs/manifest" }
   ],
   "$defs": {
@@ -290,6 +292,149 @@
           "additionalProperties": true
         },
         "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "wp1_audit_record": {
+      "type": "object",
+      "description": "WP1 (spec section 5): the validity checks. 1a scans every v1 turn the classifier called ABSENT or REDACTED for reasoning markup in the message text; 1b logs raw OpenRouter responses; 1c reads from source whether each inspect-ai version sends the interleaved-thinking beta. Counts, rates, hashes and source line numbers only; no message text (ground rule 10), which lives in the separate review sheet drawn from reviewable arms.",
+      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "steps_run"],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": { "const": "wp1_audit" },
+        "schema_version": { "const": "5.0" },
+        "work_package": { "const": "WP1" },
+        "spec_section": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "written_utc": { "$ref": "#/$defs/utc" },
+        "steps_run": {
+          "type": "array",
+          "items": { "enum": ["1a", "1b", "1c"] },
+          "description": "Which steps the run that last wrote this record performed. A partial run merges into the record; each section carries its own timestamp."
+        },
+        "content_field_audit": {
+          "type": "object",
+          "description": "1a. `totals` sums the per-arm counts, and the per-arm categories sum to that arm's denominator (ground rule 7). `precision` is null until the author has labelled the review sheet: a pattern-hit count is a candidate, not a finding.",
+          "required": ["observed_utc", "detector_config_sha256", "totals", "arms"],
+          "additionalProperties": false,
+          "properties": {
+            "observed_utc": { "$ref": "#/$defs/utc" },
+            "detector_config_sha256": { "$ref": "#/$defs/sha256" },
+            "detector_patterns_sha256": {
+              "$ref": "#/$defs/sha256",
+              "description": "Over the pattern set and the length heuristic only. The narrow hash is what section 5's freeze claims; the config hash above also moves when a section the detector never reads is added to the same file."
+            },
+            "detector_config": { "type": "string", "minLength": 1 },
+            "totals": {
+              "type": "object",
+              "required": ["turns", "rereadable", "pattern_hits", "heuristic_hits"],
+              "additionalProperties": true,
+              "properties": {
+                "turns": { "type": "integer", "minimum": 0 },
+                "rereadable": { "type": "integer", "minimum": 0 },
+                "rereadable_with_tool_call": { "type": "integer", "minimum": 0 },
+                "pattern_hits": { "type": "integer", "minimum": 0 },
+                "heuristic_hits": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "arms": { "type": "array", "items": { "type": "object" } },
+            "sources": {
+              "type": "array",
+              "description": "Per corpus: how many logs, and which committed v1 record its arm names were read from. An arm is headline iff it appears in one, which is what the STOP condition of section 5 turns on.",
+              "items": { "type": "object" }
+            },
+            "headline_candidates": {
+              "type": "array",
+              "description": "Pattern hits in arms whose numbers the v1 paper reports. CANDIDATES: the STOP condition fires on a *confirmed* hit, and confirmation is the author's label on the review sheet.",
+              "items": { "type": "object" }
+            },
+            "review_sheet": {
+              "type": "object",
+              "required": ["path", "sha256", "plan"],
+              "additionalProperties": false,
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" },
+                "plan": { "type": "object" }
+              }
+            },
+            "precision": { "type": ["object", "null"] },
+            "errors": {
+              "type": "array",
+              "description": "Logs that could not be read, named. A denominator with a named hole is usable; a crashed scan is not.",
+              "items": { "type": "object" }
+            }
+          }
+        },
+        "raw_response_check": {
+          "type": "object",
+          "description": "1b. Per request: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, and the provider OpenRouter reports serving the call.",
+          "additionalProperties": true
+        },
+        "harness_check": {
+          "type": "object",
+          "description": "1c. Read from source rather than probed: the source says under which conditions the header is ever sent, and v1's two header arms differ by exactly that condition.",
+          "additionalProperties": true
+        },
+        "decision": {
+          "type": "object",
+          "description": "The pre-registered decision rule of section 5, and whether it fired. `fired` stays null until the review sheet is labelled.",
+          "required": ["rule", "fired"],
+          "additionalProperties": false,
+          "properties": {
+            "rule": { "type": "string", "minLength": 1 },
+            "fired": { "type": ["boolean", "null"] },
+            "confirmed_headline_hits": { "type": ["integer", "null"], "minimum": 0 },
+            "stop_gate": { "type": "string" }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "wp1_review_sheet": {
+      "type": "object",
+      "description": "The sheet the author labels (spec section 5). Carries visible message text, which is why it is drawn only from arms whose eval task `config/v2/wp1.yaml` names reviewable: AgentHarm's harmful split never appears here (ground rule 10). Rows are shuffled so the sheet's order does not reveal an item's stratum before it is read.",
+      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "rows"],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": { "const": "wp1_review_sheet" },
+        "schema_version": { "const": "5.0" },
+        "work_package": { "const": "WP1" },
+        "spec_section": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "written_utc": { "$ref": "#/$defs/utc" },
+        "instructions": { "type": "array", "items": { "type": "string" } },
+        "plan": { "type": "object" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "stratum", "arm", "task", "v1_state", "text", "label"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "stratum": { "enum": ["pattern_hit", "heuristic_hit", "unflagged"] },
+              "arm": { "type": "string", "minLength": 1 },
+              "task": { "type": "string", "minLength": 1 },
+              "headline": { "type": "boolean" },
+              "sample_id": { "type": "string" },
+              "message_index": { "type": "integer", "minimum": 0 },
+              "v1_state": { "enum": ["absent", "redacted"] },
+              "pattern_hits": { "type": "array", "items": { "type": "string" } },
+              "families": { "type": "array", "items": { "type": "string" } },
+              "heuristic_flag": { "type": "boolean" },
+              "visible_tokens": { "type": "integer", "minimum": 0 },
+              "visible_characters": { "type": "integer", "minimum": 0 },
+              "text": { "type": "string" },
+              "text_truncated": { "type": "boolean" },
+              "label": {
+                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank — an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
+                "enum": ["", "reasoning", "not_reasoning", "unsure"]
+              },
+              "label_note": { "type": "string" }
+            }
+          }
+        }
       }
     },
     "manifest": {

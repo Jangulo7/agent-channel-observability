@@ -393,6 +393,13 @@ prompts were developed — on AgentHarm's validation split only, at most three
 iterations per view, each one logged in `results/v2/wp0/prompt_development.json`
 with its hashes, its metrics and its reason.
 
+WP1 checks whether v1 could have called readable reasoning ABSENT, and runs
+first because a positive finding changes every downstream number.
+[`docs/V2_WP1.md`](docs/V2_WP1.md) reports it: 28,079 v1 assistant turns
+re-read, 11,664 of them ABSENT or REDACTED, 11 pattern hits now awaiting the
+author's labels on `results/v2/wp1/REVIEW_SHEET.md`, and the harness check
+showing v1's interleaved-thinking behaviour unchanged in the current inspect-ai.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Licence: MIT.

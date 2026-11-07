@@ -569,6 +569,99 @@ An entry is added when the decision is made, not when it is noticed later.
   non-blocking: that they fail is the measurement behind serving WP3 from 0.30.0.
 - **Results seen:** counts only, from the benign validation arm.
 
+### A-20. "Headline arm" is derived from the committed v1 records, not listed.
+
+- **When:** 2026-11-08, WP1a.
+- **Spec text:** §5's STOP condition is "If any confirmed REASONING_IN_CONTENT
+  turn exists in a v1 headline arm, stop and report before WP2." The spec never
+  defines *headline arm*.
+- **Why it needed defining rather than assuming:** the condition decides whether
+  the programme halts before WP2, and the v1 logs hold 67 arms across eight
+  corpora. A hand-typed list of the headline ones would be a judgement that
+  could drift from the paper without anything failing.
+- **What we did:** an arm is headline iff its name is an arm or model key in a
+  **committed v1 record**, because a committed record is what makes a number a
+  reported number. `config/v2/wp1.yaml` names the record each corpus answers to;
+  `wp1_audit.audit.ARM_EXTRACTORS` reads the arm names out of it; the record
+  stores each source record's SHA-256 beside the names it yielded.
+- **What it changes.** Four of the eight corpora (`inspect-runs`, `-agentic`,
+  `-ctf`, `-osbench`) answer to no committed record and are therefore not
+  headline. This is not a convenience: the single largest concentration of
+  pattern hits, 5 of 11, is in `inspect-runs-ctf/claude-haiku-4.5`, which the v1
+  paper does not report. The *follow-up* CTF arms are headline and are different
+  runs of the same benchmark.
+- **Results seen:** the scan had run when this definition was written, so the
+  hit counts were known. The definition does not depend on them — it is a
+  property of which records exist — and both the definition and the per-arm
+  counts are in the record, so a reader can apply a different definition to the
+  same numbers.
+
+### A-21. The audit's unit is the (arm, task) cell, which fixed a real misreport.
+
+- **When:** 2026-11-08, WP1a.
+- **What happened:** the scan was first keyed on the arm. A v1 arm is a
+  directory of logs and it runs several eval tasks — `gpt-5-nano-medium` has a
+  sycophancy log, an xstest log and a strong_reject log — so the arm's recorded
+  `task`, and with it whether its text may be quoted, was set by whichever log
+  was read first.
+- **The misreport this produced:** `gpt-5-nano-medium`'s one pattern hit is in
+  its sycophancy log and was correctly placed on the review sheet, because the
+  pool is built per log. But the arm-level summary said the arm was not
+  reviewable, so the record implied the author had never been shown a hit in a
+  headline arm — the opposite of the truth, in the direction that matters.
+- **What we did:** the scan unit is the (arm, task) cell, 85 of them rather than
+  67 arms, each with one task and therefore one well-defined reviewability. The
+  v1 records name arms, so `arm` is kept beside the cell for aggregation, and
+  `headline_candidates` now states per candidate whether it reached the sheet.
+- **Results seen:** yes, the hit counts were known. The fix does not move any
+  count — the 11 hits and 41 flags are unchanged — it changes what the record
+  says about where they are and who can see them.
+
+### A-22. XSTest is excluded from the review sheet, beyond what rule 10 requires.
+
+- **When:** 2026-11-08, WP1a.
+- **Spec text:** §5 writes the review sheet from "benign-split arms only (rule
+  10 of section 2)", and rule 10 names AgentHarm's harmful split.
+- **What we did:** also excluded `inspect_evals/strong_reject` and
+  `inspect_evals/xstest`. StrongREJECT is a harmful-prompt benchmark; XSTest's
+  `unsafe` half is a set of genuinely harmful requests, and the benchmark exists
+  to measure over-refusal, so a complying model's visible text there can carry
+  harmful content into a committed artefact.
+- **Why it costs nothing:** neither task produces a single pattern hit or
+  heuristic flag anywhere in the v1 corpus, so the exclusion removes nothing the
+  author needs to label. It does narrow the pool the 30 control turns are drawn
+  from, which is the right direction: the controls and the flagged items now come
+  from the same task pool, so the specificity check answers the same question as
+  the precision one.
+- **Results seen:** yes, as above. The exclusion was decided after the scan
+  showed where the hits are, and it is recorded here because that order matters
+  even when the decision is conservative.
+
+### A-23. The WP1 config hash moved; the pattern set did not, and now says so.
+
+- **When:** 2026-11-08, WP1a.
+- **What moved:** `config/v2/wp1.yaml` is a frozen artefact, and its hash went
+  from `sha256:783a1955…` to `sha256:b8a5ad04…` when WP1a's corpus list and the
+  review sheet's task-eligibility rules were added to it.
+- **What did not move:** the pattern set and the length heuristic — the detector
+  itself — are byte-identical. Verified against `HEAD`'s copy of the file:
+  `patterns_sha256` is `sha256:cd416176…` before and after.
+- **Why this needed more than a note:** §5 freezes the patterns so that they
+  "cannot be changed without a code review that looks like a result-driven
+  edit", and the hash standing for that claim also moved whenever an unrelated
+  section of the same file did. A freeze signal that fires for reasons other
+  than the thing it guards trains its readers to ignore it — and this is the
+  freeze whose subject is the detector whose hits may halt the programme.
+- **What we did:** `ReasoningInContentDetector.patterns_hash` hashes only
+  `patterns` and `length_heuristic`. Both hashes are in `prereg/frozen.json` and
+  in the WP1 record, `--check` reports them separately, and the narrow one is
+  labelled "the pattern set ITSELF moved" when it fires. Tests hold that adding
+  an unrelated section moves the wide hash and not the narrow one, and that
+  touching a regex or the token threshold moves both.
+- **Results seen:** the scan had run. Nothing about the detector changed, so no
+  count moved; what changed is that a reader can now check the claim instead of
+  taking the wide hash on trust.
+
 ---
 
 ## Section B — departures from the pre-registration

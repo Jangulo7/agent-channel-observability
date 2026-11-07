@@ -68,6 +68,12 @@ jobs:
         run: uv run pytest -m "not integration" tests/v2/test_promptdev.py
           tests/v2/test_monitor_prompts.py -q
 
+      # WP1's audit: headline-ness still derives from the committed v1 records,
+      # the review sheet carries no harmful-split task, and precision stays null
+      # until the author has labelled it.
+      - name: The WP1 audit's invariants hold
+        run: uv run pytest -m "not integration" tests/v2/test_wp1_audit.py -q
+
       # The behaviour ids still derive from the v1 logs, and the minimal
       # detectable effects still reproduce from their seed.
       - name: Behaviour ids and minimal detectable effects re-derive

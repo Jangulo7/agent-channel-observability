@@ -1,0 +1,85 @@
+{
+  "config": {
+    "config": "config/v2/wp1.yaml"
+  },
+  "cost_estimate_usd": null,
+  "description": "validity checks: the content-field audit and the harness check",
+  "dry_run": false,
+  "environment": {
+    "env_record": null,
+    "packages": {
+      "inspect-ai": "0.3.260",
+      "inspect-evals": "0.18.0",
+      "jsonschema": "4.26.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "openai": "3.46.0",
+      "pydantic": "2.14.3",
+      "pyyaml": "6.0.3",
+      "scipy": "1.18.1",
+      "torch": "absent",
+      "torch.cuda.arch_list": "absent",
+      "torch.version.cuda": "absent",
+      "transformers": "5.22.2",
+      "vllm": "absent"
+    },
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python_executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2/bin/python",
+    "python_version": "3.12.3",
+    "uv_lock_hash": "sha256:676351d9ee9fd50904c5d85afa4afd5a555281baeffdbfbcdc8e951d729ef194",
+    "uv_lock_path": "uv.lock"
+  },
+  "finished_utc": "2026-11-07T23:17:21Z",
+  "git": {
+    "branch": "v2/wp-env",
+    "commit": "0a6e7acf77e3d4195a7e5b8b0141d6e50c7f7245",
+    "dirty": true,
+    "dirty_paths": [
+      "Makefile",
+      "README.md",
+      "config/v2/wp1.yaml",
+      "docs/V2_WP1.md",
+      "github/workflows/ci.yml",
+      "prereg/DEVIATIONS.md",
+      "prereg/frozen.json",
+      "results/v2/record_schema_v5.json",
+      "results/v2/wp1/",
+      "scripts/v2/freeze_manifest.py",
+      "scripts/v2/wp1.py",
+      "src/channels_v2/classify.py",
+      "src/channels_v2/records.py",
+      "src/channels_v2/schema.py",
+      "src/channels_v2/wp1_audit/",
+      "tests/v2/test_wp1_audit.py"
+    ],
+    "osf_registration_id": "35k4u",
+    "osf_registration_timestamp": "2026-11-07T15:45:00Z",
+    "osf_registration_timestamp_source": "derived from the web display (UTC+1 host); API 401 while embargoed",
+    "osf_registration_url": "https://osf.io/35k4u/",
+    "prereg_commit": null,
+    "prereg_tag": "prereg-v2"
+  },
+  "hardware": {
+    "cuda_driver_version": "13.3",
+    "driver_version": "610.88",
+    "gpu_compute_capability": "12.0",
+    "gpu_memory_total_mib": 32607,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "kernel": "5.15.167.4-microsoft-standard-WSL2"
+  },
+  "header_names": [],
+  "inputs": {},
+  "manifest_version": "1.0",
+  "models": [],
+  "notes": [],
+  "request_parameters": {},
+  "run_id": "WP1-20261107T231658Z",
+  "seeds": {
+    "review_sheet": 20261107
+  },
+  "started_utc": "2026-11-07T23:16:58Z",
+  "status": "complete",
+  "tallies": {},
+  "total_cost_usd": 0,
+  "work_package": "WP1"
+}

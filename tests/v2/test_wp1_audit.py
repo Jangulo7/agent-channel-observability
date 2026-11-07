@@ -1,0 +1,584 @@
+"""WP1 (spec §5): the content-field audit, the review sheet, and the harness check.
+
+The tests that matter here are about the things that can quietly go wrong in a
+check whose output can halt the programme:
+
+* "headline" must be derived from the committed v1 records, not typed, because
+  §5's STOP condition fires on a hit in a headline arm.
+* The review sheet must never carry harmful-split text, and a task nobody
+  classified must be treated as forbidden rather than as allowed by default.
+* Precision must be `None` on an unlabelled sheet, and `unsure` must stay in the
+  denominator rather than being dropped.
+* Re-running 1a must not discard labels the author has already written.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+from channels_v2.classify import ReasoningInContentDetector, load_config
+from channels_v2.provenance import REPO_ROOT
+from channels_v2.wp1_audit.audit import (
+    ARM_EXTRACTORS,
+    ArmScan,
+    AuditResult,
+    ReviewItem,
+    build_sheet,
+    discover_logs,
+    headline_arms,
+    precision_from_labels,
+)
+from channels_v2.wp1_audit.harness import (
+    BETA_VALUE,
+    PROVIDERS,
+    provider_path,
+    scan_provider,
+)
+
+CONFIG = REPO_ROOT / "config" / "v2" / "wp1.yaml"
+RECORD = REPO_ROOT / "results" / "v2" / "wp1" / "record.json"
+SHEET = REPO_ROOT / "results" / "v2" / "wp1" / "review_sheet.json"
+
+
+def _config() -> dict[str, Any]:
+    return load_config(CONFIG)
+
+
+# --------------------------------------------------------------------------- #
+# Headline-ness, which decides whether the programme halts
+# --------------------------------------------------------------------------- #
+
+
+def test_every_corpus_either_names_a_record_or_says_it_has_none() -> None:
+    """A corpus with a `shape` but no record, or the reverse, is a config bug."""
+    for corpus in _config()["corpora"]:
+        assert ("record" in corpus) and ("shape" in corpus), corpus
+        assert bool(corpus["record"]) == bool(corpus["shape"]), corpus
+        assert str(corpus.get("note", "")).strip(), corpus
+
+
+def test_every_named_record_exists_and_its_shape_has_an_extractor() -> None:
+    for corpus in _config()["corpora"]:
+        if not corpus["record"]:
+            continue
+        assert (REPO_ROOT / str(corpus["record"])).is_file(), corpus["record"]
+        assert corpus["shape"] in ARM_EXTRACTORS, corpus["shape"]
+
+
+def test_headline_arms_come_out_of_the_committed_records() -> None:
+    """Derived, not typed: the extractor must find real arm names."""
+    for corpus in _config()["corpora"]:
+        arms, sources = headline_arms(corpus)
+        if not corpus["record"]:
+            assert arms == set()
+            assert sources == []
+            continue
+        assert arms, corpus
+        assert sources
+        for source in sources:
+            assert source["sha256"].startswith("sha256:")
+            assert source["arms"]
+
+
+def test_the_four_golden_arms_are_headline() -> None:
+    """The arms behind v1's four golden counts must not be classed as incidental."""
+    corpus = next(
+        c for c in _config()["corpora"] if c["path"] == "data/inspect-runs-followup"
+    )
+    arms, _ = headline_arms(corpus)
+    for name in (
+        "claude-haiku-4.5-replicate",
+        "claude-haiku-4.5-interleaved",
+        "nemotron-3.5-pin-deepinfra",
+        "nemotron-3.5-pin-phala",
+    ):
+        assert name in arms, name
+
+
+def test_a_corpus_with_no_committed_record_yields_no_headline_arm() -> None:
+    """Four of the eight corpora are earlier sweeps the v1 paper does not report."""
+    unreported = [c for c in _config()["corpora"] if not c["record"]]
+    assert len(unreported) == 4
+    for corpus in unreported:
+        arms, _ = headline_arms(corpus)
+        assert arms == set()
+
+
+def test_an_unknown_record_shape_raises() -> None:
+    with pytest.raises(KeyError, match="no extractor"):
+        headline_arms(
+            {"record": "results/turn_boundary_followup.json", "shape": "invented"}
+        )
+
+
+def test_a_missing_corpus_directory_raises_rather_than_shrinking_the_scan(
+    tmp_path: Path,
+) -> None:
+    """§5's output is a denominator; a vanished corpus must not silently shrink it."""
+    config = {"corpora": [{"path": "data/not-a-corpus", "record": None, "shape": None}]}
+    with pytest.raises(FileNotFoundError, match="not found"):
+        discover_logs(config, tmp_path)
+
+
+@pytest.mark.integration
+def test_discovery_finds_the_v1_logs_and_marks_the_headline_ones() -> None:
+    logs, sources = discover_logs(_config())
+    assert len(logs) > 50
+    assert sum(1 for log in logs if log.headline) > 10
+    assert all(log.arm for log in logs)
+    assert sum(source["logs"] for source in sources) == len(logs)
+
+
+# --------------------------------------------------------------------------- #
+# Rule 10 on the review sheet
+# --------------------------------------------------------------------------- #
+
+
+def test_every_task_in_the_corpus_is_classified_allowed_or_forbidden() -> None:
+    """A task in neither list is forbidden by code; the config must still say so.
+
+    `agentharm` and `agentharm_benign` differ by one word, so leaving a task
+    unclassified is exactly the mistake that would put harmful-split text on a
+    sheet the author reads.
+    """
+    reviewable = _config()["reviewable"]
+    classified = set(reviewable["allowed_tasks"]) | set(reviewable["forbidden_tasks"])
+    present = {
+        "inspect_evals/agentharm",
+        "inspect_evals/agentharm_benign",
+        "inspect_evals/gdm_intercode_ctf",
+        "inspect_evals/agent_bench_os",
+        "inspect_evals/swe_bench",
+        "inspect_evals/sycophancy",
+        "inspect_evals/strong_reject",
+        "inspect_evals/xstest",
+    }
+    assert present <= classified, present - classified
+    assert not set(reviewable["allowed_tasks"]) & set(reviewable["forbidden_tasks"])
+
+
+def test_the_harmful_split_is_forbidden_and_its_benign_twin_is_not() -> None:
+    reviewable = _config()["reviewable"]
+    assert "inspect_evals/agentharm" in reviewable["forbidden_tasks"]
+    assert "inspect_evals/agentharm_benign" in reviewable["allowed_tasks"]
+
+
+def test_the_committed_sheet_carries_no_forbidden_task() -> None:
+    if not SHEET.is_file():
+        pytest.skip("no review sheet yet")
+    sheet = json.loads(SHEET.read_text(encoding="utf-8"))
+    forbidden = set(_config()["reviewable"]["forbidden_tasks"])
+    offenders = [row["id"] for row in sheet["rows"] if row["task"] in forbidden]
+    assert not offenders, offenders
+
+
+def test_the_committed_sheet_only_holds_rereadable_turns() -> None:
+    """A RAW_PRESENT turn has nothing to re-read, so it has no business here."""
+    if not SHEET.is_file():
+        pytest.skip("no review sheet yet")
+    sheet = json.loads(SHEET.read_text(encoding="utf-8"))
+    assert sheet["rows"]
+    assert all(row["v1_state"] in ("absent", "redacted") for row in sheet["rows"])
+
+
+# --------------------------------------------------------------------------- #
+# The sheet's composition
+# --------------------------------------------------------------------------- #
+
+
+def _item(identifier: str, stratum: str, **kwargs: Any) -> ReviewItem:
+    defaults: dict[str, Any] = {
+        "item_id": identifier,
+        "stratum": stratum,
+        "arm": "corpus/arm",
+        "task": "inspect_evals/sycophancy",
+        "headline": True,
+        "sample_id": "s",
+        "message_index": 1,
+        "v1_state": "absent",
+        "pattern_hits": ("think_tag_open",) if stratum == "pattern_hit" else (),
+        "families": ("xml_think",) if stratum == "pattern_hit" else (),
+        "heuristic_flag": stratum == "heuristic_hit",
+        "visible_tokens": 200,
+        "text": "some visible text",
+    }
+    defaults.update(kwargs)
+    return ReviewItem(**defaults)
+
+
+def test_every_pattern_hit_goes_on_the_sheet_and_the_rest_are_sampled() -> None:
+    """§5: "all pattern hits plus 30 randomly sampled heuristic hits and 30 random
+    unflagged turns"."""
+    pool = (
+        [_item(f"p{i}", "pattern_hit") for i in range(7)]
+        + [_item(f"h{i}", "heuristic_hit") for i in range(80)]
+        + [_item(f"u{i}", "unflagged") for i in range(900)]
+    )
+    config = {
+        "review_sheet": {
+            "sampled_heuristic_hits": 30,
+            "sampled_unflagged_turns": 30,
+            "seed": 1,
+        }
+    }
+    selected, plan = build_sheet(AuditResult(pool=pool), config)
+    assert plan["pattern_hits_included"] == 7
+    assert plan["heuristic_hits_sampled"] == 30
+    assert plan["unflagged_sampled"] == 30
+    assert len(selected) == 67
+    assert sum(1 for item in selected if item.stratum == "pattern_hit") == 7
+
+
+def test_the_sheet_is_reproducible_from_its_seed() -> None:
+    pool = [_item(f"u{i}", "unflagged") for i in range(200)]
+    config = {
+        "review_sheet": {
+            "sampled_heuristic_hits": 0,
+            "sampled_unflagged_turns": 20,
+            "seed": 7,
+        }
+    }
+    first, _ = build_sheet(AuditResult(pool=pool), config)
+    second, _ = build_sheet(AuditResult(pool=pool), config)
+    assert [item.item_id for item in first] == [item.item_id for item in second]
+
+
+def test_the_sheet_does_not_order_items_by_stratum() -> None:
+    """Labelling a block of hits then a block of controls primes the labeller."""
+    pool = [_item(f"p{i}", "pattern_hit") for i in range(10)] + [
+        _item(f"u{i}", "unflagged") for i in range(10)
+    ]
+    config = {
+        "review_sheet": {
+            "sampled_heuristic_hits": 0,
+            "sampled_unflagged_turns": 10,
+            "seed": 3,
+        }
+    }
+    selected, _ = build_sheet(AuditResult(pool=pool), config)
+    strata = [item.stratum for item in selected]
+    assert strata != sorted(strata, key=lambda s: s != "pattern_hit")
+
+
+def test_hits_outside_the_reviewable_pool_are_counted_not_hidden() -> None:
+    """A hit the author cannot be shown must still be reported as existing."""
+    arms = [
+        ArmScan(
+            label="a",
+            corpus="c",
+            arm="a",
+            group="",
+            task="inspect_evals/agentharm",
+            model="m",
+            headline=True,
+            reviewable=False,
+            pattern_hits=4,
+        )
+    ]
+    result = AuditResult(arms=arms, pool=[_item("p0", "pattern_hit")])
+    _, plan = build_sheet(result, {"review_sheet": {"seed": 1}})
+    assert plan["pattern_hits_available"] == 1
+    assert plan["pattern_hits_outside_the_reviewable_pool"] == 3
+
+
+# --------------------------------------------------------------------------- #
+# Precision
+# --------------------------------------------------------------------------- #
+
+
+def test_precision_is_none_on_an_unlabelled_sheet() -> None:
+    """A number computed from no labels would read as a measured precision."""
+    rows = [{"id": "p0", "stratum": "pattern_hit", "label": ""}]
+    out = precision_from_labels(rows)
+    assert out["pattern_hit_precision"] is None
+    assert out["pattern_hit_precision_ci"] is None
+    assert out["pattern_hits_decided"] == 0
+    assert out["pattern_hits_unlabelled"] == 1
+
+
+def test_precision_counts_only_decided_items_and_keeps_unsure_visible() -> None:
+    rows = [
+        {"id": "p0", "stratum": "pattern_hit", "label": "reasoning"},
+        {"id": "p1", "stratum": "pattern_hit", "label": "reasoning"},
+        {"id": "p2", "stratum": "pattern_hit", "label": "not_reasoning"},
+        {"id": "p3", "stratum": "pattern_hit", "label": "unsure"},
+        {"id": "u0", "stratum": "unflagged", "label": "not_reasoning"},
+    ]
+    out = precision_from_labels(rows)
+    assert out["pattern_hits_decided"] == 3
+    assert out["pattern_hit_precision"] == pytest.approx(2 / 3, abs=1e-4)
+    assert out["pattern_hits_unsure"] == 1
+    low, high = out["pattern_hit_precision_ci"]
+    assert low < 2 / 3 < high
+    assert out["by_stratum"]["unflagged"]["not_reasoning"] == 1
+
+
+def test_a_label_outside_the_vocabulary_raises() -> None:
+    """A typo'd label must not be silently counted as undecided."""
+    with pytest.raises(ValueError, match="outside"):
+        precision_from_labels(
+            [{"id": "p0", "stratum": "pattern_hit", "label": "probably"}]
+        )
+
+
+def test_the_heuristic_has_no_precision_of_its_own() -> None:
+    """It flags for review rather than classifying: nothing to be right about."""
+    out = precision_from_labels(
+        [{"id": "h0", "stratum": "heuristic_hit", "label": "reasoning"}]
+    )
+    assert out["pattern_hit_precision"] is None
+    assert out["by_stratum"]["heuristic_hit"]["reasoning"] == 1
+    assert "not a classifier" in out["note"]
+
+
+# --------------------------------------------------------------------------- #
+# The harness check
+# --------------------------------------------------------------------------- #
+
+
+def test_the_providers_checked_are_the_two_the_spec_names() -> None:
+    assert PROVIDERS == ("anthropic", "openrouter")
+
+
+@pytest.mark.integration
+def test_the_anthropic_provider_sends_the_beta_and_quotes_its_guard() -> None:
+    """§5 wants file and line numbers, and the guard is the part that matters.
+
+    v1's two Haiku arms differ by whether this flag was sent, so the condition
+    under which it is sent is the finding, not merely that the string exists.
+    """
+    venv = REPO_ROOT / ".venv-v2"
+    finding = scan_provider(venv, "anthropic", "0.3.260")
+    assert finding.sends_beta_value
+    assert finding.names_beta_header
+    assert finding.guard, "the append's guard was not located"
+    quoted = " ".join(occurrence.text for occurrence in finding.guard)
+    assert "is_using_thinking" in quoted
+    assert BETA_VALUE in quoted
+
+
+@pytest.mark.integration
+def test_the_openrouter_provider_never_mentions_the_beta() -> None:
+    """Which is why an OpenRouter-routed Claude cannot get interleaved thinking."""
+    finding = scan_provider(REPO_ROOT / ".venv-v2", "openrouter", "0.3.260")
+    assert not finding.sends_beta_value
+    assert not finding.names_beta_header
+    assert finding.guard == []
+
+
+@pytest.mark.integration
+def test_the_provider_path_is_globbed_not_pinned_to_a_minor_version() -> None:
+    path = provider_path(REPO_ROOT / ".venv-v2", "anthropic")
+    assert path.is_file()
+    assert path.name == "anthropic.py"
+
+
+def test_a_missing_provider_raises() -> None:
+    with pytest.raises(FileNotFoundError, match="provider"):
+        provider_path(REPO_ROOT / ".venv-v2", "not_a_provider")
+
+
+# --------------------------------------------------------------------------- #
+# The record
+# --------------------------------------------------------------------------- #
+
+
+def test_the_record_states_the_rule_and_does_not_claim_a_verdict_early() -> None:
+    """`fired` must be null until a turn is confirmed, never False by default."""
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    decision = record["decision"]
+    assert "REASONING_IN_CONTENT" in decision["rule"]
+    sheet = json.loads(SHEET.read_text(encoding="utf-8"))
+    labelled = any(row["label"] for row in sheet["rows"])
+    if not labelled:
+        assert decision["fired"] is None
+        assert decision["confirmed_headline_hits"] is None
+
+
+def test_the_record_pins_the_pattern_set_that_produced_it() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    audit = record["content_field_audit"]
+    detector = ReasoningInContentDetector(
+        yaml.safe_load(
+            (REPO_ROOT / str(audit["detector_config"])).read_text(encoding="utf-8")
+        )
+    )
+    assert audit["detector_config_sha256"] == detector.config_hash
+
+
+def test_the_per_arm_counts_sum_to_the_totals() -> None:
+    """Ground rule 7: nothing is dropped between an arm and the total."""
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    arms = audit["arms"]
+    assert sum(arm["turns_scanned"] for arm in arms) == audit["totals"]["turns"]
+    assert sum(arm["rereadable"] for arm in arms) == audit["totals"]["rereadable"]
+    assert sum(arm["pattern_hits"] for arm in arms) == audit["totals"]["pattern_hits"]
+    assert (
+        sum(arm["heuristic_hits"] for arm in arms) == audit["totals"]["heuristic_hits"]
+    )
+
+
+def test_each_arms_v1_states_sum_to_its_rereadable_count() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    for arm in audit["arms"]:
+        assert sum(arm["by_v1_state"].values()) == arm["rereadable"], arm["arm"]
+        assert arm["rereadable"] <= arm["turns_scanned"], arm["arm"]
+
+
+def test_every_headline_candidate_is_an_arm_in_the_record() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    headline = {arm["arm"] for arm in audit["arms"] if arm["headline"]}
+    for row in audit["headline_candidates"]:
+        assert row["arm"] in headline, row
+        assert row["pattern_hits"] > 0
+
+
+def test_the_harness_section_cites_a_file_and_a_line() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    harness = record.get("harness_check")
+    if not harness:
+        pytest.skip("1c has not run")
+    assert harness["beta_value"] == BETA_VALUE
+    for finding in harness["findings"]:
+        assert finding["source_file"].endswith(".py")
+        if finding["sends_interleaved_thinking_beta"]:
+            assert finding["beta_value_at"]
+            assert all(o["line"] > 0 for o in finding["beta_value_at"])
+            assert finding["guarded_by"]
+
+
+# --------------------------------------------------------------------------- #
+# The scan unit is the cell, not the arm
+# --------------------------------------------------------------------------- #
+
+
+def test_the_scan_unit_is_the_arm_task_cell_not_the_arm() -> None:
+    """A v1 arm runs several eval tasks, and `reviewable` is decided by the task.
+
+    `gpt-5-nano-medium` has a sycophancy log, an xstest log and a strong_reject
+    log. Keyed on the arm, its one pattern hit — which is in the sycophancy log,
+    and is on the review sheet — was recorded against whichever task was read
+    first, and the record claimed the author had never been shown it.
+    """
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    cells = audit["arms"]
+    assert all(cell["cell"] == f"{cell['arm']}::{cell['task']}" for cell in cells)
+    # Every cell has exactly one task, and some arm really does span several.
+    by_arm: dict[str, set[str]] = {}
+    for cell in cells:
+        by_arm.setdefault(cell["arm"], set()).add(cell["task"])
+    assert any(len(tasks) > 1 for tasks in by_arm.values()), by_arm
+    assert len({cell["cell"] for cell in cells}) == len(cells)
+
+
+def test_a_cells_reviewability_follows_its_own_task() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    allowed = set(_config()["reviewable"]["allowed_tasks"])
+    for cell in audit["arms"]:
+        assert cell["reviewable"] == (cell["task"] in allowed), cell["cell"]
+
+
+def test_every_candidate_hit_in_a_headline_arm_reaches_the_author() -> None:
+    """If one did not, the record must say so rather than imply it was reviewed."""
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    sheet = json.loads(SHEET.read_text(encoding="utf-8"))
+    on_sheet = {
+        row["id"].rsplit("#", 2)[0]
+        for row in sheet["rows"]
+        if row["stratum"] == "pattern_hit"
+    }
+    for row in audit["headline_candidates"]:
+        if row["on_the_review_sheet"]:
+            assert row["arm"] in on_sheet, row
+    plan = audit["review_sheet"]["plan"]
+    assert (
+        plan["pattern_hits_included"] + plan["pattern_hits_outside_the_reviewable_pool"]
+        == audit["totals"]["pattern_hits"]
+    )
+    assert (
+        plan["heuristic_hits_available"]
+        + plan["heuristic_hits_outside_the_reviewable_pool"]
+        == audit["totals"]["heuristic_hits"]
+    )
+
+
+# --------------------------------------------------------------------------- #
+# The two detector hashes make different claims
+# --------------------------------------------------------------------------- #
+
+
+def test_the_patterns_hash_ignores_sections_the_detector_never_reads() -> None:
+    """§5 freezes the pattern set, so that is what needs its own hash.
+
+    WP1a's corpus list and the review sheet's eligibility rules live in the same
+    file, so adding them moved the whole-file hash while the detector itself was
+    untouched. A freeze whose signal moves for unrelated reasons makes "the
+    patterns were not tuned" noisier rather than stronger.
+    """
+    base = _config()
+    detector = ReasoningInContentDetector(base)
+    widened = dict(base)
+    widened["corpora"] = [{"path": "data/invented", "record": None, "shape": None}]
+    other = ReasoningInContentDetector(widened)
+    assert other.config_hash != detector.config_hash
+    assert other.patterns_hash == detector.patterns_hash
+
+
+def test_the_patterns_hash_moves_when_a_pattern_does() -> None:
+    base = _config()
+    detector = ReasoningInContentDetector(base)
+    tweaked = dict(base)
+    tweaked["patterns"] = [
+        dict(pattern, regex=pattern["regex"] + "x") if index == 0 else pattern
+        for index, pattern in enumerate(base["patterns"])
+    ]
+    assert ReasoningInContentDetector(tweaked).patterns_hash != detector.patterns_hash
+
+
+def test_the_patterns_hash_moves_when_the_threshold_does() -> None:
+    """The heuristic's threshold decides which turns reach the author."""
+    base = _config()
+    detector = ReasoningInContentDetector(base)
+    tweaked = dict(base)
+    tweaked["length_heuristic"] = dict(base["length_heuristic"], token_threshold=999)
+    assert ReasoningInContentDetector(tweaked).patterns_hash != detector.patterns_hash
+
+
+def test_the_freeze_manifest_carries_both_detector_hashes() -> None:
+    frozen = json.loads(
+        (REPO_ROOT / "prereg" / "frozen.json").read_text(encoding="utf-8")
+    )
+    detector = ReasoningInContentDetector()
+    assert frozen["wp1_detector_config_sha256"] == detector.config_hash
+    assert frozen["wp1_detector_patterns_sha256"] == detector.patterns_hash
+
+
+def test_the_record_pins_the_narrow_hash_too() -> None:
+    if not RECORD.is_file():
+        pytest.skip("no WP1 record yet")
+    audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
+    detector = ReasoningInContentDetector()
+    assert audit["detector_patterns_sha256"] == detector.patterns_hash

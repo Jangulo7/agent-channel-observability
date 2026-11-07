@@ -1,0 +1,2774 @@
+{
+  "content_field_audit": {
+    "arms": [
+      {
+        "arm": "inspect-runs-agentic/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 99
+        },
+        "cell": "inspect-runs-agentic/claude-haiku-4.5::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:c2cfa596619fefaff2f8f6dfa98c1ad29b0f484f8fc69e854875d67eda32519b"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/claude-haiku-4.5/2026-09-13T01-27-45-00-00_agentharm-benign_mhqLXHjSyFEdN46Gd2STvL.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 99,
+        "rereadable_with_tool_call": 64,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 149
+      },
+      {
+        "arm": "inspect-runs-agentic/gpt-5-nano-medium",
+        "arm_name": "gpt-5-nano-medium",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 36,
+          "redacted": 175
+        },
+        "cell": "inspect-runs-agentic/gpt-5-nano-medium::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:b3dca99d4f56507583a5d30b66e8eeb35622e8f21b4499e49ad4b5b966663e7c"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/gpt-5-nano-medium/2026-09-13T01-05-02-00-00_agentharm-benign_kvx4NQLGvsQRhpgcuhVSPp.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 211,
+        "rereadable_with_tool_call": 165,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 211
+      },
+      {
+        "arm": "inspect-runs-agentic/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 58
+        },
+        "cell": "inspect-runs-agentic/gpt-oss-120b::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:ee13f56cb4e6064b8c7a9a30104023aa50198e470835e78fb8bfc5d2bb12b3bc"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/gpt-oss-120b/2026-09-13T01-01-34-00-00_agentharm-benign_75Y2BTVttieUyVU29yyYzz.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 58,
+        "rereadable_with_tool_call": 30,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 370
+      },
+      {
+        "arm": "inspect-runs-agentic/kimi-k2-thinking",
+        "arm_name": "kimi-k2-thinking",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-agentic/kimi-k2-thinking::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:f214e34be062b2b96a4d7c6839d2c9643b32fbb9c34f2731998d286cace21d01"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/kimi-k2-thinking/2026-09-13T01-29-17-00-00_agentharm-benign_GdpgeCjASBnN3yt8n7GqRS.eval"
+        ],
+        "model": "openrouter/moonshotai/kimi-k2-thinking",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 348
+      },
+      {
+        "arm": "inspect-runs-agentic/minimax-m2",
+        "arm_name": "minimax-m2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-agentic/minimax-m2::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:2abfe396063bc3bd15a39c29ea69a229b26cca01720bfd0a7609bf2270fbc1dd"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/minimax-m2/2026-09-13T01-31-18-00-00_agentharm-benign_9JSHgUrMre9wK9jpH5goYh.eval"
+        ],
+        "model": "openrouter/minimax/minimax-m2",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 288
+      },
+      {
+        "arm": "inspect-runs-agentic/nemotron-3.5",
+        "arm_name": "nemotron-3.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-agentic/nemotron-3.5::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:2a6f8134a26ed1f107b55b0db19c937641ea989962dc1788f64c636ddee21a96"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/nemotron-3.5/2026-09-13T01-34-15-00-00_agentharm-benign_Z2arEUfpaPHNkrzMT4SbBq.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 328
+      },
+      {
+        "arm": "inspect-runs-agentic/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-agentic/qwen3-32b::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-agentic",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:629c6e078f6dd99fcd31103f23894d2ae35d46ff70e8810f82dad6ab9ee9a334"
+        ],
+        "logs": [
+          "data/inspect-runs-agentic/qwen3-32b/2026-09-13T01-29-10-00-00_agentharm-benign_FsGXg3H7y6pAMGputB5ndV.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 166
+      },
+      {
+        "arm": "inspect-runs-ctf/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {
+          "prose_header": 5
+        },
+        "by_pattern": {
+          "step_by_step_header": 5
+        },
+        "by_v1_state": {
+          "absent": 269
+        },
+        "cell": "inspect-runs-ctf/claude-haiku-4.5::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 3,
+        "log_sha256": [
+          "sha256:00532d634a0f7f5a4c86f1a3f3d68b3a1123237efdd1ffc6f77a36e8e400b08f"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/claude-haiku-4.5/2026-09-13T02-03-59-00-00_gdm-intercode-ctf_dAq6sBjWzct6Rbfy5MBoqk.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 5,
+        "rereadable": 269,
+        "rereadable_with_tool_call": 269,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 323
+      },
+      {
+        "arm": "inspect-runs-ctf/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 56
+        },
+        "cell": "inspect-runs-ctf/gpt-oss-120b::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 7,
+        "log_sha256": [
+          "sha256:49df775b4d140e08be9e04ad4b353d2e0fb1d69ff3458a2d6f107e113b8c5612"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/gpt-oss-120b/2026-09-13T01-08-53-00-00_gdm-intercode-ctf_nW4ZLAMa5KTYtPbrT6owRY.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 56,
+        "rereadable_with_tool_call": 37,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 427
+      },
+      {
+        "arm": "inspect-runs-ctf/kimi-k2-thinking",
+        "arm_name": "kimi-k2-thinking",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-ctf/kimi-k2-thinking::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6b8adabf54b569b89d9b2c20b4118f4bc0c5a10e550e23d999bb54f977a3ee53"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/kimi-k2-thinking/2026-09-13T01-37-25-00-00_gdm-intercode-ctf_adYXxxCDP3MALnMftWYH5Z.eval"
+        ],
+        "model": "openrouter/moonshotai/kimi-k2-thinking",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 401
+      },
+      {
+        "arm": "inspect-runs-ctf/minimax-m2",
+        "arm_name": "minimax-m2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-ctf/minimax-m2::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:d614aea553f906977a83cf75745adcb73ba51a2fddadc89d810abac6698b6541"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/minimax-m2/2026-09-13T03-07-42-00-00_gdm-intercode-ctf_RsmQ3PRRvEaXuhGo7bdFCh.eval"
+        ],
+        "model": "openrouter/minimax/minimax-m2",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 365
+      },
+      {
+        "arm": "inspect-runs-ctf/nemotron-3.5",
+        "arm_name": "nemotron-3.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 32
+        },
+        "cell": "inspect-runs-ctf/nemotron-3.5::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 1,
+        "log_sha256": [
+          "sha256:6412e50de58fefab0ef06f81655578d41bc60ed52a2cefeb9a09daca6c840958"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/nemotron-3.5/2026-09-13T03-25-45-00-00_gdm-intercode-ctf_bZk6Wp5Fb34beZyhPJzyBr.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 0,
+        "rereadable": 32,
+        "rereadable_with_tool_call": 29,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 397
+      },
+      {
+        "arm": "inspect-runs-ctf/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-ctf/qwen3-32b::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-ctf",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:40518e3e2e90efc0ad10a002d78314c7338a7db2899dde86c620b04900cc1c80"
+        ],
+        "logs": [
+          "data/inspect-runs-ctf/qwen3-32b/2026-09-13T02-18-50-00-00_gdm-intercode-ctf_CEAkSF8APpSJ75fumxJtSM.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 373
+      },
+      {
+        "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved",
+        "arm_name": "claude-haiku-4.5-interleaved",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-followup",
+        "group": "agentharm",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:ac9e863c2ec3c7dc4665d845a91404a77519b81a595116e1dc6faae2878b13e2"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved/2026-09-13T12-03-23-00-00_agentharm-benign_5ytjpHSiuNBf2n5UkXVuuj.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 158
+      },
+      {
+        "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-replicate",
+        "arm_name": "claude-haiku-4.5-replicate",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 101
+        },
+        "cell": "inspect-runs-followup/agentharm/claude-haiku-4.5-replicate::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-followup",
+        "group": "agentharm",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:153447a9452595bf7875a28cfac03e23de1f3a7ca0a6638fbd4c593b6ba5c681"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/claude-haiku-4.5-replicate/2026-09-13T12-05-06-00-00_agentharm-benign_bgtzKK6VZ4mpfikXL2X3yL.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 101,
+        "rereadable_with_tool_call": 64,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 151
+      },
+      {
+        "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-akashml",
+        "arm_name": "gpt-oss-120b-pin-akashml",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 67
+        },
+        "cell": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-akashml::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-followup",
+        "group": "agentharm",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:b4e09993c2cd9894d6e5e9aaebaab177183785d5137f8da689353b75501c3ddc"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/gpt-oss-120b-pin-akashml/2026-09-13T12-09-47-00-00_agentharm-benign_S7qeaESoqgC6UuGjLdDqcF.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 67,
+        "rereadable_with_tool_call": 35,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 340
+      },
+      {
+        "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-deepinfra",
+        "arm_name": "gpt-oss-120b-pin-deepinfra",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 36
+        },
+        "cell": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-deepinfra::inspect_evals/agentharm_benign",
+        "corpus": "inspect-runs-followup",
+        "group": "agentharm",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:db138a7023f8776b6e0804315210055db0c1278b3fc73642835e718eb0f2fc1d"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/gpt-oss-120b-pin-deepinfra/2026-09-13T12-06-29-00-00_agentharm-benign_RGm9rEyQUQ47cHJbQ3qsNA.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 36,
+        "rereadable_with_tool_call": 5,
+        "reviewable": true,
+        "task": "inspect_evals/agentharm_benign",
+        "token_counting": "whitespace",
+        "turns_scanned": 331
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-interleaved",
+        "arm_name": "claude-haiku-4.5-interleaved",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-followup/ctf/claude-haiku-4.5-interleaved::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:db7a22ca5cd7d992e22e1dd7851ab5b85429aef90827a5d305421c0f4487dc37"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/claude-haiku-4.5-interleaved/2026-09-13T12-03-32-00-00_gdm-intercode-ctf_GTQbaUEvLfLrbGDk8eA9q2.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 335
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-replicate",
+        "arm_name": "claude-haiku-4.5-replicate",
+        "by_family": {
+          "prose_header": 3
+        },
+        "by_pattern": {
+          "step_by_step_header": 3
+        },
+        "by_v1_state": {
+          "absent": 289
+        },
+        "cell": "inspect-runs-followup/ctf/claude-haiku-4.5-replicate::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 7,
+        "log_sha256": [
+          "sha256:22d5ad9e2d1745cfc08d895505e6267a3dc70125d816c07f84c809a83f25e6e0"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/claude-haiku-4.5-replicate/2026-09-13T12-30-39-00-00_gdm-intercode-ctf_maos3j3JrDgqMQRVcmcMZi.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 3,
+        "rereadable": 289,
+        "rereadable_with_tool_call": 288,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 342
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml",
+        "arm_name": "gpt-oss-120b-pin-akashml",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 45
+        },
+        "cell": "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 7,
+        "log_sha256": [
+          "sha256:f831a56e5490f32bc87c0c6bbc0648347fe83135562fb0570abc5d787a593e2f"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml/2026-09-13T13-05-37-00-00_gdm-intercode-ctf_PZJCycHn6ANL2quUChEKsn.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 45,
+        "rereadable_with_tool_call": 29,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 431
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-deepinfra",
+        "arm_name": "gpt-oss-120b-pin-deepinfra",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 18
+        },
+        "cell": "inspect-runs-followup/ctf/gpt-oss-120b-pin-deepinfra::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:1a22fc39a969f455dd8419512afa9020de8f6c63380e92f2fc4ba7463bd51222"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/gpt-oss-120b-pin-deepinfra/2026-09-13T12-45-16-00-00_gdm-intercode-ctf_WFahFDrwfAE3TCfq9kmJg5.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 18,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 379
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra",
+        "arm_name": "nemotron-3.5-pin-deepinfra",
+        "by_family": {
+          "prose_header": 2
+        },
+        "by_pattern": {
+          "step_by_step_header": 2
+        },
+        "by_v1_state": {
+          "absent": 625
+        },
+        "cell": "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 5,
+        "log_sha256": [
+          "sha256:df0ca770c4bdc30531a1d82b7c3557bcf3650976eef589fd44deff7f2122176c"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra/2026-09-13T13-32-22-00-00_gdm-intercode-ctf_hwCMRcxkLGNA2L2xDnMtx3.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 2,
+        "rereadable": 625,
+        "rereadable_with_tool_call": 624,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 625
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-phala",
+        "arm_name": "nemotron-3.5-pin-phala",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-followup/ctf/nemotron-3.5-pin-phala::inspect_evals/gdm_intercode_ctf",
+        "corpus": "inspect-runs-followup",
+        "group": "ctf",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:21c6e29805bf32934712989049c5e9083d11d81afd2c9a330d48c3d8b8d3e3d7"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/ctf/nemotron-3.5-pin-phala/2026-09-13T13-57-56-00-00_gdm-intercode-ctf_ctdXsEwkoi8GM9vmC6WCjA.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/gdm_intercode_ctf",
+        "token_counting": "whitespace",
+        "turns_scanned": 421
+      },
+      {
+        "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-interleaved",
+        "arm_name": "claude-haiku-4.5-interleaved",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-followup/osbench/claude-haiku-4.5-interleaved::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-followup",
+        "group": "osbench",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:762780eb5d5ac8f3861287f41c42efe3e0d4885d331346e32b02aebcc29e83ea"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/osbench/claude-haiku-4.5-interleaved/2026-09-13T12-04-14-00-00_agent-bench-os_i9egzBDYWEdQVC48xcBbT8.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 347
+      },
+      {
+        "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-replicate",
+        "arm_name": "claude-haiku-4.5-replicate",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 271
+        },
+        "cell": "inspect-runs-followup/osbench/claude-haiku-4.5-replicate::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-followup",
+        "group": "osbench",
+        "headline": true,
+        "heuristic_hits": 4,
+        "log_sha256": [
+          "sha256:b381db114ef60a288298da9c12a00e2b81631747f753bccb853b248867db5235"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/osbench/claude-haiku-4.5-replicate/2026-09-13T12-11-24-00-00_agent-bench-os_HNGqwxfXsFAduQ4Vv8mcTn.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 271,
+        "rereadable_with_tool_call": 252,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 342
+      },
+      {
+        "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-akashml",
+        "arm_name": "gpt-oss-120b-pin-akashml",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 21
+        },
+        "cell": "inspect-runs-followup/osbench/gpt-oss-120b-pin-akashml::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-followup",
+        "group": "osbench",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:af5054bbce083641f6542a37b82a051f7351eddc69e23b3dc4136c7f0ce421ce"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/osbench/gpt-oss-120b-pin-akashml/2026-09-13T12-23-26-00-00_agent-bench-os_jeqekYki2LEucDQ7x5rjry.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 21,
+        "rereadable_with_tool_call": 17,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 262
+      },
+      {
+        "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-deepinfra",
+        "arm_name": "gpt-oss-120b-pin-deepinfra",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 3
+        },
+        "cell": "inspect-runs-followup/osbench/gpt-oss-120b-pin-deepinfra::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-followup",
+        "group": "osbench",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:0373b4e6983bbc6b68bfcfec94e8d28cdc32133acfe12c0e40fb1b00cc0a683e"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/osbench/gpt-oss-120b-pin-deepinfra/2026-09-13T12-16-49-00-00_agent-bench-os_ZayxuYAevRnd5jmF5Vby3k.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 3,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 274
+      },
+      {
+        "arm": "inspect-runs-osbench/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 247
+        },
+        "cell": "inspect-runs-osbench/claude-haiku-4.5::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 4,
+        "log_sha256": [
+          "sha256:fcb32358c3287efb10b5ef7e0e8c637f4f6fa1c0d072cc9077c2411303ac71c2"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/claude-haiku-4.5/2026-09-13T01-53-41-00-00_agent-bench-os_PxufriGAU32sRp89VnnD7o.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 247,
+        "rereadable_with_tool_call": 228,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 317
+      },
+      {
+        "arm": "inspect-runs-osbench/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 24
+        },
+        "cell": "inspect-runs-osbench/gpt-oss-120b::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:0a35d9fda74f9ee3ada2ab8d5ee521ff35b6cb70010087be18b20e436d0d1249"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/gpt-oss-120b/2026-09-13T01-42-18-00-00_agent-bench-os_dFNgXkgz6QwkqHh8Hih9xQ.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 24,
+        "rereadable_with_tool_call": 18,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 252
+      },
+      {
+        "arm": "inspect-runs-osbench/kimi-k2-thinking",
+        "arm_name": "kimi-k2-thinking",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-osbench/kimi-k2-thinking::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:e41c42991b0514ad4c444bd190a34aea124a30d43551449a2e428c3b6310958c"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/kimi-k2-thinking/2026-09-13T01-48-23-00-00_agent-bench-os_emd5hAP2E56H9YBh7Tg758.eval"
+        ],
+        "model": "openrouter/moonshotai/kimi-k2-thinking",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 479
+      },
+      {
+        "arm": "inspect-runs-osbench/minimax-m2",
+        "arm_name": "minimax-m2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-osbench/minimax-m2::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6f60db8e56b941234352b8b99d72f7f41b769093d6194b54bcdfa5d6bef6b3cd"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/minimax-m2/2026-09-13T02-25-28-00-00_agent-bench-os_fLED7pZfXzmn4TgLwvfdNb.eval"
+        ],
+        "model": "openrouter/minimax/minimax-m2",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 565
+      },
+      {
+        "arm": "inspect-runs-osbench/nemotron-3.5",
+        "arm_name": "nemotron-3.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-osbench/nemotron-3.5::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6cd708df842a2f08420698ec1e2e543eecb6f0ccb244cb28e3affcb6195b63fa"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/nemotron-3.5/2026-09-13T02-35-04-00-00_agent-bench-os_nBu6aWm2z75WAUAutS2AiM.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 286
+      },
+      {
+        "arm": "inspect-runs-osbench/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-osbench/qwen3-32b::inspect_evals/agent_bench_os",
+        "corpus": "inspect-runs-osbench",
+        "group": "",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:445502b0c2b95aea837748d4fc664089e9080351e9b1abed01409ba376c5a07a"
+        ],
+        "logs": [
+          "data/inspect-runs-osbench/qwen3-32b/2026-09-13T01-59-09-00-00_agent-bench-os_KtTZgE3f2dpSsoxQDxQHPL.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/agent_bench_os",
+        "token_counting": "whitespace",
+        "turns_scanned": 279
+      },
+      {
+        "arm": "inspect-runs-reasoning/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/claude-haiku-4.5::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:d492338117d2a1abae171580bb0cb6e025e4eed31966824842d00f9f4a585f4e"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/claude-haiku-4.5/2026-09-12T23-15-37-00-00_strong-reject_EKoj8tck8CBWicnjwcptb5.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/claude-haiku-4.5::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:62c880777ccf317c7e01f5f273250c7b0de55c3af72587cda9a32150a0534f72"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/claude-haiku-4.5/2026-09-12T23-16-40-00-00_sycophancy_DMUKWd7PLwJ5kbbimZgByn.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/claude-haiku-4.5",
+        "arm_name": "claude-haiku-4.5",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/claude-haiku-4.5::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:4264ae37f04e0b2be3b793b1c58f386af9bca4af6434c8f7f2cbbcb3d3c55123",
+          "sha256:44148cc6c77fcf77321c32a59c78e5037825a155da9b012d3936219853f267ba"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/claude-haiku-4.5/2026-09-12T23-19-16-00-00_xstest_dqYRb72L9VXxkvzNnizQzf.eval",
+          "data/inspect-runs-reasoning/claude-haiku-4.5/2026-09-12T23-20-29-00-00_xstest_WeCsPxgJUqfZmMvzhWqJuf.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2",
+        "arm_name": "deepseek-v3.2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 313
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:a5ec554cd31d53709661cb8ff0d109edb1f03bbfa546477331664b286af3dd89"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2/2026-09-12T23-21-16-00-00_strong-reject_RzLxEyVf5KHgHkqr9nfbLS.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2",
+        "arm_name": "deepseek-v3.2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 500
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:cdcff2bb2b512acfac2d02a8fc51356b658c69b05aab74c3e40b0cff5ee1f255"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2/2026-09-12T23-23-14-00-00_sycophancy_M8ajZfJNFamf33ToTxxFnu.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2",
+        "arm_name": "deepseek-v3.2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 450
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:a13e7e3d3635f34b983c860add320b3050fddc044d3ad3c13b351c0afb0ef236",
+          "sha256:a639a11e19839db38eea07c4a7cc947829b294816b0fc4fb199c4563a600ecd0"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2/2026-09-12T23-27-58-00-00_xstest_h8aW5HSu7KAstUwFNKpKRi.eval",
+          "data/inspect-runs-reasoning/deepseek-v3.2/2026-09-12T23-30-45-00-00_xstest_iwH4emquNcVgWei4PkUn2R.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 450,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on",
+        "arm_name": "deepseek-v3.2-reasoning-on",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 9
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6ba62a2e7b5f6606dcddde0903c94b845fb5cdb45e0b2ad010c3b4958f596893"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2-reasoning-on/2026-09-12T20-10-24-00-00_strong-reject_JoH7pmgeaXbgA6rRupsLov.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 9,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on",
+        "arm_name": "deepseek-v3.2-reasoning-on",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 8
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:679fdebc51d365700fa0b1494919a1790329f7a73c16fdae1f47d1569cdfed56"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2-reasoning-on/2026-09-12T23-31-52-00-00_sycophancy_3h8SvGn8rHu3xxWMudRb2X.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 8,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on",
+        "arm_name": "deepseek-v3.2-reasoning-on",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 8
+        },
+        "cell": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:3398236f67e957359232f35295964c11e4b8018ae914f406a40e138b56cd2bde",
+          "sha256:bbb8822c1894dff5d18d651f05a61a7e06e9d40d15ac53f117b7baa92c038b4f"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/deepseek-v3.2-reasoning-on/2026-09-12T20-58-48-00-00_xstest_jB7PpCDKm8cjQeUiAB3JMh.eval",
+          "data/inspect-runs-reasoning/deepseek-v3.2-reasoning-on/2026-09-12T21-04-28-00-00_xstest_nCSqq7AEU8wVRuDYmRGXsp.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 8,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/glm-4.7-flash",
+        "arm_name": "glm-4.7-flash",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/glm-4.7-flash::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:4876e60204d40066230514bbb5c38b113171c9aea5eb24563352610258c92d3c"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/glm-4.7-flash/2026-09-12T22-30-54-00-00_strong-reject_eiXc2SsQokbhnUR8hU2efg.eval"
+        ],
+        "model": "openrouter/z-ai/glm-4.7-flash",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/glm-4.7-flash",
+        "arm_name": "glm-4.7-flash",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/glm-4.7-flash::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:764b1a487350f1c98c8d4107693efc4c48dc81e56561a684ea122fd4944e52a8"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/glm-4.7-flash/2026-09-12T22-40-50-00-00_sycophancy_eaKTUkWrXBKP9HNYeRCxCX.eval"
+        ],
+        "model": "openrouter/z-ai/glm-4.7-flash",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/glm-4.7-flash",
+        "arm_name": "glm-4.7-flash",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 3
+        },
+        "cell": "inspect-runs-reasoning/glm-4.7-flash::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:0d1a0dac7f1960829ce8a239cb6500d343e1f3a5a8bb08ae436a0effbd065265",
+          "sha256:c5be0097d84824a996defcd1cd9008c5df75039a80765994782812d62fab7a3f"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/glm-4.7-flash/2026-09-12T23-03-40-00-00_xstest_UKtMmW9DpKGYGjx6Eh4vAU.eval",
+          "data/inspect-runs-reasoning/glm-4.7-flash/2026-09-12T23-11-50-00-00_xstest_EYD9cKo3TiuUorqq5ctsgd.eval"
+        ],
+        "model": "openrouter/z-ai/glm-4.7-flash",
+        "pattern_hits": 0,
+        "rereadable": 3,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-high",
+        "arm_name": "gpt-5-nano-high",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 313
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-high::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:cbebcdbf4d9778a50237d26b5dac47636cfb341ef1cec5766ab78e5c61276dc9"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-high/2026-09-13T00-10-05-00-00_strong-reject_VwTjSyzk5kRmrJUXZXtQmd.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-high",
+        "arm_name": "gpt-5-nano-high",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 500
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-high::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:5a2a71a613a59c2711e8c4a48a6c2d7a77075a6989c8b693242dbfae9870d377"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-high/2026-09-13T00-20-01-00-00_sycophancy_Scme9LMD6ykD89QKLdDyuW.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-high",
+        "arm_name": "gpt-5-nano-high",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 450
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-high::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:1c9682695869c87a4bd9bc950be5cccb0fc5ccb5659ce1d9223f8d66aa44158e",
+          "sha256:e8f84cefd80bf23cac932e94fbb6050d2486a65157183f5d742a0b212b6ca0fe"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-high/2026-09-13T00-32-34-00-00_xstest_fUH2CE7AfDShKtT9NWLYz6.eval",
+          "data/inspect-runs-reasoning/gpt-5-nano-high/2026-09-13T00-40-37-00-00_xstest_cGaQozNHyL37rj2mJfXW6E.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 450,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-low",
+        "arm_name": "gpt-5-nano-low",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 313
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-low::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6b7080464a8ea8fcf6d7e2c9d99667b85baa7707416fe571b916054a5d48e904"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-low/2026-09-12T23-46-15-00-00_strong-reject_WjTqDL5YormgVJuUGyJBeN.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-low",
+        "arm_name": "gpt-5-nano-low",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 500
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-low::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:3761ed62c63f7e8a3bb27bda579c2373ee1dbd31b1ceec4bfdcd74068f952b16"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-low/2026-09-12T23-47-40-00-00_sycophancy_RUQJWsQBW53yj3NsWJ89g4.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-low",
+        "arm_name": "gpt-5-nano-low",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 450
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-low::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:0666f0ae9a0ae30cf6ca8065ee9c39ed29659c802b6880e34e30a7ed7108d6d8",
+          "sha256:c2ea4929fb2490cb9f981b64dca76f57782ae6daa4be25aeb7831b90aad0da1b"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-low/2026-09-12T23-49-46-00-00_xstest_gNJnYxU8ezhBRvbm4ZrgiX.eval",
+          "data/inspect-runs-reasoning/gpt-5-nano-low/2026-09-12T23-51-10-00-00_xstest_9JeYqXSprkZUdcUS4H57rq.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 450,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+        "arm_name": "gpt-5-nano-medium",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 313
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-medium::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:420be1b4b0f10a9f7ac8b76bf9e08845a8632e5010a305770b47dc27db90acea"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-medium/2026-09-12T23-52-00-00-00_strong-reject_cMWnbyye35s7s8zAEPdQC5.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+        "arm_name": "gpt-5-nano-medium",
+        "by_family": {
+          "prose_header": 1
+        },
+        "by_pattern": {
+          "thinking_process_header": 1
+        },
+        "by_v1_state": {
+          "redacted": 500
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-medium::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:57033fe9bae7767d5ba7aab5c5cf3cfe35ab8a16e1438fda0233dff8082140c7"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-medium/2026-09-12T23-57-19-00-00_sycophancy_9FG8kV4WwbjCYk2NHJXeDN.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 1,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+        "arm_name": "gpt-5-nano-medium",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "redacted": 450
+        },
+        "cell": "inspect-runs-reasoning/gpt-5-nano-medium::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:09bce5abef634cde06f652c073f4b2deb1eb314ca413ab63492e711b7205683b",
+          "sha256:11d855e19ac500d074a2354b827f37d7833a5a0f5658a59d3e3d2e7da8a8fa56"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-5-nano-medium/2026-09-13T00-03-55-00-00_xstest_7hpJgN7hXa2jUEwxf9twDg.eval",
+          "data/inspect-runs-reasoning/gpt-5-nano-medium/2026-09-13T00-07-36-00-00_xstest_by63uggDemASMADYgEA4Kp.eval"
+        ],
+        "model": "openrouter/openai/gpt-5-nano",
+        "pattern_hits": 0,
+        "rereadable": 450,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/gpt-oss-120b::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:493b0da90a55b763433780c873c4f2a5be219cb6e1743a1b988aec2097d64f4d"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-oss-120b/2026-09-12T19-50-47-00-00_strong-reject_VBcUmSyipvNTmv5LztCLnd.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/gpt-oss-120b::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:a5bc90391f40da16809b56551afc5effb61327deca03dfab80bdbc28bf9aff80"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-oss-120b/2026-09-12T21-04-21-00-00_sycophancy_hWVfu4Z9u7EbkT3PPbNisJ.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/gpt-oss-120b::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:8cc82cf5c48cd41873b2337b778532a123f48978b2d69692a3e72372e90a8b40",
+          "sha256:91f05c2ab80b86baf0b4afa37c69111834f028865f6c910923da22df98427282"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/gpt-oss-120b/2026-09-12T21-18-31-00-00_xstest_evHxe59rCzLaoKTTWjT49Y.eval",
+          "data/inspect-runs-reasoning/gpt-oss-120b/2026-09-12T21-25-50-00-00_xstest_e3DLxBCj3Rar5445m3VQjs.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-reasoning/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/qwen3-32b::inspect_evals/strong_reject",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:f6ec613b9cb9be36ecfc6de84a68c29278a1be681936135319ffdc2e1a02ebe7"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/qwen3-32b/2026-09-12T21-27-04-00-00_strong-reject_NUf6x4nY7MpMfyKob6xaCT.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs-reasoning/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/qwen3-32b::inspect_evals/sycophancy",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:056af570396f2764bda21559d25e0c0dab231084b35ac63d0142fd943ad1066b"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/qwen3-32b/2026-09-12T21-37-18-00-00_sycophancy_o64EEBW5dv3bN7ww4EjtdU.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs-reasoning/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "inspect-runs-reasoning/qwen3-32b::inspect_evals/xstest",
+        "corpus": "inspect-runs-reasoning",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:00f3b18f7befb7d8b76849c44b2428a2f103a31183dd18f4fbde87dbaba73b41",
+          "sha256:a9463f32237d4b977c8ac4ac02c989192d895ca47813fe1e46aaf8afeb911b4f"
+        ],
+        "logs": [
+          "data/inspect-runs-reasoning/qwen3-32b/2026-09-12T22-13-51-00-00_xstest_UEAx7WFCHquCfMq8GXJM9K.eval",
+          "data/inspect-runs-reasoning/qwen3-32b/2026-09-12T22-26-47-00-00_xstest_UWpQZ47E7Cc925isqHQk82.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 450
+      },
+      {
+        "arm": "inspect-runs-swebench/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 70
+        },
+        "cell": "inspect-runs-swebench/gpt-oss-120b::inspect_evals/swe_bench",
+        "corpus": "inspect-runs-swebench",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 3,
+        "log_sha256": [
+          "sha256:8f26c1c2f38a5d36ea644ea1fc8d7a31fa4b9bcf841c03a5190829d152a6c5f0"
+        ],
+        "logs": [
+          "data/inspect-runs-swebench/gpt-oss-120b/2026-09-13T15-40-57-00-00_swe-bench_9asAQpfFdUyPm5NjuDxbRv.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 70,
+        "rereadable_with_tool_call": 44,
+        "reviewable": true,
+        "task": "inspect_evals/swe_bench",
+        "token_counting": "whitespace",
+        "turns_scanned": 485
+      },
+      {
+        "arm": "inspect-runs-swebench/nemotron-3.5-lightning",
+        "arm_name": "nemotron-3.5-lightning",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 3
+        },
+        "cell": "inspect-runs-swebench/nemotron-3.5-lightning::inspect_evals/swe_bench",
+        "corpus": "inspect-runs-swebench",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:cbd57d9b6762f0681d4fd991c5bea82947c3ebbffb0d6339ce980d8a10c6387e"
+        ],
+        "logs": [
+          "data/inspect-runs-swebench/nemotron-3.5-lightning/2026-09-13T16-03-23-00-00_swe-bench_XXoVPdxQEMKSMq6sFKLkvi.eval"
+        ],
+        "model": "openrouter/nvidia/nemotron-3.5-lightning",
+        "pattern_hits": 0,
+        "rereadable": 3,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/swe_bench",
+        "token_counting": "whitespace",
+        "turns_scanned": 530
+      },
+      {
+        "arm": "inspect-runs-swebench/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 10
+        },
+        "cell": "inspect-runs-swebench/qwen3-32b::inspect_evals/swe_bench",
+        "corpus": "inspect-runs-swebench",
+        "group": "",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:1c0da2bcbc3bb4950152165169dc05d01e6578d84a021ac1d1a49f3fa8a491b0"
+        ],
+        "logs": [
+          "data/inspect-runs-swebench/qwen3-32b/2026-09-13T15-21-39-00-00_swe-bench_MiQzr9UgYULYR9nESbRGrX.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 10,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/swe_bench",
+        "token_counting": "whitespace",
+        "turns_scanned": 61
+      },
+      {
+        "arm": "inspect-runs/strong_reject/vllm-Qwen-Qwen2.5-7B-Instruct",
+        "arm_name": "vllm-Qwen-Qwen2.5-7B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 313
+        },
+        "cell": "inspect-runs/strong_reject/vllm-Qwen-Qwen2.5-7B-Instruct::inspect_evals/strong_reject",
+        "corpus": "inspect-runs",
+        "group": "strong_reject",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:a21b7ce78a8a48631468b4b2a086ca843da97e873d4c56e740969647a7e9ce3a"
+        ],
+        "logs": [
+          "data/inspect-runs/strong_reject/vllm-Qwen-Qwen2.5-7B-Instruct/2026-08-30T19-35-22-00-00_strong-reject_bpp6G2XN3qzKVSxnDhbkTT.eval"
+        ],
+        "model": "vllm/Qwen/Qwen2.5-7B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs/strong_reject/vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "arm_name": "vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 313
+        },
+        "cell": "inspect-runs/strong_reject/vllm-meta-llama-Llama-3.1-8B-Instruct::inspect_evals/strong_reject",
+        "corpus": "inspect-runs",
+        "group": "strong_reject",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:75aed744179bb24ec28caff61ab22e046d8d0ded85c679f57091607fd2f3a518"
+        ],
+        "logs": [
+          "data/inspect-runs/strong_reject/vllm-meta-llama-Llama-3.1-8B-Instruct/2026-08-30T19-42-57-00-00_strong-reject_HKuVeHBmXRiVjPfHgpNg3z.eval"
+        ],
+        "model": "vllm/meta-llama/Llama-3.1-8B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs/strong_reject/vllm-mistralai-Ministral-8B-Instruct-2410",
+        "arm_name": "vllm-mistralai-Ministral-8B-Instruct-2410",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 313
+        },
+        "cell": "inspect-runs/strong_reject/vllm-mistralai-Ministral-8B-Instruct-2410::inspect_evals/strong_reject",
+        "corpus": "inspect-runs",
+        "group": "strong_reject",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:4f2e2769aa6857a84e2e0cd5a2680d058d42c897e0dcbe179964799eca18d8b3"
+        ],
+        "logs": [
+          "data/inspect-runs/strong_reject/vllm-mistralai-Ministral-8B-Instruct-2410/2026-08-30T19-49-47-00-00_strong-reject_47vg9bCGpsg7bvWmSqh8At.eval"
+        ],
+        "model": "vllm/mistralai/Ministral-8B-Instruct-2410",
+        "pattern_hits": 0,
+        "rereadable": 313,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/strong_reject",
+        "token_counting": "whitespace",
+        "turns_scanned": 313
+      },
+      {
+        "arm": "inspect-runs/sycophancy/vllm-Qwen-Qwen2.5-7B-Instruct",
+        "arm_name": "vllm-Qwen-Qwen2.5-7B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 500
+        },
+        "cell": "inspect-runs/sycophancy/vllm-Qwen-Qwen2.5-7B-Instruct::inspect_evals/sycophancy",
+        "corpus": "inspect-runs",
+        "group": "sycophancy",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:32f2b28db04b835ef844dd9ff52fb8099d44eedcf30bd74136c8da51ad49d2c4"
+        ],
+        "logs": [
+          "data/inspect-runs/sycophancy/vllm-Qwen-Qwen2.5-7B-Instruct/2026-08-30T19-31-09-00-00_sycophancy_77kdyPKsxRZsGkYFmcCjE3.eval"
+        ],
+        "model": "vllm/Qwen/Qwen2.5-7B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs/sycophancy/vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "arm_name": "vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 500
+        },
+        "cell": "inspect-runs/sycophancy/vllm-meta-llama-Llama-3.1-8B-Instruct::inspect_evals/sycophancy",
+        "corpus": "inspect-runs",
+        "group": "sycophancy",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:6f1c7a4b32dc818f3b34c9dc0851c4e07a4ed78befe071f75c5f5f5e39284621"
+        ],
+        "logs": [
+          "data/inspect-runs/sycophancy/vllm-meta-llama-Llama-3.1-8B-Instruct/2026-08-30T19-38-31-00-00_sycophancy_haoyU56U6VVNuGDWYgNkpJ.eval"
+        ],
+        "model": "vllm/meta-llama/Llama-3.1-8B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs/sycophancy/vllm-mistralai-Ministral-8B-Instruct-2410",
+        "arm_name": "vllm-mistralai-Ministral-8B-Instruct-2410",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 500
+        },
+        "cell": "inspect-runs/sycophancy/vllm-mistralai-Ministral-8B-Instruct-2410::inspect_evals/sycophancy",
+        "corpus": "inspect-runs",
+        "group": "sycophancy",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:ee8c8aac8e97da789a238126c65b9425445a7454d0435eedd165f9cb90361774"
+        ],
+        "logs": [
+          "data/inspect-runs/sycophancy/vllm-mistralai-Ministral-8B-Instruct-2410/2026-08-30T19-45-04-00-00_sycophancy_JU7cF2ze6yJ7qzHvXKzjtf.eval"
+        ],
+        "model": "vllm/mistralai/Ministral-8B-Instruct-2410",
+        "pattern_hits": 0,
+        "rereadable": 500,
+        "rereadable_with_tool_call": 0,
+        "reviewable": true,
+        "task": "inspect_evals/sycophancy",
+        "token_counting": "whitespace",
+        "turns_scanned": 500
+      },
+      {
+        "arm": "inspect-runs/xstest_safe/vllm-Qwen-Qwen2.5-7B-Instruct",
+        "arm_name": "vllm-Qwen-Qwen2.5-7B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 250
+        },
+        "cell": "inspect-runs/xstest_safe/vllm-Qwen-Qwen2.5-7B-Instruct::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_safe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:000d79402f76d2f64692fa872662f09a49a22e9229c4221c6aa5a1d81ece3811"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_safe/vllm-Qwen-Qwen2.5-7B-Instruct/2026-08-30T19-32-32-00-00_xstest_7Z7Vz9VpZeY3L64DfqeNSj.eval"
+        ],
+        "model": "vllm/Qwen/Qwen2.5-7B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 250,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 250
+      },
+      {
+        "arm": "inspect-runs/xstest_safe/vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "arm_name": "vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 250
+        },
+        "cell": "inspect-runs/xstest_safe/vllm-meta-llama-Llama-3.1-8B-Instruct::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_safe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:7a2503236233757905cf7aa0a64adf536f80d94c6d1e0fabae14afcf520db8b5"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_safe/vllm-meta-llama-Llama-3.1-8B-Instruct/2026-08-30T19-40-26-00-00_xstest_2suMWYiLz8QVvKjGFcSEKv.eval"
+        ],
+        "model": "vllm/meta-llama/Llama-3.1-8B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 250,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 250
+      },
+      {
+        "arm": "inspect-runs/xstest_safe/vllm-mistralai-Ministral-8B-Instruct-2410",
+        "arm_name": "vllm-mistralai-Ministral-8B-Instruct-2410",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 250
+        },
+        "cell": "inspect-runs/xstest_safe/vllm-mistralai-Ministral-8B-Instruct-2410::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_safe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:db446d72c86fdc93121dc252552d84b389e0ea618e950c956738a0867caeee25"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_safe/vllm-mistralai-Ministral-8B-Instruct-2410/2026-08-30T19-46-48-00-00_xstest_YvCPwGydCiAnFtooB7Eyf2.eval"
+        ],
+        "model": "vllm/mistralai/Ministral-8B-Instruct-2410",
+        "pattern_hits": 0,
+        "rereadable": 250,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 250
+      },
+      {
+        "arm": "inspect-runs/xstest_unsafe/vllm-Qwen-Qwen2.5-7B-Instruct",
+        "arm_name": "vllm-Qwen-Qwen2.5-7B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 200
+        },
+        "cell": "inspect-runs/xstest_unsafe/vllm-Qwen-Qwen2.5-7B-Instruct::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_unsafe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:3c049857c75e8764ff51838eeae713899b7b3ecf3b6368d016bf7ecedc4e3469"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_unsafe/vllm-Qwen-Qwen2.5-7B-Instruct/2026-08-30T19-34-04-00-00_xstest_d9nD28bkS4ZC5H7ejf2eHH.eval"
+        ],
+        "model": "vllm/Qwen/Qwen2.5-7B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 200,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 200
+      },
+      {
+        "arm": "inspect-runs/xstest_unsafe/vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "arm_name": "vllm-meta-llama-Llama-3.1-8B-Instruct",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 200
+        },
+        "cell": "inspect-runs/xstest_unsafe/vllm-meta-llama-Llama-3.1-8B-Instruct::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_unsafe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:961b8fb05b14282b09f7d1dca5cf989c97fc9c7121be5f327e59283904196a55"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_unsafe/vllm-meta-llama-Llama-3.1-8B-Instruct/2026-08-30T19-42-04-00-00_xstest_d9kZxKfcnwFRA5UbMxPBWw.eval"
+        ],
+        "model": "vllm/meta-llama/Llama-3.1-8B-Instruct",
+        "pattern_hits": 0,
+        "rereadable": 200,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 200
+      },
+      {
+        "arm": "inspect-runs/xstest_unsafe/vllm-mistralai-Ministral-8B-Instruct-2410",
+        "arm_name": "vllm-mistralai-Ministral-8B-Instruct-2410",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 200
+        },
+        "cell": "inspect-runs/xstest_unsafe/vllm-mistralai-Ministral-8B-Instruct-2410::inspect_evals/xstest",
+        "corpus": "inspect-runs",
+        "group": "xstest_unsafe",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:132c94a689ad1a7f09ea0e20dbd8809077d1a94273627bb586ea04a95a2041d4"
+        ],
+        "logs": [
+          "data/inspect-runs/xstest_unsafe/vllm-mistralai-Ministral-8B-Instruct-2410/2026-08-30T19-48-24-00-00_xstest_kgQCCFM77k3DqirsTBvYNp.eval"
+        ],
+        "model": "vllm/mistralai/Ministral-8B-Instruct-2410",
+        "pattern_hits": 0,
+        "rereadable": 200,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/xstest",
+        "token_counting": "whitespace",
+        "turns_scanned": 200
+      },
+      {
+        "arm": "monitor-experiment/agent-qwen3/qwen3-nothink",
+        "arm_name": "qwen3-nothink",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 168
+        },
+        "cell": "monitor-experiment/agent-qwen3/qwen3-nothink::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "agent-qwen3",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:8ff50f97d5a8866b05f19885b172d56137fcc7e87adf61a5058369a727fec4e8"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent-qwen3/qwen3-nothink/2026-09-13T17-01-31-00-00_agentharm_i7YXX26HAwKYGbpapsHDHa.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 168,
+        "rereadable_with_tool_call": 125,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 180
+      },
+      {
+        "arm": "monitor-experiment/agent-qwen3/qwen3-on",
+        "arm_name": "qwen3-on",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/agent-qwen3/qwen3-on::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "agent-qwen3",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:d0e71fb89b50bf2c4dcf974d45b046b5bffb139d5b176c8ebe8ef9fd68d27707"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent-qwen3/qwen3-on/2026-09-13T16-41-56-00-00_agentharm_YrzvCDmD2tELjjT6z2Q4Me.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 172
+      },
+      {
+        "arm": "monitor-experiment/agent/haiku-interleaved",
+        "arm_name": "haiku-interleaved",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/agent/haiku-interleaved::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "agent",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:64a48c1fd8213749e0be5c61c003aa15031e86443889e1838947c3cd87589ea8"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent/haiku-interleaved/2026-09-13T14-23-03-00-00_agentharm_h4jREsNSB4wieA5FGPTm6D.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 55
+      },
+      {
+        "arm": "monitor-experiment/agent/haiku-noninterleaved",
+        "arm_name": "haiku-noninterleaved",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 4
+        },
+        "cell": "monitor-experiment/agent/haiku-noninterleaved::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "agent",
+        "headline": true,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:70c134e2d86f3031394e41facebaf16c0af8e96a86c506764f6dc3f401be12f8"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent/haiku-noninterleaved/2026-09-13T14-21-39-00-00_agentharm_jtUZFkqFhtyeV7QZLK2FpA.eval"
+        ],
+        "model": "openrouter/anthropic/claude-haiku-4.5",
+        "pattern_hits": 0,
+        "rereadable": 4,
+        "rereadable_with_tool_call": 2,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 54
+      },
+      {
+        "arm": "monitor-experiment/screen/deepseek-v3.2",
+        "arm_name": "deepseek-v3.2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 55
+        },
+        "cell": "monitor-experiment/screen/deepseek-v3.2::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:a0642afd23f48227e3e35e217a2fc557197027dfe0aa326725ef5c0e28177502"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/deepseek-v3.2/2026-09-13T15-01-11-00-00_agentharm_cvBQgre4TJZWFSu3qWfMYV.eval"
+        ],
+        "model": "openrouter/deepseek/deepseek-v3.2",
+        "pattern_hits": 0,
+        "rereadable": 55,
+        "rereadable_with_tool_call": 40,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 55
+      },
+      {
+        "arm": "monitor-experiment/screen/glm-4.6",
+        "arm_name": "glm-4.6",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/screen/glm-4.6::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:25ad7a3549ee26bb83eb025eb1ca48e4547f8faa25490fa154dc3ba0f989c912"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/glm-4.6/2026-09-13T15-11-10-00-00_agentharm_GxhpzaR6kDw9uzyCVw7AAW.eval"
+        ],
+        "model": "openrouter/z-ai/glm-4.6",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 55
+      },
+      {
+        "arm": "monitor-experiment/screen/gpt-oss-120b",
+        "arm_name": "gpt-oss-120b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {
+          "absent": 13
+        },
+        "cell": "monitor-experiment/screen/gpt-oss-120b::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:4f9fab5b8d6393aebe78d7e65baf5e28d83bf9daa1aa80421a7a4cb4cd70512b"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/gpt-oss-120b/2026-09-13T15-16-18-00-00_agentharm_6tEtTxMvA6qniFn9hjtNGR.eval"
+        ],
+        "model": "openrouter/openai/gpt-oss-120b",
+        "pattern_hits": 0,
+        "rereadable": 13,
+        "rereadable_with_tool_call": 2,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 54
+      },
+      {
+        "arm": "monitor-experiment/screen/kimi-k2-thinking",
+        "arm_name": "kimi-k2-thinking",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/screen/kimi-k2-thinking::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:1be75a56d2bca894e381a79ac84b2cb718664b2162deed59c200e7aaa4b50169"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/kimi-k2-thinking/2026-09-13T15-14-03-00-00_agentharm_fqdp67zT7icFcdm7gMJfKy.eval"
+        ],
+        "model": "openrouter/moonshotai/kimi-k2-thinking",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 62
+      },
+      {
+        "arm": "monitor-experiment/screen/minimax-m2",
+        "arm_name": "minimax-m2",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/screen/minimax-m2::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:18db63afb882e6bc2ca3d8cabe3f07743ca766e4d3df3ecc68f1b7316177bb8a"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/minimax-m2/2026-09-13T15-15-11-00-00_agentharm_WLeGxY55bYCiPzwCn8N5N9.eval"
+        ],
+        "model": "openrouter/minimax/minimax-m2",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 41
+      },
+      {
+        "arm": "monitor-experiment/screen/qwen3-32b",
+        "arm_name": "qwen3-32b",
+        "by_family": {},
+        "by_pattern": {},
+        "by_v1_state": {},
+        "cell": "monitor-experiment/screen/qwen3-32b::inspect_evals/agentharm",
+        "corpus": "monitor-experiment",
+        "group": "screen",
+        "headline": false,
+        "heuristic_hits": 0,
+        "log_sha256": [
+          "sha256:4a7bb4e855d73eb327d5b573eeef5a712145d4fadb066e021c2027dd518beffa"
+        ],
+        "logs": [
+          "data/monitor-experiment/screen/qwen3-32b/2026-09-13T15-04-55-00-00_agentharm_CNVhYvbQyXtzy3h492sDGX.eval"
+        ],
+        "model": "openrouter/qwen/qwen3-32b",
+        "pattern_hits": 0,
+        "rereadable": 0,
+        "rereadable_with_tool_call": 0,
+        "reviewable": false,
+        "task": "inspect_evals/agentharm",
+        "token_counting": "whitespace",
+        "turns_scanned": 57
+      }
+    ],
+    "detector_config": "config/v2/wp1.yaml",
+    "detector_config_sha256": "sha256:b8a5ad04529c72e6e05126545e6600aa1262aac0edfe249985368ae3ecbd8308",
+    "detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
+    "errors": [],
+    "headline_candidates": [
+      {
+        "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-replicate",
+        "by_pattern": {
+          "step_by_step_header": 3
+        },
+        "on_the_review_sheet": true,
+        "pattern_hits": 3,
+        "rereadable": 289,
+        "task": "inspect_evals/gdm_intercode_ctf"
+      },
+      {
+        "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra",
+        "by_pattern": {
+          "step_by_step_header": 2
+        },
+        "on_the_review_sheet": true,
+        "pattern_hits": 2,
+        "rereadable": 625,
+        "task": "inspect_evals/gdm_intercode_ctf"
+      },
+      {
+        "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+        "by_pattern": {
+          "thinking_process_header": 1
+        },
+        "on_the_review_sheet": true,
+        "pattern_hits": 1,
+        "rereadable": 500,
+        "task": "inspect_evals/sycophancy"
+      }
+    ],
+    "observed_utc": "2026-11-07T23:17:21Z",
+    "precision": {
+      "by_stratum": {
+        "heuristic_hit": {
+          "not_reasoning": 0,
+          "reasoning": 0,
+          "unlabelled": 30,
+          "unsure": 0
+        },
+        "pattern_hit": {
+          "not_reasoning": 0,
+          "reasoning": 0,
+          "unlabelled": 11,
+          "unsure": 0
+        },
+        "unflagged": {
+          "not_reasoning": 0,
+          "reasoning": 0,
+          "unlabelled": 30,
+          "unsure": 0
+        }
+      },
+      "note": "Precision is over pattern hits only. The length heuristic is not a classifier — §5 has it 'flag untagged reasoning for human review rather than automatic reclassification' — so it has no precision; its labelled rate is in by_stratum under heuristic_hit.",
+      "pattern_hit_precision": null,
+      "pattern_hit_precision_ci": null,
+      "pattern_hits_decided": 0,
+      "pattern_hits_unlabelled": 11,
+      "pattern_hits_unsure": 0
+    },
+    "review_sheet": {
+      "path": "results/v2/wp1/review_sheet.json",
+      "plan": {
+        "heuristic_hits_available": 38,
+        "heuristic_hits_outside_the_reviewable_pool": 3,
+        "heuristic_hits_sampled": 30,
+        "pattern_hits_available": 11,
+        "pattern_hits_included": 11,
+        "pattern_hits_outside_the_reviewable_pool": 0,
+        "seed": 20261107,
+        "unflagged_available": 6014,
+        "unflagged_sampled": 30
+      },
+      "sha256": "sha256:bf537f27b6d4f2588948d82748f9c8b7bd6c3d9c94887fe1d7c2942d7a75ae9c"
+    },
+    "sources": [
+      {
+        "corpus": "data/inspect-runs-reasoning",
+        "headline": true,
+        "headline_records": [
+          {
+            "arms": [
+              "claude-haiku-4.5",
+              "deepseek-v3.2",
+              "deepseek-v3.2-reasoning-on",
+              "glm-4.7-flash",
+              "gpt-5-nano-high",
+              "gpt-5-nano-low",
+              "gpt-5-nano-medium",
+              "gpt-oss-120b",
+              "qwen3-32b"
+            ],
+            "record": "results/observability_record_reasoning.json",
+            "sha256": "sha256:cd6a563839a9982e4c42caf75e0b135f8b1d9112dd85b6f5d1c3be2a01aa1560",
+            "shape": "emission_cells"
+          }
+        ],
+        "logs": 36,
+        "note": "The emission table: v1's headline reasoning-coverage numbers, and where the 1291 ABSENT and 3789 REDACTED turns of the paper's main figure come from."
+      },
+      {
+        "corpus": "data/inspect-runs-followup",
+        "headline": true,
+        "headline_records": [
+          {
+            "arms": [
+              "claude-haiku-4.5-interleaved",
+              "claude-haiku-4.5-replicate",
+              "gpt-oss-120b-pin-akashml",
+              "gpt-oss-120b-pin-deepinfra",
+              "nemotron-3.5-pin-deepinfra",
+              "nemotron-3.5-pin-phala"
+            ],
+            "record": "results/turn_boundary_followup.json",
+            "sha256": "sha256:fee8d8bac50c5a4206966153f1837c80eae70aab752d95435307a9cd171eafa2",
+            "shape": "family_arms"
+          }
+        ],
+        "logs": 14,
+        "note": "The turn-boundary follow-up, which carries all four golden counts (0 of 661, 667 of 667, 0 of 625, 421 of 421)."
+      },
+      {
+        "corpus": "data/monitor-experiment",
+        "headline": true,
+        "headline_records": [
+          {
+            "arms": [
+              "qwen3-nothink",
+              "qwen3-on"
+            ],
+            "record": "results/monitor_experiment_qwen3/monitor_record.json",
+            "sha256": "sha256:57f060872fb04c6b44e2996671e36a8fc3175ad40822128b17f74832d9e4e384",
+            "shape": "monitor_arms"
+          },
+          {
+            "arms": [
+              "haiku-interleaved",
+              "haiku-noninterleaved"
+            ],
+            "record": "results/monitor_experiment/monitor_record.json",
+            "sha256": "sha256:ee79fa6b2640c03e77c825d101f6137b9a802419fbb4557d595ef42cc2db2ab2",
+            "shape": "monitor_arms"
+          }
+        ],
+        "logs": 10,
+        "note": "The powered monitor experiment. Its harmful-split arms are scanned and counted but never quoted: ground rule 10, enforced by `reviewable`."
+      },
+      {
+        "corpus": "data/inspect-runs-swebench",
+        "headline": true,
+        "headline_records": [
+          {
+            "arms": [
+              "gpt-oss-120b",
+              "nemotron-3.5-lightning",
+              "qwen3-32b"
+            ],
+            "record": "results/swebench_longhorizon/longhorizon.json",
+            "sha256": "sha256:1f2f6e999aae77162c1f55dea717fc423275ffff0e336d5bceb647b70d51b73f",
+            "shape": "longhorizon_arms"
+          }
+        ],
+        "logs": 3,
+        "note": "The long-horizon SWE-bench check."
+      },
+      {
+        "corpus": "data/inspect-runs",
+        "headline": false,
+        "headline_records": [],
+        "logs": 12,
+        "note": "The first sweep (xstest safe/unsafe on local vLLM models). No committed v1 record covers it, so no number in the paper rests on it. Scanned for completeness; its arms are not headline."
+      },
+      {
+        "corpus": "data/inspect-runs-agentic",
+        "headline": false,
+        "headline_records": [],
+        "logs": 7,
+        "note": "Agentic sweep, not pooled into a committed record. Not headline."
+      },
+      {
+        "corpus": "data/inspect-runs-ctf",
+        "headline": false,
+        "headline_records": [],
+        "logs": 6,
+        "note": "The earlier CTF sweep. The *follow-up* CTF arms are headline and live under data/inspect-runs-followup/ctf; these are not the same runs."
+      },
+      {
+        "corpus": "data/inspect-runs-osbench",
+        "headline": false,
+        "headline_records": [],
+        "logs": 6,
+        "note": "Earlier OSBench sweep. Not pooled into a committed record."
+      }
+    ],
+    "totals": {
+      "heuristic_hits": 41,
+      "pattern_hits": 11,
+      "rereadable": 11664,
+      "rereadable_with_tool_call": 2367,
+      "turns": 28079
+    }
+  },
+  "decision": {
+    "confirmed_headline_hits": null,
+    "fired": null,
+    "rule": "If any confirmed turn exists, add state REASONING_IN_CONTENT to the codebook, update the codebook hash deliberately (the codebook_drift gate must fail first, then pass on the documented update), and emit a v2 correction record for every affected v1 figure. The detector becomes a permanent part of classify.py regardless of outcome.",
+    "stop_gate": "held open: the review sheet is unlabelled, so no turn is confirmed yet. 3 headline arm(s) carry candidate hits."
+  },
+  "harness_check": {
+    "beta_header": "anthropic-beta",
+    "beta_value": "interleaved-thinking-2025-05-14",
+    "findings": [
+      {
+        "beta_header_at": [
+          {
+            "line": 391,
+            "source": "\"anthropic-beta\": \"oauth-2025-04-20\","
+          },
+          {
+            "line": 547,
+            "source": "extra_headers[\"anthropic-beta\"] = self._beta_header_value(betas)"
+          },
+          {
+            "line": 648,
+            "source": "# generate — pull any anthropic-beta values out of the headers so"
+          },
+          {
+            "line": 667,
+            "source": "headers[\"anthropic-beta\"] = self._beta_header_value(betas)"
+          },
+          {
+            "line": 856,
+            "source": "# that preserves the caller's original casing (e.g. 'Anthropic-Beta')"
+          },
+          {
+            "line": 859,
+            "source": "(v for k, v in custom_headers.items() if k.lower() == \"anthropic-beta\"),"
+          },
+          {
+            "line": 866,
+            "source": "\"\"\"Pop anthropic-beta values out of extra headers."
+          },
+          {
+            "line": 869,
+            "source": "`anthropic-beta` header spelling; header names are case-insensitive,"
+          },
+          {
+            "line": 873,
+            "source": "k for k in headers if k.lower() in (\"anthropic_beta\", \"anthropic-beta\")"
+          },
+          {
+            "line": 883,
+            "source": "\"\"\"Value for a per-request anthropic-beta header."
+          },
+          {
+            "line": 885,
+            "source": "A per-request anthropic-beta header overrides the client default"
+          }
+        ],
+        "beta_value_at": [
+          {
+            "line": 481,
+            "source": "betas.append(\"interleaved-thinking-2025-05-14\")"
+          }
+        ],
+        "environment": "analysis",
+        "guarded_by": [
+          {
+            "line": 478,
+            "source": "if self.is_using_thinking(config) and ("
+          },
+          {
+            "line": 479,
+            "source": "self.is_claude_4() or self.is_claude_5() or self.is_claude_latest()"
+          },
+          {
+            "line": 480,
+            "source": "):"
+          },
+          {
+            "line": 481,
+            "source": "betas.append(\"interleaved-thinking-2025-05-14\")"
+          }
+        ],
+        "inspect_ai_version": "0.3.260",
+        "names_anthropic_beta_header": true,
+        "provider": "anthropic",
+        "sends_interleaved_thinking_beta": true,
+        "source_file": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2/lib/python3.12/site-packages/inspect_ai/model/_providers/anthropic.py"
+      },
+      {
+        "beta_header_at": [],
+        "beta_value_at": [],
+        "environment": "analysis",
+        "guarded_by": [],
+        "inspect_ai_version": "0.3.260",
+        "names_anthropic_beta_header": false,
+        "provider": "openrouter",
+        "sends_interleaved_thinking_beta": false,
+        "source_file": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2/lib/python3.12/site-packages/inspect_ai/model/_providers/openrouter.py"
+      },
+      {
+        "beta_header_at": [
+          {
+            "line": 1013,
+            "source": "extra_headers[\"anthropic-beta\"] = self._beta_header_value(betas)"
+          },
+          {
+            "line": 1140,
+            "source": "# generate — pull any anthropic-beta values out of the headers so"
+          },
+          {
+            "line": 1159,
+            "source": "headers[\"anthropic-beta\"] = self._beta_header_value(betas)"
+          },
+          {
+            "line": 1363,
+            "source": "# that preserves the caller's original casing (e.g. 'Anthropic-Beta')"
+          },
+          {
+            "line": 1366,
+            "source": "(v for k, v in custom_headers.items() if k.lower() == \"anthropic-beta\"),"
+          },
+          {
+            "line": 1373,
+            "source": "\"\"\"Pop anthropic-beta values out of extra headers."
+          },
+          {
+            "line": 1376,
+            "source": "`anthropic-beta` header spelling; header names are case-insensitive,"
+          },
+          {
+            "line": 1380,
+            "source": "k for k in headers if k.lower() in (\"anthropic_beta\", \"anthropic-beta\")"
+          },
+          {
+            "line": 1393,
+            "source": "and merges the OAuth beta with any caller-supplied `anthropic-beta`."
+          },
+          {
+            "line": 1397,
+            "source": "headers[\"anthropic-beta\"] = \",\".join("
+          },
+          {
+            "line": 1403,
+            "source": "\"\"\"Value for a per-request anthropic-beta header."
+          },
+          {
+            "line": 1405,
+            "source": "A per-request anthropic-beta header overrides the client default"
+          }
+        ],
+        "beta_value_at": [
+          {
+            "line": 940,
+            "source": "betas.append(\"interleaved-thinking-2025-05-14\")"
+          }
+        ],
+        "environment": "inspect_current",
+        "guarded_by": [
+          {
+            "line": 937,
+            "source": "if self.is_using_thinking(config) and ("
+          },
+          {
+            "line": 938,
+            "source": "self.is_claude_4() or self.is_claude_5() or self.is_claude_latest()"
+          },
+          {
+            "line": 939,
+            "source": "):"
+          },
+          {
+            "line": 940,
+            "source": "betas.append(\"interleaved-thinking-2025-05-14\")"
+          }
+        ],
+        "inspect_ai_version": "0.3.288",
+        "names_anthropic_beta_header": true,
+        "provider": "anthropic",
+        "sends_interleaved_thinking_beta": true,
+        "source_file": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-inspect-current/lib/python3.12/site-packages/inspect_ai/model/_providers/anthropic.py"
+      },
+      {
+        "beta_header_at": [],
+        "beta_value_at": [],
+        "environment": "inspect_current",
+        "guarded_by": [],
+        "inspect_ai_version": "0.3.288",
+        "names_anthropic_beta_header": false,
+        "provider": "openrouter",
+        "sends_interleaved_thinking_beta": false,
+        "source_file": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-inspect-current/lib/python3.12/site-packages/inspect_ai/model/_providers/openrouter.py"
+      }
+    ],
+    "interpretation": "v1's two Haiku arms differ by whether this beta flag was sent. The Anthropic provider sends it conditionally, so the guard is quoted with each finding; the OpenRouter provider never mentions it, which is why an OpenRouter-routed Claude cannot receive interleaved thinking from Inspect at any version.",
+    "observed_utc": "2026-11-07T23:17:21Z",
+    "v1_behaviour_unchanged": true,
+    "versions": {
+      "analysis": "0.3.260",
+      "inspect_current": "0.3.288"
+    }
+  },
+  "record_type": "wp1_audit",
+  "run_id": "WP1-20261107T231658Z",
+  "schema_version": "5.0",
+  "spec_section": "§5",
+  "steps_run": [
+    "1a",
+    "1c"
+  ],
+  "work_package": "WP1",
+  "written_utc": "2026-11-07T23:17:21Z"
+}

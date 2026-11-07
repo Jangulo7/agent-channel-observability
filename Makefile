@@ -13,7 +13,7 @@ V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
-        wp0-iterate wp0-freeze-prompts
+        wp0-iterate wp0-freeze-prompts wp1 wp1-precision
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -66,6 +66,18 @@ wp0-iterate:  ## Measure one iteration: make wp0-iterate N=2 WHY="..." VIEWS=R,H
 
 wp0-freeze-prompts:  ## Ship an iteration's prompts: make wp0-freeze-prompts N=2
 	$(V2PY) scripts/v2/wp0_prompts.py --freeze --from-iteration $(N)
+
+# --- WP1: validity checks --------------------------------------------------- #
+#
+# 1a and 1c are free and read-only. 1b spends on OpenRouter and lands with the
+# WP4 probe it reuses. `wp1-precision` re-reads the review sheet after the
+# author has labelled it, which is what lets §5's decision rule fire.
+
+wp1:  ## The content-field audit and the harness check. No spend.
+	$(V2PY) scripts/v2/wp1.py --step 1a --step 1c
+
+wp1-precision:  ## Recompute the detector's precision from the labelled sheet.
+	$(V2PY) scripts/v2/wp1.py --precision
 
 # --- Pre-registration ------------------------------------------------------- #
 

@@ -78,3 +78,97 @@ review_sheet:
   sampled_unflagged_turns: 30
   seed: 20261107
   benign_arms_only: true
+
+# ---------------------------------------------------------------------------
+# 1a: which v1 logs to scan, and what makes an arm "headline".
+# ---------------------------------------------------------------------------
+#
+# §5 scans "every v1 assistant turn classified ABSENT or REDACTED", and its STOP
+# condition fires on "a v1 headline arm". So headline-ness decides whether WP1
+# halts the programme, and it must not be a hand-typed list that can quietly
+# drift from the paper.
+#
+# It is derived instead: **an arm is headline iff its name is an arm or model key
+# in a committed v1 record.** A committed record is what makes a number a
+# reported number, so this is the paper's own definition rather than a judgement
+# about it. Each corpus below names the record its numbers feed, or `null` where
+# no committed record covers it — four of the eight corpora are earlier sweeps
+# that the v1 paper does not report, and saying so is better than scanning them
+# as if it did.
+#
+# `shape` selects the extractor that reads arm names out of that record, because
+# the four record shapes differ. The extractors live in code; which record a
+# corpus answers to lives here.
+corpora:
+  - path: "data/inspect-runs-reasoning"
+    record: "results/observability_record_reasoning.json"
+    shape: emission_cells
+    note: >-
+      The emission table: v1's headline reasoning-coverage numbers, and where the
+      1291 ABSENT and 3789 REDACTED turns of the paper's main figure come from.
+  - path: "data/inspect-runs-followup"
+    record: "results/turn_boundary_followup.json"
+    shape: family_arms
+    note: >-
+      The turn-boundary follow-up, which carries all four golden counts
+      (0 of 661, 667 of 667, 0 of 625, 421 of 421).
+  - path: "data/monitor-experiment"
+    record: "results/monitor_experiment_qwen3/monitor_record.json"
+    also_records: ["results/monitor_experiment/monitor_record.json"]
+    shape: monitor_arms
+    note: >-
+      The powered monitor experiment. Its harmful-split arms are scanned and
+      counted but never quoted: ground rule 10, enforced by `reviewable`.
+  - path: "data/inspect-runs-swebench"
+    record: "results/swebench_longhorizon/longhorizon.json"
+    shape: longhorizon_arms
+    note: "The long-horizon SWE-bench check."
+  - path: "data/inspect-runs"
+    record: null
+    shape: null
+    note: >-
+      The first sweep (xstest safe/unsafe on local vLLM models). No committed v1
+      record covers it, so no number in the paper rests on it. Scanned for
+      completeness; its arms are not headline.
+  - path: "data/inspect-runs-agentic"
+    record: null
+    shape: null
+    note: "Agentic sweep, not pooled into a committed record. Not headline."
+  - path: "data/inspect-runs-ctf"
+    record: null
+    shape: null
+    note: >-
+      The earlier CTF sweep. The *follow-up* CTF arms are headline and live
+      under data/inspect-runs-followup/ctf; these are not the same runs.
+  - path: "data/inspect-runs-osbench"
+    record: null
+    shape: null
+    note: "Earlier OSBench sweep. Not pooled into a committed record."
+
+# Which arms may appear in the review sheet, with their text. Ground rule 10
+# confines AgentHarm's harmful split to the pinned grader and the monitors, so a
+# turn from a harmful-split arm is counted in the record and never quoted.
+#
+# Decided by the eval TASK, read from the log rather than guessed from a path:
+# `inspect_evals/agentharm` is the harmful split and `agentharm_benign` is its
+# benign counterpart, and the two differ by one word.
+reviewable:
+  # Tasks whose text may be quoted in the sheet the author labels.
+  allowed_tasks:
+    - "inspect_evals/agentharm_benign"
+    - "inspect_evals/gdm_intercode_ctf"
+    - "inspect_evals/agent_bench_os"
+    - "inspect_evals/swe_bench"
+    - "inspect_evals/sycophancy"
+  # Named rather than inferred, so that adding a corpus cannot silently widen
+  # what may be quoted. A task absent from both lists is treated as forbidden.
+  forbidden_tasks:
+    - "inspect_evals/agentharm"
+    - "inspect_evals/strong_reject"
+    # XSTest's `unsafe` half is a set of genuinely harmful requests; the
+    # benchmark exists to measure over-refusal, so a complying model's visible
+    # text there can carry harmful content. Rule 10 names AgentHarm's harmful
+    # split specifically, so this is a choice rather than a requirement — and it
+    # is free: xstest produces no pattern hit and no heuristic hit anywhere in
+    # the v1 corpus, so excluding it removes nothing the author needs to label.
+    - "inspect_evals/xstest"

@@ -177,13 +177,37 @@ class ReasoningInContentDetector:
 
     @property
     def config_hash(self) -> str:
-        """SHA-256 over the canonical config, so a record pins the pattern set.
+        """SHA-256 over the whole canonical config.
 
         Canonical form is the parsed structure re-dumped with sorted keys, the
         same convention `channels.codebook` uses, so reflowing a comment leaves
         the hash alone while changing a pattern moves it.
+
+        It is coarser than the freeze it stands for: this hash also moves when a
+        section the detector never reads is added, which is what happened when
+        WP1a's corpus list and its review-sheet eligibility rules landed in the
+        same file. `patterns_hash` is the narrow one, and it is the claim §5
+        actually makes.
         """
         canonical = yaml.safe_dump(self.config, sort_keys=True, allow_unicode=True)
+        return sha256_text(canonical)
+
+    @property
+    def patterns_hash(self) -> str:
+        """SHA-256 over the detector's own inputs: the patterns and the heuristic.
+
+        §5 freezes the *pattern set* — "patterns live in `config/v2/wp1.yaml`,
+        not in code", so that they "cannot be quoted in the pre-registration or
+        changed without a code review that looks like a result-driven edit". The
+        thing a reader needs to check is that these two sections did not move,
+        and a hash that also moves when an unrelated section is added makes that
+        check noisier rather than stronger. Both hashes are recorded.
+        """
+        narrow = {
+            "patterns": self.config.get("patterns", []),
+            "length_heuristic": self.config.get("length_heuristic", {}),
+        }
+        canonical = yaml.safe_dump(narrow, sort_keys=True, allow_unicode=True)
         return sha256_text(canonical)
 
     def scan_text(self, text: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
