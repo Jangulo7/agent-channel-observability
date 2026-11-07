@@ -54,6 +54,19 @@ jobs:
       - name: v2 records are schema-covered and their manifests finished
         run: uv run pytest -m "not integration" tests/v2/test_schema_v5.py -q
 
+      # The mechanical form of "the prompts were not tuned". After the prereg-v2
+      # tag, any movement in a frozen hash fails the build and has to be argued
+      # for in prereg/DEVIATIONS.md.
+      - name: Pre-registered artefacts are still frozen
+        run: uv run python scripts/v2/freeze_manifest.py --check
+
+      # The behaviour ids still derive from the v1 logs, and the minimal
+      # detectable effects still reproduce from their seed.
+      - name: Behaviour ids and minimal detectable effects re-derive
+        run: |
+          uv run python scripts/v2/extract_behaviour_ids.py --check
+          uv run python scripts/v2/compute_mdes.py --check
+
       # Paper-facing gates. The manuscript lives outside the repository, so the
       # number checker runs its self-check (records only) and the reference checker
       # runs offline; both become no-ops rather than failures when the .tex is absent.

@@ -12,7 +12,7 @@ V2PY ?= .venv-v2/bin/python
 V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
-        v1-check v2-all
+        v1-check v2-all prereg-check prereg-freeze
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -45,8 +45,21 @@ v2-check: v2-lint v2-type v2-test  ## Everything CI runs, locally.
 v1-check:  ## v1's own gates: every paper number re-derives from its record.
 	$(V1PY) scripts/check_paper_numbers.py --self-check
 
+# --- Pre-registration ------------------------------------------------------- #
+
+prereg-check:  ## Every frozen artefact is unchanged, and the derived files re-derive.
+	$(V2PY) scripts/v2/freeze_manifest.py --check
+	$(V2PY) scripts/v2/extract_behaviour_ids.py --check
+	$(V2PY) scripts/v2/compute_mdes.py --check
+	$(V2PY) scripts/v2/check_osf.py
+
+prereg-freeze:  ## Regenerate the freeze manifest, the ids and the MDEs.
+	$(V2PY) scripts/v2/freeze_manifest.py
+	$(V2PY) scripts/v2/extract_behaviour_ids.py
+	$(V2PY) scripts/v2/compute_mdes.py
+
 # `v2-all` will regenerate every v2 record, figure and the report from the cache
 # with zero API spend and zero GPU time (spec §11). It grows one line per work
 # package as each lands; today only WP-ENV's report is cache-derivable, because
 # the battery's rows are observations of the machine rather than cached calls.
-v2-all: v2-env-report v2-check  ## Regenerate what can be regenerated without spend.
+v2-all: v2-env-report prereg-check v2-check  ## Regenerate what needs no spend.

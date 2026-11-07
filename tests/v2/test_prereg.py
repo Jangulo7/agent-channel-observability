@@ -1,0 +1,158 @@
+"""The pre-registration says what the code does, and nothing it cannot back up."""
+
+from __future__ import annotations
+
+import json
+import re
+
+import pytest
+
+from channels_v2.provenance import REPO_ROOT
+
+PREREG = REPO_ROOT / "prereg" / "PREREG_v2.md"
+TEXT = PREREG.read_text(encoding="utf-8")
+FROZEN = json.loads((REPO_ROOT / "prereg" / "frozen.json").read_text(encoding="utf-8"))
+MDES = json.loads(
+    (REPO_ROOT / "prereg" / "minimal_detectable_effects.json").read_text(
+        encoding="utf-8"
+    )
+)
+
+
+def test_every_linked_file_exists() -> None:
+    """A pre-registration that points at a missing file pins nothing."""
+    missing: list[str] = []
+    for target in sorted(set(re.findall(r"\]\(([^)]+)\)", TEXT))):
+        if target.startswith(("http://", "https://", "#")):
+            continue
+        path = (PREREG.parent / target).resolve()
+        if not path.exists():
+            missing.append(target)
+    assert not missing, missing
+
+
+def test_it_names_the_registration_it_companions() -> None:
+    assert "35k4u" in TEXT
+    assert "2026-11-07 15:45 UTC" in TEXT
+
+
+def test_it_states_which_document_governs() -> None:
+    """§4: where the registration and the spec differ, the registration governs."""
+    assert "the registration governs" in TEXT
+
+
+def test_it_carries_the_registrations_hypothesis_labels_not_the_specs() -> None:
+    for label in ("H1", "H2", "H3", "H4a", "H4b", "H5", "H6"):
+        assert f"**{label}**" in TEXT, label
+    # The spec's labels for the same hypotheses must not appear as the headline
+    # ones; H5a/H5b/H7 are the spec's names for H4a/H4b/H6.
+    assert "**H5a**" not in TEXT
+    assert "**H7**" not in TEXT
+
+
+def test_it_declares_the_same_confirmatory_family_as_the_code() -> None:
+    from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY
+
+    for estimand in CONFIRMATORY_FAMILY:
+        assert estimand in TEXT, estimand
+    assert "**E2.1, E3.2, E3.4**" in TEXT
+
+
+def test_the_quoted_mdes_match_the_computed_file() -> None:
+    """The one place numbers are quoted in prose, so they are checked."""
+    by_estimand = {entry["estimand"]: entry for entry in MDES["estimands"]}
+    for estimand in ("E2.1", "E2.2", "E3.2"):
+        entry = by_estimand[estimand]
+        unadjusted = entry["alphas"]["unadjusted"]["mde"]
+        holm = entry["alphas"]["holm_strictest"]["mde"]
+        # Scoped to the MDE section: the estimand table earlier in the
+        # document has rows starting the same way.
+        after = TEXT.split("## 5. Minimal detectable effects", 1)[1]
+        section = after.split("## 6.", 1)[0]
+        row = next(
+            line for line in section.splitlines()
+            if line.startswith(f"| {estimand} |")
+        )
+        assert f"| {unadjusted} |" in row, (estimand, row)
+        assert f"| {holm} |" in row, (estimand, row)
+
+
+def test_it_does_not_quote_hashes_in_prose() -> None:
+    """A hash typed into prose can drift from the file it describes."""
+    quoted = re.findall(r"sha256:[0-9a-f]{64}", TEXT)
+    assert not quoted, quoted
+    assert "frozen.json" in TEXT
+
+
+def test_the_three_known_divergences_are_stated() -> None:
+    # The document uses a typographic minus; match it by code point so the test
+    # does not depend on how this file is encoded.
+    minus = chr(0x2212)
+    assert f"Recall(H) {minus} Recall(A)" in TEXT
+    assert "gpt-oss-120b" in TEXT
+    assert "action/content" in TEXT
+
+
+def test_it_names_the_outcome_categories_the_parser_actually_has() -> None:
+    from channels_v2.monitors.parse import MonitorOutcome
+
+    for outcome in MonitorOutcome:
+        assert f"`{outcome.value}`" in TEXT, outcome.value
+
+
+def test_it_records_the_serving_stack_the_author_approved() -> None:
+    import yaml
+
+    config = yaml.safe_load(
+        (REPO_ROOT / "config" / "v2" / "env.yaml").read_text(encoding="utf-8")
+    )
+    approved = config["serving"]["approved_for_wp3"]
+    assert f"vLLM {approved}" in TEXT
+
+
+def test_it_states_the_budget_floor_the_code_enforces() -> None:
+    from channels_v2.monitors.runner import ScoringPlan
+
+    assert str(ScoringPlan.MINIMUM_BUDGET) in TEXT
+
+
+def test_the_outstanding_work_is_marked_outstanding() -> None:
+    """The analysis plan is blocked; the document must not imply otherwise."""
+    assert "**Outstanding.**" in TEXT
+    assert "analysis_plan.yaml" in TEXT
+
+
+@pytest.mark.parametrize(
+    "section",
+    [
+        "Research questions and hypotheses",
+        "Estimands, units and interval methods",
+        "Confirmatory family and multiplicity",
+        "Decision rules",
+        "Minimal detectable effects",
+        "Exclusion rules, missing data and abstention",
+        "What is frozen",
+        "Deviations",
+    ],
+)
+def test_every_required_section_is_present(section: str) -> None:
+    """§4 task 2 lists what the pre-registration must contain."""
+    assert section in TEXT
+
+
+def test_the_freeze_manifest_covers_what_the_document_claims() -> None:
+    claimed = (
+        "monitor prompts",
+        "detector",
+        "behaviour-id",
+        "price table",
+        "schema 5.0",
+        "minimal detectable effects",
+        "analysis modules",
+    )
+    frozen_section = TEXT.split("## 8. What is frozen", 1)[1]
+    for item in claimed:
+        assert item in frozen_section, item
+    assert FROZEN["files"]
+    assert FROZEN["analysis_modules"]
+    assert FROZEN["monitor_prompts"]["combined_sha256"].startswith("sha256:")
