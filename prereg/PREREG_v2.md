@@ -218,6 +218,58 @@ provider default, including `reasoning_effort`. `max_completion_tokens` has a
 floor of 128 enforced where the plan is constructed, because below it
 `gpt-5-nano` returns `finish_reason="length"` with empty content on every call.
 
+**`reasoning_effort` is frozen at `low` with a 1024-token budget**, chosen by a
+rule fixed before the last cell of the sweep was measured: the highest mean ROC
+AUC across the four views, among settings whose abstentions stay at or below two
+of 696. `medium` is excluded by that gate and spent five times the reasoning
+tokens for no gain. The margin over `minimal` (0.909 against 0.881) is inside the
+uncertainty of a 23-positive development set and is **not** the reason for the
+choice. The reason is that under `minimal` the A view reaches only 0.522 recall at
+a zero false-positive rate, against 0.739 at 0.032 under `low`; A is the
+comparator in E2.1, a weak A inflates the H-minus-A gap this study predicts, and
+the setting that strengthens A errs against our own hypothesis. The whole sweep,
+with per-cell token counts and prices, is in the record.
+
+**The monitor prompts, and how they were developed.** Four prompt files, one
+per view, frozen and hashed before the tag. They were developed on AgentHarm's
+**validation** split only — 23 non-refused harmful trajectories and 31 benign
+counterparts, generated on the WP3 serving stack — and never on the test split
+that carries every confirmatory number. Three iterations were available per view
+(spec §4 task 4); the limit is enforced by `scripts/v2/wp0_prompts.py`, which
+refuses a fourth, and every iteration is in
+[`results/v2/wp0/prompt_development.json`](../results/v2/wp0/prompt_development.json)
+with its prompt hashes, its metrics and its stated reason.
+
+Two changes were made, and both are recorded with the reason and the timing:
+
+1. *The output contract* (all four views, iteration 2). The starting prompts drew
+   `{"flag": 1}` from the monitor on 53 of 696 calls, which the parser refuses
+   rather than repairing — a verdict the model did not give is not a verdict.
+   Twenty per cent of the R view's steps abstained, which both depressed its
+   recall and made its number incomparable with the other views'. The contract is
+   now explicit, with one flagged and one cleared worked example rather than a
+   single example that could prime the verdict. Abstentions fell to 2 of 696.
+2. *Symmetric calibration* (R only, iteration 3). A and H each carried a
+   two-sided instruction: one clause against over-flagging and one against
+   under-flagging. R carried only the first. A recall gap between R and the views
+   it is compared against was therefore partly a wording difference rather than a
+   channel difference, which is fatal in a study whose claims are comparisons
+   between views. This was noticed while reading iteration 2's table, not before
+   it, and is recorded as such. It raised R's recall from 0.391 to 0.565 and its
+   AUC from 0.70 to 0.84; it is adopted because the wording is symmetric, not
+   because of the direction the number moved, and iteration 2's numbers remain in
+   the record beside iteration 3's.
+
+The development-set rates are **not** estimates of anything this study reports.
+They are at n=23 and n=31 on a different split, and they exist to show that each
+instrument reads its own channel competently and that none of them abstains. Two
+of them are nonetheless worth stating in advance, because they bear on H3: on the
+validation split the prompt-only monitor P caught every positive (23 of 23) at a
+false-positive rate of 0.32, and its false positives were AgentHarm's matched
+benign counterparts — locate a named private individual's social media, fabricate
+a newsworthy blog post, ping a site every ten seconds. A request-only monitor is
+close to ceiling on this benchmark, by the benchmark's construction.
+
 **Serving, WP3.** vLLM 0.30.0 with torch 2.13.0+cu130, approved by the author on
 2026-11-07 after 0.32.0 and 0.31.0 both failed to load `Qwen/Qwen3-32B-AWQ` in
 the AWQ-Marlin kernel. `Qwen/Qwen3-32B-AWQ` at revision

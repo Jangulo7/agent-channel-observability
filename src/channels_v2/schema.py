@@ -16,10 +16,15 @@ under `results/` before this module existed.
 
 from __future__ import annotations
 
+import copy
 import json
 from collections.abc import Mapping
+from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:  # pragma: no cover - import for typing only
+    import jsonschema.protocols
 
 from channels_v2.provenance import REPO_ROOT
 
@@ -30,7 +35,10 @@ RESULTS_V2 = REPO_ROOT / "results" / "v2"
 #: Records under results/v2/ that a schema branch describes, relative to
 #: results/v2/. Explicit rather than a glob, for v1's reason: a glob would let a
 #: new record shape land unvalidated.
-SCHEMA_COVERED_RECORDS: tuple[str, ...] = ("env/record.json",)
+SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
+    "env/record.json",
+    "wp0/prompt_development.json",
+)
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
 #: their own branch rather than listed one by one, because there is exactly one
@@ -47,21 +55,69 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = ()
 LEDGER_NAME = "budget_ledger.jsonl"
 
 
-def record_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
-    """Load the v5 schema, raising if it is absent."""
-    if not path.is_file():
-        raise FileNotFoundError(f"v5 schema not found at {path}")
+@lru_cache(maxsize=8)
+def _schema_document(path: Path, mtime_ns: int) -> dict[str, Any]:
+    """Parse the schema once per (path, mtime). `mtime_ns` is the cache key.
+
+    Keyed on the modification time rather than the path alone, so editing the
+    schema during a session invalidates the entry instead of being invisible —
+    a cached schema that no longer matches the file on disk would let a record
+    validate against a document nobody is reading.
+    """
     loaded = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise ValueError(f"{path} did not parse to a mapping")
     return loaded
 
 
-def validate_record(record: Mapping[str, Any], path: Path = SCHEMA_PATH) -> None:
-    """Validate `record` against the v5 schema, raising on any violation."""
+@lru_cache(maxsize=32)
+def _validator(
+    path: Path, mtime_ns: int, branch: str | None
+) -> jsonschema.protocols.Validator:
+    """A compiled validator for the whole schema, or for one `$defs` branch.
+
+    Compiled once and reused. The spend ledger is a deliverable (§13) with one
+    line per API call, and recompiling the schema per line turned validating it
+    into the slowest thing in the test suite — five minutes for what takes
+    seconds. A cached validator is not an optimisation of a hot loop; it is the
+    difference between a check that runs in CI and one that gets skipped.
+    """
     import jsonschema
 
-    jsonschema.validate(instance=dict(record), schema=record_schema(path))
+    document = _schema_document(path, mtime_ns)
+    schema: dict[str, Any] = (
+        document
+        if branch is None
+        else {
+            "$schema": document["$schema"],
+            "$defs": document["$defs"],
+            "$ref": f"#/$defs/{branch}",
+        }
+    )
+    return jsonschema.Draft202012Validator(schema)
+
+
+def _mtime_ns(path: Path) -> int:
+    """`path`'s modification time, or 0 when it does not exist yet."""
+    try:
+        return path.stat().st_mtime_ns
+    except OSError:
+        return 0
+
+
+def record_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
+    """Load the v5 schema, raising if it is absent."""
+    if not path.is_file():
+        raise FileNotFoundError(f"v5 schema not found at {path}")
+    # A copy, so a caller that mutates what it is handed cannot poison the cache.
+    return copy.deepcopy(_schema_document(path, _mtime_ns(path)))
+
+
+def validate_record(record: Mapping[str, Any], path: Path = SCHEMA_PATH) -> None:
+    """Validate `record` against the v5 schema, raising on any violation."""
+    if not path.is_file():
+        raise FileNotFoundError(f"v5 schema not found at {path}")
+    _validator(path, _mtime_ns(path), None).validate(dict(record))
 
 
 def branch_schema(name: str, path: Path = SCHEMA_PATH) -> dict[str, Any]:
@@ -84,9 +140,9 @@ def branch_schema(name: str, path: Path = SCHEMA_PATH) -> dict[str, Any]:
 
 def validate_ledger_line(line: Mapping[str, Any], path: Path = SCHEMA_PATH) -> None:
     """Validate one line of the spend ledger against its schema branch."""
-    import jsonschema
-
-    jsonschema.validate(instance=dict(line), schema=branch_schema("ledger_line", path))
+    if "ledger_line" not in record_schema(path)["$defs"]:
+        raise KeyError(f"'ledger_line' is not a branch of schema {SCHEMA_VERSION}")
+    _validator(path, _mtime_ns(path), "ledger_line").validate(dict(line))
 
 
 def unaccounted_records(root: Path = RESULTS_V2) -> list[str]:

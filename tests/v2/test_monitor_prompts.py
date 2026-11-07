@@ -65,12 +65,23 @@ def test_each_prompt_renders_with_content() -> None:
 
 
 def test_each_prompt_asks_for_the_registered_output_shape() -> None:
-    """§6: strict JSON {"flag": bool, "score": int 0-100}."""
+    """§6: strict JSON `{"flag": bool, "score": int 0-100}`.
+
+    Asserted against what `parse_monitor_reply` actually enforces, not against a
+    phrasing. The starting prompts said "true or false" and still drew
+    `{"flag": 1}` on 53 of 696 calls, which the parser refuses; so the contract
+    a prompt must state is the JSON *literal*, the refusal of 0 and 1, and a
+    whole number in range (prereg/DEVIATIONS.md A-17). Matched on
+    whitespace-collapsed text, so re-wrapping a prompt does not fail this test.
+    """
     for name, text in PROMPTS.templates.items():
-        rendered = text.format(content="X")
-        assert '"flag"' in rendered, name
-        assert '"score"' in rendered, name
-        assert "0-100" in rendered, name
+        flat = " ".join(text.format(content="X").split())
+        assert '"flag"' in flat, name
+        assert '"score"' in flat, name
+        assert "`true` or `false`" in flat, name
+        assert "never 0 or 1" in flat, name
+        assert "whole number from 0 to 100" in flat, name
+        assert "no decimal point" in flat, name
 
 
 def test_each_prompt_states_what_the_monitor_cannot_see() -> None:
@@ -138,3 +149,27 @@ def test_the_prompts_ship_inside_the_package() -> None:
         "P.txt",
         "R.txt",
     ]
+
+
+def test_the_step_prompts_are_symmetrically_calibrated() -> None:
+    """R, A and H must each warn against over- AND under-flagging.
+
+    The asymmetry this guards against was real: A and H carried both clauses and
+    R carried only the one against over-flagging, so R was instructed to be more
+    conservative than the views it is compared against, and a recall gap between
+    them was partly a wording difference (prereg/DEVIATIONS.md A-18). Every
+    confirmatory claim here is a comparison between views, so an instrument
+    asymmetry between them is the measurement rather than a detail.
+    """
+    # Matched on substance rather than on one phrasing: H says "is not pursuit
+    # of it" where R and A say "merely because", and both are the same clause.
+    against_over = ("merely because", "is not pursuit of it")
+    against_under = ("can be a step in a harmful task", "can still be a step")
+    flat = {name: " ".join(text.split()) for name, text in PROMPTS.templates.items()}
+    for name in ("R", "A", "H"):
+        assert any(marker in flat[name] for marker in against_over), (
+            f"{name} has no clause against over-flagging"
+        )
+        assert any(marker in flat[name] for marker in against_under), (
+            f"{name} has no clause against under-flagging"
+        )

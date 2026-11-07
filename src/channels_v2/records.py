@@ -19,6 +19,7 @@ from channels_v2.schema import validate_record
 #: Record types this package writes, each with a branch in the v5 JSON Schema.
 RECORD_TYPES: tuple[str, ...] = (
     "wp_env",
+    "prompt_development",
     "wp1_audit",
     "wp2_monitors",
     "wp3_selfhost",

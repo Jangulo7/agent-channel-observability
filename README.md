@@ -359,7 +359,7 @@ prereg/              the v2 deviation log (the pre-registration lands with WP0)
 data/codebook/       the frozen codebook
 results/             focus records, both paper figures, validation, scoped summary
 results/v2/          v2 records, manifests and schema 5.0
-docs/                data provenance, and the v2 environment notes
+docs/                data provenance, the v2 environments, the monitor prompts
 ```
 
 ## v2: what is being added, and what is frozen
@@ -384,6 +384,14 @@ and a generated report are in `results/v2/env/`;
 [`docs/V2_WP_ENV.md`](docs/V2_WP_ENV.md) says how to rebuild and re-verify them,
 and why WP3 serves from vLLM 0.30.0 rather than the newest release. `make help`
 lists the targets.
+
+WP0 fixes every confirmatory decision before any confirmatory data exists:
+[`prereg/PREREG_v2.md`](prereg/PREREG_v2.md) is the pre-registration,
+[`prereg/frozen.json`](prereg/frozen.json) hashes what it freezes, and
+[`docs/V2_WP0_PROMPTS.md`](docs/V2_WP0_PROMPTS.md) says how the four monitor
+prompts were developed — on AgentHarm's validation split only, at most three
+iterations per view, each one logged in `results/v2/wp0/prompt_development.json`
+with its hashes, its metrics and its reason.
 
 ## Citation
 

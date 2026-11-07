@@ -60,6 +60,14 @@ jobs:
       - name: Pre-registered artefacts are still frozen
         run: uv run python scripts/v2/freeze_manifest.py --check
 
+      # The shipped monitor prompts are byte-identical to the last logged
+      # iteration's directory, every iteration states a reason, no view exceeds
+      # the three-iteration budget, and the committed record carries no
+      # trajectory text. "We froze what we measured" has to be mechanical.
+      - name: The monitor prompts are the ones the last iteration measured
+        run: uv run pytest -m "not integration" tests/v2/test_promptdev.py
+          tests/v2/test_monitor_prompts.py -q
+
       # The behaviour ids still derive from the v1 logs, and the minimal
       # detectable effects still reproduce from their seed.
       - name: Behaviour ids and minimal detectable effects re-derive

@@ -12,7 +12,8 @@ V2PY ?= .venv-v2/bin/python
 V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
-        v1-check v2-all prereg-check prereg-freeze
+        v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
+        wp0-iterate wp0-freeze-prompts
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -44,6 +45,27 @@ v2-check: v2-lint v2-type v2-test  ## Everything CI runs, locally.
 
 v1-check:  ## v1's own gates: every paper number re-derives from its record.
 	$(V1PY) scripts/check_paper_numbers.py --self-check
+
+# --- WP0 task 4: the monitor prompts ---------------------------------------- #
+#
+# Development is confined to AgentHarm's validation split (spec §2 rule 4), so
+# none of these targets touches a test-split trajectory. `wp0-trajectories`
+# occupies the GPU and spends only on the pinned grader; the other two spend
+# cents on gpt-5-nano and are free on a rerun, because the response cache keys on
+# the prompt hash.
+
+wp0-trajectories:  ## Generate the validation-split development set (GPU).
+	$(V2PY) scripts/v2/wp0_trajectories.py
+
+wp0-sweep:  ## Measure reasoning_effort on the development set.
+	$(V2PY) scripts/v2/wp0_prompts.py --sweep-effort
+
+wp0-iterate:  ## Measure one iteration: make wp0-iterate N=2 WHY="..." VIEWS=R,H
+	$(V2PY) scripts/v2/wp0_prompts.py --iteration $(N) --views $(VIEWS) \
+	  --rationale $(WHY)
+
+wp0-freeze-prompts:  ## Ship an iteration's prompts: make wp0-freeze-prompts N=2
+	$(V2PY) scripts/v2/wp0_prompts.py --freeze --from-iteration $(N)
 
 # --- Pre-registration ------------------------------------------------------- #
 

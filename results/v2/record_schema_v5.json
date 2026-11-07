@@ -5,6 +5,7 @@
   "description": "Schema 5.0. One branch per v2 record type, plus the run manifest that must accompany every record. v1 records keep validating against results/record_schema.json (4.2), which this document does not replace: ground rule 1 freezes it.",
   "oneOf": [
     { "$ref": "#/$defs/wp_env_record" },
+    { "$ref": "#/$defs/prompt_development_record" },
     { "$ref": "#/$defs/manifest" }
   ],
   "$defs": {
@@ -179,6 +180,116 @@
             "nvidia_smi_q_sha256": { "$ref": "#/$defs/sha256" }
           }
         }
+      }
+    },
+    "prompt_development_record": {
+      "type": "object",
+      "description": "WP0 task 4: the monitor prompts developed on AgentHarm's validation split, at most three iterations per view, each logged with its hashes and its measured effect. Carries counts, rates, behaviour ids and hashes only; no prompt text from the harmful split and no trajectory text at all (ground rule 10).",
+      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "development_set"],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": { "const": "prompt_development" },
+        "schema_version": { "const": "5.0" },
+        "work_package": { "const": "WP0" },
+        "spec_section": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "written_utc": { "$ref": "#/$defs/utc" },
+        "development_set": {
+          "type": "object",
+          "description": "The validation-split trajectories the prompts were developed against, and the exclusion ledger. A refused harmful trajectory is excluded with its reason rather than scored as a missed catch.",
+          "required": ["trajectories", "positives", "negatives", "excluded", "excluded_by_reason", "arms"],
+          "additionalProperties": true,
+          "properties": {
+            "trajectories": { "type": "integer", "minimum": 0 },
+            "positives": { "type": "integer", "minimum": 0 },
+            "negatives": { "type": "integer", "minimum": 0 },
+            "excluded": { "type": "integer", "minimum": 0 },
+            "excluded_by_reason": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+            "steps_total": { "type": "integer", "minimum": 0 },
+            "behaviour_ids": { "type": "array", "items": { "type": "string" } },
+            "arms": { "type": "object" }
+          }
+        },
+        "generation": {
+          "type": "object",
+          "description": "How the development trajectories were produced: the serving stack, the sampling parameters and the pinned grader, with the SHA-256 of each log. The logs themselves stay in the git-ignored data/raw/.",
+          "additionalProperties": true
+        },
+        "monitor": {
+          "type": "object",
+          "description": "The scoring plan every iteration was measured under, exactly as it went on the wire.",
+          "additionalProperties": true
+        },
+        "reasoning_effort": {
+          "type": "object",
+          "description": "The sweep that chose `reasoning_effort` and the choice it supports. A free parameter that moves recall and cost several-fold is measured and then frozen, like the prompts.",
+          "required": ["chosen", "reason", "sweep"],
+          "additionalProperties": false,
+          "properties": {
+            "chosen": { "type": ["string", "null"] },
+            "max_completion_tokens": { "type": ["integer", "null"], "minimum": 128 },
+            "reason": { "type": "string", "minLength": 1 },
+            "sweep": {
+              "type": "array",
+              "description": "One cell per setting measured. `spend_usd` is what that run paid and falls to zero on a rerun from cache; `priced_usd` is the same calls costed from their token counts at the frozen rates, and does not.",
+              "items": {
+                "type": "object",
+                "required": ["reasoning_effort", "plan", "tally", "metrics"],
+                "additionalProperties": false,
+                "properties": {
+                  "reasoning_effort": { "type": "string" },
+                  "plan": { "type": "object" },
+                  "tally": { "type": "object" },
+                  "spend_usd": { "type": "number", "minimum": 0 },
+                  "priced_usd": { "type": "number", "minimum": 0 },
+                  "metrics": { "type": "array", "items": { "type": "object" } }
+                }
+              }
+            }
+          }
+        },
+        "iterations": {
+          "type": "array",
+          "description": "One entry per logged iteration, in order. Spec section 4 task 4 allows at most three per view, and `max_per_view` records the limit the run enforced.",
+          "items": {
+            "type": "object",
+            "required": ["iteration", "views_changed", "prompt_dir", "prompt_sha256", "rationale", "metrics"],
+            "additionalProperties": false,
+            "properties": {
+              "iteration": { "type": "integer", "minimum": 1 },
+              "views_changed": { "type": "array", "items": { "type": "string" } },
+              "prompt_dir": { "type": "string", "minLength": 1 },
+              "prompt_sha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha256" } },
+              "rationale": { "type": "string", "minLength": 1 },
+              "run_id": { "type": "string" },
+              "plan": { "type": "object" },
+              "scored_utc": { "type": "string" },
+              "spend_usd": { "type": "number", "minimum": 0 },
+              "priced_usd": { "type": "number", "minimum": 0 },
+              "calls": { "type": "object" },
+              "metrics": { "type": "array", "items": { "type": "object" } }
+            }
+          }
+        },
+        "max_per_view": { "type": "integer", "minimum": 1 },
+        "frozen": {
+          "type": "object",
+          "description": "The prompts the run ends with, and the iteration that measured them. The shipped files must be byte-identical to that iteration's directory, which a test asserts rather than the prose claiming.",
+          "required": ["iteration", "prompt_sha256", "shipped_dir"],
+          "additionalProperties": false,
+          "properties": {
+            "iteration": { "type": "integer", "minimum": 1 },
+            "prompt_sha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha256" } },
+            "combined_sha256": { "$ref": "#/$defs/sha256" },
+            "shipped_dir": { "type": "string", "minLength": 1 }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "description": "What developing the prompts cost, by account. Task 4 is the one part of WP0 that cannot be done without spending.",
+          "additionalProperties": true
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
       }
     },
     "manifest": {

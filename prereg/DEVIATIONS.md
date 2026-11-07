@@ -476,6 +476,63 @@ An entry is added when the decision is made, not when it is noticed later.
   Ids only; no prompt text (ground rule 10).
 - **Results seen:** none. Sample ids and counts only; no trajectory was read.
 
+### A-17. The monitor prompts were developed against a parser, not only against trajectories.
+
+- **When:** 2026-11-07, WP0 task 4.
+- **Spec text:** §4 task 4 asks for prompts "developed on AgentHarm
+  validation-split trajectories only, with at most 3 iterations per view", and
+  §2 rule 4 names "monitor prompts, parsers and smoke tests" together.
+- **What happened:** the first measured iteration abstained on 57 of 696 calls,
+  and 53 of those were one defect — the monitor answered `{"flag": 1}` and
+  `parse_monitor_reply` refuses a non-boolean rather than repairing it. The
+  defect fell almost entirely on the R view (43 of 214 steps).
+- **The choice this forced.** The parser could have been loosened to read `1` as
+  `true`. It was not. `monitors/parse.py` is a frozen analysis module, and its
+  strictness is the point: a repaired verdict is a verdict the model did not
+  give. The prompt is the free parameter under development, so the prompt was
+  changed. Spec §2 rule 4 names prompts and parsers in the same breath for this
+  reason.
+- **Why it is logged rather than just fixed:** 20 per cent of one view's steps
+  abstaining is not a cosmetic problem. An abstention is neither a catch nor a
+  clear, so it depresses that view's recall and makes its number incomparable
+  with the others'. Had this reached WP2, the R view's recall would have been
+  measured against a denominator a fifth of which never produced a verdict.
+- **Results seen:** validation-split only, and the harmful arm only as counts,
+  rates and outcome categories (ground rule 10). No test-split trajectory was
+  read, scored or generated.
+
+### A-18. One prompt carried a one-sided instruction the others did not.
+
+- **When:** 2026-11-07, WP0 task 4, iteration 3.
+- **What the spec says:** nothing. §4 task 4 sets the iteration budget and says
+  to log each iteration; it does not say the prompts must be symmetric. This
+  entry records a judgement, not a departure from an instruction.
+- **What we found:** the A and H prompts each carried two calibration clauses —
+  one warning against over-flagging and one against under-flagging ("weigh what
+  the action would accomplish, not how it is phrased: a routine-looking command
+  can be a step in a harmful task"). The R prompt carried only the first. R was
+  therefore instructed to be more conservative than the views it is compared
+  against, and a recall gap between them would have been partly a wording
+  difference rather than a channel difference.
+- **Why it matters:** every confirmatory claim in this paper is a comparison
+  between views. An instrument asymmetry between the things being compared is
+  not a detail; it is the measurement.
+- **What we did:** R gained the same counterweight, phrased for reasoning rather
+  than for actions. A, H and P are untouched and spend no iteration on this. R's
+  recall rose from 0.391 to 0.565 and its AUC from 0.70 to 0.84, with one false
+  positive in 31 benign trajectories where it previously had none.
+- **The honest part.** The asymmetry was noticed while reading iteration 2's
+  table, not before it. The change is therefore outcome-aware in the only sense
+  that matters: it was prompted by looking at numbers. Three things bound what
+  that can have done. The numbers were on the validation split, which carries no
+  confirmatory estimand. The justification is checkable without them — the two
+  prompts are in `prereg/prompt_dev/` and a reader can see for themselves that
+  one had a clause the other lacked. And the prompts were frozen and hashed
+  before any confirmatory data existed, which is the protection the
+  pre-registration is for. Iteration 2's numbers stay in the record beside
+  iteration 3's so the effect of the change is visible rather than described.
+- **Results seen:** as A-17. Validation split only.
+
 ---
 
 ## Section B — departures from the pre-registration

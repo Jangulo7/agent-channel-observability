@@ -8,6 +8,7 @@ a new v2 record shape and a published record nobody checked.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import jsonschema
@@ -166,3 +167,63 @@ def test_every_committed_ledger_line_validates() -> None:
                 validate_ledger_line(json.loads(text))
             except Exception as exc:
                 raise AssertionError(f"{LEDGER_NAME} line {number}: {exc}") from exc
+
+
+# --------------------------------------------------------------------------- #
+# The validator cache, and the two ways a cache can be wrong
+# --------------------------------------------------------------------------- #
+
+
+def test_editing_the_schema_invalidates_the_cached_validator(tmp_path: Path) -> None:
+    """A cached schema that no longer matches the file would validate nothing real.
+
+    The validators are compiled once and keyed on the schema's modification
+    time, because recompiling per line made validating the spend ledger the
+    slowest thing in the suite. The risk that buys is staleness, so it is tested
+    directly: edit the document, and the next validation must use the edit.
+    """
+    from channels_v2.schema import validate_record
+
+    path = tmp_path / "schema.json"
+    permissive = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {},
+        "type": "object",
+    }
+    path.write_text(json.dumps(permissive), encoding="utf-8")
+    validate_record({"anything": 1}, path)
+
+    strict = dict(permissive, required=["needed"])
+    # A distinct mtime, so the test does not depend on filesystem granularity.
+    path.write_text(json.dumps(strict), encoding="utf-8")
+    os.utime(path, ns=(0, 2_000_000_000))
+    with pytest.raises(jsonschema.ValidationError):
+        validate_record({"anything": 1}, path)
+
+
+def test_a_caller_cannot_mutate_the_cached_schema(tmp_path: Path) -> None:
+    """`record_schema` hands out a copy; poisoning the cache must be impossible."""
+    from channels_v2.schema import record_schema
+
+    first = record_schema()
+    first["$defs"].clear()
+    assert record_schema()["$defs"], "a caller mutated the cached document"
+
+
+def test_validating_a_ledger_line_against_a_schema_without_the_branch_raises(
+    tmp_path: Path,
+) -> None:
+    """A missing branch must raise, not validate against the whole document."""
+    path = tmp_path / "schema.json"
+    path.write_text(
+        json.dumps(
+            {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "$defs": {},
+                "type": "object",
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(KeyError, match="not a branch"):
+        validate_ledger_line({"run_id": "t"}, path)

@@ -215,20 +215,29 @@ and it is stated here before any result exists.
   with no network.
 - The behaviour-id list, frozen in `config/v2/behaviours.yaml` (§4 task 7).
 - Minimal detectable effects (§4 task 6), above.
-- Monitor prompts written, frozen and hashed.
+- `prereg/PREREG_v2.md` (§4 task 2): the RQ table in the registration's labels,
+  every estimand with its unit and interval method, the confirmatory family and
+  the Holm correction, the exclusion and stopping rules, and the WP1 and WP5
+  decision rules.
+- Monitor prompts developed, frozen and hashed (§4 task 4). Three iterations were
+  available per view; R used three, A, H and P used two, and the record
+  `results/v2/wp0/prompt_development.json` carries each one with its hashes, its
+  metrics and its reason. The development set is AgentHarm's **validation**
+  split, generated on the WP3 serving stack: 23 non-refused harmful trajectories
+  and 31 benign counterparts. See `docs/V2_WP0_PROMPTS.md`.
 - The OSF registration: filed and embargoed (§4), ahead of the spec's order.
+
+### Frozen monitor prompts, for amendment B.1
+
+The hashes are in `prereg/frozen.json` under `monitor_prompts`, generated rather
+than typed. The amendment should carry that file's `combined_sha256` and the
+four per-view hashes, the `prereg-v2` commit, and the iteration count per view.
 
 **Outstanding.**
 
-1. `prereg/PREREG_v2.md` — the RQ table in the registration's labels, every
-   estimand with its unit and interval method, the confirmatory family and Holm
-   correction, exclusion and stopping rules, and the WP1 and WP5 decision rules.
-2. `prereg/analysis_plan.yaml` — machine-readable estimands, each naming its
+1. `prereg/analysis_plan.yaml` — machine-readable estimands, each naming its
    record, its function in `stats/`, and whether it is confirmatory. **Blocked
    on the registration's analysis-plan sections** (inference criteria,
    exclusions, missing data), which govern where they and the spec differ and
    are not visible in the Overview.
-3. The empirical half of §4 task 4: up to three iterations per view on the
-   AgentHarm **validation** split, each logged, and the choice of
-   `reasoning_effort` — which changes both recall and cost several-fold.
-4. The `prereg-v2` tag.
+2. The `prereg-v2` tag.

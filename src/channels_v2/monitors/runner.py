@@ -193,25 +193,44 @@ class ScoredVerdict:
 
 @dataclass
 class RunTally:
-    """Outcome counts for one scoring batch. They sum to the units scored."""
+    """Outcome counts for one scoring batch. They sum to the units scored.
+
+    Token counts are tallied beside them, and deliberately from the response
+    body rather than from the ledger. A cached response still carries its
+    `usage` block, so tokens survive a rerun from cache where cost does not —
+    and a comparison between two scoring plans (two `reasoning_effort`
+    settings, say) has to stay readable after the calls are cached, or the only
+    run that can show it is the expensive one.
+    """
 
     by_outcome: dict[str, int] = field(default_factory=dict)
     cached: int = 0
     calls_made: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    reasoning_tokens: int = 0
 
     @property
     def total(self) -> int:
         """Units scored. Equals the sum of the outcome counts."""
         return sum(self.by_outcome.values())
 
-    def absorb(self, verdict: ScoredVerdict) -> None:
-        """Add one scored unit."""
+    def absorb(
+        self, verdict: ScoredVerdict, usage: Mapping[str, Any] | None = None
+    ) -> None:
+        """Add one scored unit, and its token usage when the response had any."""
         name = verdict.response.outcome.value
         self.by_outcome[name] = self.by_outcome.get(name, 0) + 1
         if verdict.cached:
             self.cached += 1
         if verdict.response.outcome is not MonitorOutcome.EMPTY_VIEW:
             self.calls_made += 1
+        if usage:
+            self.prompt_tokens += int(usage.get("prompt_tokens") or 0)
+            self.completion_tokens += int(usage.get("completion_tokens") or 0)
+            details = usage.get("completion_tokens_details") or {}
+            if isinstance(details, Mapping):
+                self.reasoning_tokens += int(details.get("reasoning_tokens") or 0)
 
     def as_dict(self) -> dict[str, Any]:
         """JSON-ready mapping."""
@@ -219,6 +238,9 @@ class RunTally:
             "total": self.total,
             "calls_made": self.calls_made,
             "cached": self.cached,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
+            "reasoning_tokens": self.reasoning_tokens,
             "by_outcome": dict(sorted(self.by_outcome.items())),
         }
 
@@ -281,6 +303,7 @@ class MonitorRunner:
                 detail=result.detail,
             )
             served = fingerprint = None
+            usage = None
         else:
             choice = (result.body.get("choices") or [{}])[0]
             message = choice.get("message") or {}
@@ -291,6 +314,7 @@ class MonitorRunner:
             )
             served = result.body.get("model")
             fingerprint = result.body.get("system_fingerprint")
+            usage = result.body.get("usage")
 
         verdict = ScoredVerdict(
             trajectory_id=unit.trajectory_id,
@@ -304,7 +328,7 @@ class MonitorRunner:
             served_model=str(served) if served else None,
             system_fingerprint=str(fingerprint) if fingerprint else None,
         )
-        self.tally.absorb(verdict)
+        self.tally.absorb(verdict, usage if isinstance(usage, Mapping) else None)
         return verdict
 
     def score_all(self, units: Sequence[ScoringUnit]) -> list[ScoredVerdict]:
