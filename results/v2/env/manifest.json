@@ -35,67 +35,14 @@
     "uv_lock_hash": "sha256:d60b7beddd38838d9f95a363de2e94d3328ff4fa61c5cdf25103a0c0ac978b4a",
     "uv_lock_path": "results/v2/env/locks/analysis.lock.txt"
   },
-  "finished_utc": null,
+  "finished_utc": "2026-11-07T15:40:16Z",
   "git": {
     "branch": "v2/wp-env",
-    "commit": "2d30ed03e2e419823eff6d89ad08f17f398b609b",
+    "commit": "dcc538dbd88059767889758f116dac9a31bb7795",
     "dirty": true,
     "dirty_paths": [
-      ".github/workflows/ci.yml",
-      ".gitignore",
-      "Makefile",
-      "README.md",
-      "config/v2/env.yaml",
-      "config/v2/envs/analysis.in",
-      "config/v2/envs/inspect-current.in",
-      "config/v2/envs/vllm-0.30.in",
-      "config/v2/envs/vllm-0.31.in",
-      "config/v2/envs/vllm.in",
-      "prereg/DEVIATIONS.md",
-      "pyproject.toml",
-      "results/v2/env/REPORT.md",
-      "results/v2/env/freeze/analysis.pip-freeze.txt",
-      "results/v2/env/freeze/inspect_current.pip-freeze.txt",
-      "results/v2/env/freeze/nvidia-smi-q.txt",
-      "results/v2/env/freeze/vllm.pip-freeze.txt",
-      "results/v2/env/freeze/vllm_0_30.pip-freeze.txt",
-      "results/v2/env/freeze/vllm_0_31.pip-freeze.txt",
-      "results/v2/env/locks/analysis.lock.txt",
-      "results/v2/env/locks/inspect-current.lock.txt",
-      "results/v2/env/locks/vllm-0.30.lock.txt",
-      "results/v2/env/locks/vllm-0.31.lock.txt",
-      "results/v2/env/locks/vllm.lock.txt",
-      "results/v2/env/manifest.json",
-      "results/v2/record_schema_v5.json",
-      "scripts/v2/report_wp_env.py",
-      "scripts/v2/wp_env.py",
-      "src/channels_v2/__init__.py",
-      "src/channels_v2/atomic.py",
-      "src/channels_v2/env.py",
-      "src/channels_v2/provenance.py",
-      "src/channels_v2/records.py",
-      "src/channels_v2/redact.py",
-      "src/channels_v2/schema.py",
-      "src/channels_v2/serving.py",
-      "src/channels_v2/wp_env.py",
-      "src/channels_v2/wp_env_api.py",
-      "src/channels_v2/wp_env_probes.py",
-      "src/channels_v2/wp_env_serving.py",
-      "tests/test_detect.py",
-      "tests/test_schema_invariants.py",
-      "tests/v2/__init__.py",
-      "tests/v2/test_atomic.py",
-      "tests/v2/test_env.py",
-      "tests/v2/test_provenance.py",
-      "tests/v2/test_publication_safety_v2.py",
-      "tests/v2/test_records.py",
-      "tests/v2/test_redact.py",
-      "tests/v2/test_report_wp_env.py",
-      "tests/v2/test_schema_v5.py",
-      "tests/v2/test_serving.py",
-      "tests/v2/test_wp_env.py",
-      "tests/v2/test_wp_env_serving.py",
-      "uv.lock"
+      "esults/v2/env/freeze/nvidia-smi-q.txt",
+      "results/v2/env/manifest.json"
     ],
     "osf_registration_id": null,
     "osf_registration_timestamp": null,
@@ -111,18 +58,71 @@
     "kernel": "5.15.167.4-microsoft-standard-WSL2"
   },
   "header_names": [],
-  "inputs": {},
+  "inputs": {
+    "results/v2/env/record.json": "sha256:70a411a0d9a39ee193adc577b1405344bb9ccde51f24b2d2a4e31e5a91526670"
+  },
   "manifest_version": "1.0",
   "models": [],
   "notes": [
     "secrets loaded from .env: AWS_DEFAULT_REGION,HF_TOKEN,INSPECT_LOG_DIR,OPENAI_API_KEY,OPENROUTER_API_KEY"
   ],
   "request_parameters": {},
-  "run_id": "wp-env-20261107T153406Z",
+  "run_id": "wp-env-20261107T153723Z",
   "seeds": {},
-  "started_utc": "2026-11-07T15:34:06Z",
-  "status": "running",
-  "tallies": {},
-  "total_cost_usd": 0,
+  "started_utc": "2026-11-07T15:37:23Z",
+  "status": "complete",
+  "tallies": {
+    "openai:gpt-4o-2024-08-06": {
+      "cache_hits": 0,
+      "calls": 1,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "outcomes": {
+        "api_error": 1
+      },
+      "prompt_tokens": 0,
+      "providers_observed": {},
+      "reasoning_tokens": 0
+    },
+    "openai:gpt-5-mini": {
+      "cache_hits": 0,
+      "calls": 1,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "outcomes": {
+        "api_error": 1
+      },
+      "prompt_tokens": 0,
+      "providers_observed": {},
+      "reasoning_tokens": 0
+    },
+    "openai:gpt-5-nano": {
+      "cache_hits": 0,
+      "calls": 1,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "outcomes": {
+        "api_error": 1
+      },
+      "prompt_tokens": 0,
+      "providers_observed": {},
+      "reasoning_tokens": 0
+    },
+    "openrouter:nvidia/nemotron-3.5-lightning": {
+      "cache_hits": 0,
+      "calls": 1,
+      "completion_tokens": 0,
+      "cost_usd": 2.1e-06,
+      "outcomes": {
+        "ok": 1
+      },
+      "prompt_tokens": 0,
+      "providers_observed": {
+        "DeepInfra": 1
+      },
+      "reasoning_tokens": 0
+    }
+  },
+  "total_cost_usd": 2e-06,
   "work_package": "wp-env"
 }

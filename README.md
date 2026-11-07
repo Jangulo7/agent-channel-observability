@@ -359,7 +359,7 @@ prereg/              the v2 deviation log (the pre-registration lands with WP0)
 data/codebook/       the frozen codebook
 results/             focus records, both paper figures, validation, scoped summary
 results/v2/          v2 records, manifests and schema 5.0
-docs/                data provenance (the analysis plan is private; not registered)
+docs/                data provenance, and the v2 environment notes
 ```
 
 ## v2: what is being added, and what is frozen
@@ -380,7 +380,10 @@ published, and every v1 number still re-derives from its record
   changed, why, and whether results had been seen.
 
 The first work package, WP-ENV, builds and verifies the environments. Its record
-and a generated report are in `results/v2/env/`. `make help` lists the targets.
+and a generated report are in `results/v2/env/`;
+[`docs/V2_WP_ENV.md`](docs/V2_WP_ENV.md) says how to rebuild and re-verify them,
+and why WP3 serves from vLLM 0.30.0 rather than the newest release. `make help`
+lists the targets.
 
 ## Citation
 

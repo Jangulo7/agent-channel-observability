@@ -324,6 +324,27 @@ An entry is added when the decision is made, not when it is noticed later.
   compares against before each batch — is a recorded battery row.
 - **Results seen:** none.
 
+### A-14. The throughput figure is not repeatable, and is reported as a range.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3a step 3, target-model row: record "tokens per second at
+  concurrency 1 and 16".
+- **What we found:** across three loads of the same model with the same launch
+  arguments, concurrency-16 throughput measured 315, 696 and 1021 tok/s, and
+  concurrency-1 measured 26.6, 66.3 and 66.8. vLLM's `torch.compile` cache and
+  FlashInfer's autotune cache warm between runs, and the GPU also carries a
+  desktop compositor.
+- **What we did:** every measurement stays in its own record with its run id,
+  rather than being averaged or replaced. `prereg/WP0_INPUTS.md` gives the cold
+  figures as the planning numbers and the warm ones as the upper end, and says
+  why. The docstring of the measurement says the same thing, so a reader of the
+  code cannot take the number for a measurement.
+- **Everything else repeated exactly.** Two full runs produced the same 47
+  checks with the same verdict for each, the same selected vLLM, the same
+  `max-model-len` and the same 78,160-token KV cache. No v2 estimand depends on
+  throughput; it exists to tell WP3 whether 900 trajectories fit the schedule.
+- **Results seen:** none.
+
 ---
 
 ## Section B — departures from the pre-registration

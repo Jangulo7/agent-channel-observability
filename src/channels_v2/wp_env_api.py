@@ -537,6 +537,13 @@ def _measure_throughput(
     request and the measurement only needs the requests in flight together. The
     figure is throughput as a client sees it, which is the quantity that bounds
     the schedule.
+
+    It is NOT repeatable to better than a factor of two, and nothing here
+    pretends otherwise. The same model with the same arguments measured 26.6 and
+    66.3 tok/s at concurrency 1 on consecutive loads, because vLLM's
+    `torch.compile` cache and FlashInfer's autotune cache warm between runs. The
+    number belongs in the record with its run id so that the spread is visible;
+    a schedule should be planned from the cold figure.
     """
     from concurrent.futures import ThreadPoolExecutor
 

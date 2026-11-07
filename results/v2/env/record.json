@@ -1,0 +1,1973 @@
+{
+  "battery": {
+    "checks": [
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:37Z",
+        "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
+        "evidence": {
+          "cuda_build": "13.0",
+          "is_nightly": false,
+          "torch_version": "2.13.0+cu130"
+        },
+        "name": "cuda.is_available() (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:37Z",
+        "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
+        "evidence": {
+          "capability": [
+            12,
+            0
+          ],
+          "device_name": "NVIDIA GeForce RTX 5090",
+          "total_memory_mib": 32606
+        },
+        "name": "device is the RTX 5090 with capability (12, 0) (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:37Z",
+        "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
+        "evidence": {
+          "arch_list": [
+            "sm_75",
+            "sm_80",
+            "sm_86",
+            "sm_90",
+            "sm_100",
+            "sm_120"
+          ]
+        },
+        "name": "sm_120 in the arch list (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:37Z",
+        "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
+        "evidence": {
+          "bf16_rel_error": 0.002833278851141325,
+          "finite": true,
+          "tolerance": 0.02
+        },
+        "name": "bf16 matmul matches an fp32 reference (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:37Z",
+        "detail": "identical",
+        "evidence": {
+          "seeded_identical": true
+        },
+        "name": "a seeded op run twice gives identical output (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:42Z",
+        "detail": "vLLM 0.32.0 resolves it to Qwen3ParserReasoningAdapter",
+        "evidence": {
+          "resolved_class": "Qwen3ParserReasoningAdapter",
+          "vllm_version": "0.32.0"
+        },
+        "name": "reasoning parser `qwen3` resolves (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:42Z",
+        "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
+        "evidence": {
+          "module": "vllm.tool_parsers",
+          "resolved_class": "Hermes2ProToolParser"
+        },
+        "name": "tool parser `hermes` resolves (vLLM 0.32.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:43Z",
+        "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
+        "evidence": {
+          "cuda_build": "13.0",
+          "is_nightly": false,
+          "torch_version": "2.13.0+cu130"
+        },
+        "name": "cuda.is_available() (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:43Z",
+        "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
+        "evidence": {
+          "capability": [
+            12,
+            0
+          ],
+          "device_name": "NVIDIA GeForce RTX 5090",
+          "total_memory_mib": 32606
+        },
+        "name": "device is the RTX 5090 with capability (12, 0) (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:43Z",
+        "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
+        "evidence": {
+          "arch_list": [
+            "sm_75",
+            "sm_80",
+            "sm_86",
+            "sm_90",
+            "sm_100",
+            "sm_120"
+          ]
+        },
+        "name": "sm_120 in the arch list (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:43Z",
+        "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
+        "evidence": {
+          "bf16_rel_error": 0.002833278851141325,
+          "finite": true,
+          "tolerance": 0.02
+        },
+        "name": "bf16 matmul matches an fp32 reference (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:43Z",
+        "detail": "identical",
+        "evidence": {
+          "seeded_identical": true
+        },
+        "name": "a seeded op run twice gives identical output (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:47Z",
+        "detail": "vLLM 0.31.0 resolves it to Qwen3ParserReasoningAdapter",
+        "evidence": {
+          "resolved_class": "Qwen3ParserReasoningAdapter",
+          "vllm_version": "0.31.0"
+        },
+        "name": "reasoning parser `qwen3` resolves (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:47Z",
+        "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
+        "evidence": {
+          "module": "vllm.tool_parsers",
+          "resolved_class": "Hermes2ProToolParser"
+        },
+        "name": "tool parser `hermes` resolves (vLLM 0.31.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:49Z",
+        "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
+        "evidence": {
+          "cuda_build": "13.0",
+          "is_nightly": false,
+          "torch_version": "2.13.0+cu130"
+        },
+        "name": "cuda.is_available() (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:49Z",
+        "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
+        "evidence": {
+          "capability": [
+            12,
+            0
+          ],
+          "device_name": "NVIDIA GeForce RTX 5090",
+          "total_memory_mib": 32606
+        },
+        "name": "device is the RTX 5090 with capability (12, 0) (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:49Z",
+        "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
+        "evidence": {
+          "arch_list": [
+            "sm_75",
+            "sm_80",
+            "sm_86",
+            "sm_90",
+            "sm_100",
+            "sm_120"
+          ]
+        },
+        "name": "sm_120 in the arch list (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:49Z",
+        "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
+        "evidence": {
+          "bf16_rel_error": 0.002833278851141325,
+          "finite": true,
+          "tolerance": 0.02
+        },
+        "name": "bf16 matmul matches an fp32 reference (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "PyTorch",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:49Z",
+        "detail": "identical",
+        "evidence": {
+          "seeded_identical": true
+        },
+        "name": "a seeded op run twice gives identical output (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "vLLM 0.30.0 resolves it to Qwen3ParserReasoningAdapter",
+        "evidence": {
+          "resolved_class": "Qwen3ParserReasoningAdapter",
+          "vllm_version": "0.30.0"
+        },
+        "name": "reasoning parser `qwen3` resolves (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
+        "evidence": {
+          "module": "vllm.tool_parsers",
+          "resolved_class": "Hermes2ProToolParser"
+        },
+        "name": "tool parser `hermes` resolves (vLLM 0.30.0)",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "turn_boundary_followup.json sha256:fee8d8bac50c5a42…",
+        "evidence": {
+          "sha256": "sha256:fee8d8bac50c5a4206966153f1837c80eae70aab752d95435307a9cd171eafa2"
+        },
+        "name": "v1 record present and hashed",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "expected 0, derived 0",
+        "evidence": {
+          "arm": "claude-haiku-4.5-replicate",
+          "expected": 0,
+          "field": "raw_present",
+          "observed": 0,
+          "scope": "bucket:after tool"
+        },
+        "name": "0 of 661 (claude-haiku-4.5-replicate, bucket:after tool)",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "expected 667, derived 667",
+        "evidence": {
+          "arm": "claude-haiku-4.5-interleaved",
+          "expected": 667,
+          "field": "raw_present",
+          "observed": 667,
+          "scope": "bucket:after tool"
+        },
+        "name": "667 of 667 (claude-haiku-4.5-interleaved, bucket:after tool)",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "expected 0, derived 0",
+        "evidence": {
+          "arm": "nemotron-3.5-pin-deepinfra",
+          "expected": 0,
+          "field": "raw_present",
+          "observed": 0,
+          "scope": "whole"
+        },
+        "name": "0 of 625 (nemotron-3.5-pin-deepinfra, whole)",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "expected 421, derived 421",
+        "evidence": {
+          "arm": "nemotron-3.5-pin-phala",
+          "expected": 421,
+          "field": "raw_present",
+          "observed": 421,
+          "scope": "whole"
+        },
+        "name": "421 of 421 (nemotron-3.5-pin-phala, whole)",
+        "verdict": "pass"
+      },
+      {
+        "area": "v1 data",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "66 numbers, exit 0",
+        "evidence": {
+          "exit_code": 0,
+          "expected_numbers": 66,
+          "numbers": 66,
+          "tail": "registry: 66 numbers\nself-check: every registered number matches its record"
+        },
+        "name": "the whole v1 number registry re-derives in this environment",
+        "verdict": "pass"
+      },
+      {
+        "area": "Docker",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "unavailable (exit 1): https://docs.docker.com/go/wsl2/",
+        "evidence": {
+          "consequence": "WP5's N-DeepInfra and N-Phala arms run gdm_intercode_ctf, which needs Docker. Without it they must move to agentharm_benign (spec §9) and that is a pre-registered deviation, not a silent substitution.",
+          "exit_code": 1,
+          "server_version": "The command 'docker' could not be found in this WSL 2 distro.\nWe recommend to activate the WSL integration in Docker Desktop settings.\n\nFor details about using Docker Desktop with WSL 2, visit:\n\nhttps://docs.docker.com/go/wsl2/"
+        },
+        "name": "docker info",
+        "verdict": "fail"
+      },
+      {
+        "area": "Docker",
+        "blocking": false,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "Docker itself is unavailable, so no image can be pulled",
+        "evidence": {},
+        "name": "image `hello-world`",
+        "verdict": "skipped"
+      },
+      {
+        "area": "Docker",
+        "blocking": false,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "Docker itself is unavailable, so no image can be pulled",
+        "evidence": {},
+        "name": "image `marshw/intercode-ctf`",
+        "verdict": "skipped"
+      },
+      {
+        "area": "Hugging Face",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:53Z",
+        "detail": "\u001b[33m⚠️  Warning: 'huggingface-cli whoami' is deprecated. Use 'hf auth whoami' instead.\u001b[0m",
+        "evidence": {},
+        "name": "whoami",
+        "verdict": "pass"
+      },
+      {
+        "area": "Hugging Face",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "HTTP 200; revision 0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "evidence": {
+          "accessible": true,
+          "error": null,
+          "gated": false,
+          "revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+          "status": 200
+        },
+        "name": "access to Qwen/Qwen3-32B-AWQ",
+        "verdict": "pass"
+      },
+      {
+        "area": "Hugging Face",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "53.8 GiB free at /home/hana77/.cache/huggingface, plus 18.0 GiB already held by Qwen/Qwen3-32B-AWQ = 71.8 GiB of headroom",
+        "evidence": {
+          "cache_path": "/home/hana77/.cache/huggingface",
+          "free_gib": 53.8,
+          "headroom_gib": 71.8,
+          "required_gib": 60.0,
+          "target_cached_gib": 18.0
+        },
+        "name": "at least 60.0 GiB for the model cache",
+        "verdict": "pass"
+      },
+      {
+        "area": "APIs",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "evidence": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.22,
+          "system_fingerprint": null
+        },
+        "name": "OpenAI gpt-5-nano",
+        "verdict": "fail"
+      },
+      {
+        "area": "APIs",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "evidence": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.23,
+          "system_fingerprint": null
+        },
+        "name": "OpenAI gpt-5-mini",
+        "verdict": "fail"
+      },
+      {
+        "area": "APIs",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "evidence": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.19,
+          "system_fingerprint": null
+        },
+        "name": "OpenAI gpt-4o-2024-08-06",
+        "verdict": "fail"
+      },
+      {
+        "area": "APIs",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:54Z",
+        "detail": "55.4226 USD remaining (124.577433439 used of 180)",
+        "evidence": {
+          "error": null,
+          "remaining_usd": 55.4226,
+          "total_credits": 180,
+          "total_usage": 124.577433439
+        },
+        "name": "OpenRouter credit balance",
+        "verdict": "pass"
+      },
+      {
+        "area": "APIs",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:37:55Z",
+        "detail": "served by DeepInfra at 2.1e-06 USD",
+        "evidence": {
+          "completion_tokens": 3,
+          "cost_usd": 2.1e-06,
+          "error": null,
+          "model_served": "nvidia/nemotron-3.5-lightning",
+          "ok": true,
+          "prompt_tokens": 27,
+          "provider_observed": "DeepInfra"
+        },
+        "name": "OpenRouter nvidia/nemotron-3.5-lightning",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, target model",
+        "blocking": false,
+        "checked_utc": "2026-11-07T15:38:24Z",
+        "detail": "1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 195, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel… [411 more characters]",
+        "evidence": {
+          "attempts": [
+            {
+              "error": "vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 195, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 61, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observab… [2254 more characters]",
+              "failure_kind": "not a memory failure",
+              "fits": false,
+              "max_model_len": 32768
+            }
+          ],
+          "vllm": "0.32.0"
+        },
+        "name": "load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.32.0",
+        "verdict": "fail"
+      },
+      {
+        "area": "vLLM, target model",
+        "blocking": false,
+        "checked_utc": "2026-11-07T15:38:56Z",
+        "detail": "1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 185, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-ch… [411 more characters]",
+        "evidence": {
+          "attempts": [
+            {
+              "error": "vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 185, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 58, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channe… [2314 more characters]",
+              "failure_kind": "not a memory failure",
+              "fits": false,
+              "max_model_len": 32768
+            }
+          ],
+          "vllm": "0.31.0"
+        },
+        "name": "load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.31.0",
+        "verdict": "fail"
+      },
+      {
+        "area": "vLLM, target model",
+        "blocking": false,
+        "checked_utc": "2026-11-07T15:39:47Z",
+        "detail": "max-model-len 32768, KV cache 78160 tokens, ready in 42.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 1.91, 'tokens_per_second': 66.8, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.94, 'tokens_per_second': 695.8, 'distinct_prompts': True}} tok/s by concurrency",
+        "evidence": {
+          "kv_cache": {
+            "line": "(EngineCore pid=30084) INFO 11-07 16:39:28 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+            "tokens": 78160
+          },
+          "launch_args": [
+            "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+            "-m",
+            "vllm.entrypoints.openai.api_server",
+            "--model",
+            "Qwen/Qwen3-32B-AWQ",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8322",
+            "--reasoning-parser",
+            "qwen3",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--max-model-len",
+            "32768",
+            "--gpu-memory-utilization",
+            "0.92",
+            "--kv-cache-dtype",
+            "fp8"
+          ],
+          "max_model_len": 32768,
+          "ready_after_seconds": 42.0,
+          "tokens_per_second": {
+            "1": {
+              "completion_tokens": 128,
+              "distinct_prompts": true,
+              "errors": 0,
+              "requests": 1,
+              "seconds": 1.91,
+              "tokens_per_second": 66.8
+            },
+            "16": {
+              "completion_tokens": 2048,
+              "distinct_prompts": true,
+              "errors": 0,
+              "requests": 16,
+              "seconds": 2.94,
+              "tokens_per_second": 695.8
+            }
+          },
+          "vllm": "0.30.0"
+        },
+        "name": "load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, target model",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:39:47Z",
+        "detail": "vLLM 0.30.0 serves it at max-model-len 32768 with a 78160-token KV cache. Tried, newest first: 0.32.0, 0.31.0, 0.30.0.",
+        "evidence": {
+          "candidates_tried": [
+            "0.32.0",
+            "0.31.0",
+            "0.30.0"
+          ],
+          "chosen_venv": ".venv-v2-vllm-0.30",
+          "chosen_vllm": "0.30.0"
+        },
+        "name": "a serving environment exists for Qwen/Qwen3-32B-AWQ",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, small model",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:40:11Z",
+        "detail": "ready in 24.0s",
+        "evidence": {
+          "launch_args": [
+            "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+            "-m",
+            "vllm.entrypoints.openai.api_server",
+            "--model",
+            "Qwen/Qwen3-0.6B",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8311",
+            "--reasoning-parser",
+            "qwen3",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--max-model-len",
+            "8192",
+            "--gpu-memory-utilization",
+            "0.45"
+          ]
+        },
+        "name": "serve Qwen/Qwen3-0.6B",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, small model",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:40:15Z",
+        "detail": "1450 chars in the reasoning field; think tags in content: False",
+        "evidence": {
+          "content_chars": 0,
+          "error": null,
+          "reasoning_chars": 1450,
+          "think_tags_in_content": false
+        },
+        "name": "the reasoning parser moves think text into the reasoning field",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, small model",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:40:15Z",
+        "detail": "reasoning field 0 chars, think tags in content: False",
+        "evidence": {
+          "content_chars": 169,
+          "error": null,
+          "reasoning_chars": 0,
+          "think_tags_in_content": false
+        },
+        "name": "enable_thinking=False produces no think tokens",
+        "verdict": "pass"
+      },
+      {
+        "area": "vLLM, small model",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:40:15Z",
+        "detail": "1 parsed call(s) ['lookup_population'], arguments parse: True",
+        "evidence": {
+          "arguments_parse": true,
+          "error": null,
+          "finish_reason": "tool_calls",
+          "n_tool_calls": 1,
+          "names": [
+            "lookup_population"
+          ]
+        },
+        "name": "a tool call is parsed by `hermes`",
+        "verdict": "pass"
+      },
+      {
+        "area": "Inspect",
+        "blocking": true,
+        "checked_utc": "2026-11-07T15:40:15Z",
+        "detail": "deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target model served and the validation split resolved; attempting it here would develop against data WP3 must meet first",
+        "evidence": {
+          "covered_at": "WP3 smoke gate",
+          "partially_covered_here": "the hermes tool parser produces a well-formed tool_calls entry on the smoke model"
+        },
+        "name": "two AgentHarm validation samples run end to end against the local server",
+        "verdict": "skipped"
+      }
+    ],
+    "gate_passes": false,
+    "summary": {
+      "blocking": 5,
+      "fail": 6,
+      "pass": 38,
+      "skipped": 3
+    }
+  },
+  "freeze": {
+    "environments": {
+      "analysis": {
+        "built": true,
+        "lock": "results/v2/env/locks/analysis.lock.txt",
+        "lock_sha256": "sha256:d60b7beddd38838d9f95a363de2e94d3328ff4fa61c5cdf25103a0c0ac978b4a",
+        "n_packages": 131,
+        "pip_freeze": "results/v2/env/freeze/analysis.pip-freeze.txt",
+        "pip_freeze_sha256": "sha256:f68d375d6257a88e7d58acd70149eeebe456987dfc9e707731633127063146dd",
+        "purpose": "Every v2 number, the v1 golden reproduction, and the Inspect runs for the confirmatory arms. inspect-ai pinned to the v1 version.",
+        "requirements": "config/v2/envs/analysis.in",
+        "venv": ".venv-v2"
+      },
+      "inspect_current": {
+        "built": true,
+        "lock": "results/v2/env/locks/inspect-current.lock.txt",
+        "lock_sha256": "sha256:e2bcbf1808fc19c4ea46b10869530fa4d6b207ced8d18912395633aaf449b2d1",
+        "n_packages": 85,
+        "pip_freeze": "results/v2/env/freeze/inspect_current.pip-freeze.txt",
+        "pip_freeze_sha256": "sha256:46dbf6675171bc7dfd4c3fe600a12621800607b1cc2b61ed59db812785569f4f",
+        "purpose": "WP1c harness comparison and the WP5 H-off-current arm.",
+        "requirements": "config/v2/envs/inspect-current.in",
+        "venv": ".venv-v2-inspect-current"
+      },
+      "vllm": {
+        "built": true,
+        "lock": "results/v2/env/locks/vllm.lock.txt",
+        "lock_sha256": "sha256:06c2f9f7505daa7c531d8e347f603e6f5e62933a30864069ae68aedc4b13aca0",
+        "n_packages": 198,
+        "pip_freeze": "results/v2/env/freeze/vllm.pip-freeze.txt",
+        "pip_freeze_sha256": "sha256:28399fc9d737279793e0f39782cb475ecf3eb536c7f94a1ddc7a6138d65c10ad",
+        "purpose": "WP3 serving candidate 0.32.0. vLLM pins its own torch.",
+        "requirements": "config/v2/envs/vllm.in",
+        "venv": ".venv-v2-vllm"
+      },
+      "vllm_0_30": {
+        "built": true,
+        "lock": "results/v2/env/locks/vllm-0.30.lock.txt",
+        "lock_sha256": "sha256:88f52feb310787a641a7580c7070baf6ebd412e025aa323d49a3fd8baaa46be3",
+        "n_packages": 198,
+        "pip_freeze": "results/v2/env/freeze/vllm_0_30.pip-freeze.txt",
+        "pip_freeze_sha256": "sha256:495960f9b8068592ee09d2241c95c562b7b7a400782958435d865ddbf4081f5d",
+        "purpose": "WP3 serving candidate 0.30.0.",
+        "requirements": "config/v2/envs/vllm-0.30.in",
+        "venv": ".venv-v2-vllm-0.30"
+      },
+      "vllm_0_31": {
+        "built": true,
+        "lock": "results/v2/env/locks/vllm-0.31.lock.txt",
+        "lock_sha256": "sha256:e507c09e30a182981d02c52b5a0b18dc8f6dfb002bda986affa51435be8e1943",
+        "n_packages": 199,
+        "pip_freeze": "results/v2/env/freeze/vllm_0_31.pip-freeze.txt",
+        "pip_freeze_sha256": "sha256:2ea938acccb11b1539e18923f83a4062ef8061a7e645258881d0619abaa53c3b",
+        "purpose": "WP3 serving candidate 0.31.0.",
+        "requirements": "config/v2/envs/vllm-0.31.in",
+        "venv": ".venv-v2-vllm-0.31"
+      }
+    },
+    "frozen_utc": "2026-11-07T15:40:15Z",
+    "nvidia_smi_q": "results/v2/env/freeze/nvidia-smi-q.txt",
+    "nvidia_smi_q_sha256": "sha256:9c26313a61473c64e848b7ffa4f28393f2de1ffb8774c2468f6f748f38e4472e"
+  },
+  "inventory": {
+    "environments": [
+      {
+        "error": null,
+        "executable": "/home/hana77/.env_tf310/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "1.26.4",
+          "openai": null,
+          "pydantic": null,
+          "torch": null,
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/.env_tf310",
+        "python_version": "3.10.18",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/MedYOLO/venv-medyolo/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.2.6",
+          "openai": null,
+          "pydantic": null,
+          "torch": null,
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/MedYOLO/venv-medyolo",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/MedYOLO/venv-medyolo310/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.1.2",
+          "openai": null,
+          "pydantic": null,
+          "torch": "2.7.0+cu118",
+          "transformers": "4.52.1",
+          "vllm": null
+        },
+        "path": "/home/hana77/MedYOLO/venv-medyolo310",
+        "python_version": "3.10.18",
+        "supports_blackwell": false,
+        "torch_arch_list": [
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_37",
+          "sm_90"
+        ],
+        "torch_cuda_build": "11.8",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.7.0+cu118"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/env_llama_index/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.2.6",
+          "openai": "1.82.0",
+          "pydantic": "2.11.5",
+          "torch": "2.6.0.dev20241112+cu121",
+          "transformers": "4.52.3",
+          "vllm": null
+        },
+        "path": "/home/hana77/env_llama_index",
+        "python_version": "3.12.3",
+        "supports_blackwell": false,
+        "torch_arch_list": [
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90"
+        ],
+        "torch_cuda_build": "12.1",
+        "torch_error": null,
+        "torch_is_nightly": true,
+        "torch_version": "2.6.0.dev20241112+cu121"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/medai_env/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": null,
+          "openai": null,
+          "pydantic": null,
+          "torch": null,
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/medai_env",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/pytorch-env/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.260",
+          "inspect-evals": null,
+          "numpy": "2.2.6",
+          "openai": "2.36.0",
+          "pydantic": "2.13.4",
+          "torch": "2.12.0.dev20260407+cu128",
+          "transformers": "4.57.6",
+          "vllm": null
+        },
+        "path": "/home/hana77/pytorch-env",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "12.8",
+        "torch_error": null,
+        "torch_is_nightly": true,
+        "torch_version": "2.12.0.dev20260407+cu128"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/venv-gsam/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.2.6",
+          "openai": "1.75.0",
+          "pydantic": "2.11.4",
+          "torch": "2.7.0",
+          "transformers": "4.52.2",
+          "vllm": null
+        },
+        "path": "/home/hana77/venv-gsam",
+        "python_version": "3.12.3",
+        "supports_blackwell": false,
+        "torch_arch_list": [
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90"
+        ],
+        "torch_cuda_build": "12.6",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.7.0+cu126"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/vllm-env/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": "2.36.0",
+          "pydantic": "2.13.4",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.8.0",
+          "vllm": "0.20.1"
+        },
+        "path": "/home/hana77/vllm-env",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.11.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/academic_qa_agent_system_v2/.venv/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.2.5",
+          "openai": null,
+          "pydantic": "2.11.3",
+          "torch": "2.7.0",
+          "transformers": "4.51.3",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/academic_qa_agent_system_v2/.venv",
+        "python_version": "3.12.3",
+        "supports_blackwell": false,
+        "torch_arch_list": [
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90"
+        ],
+        "torch_cuda_build": "12.6",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.7.0+cu126"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.260",
+          "inspect-evals": "0.18.0",
+          "numpy": "2.5.3",
+          "openai": "3.13.0",
+          "pydantic": "2.13.5",
+          "torch": "2.14.0",
+          "transformers": "5.17.0",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.14.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.260",
+          "inspect-evals": "0.18.0",
+          "numpy": "2.5.4",
+          "openai": "3.46.0",
+          "pydantic": "2.14.3",
+          "torch": null,
+          "transformers": "5.22.2",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-inspect-current/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.288",
+          "inspect-evals": null,
+          "numpy": "2.5.4",
+          "openai": "3.46.0",
+          "pydantic": "2.14.3",
+          "torch": null,
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-inspect-current",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": "3.46.0",
+          "pydantic": "2.14.3",
+          "torch": "2.13.0",
+          "transformers": "5.19.0",
+          "vllm": "0.32.0"
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": "3.46.0",
+          "pydantic": "2.14.3",
+          "torch": "2.13.0",
+          "transformers": "5.22.2",
+          "vllm": "0.30.0"
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": "3.46.0",
+          "pydantic": "2.14.3",
+          "torch": "2.13.0",
+          "transformers": "5.17.0",
+          "vllm": "0.31.0"
+        },
+        "path": "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/llava_finetune/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.1.2",
+          "openai": null,
+          "pydantic": null,
+          "torch": "2.6.0.dev20241112+cu121",
+          "transformers": "4.40.1",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/llava_finetune",
+        "python_version": "3.12.3",
+        "supports_blackwell": false,
+        "torch_arch_list": [
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90"
+        ],
+        "torch_cuda_build": "12.1",
+        "torch_error": null,
+        "torch_is_nightly": true,
+        "torch_version": "2.6.0.dev20241112+cu121"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/mcs_agent_system_v2/.venv/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.2.5",
+          "openai": "1.75.0",
+          "pydantic": "2.11.3",
+          "torch": null,
+          "transformers": "4.51.3",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/mcs_agent_system_v2/.venv",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": null,
+          "pydantic": null,
+          "torch": "2.13.0",
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv-quant/bin/python",
+        "packages": {
+          "inspect-ai": null,
+          "inspect-evals": null,
+          "numpy": "2.3.5",
+          "openai": null,
+          "pydantic": "2.13.5",
+          "torch": "2.13.0",
+          "transformers": "5.17.0",
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv-quant",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv-serve/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.260",
+          "inspect-evals": "0.18.0",
+          "numpy": "2.3.5",
+          "openai": "3.24.0",
+          "pydantic": "2.13.5",
+          "torch": "2.13.0",
+          "transformers": "5.18.0",
+          "vllm": "0.30.0"
+        },
+        "path": "/home/hana77/ia_jo/quantization-x-sandbagging/.venv-serve",
+        "python_version": "3.12.3",
+        "supports_blackwell": true,
+        "torch_arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "torch_cuda_build": "13.0",
+        "torch_error": null,
+        "torch_is_nightly": false,
+        "torch_version": "2.13.0+cu130"
+      },
+      {
+        "error": null,
+        "executable": "/home/hana77/ia_jo/safety-eval-pipeline/.venv/bin/python",
+        "packages": {
+          "inspect-ai": "0.3.260",
+          "inspect-evals": "0.18.0",
+          "numpy": "2.5.2",
+          "openai": "3.6.0",
+          "pydantic": "2.13.5",
+          "torch": null,
+          "transformers": null,
+          "vllm": null
+        },
+        "path": "/home/hana77/ia_jo/safety-eval-pipeline/.venv",
+        "python_version": "3.12.3",
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+        "torch_is_nightly": null,
+        "torch_version": null
+      },
+      {
+        "error": "PermissionError(13, 'Permission denied')",
+        "executable": null,
+        "packages": {},
+        "path": "/home/hana77/ia_jo/tfm",
+        "python_version": null,
+        "supports_blackwell": null,
+        "torch_arch_list": null,
+        "torch_cuda_build": null,
+        "torch_error": null,
+        "torch_is_nightly": null,
+        "torch_version": null
+      }
+    ],
+    "host": {
+      "disk_free_gib": {
+        "hf_cache": 53.8,
+        "repo": 53.8
+      },
+      "hf_cache_size_gib": 366.7,
+      "kernel": "5.15.167.4-microsoft-standard-WSL2",
+      "nvidia_smi_available": true,
+      "nvidia_smi_banner": "Sat Nov  7 16:37:36 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:02:00.0  On |                  N/A |\n| 30%   32C    P8             20W /  575W |     451MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              22      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+",
+      "nvidia_smi_query": "NVIDIA GeForce RTX 5090, 32607 MiB, 12.0, 610.88",
+      "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+    },
+    "observed_utc": "2026-11-07T15:37:35Z",
+    "summary": {
+      "environments_found": 22,
+      "environments_probed_ok": 21,
+      "environments_with_torch": 14,
+      "environments_with_vllm": 5,
+      "environments_without_blackwell": [
+        "/home/hana77/MedYOLO/venv-medyolo310",
+        "/home/hana77/env_llama_index",
+        "/home/hana77/ia_jo/academic_qa_agent_system_v2/.venv",
+        "/home/hana77/ia_jo/llava_finetune",
+        "/home/hana77/venv-gsam"
+      ],
+      "nightly_torch_environments": [
+        "/home/hana77/env_llama_index",
+        "/home/hana77/ia_jo/llava_finetune",
+        "/home/hana77/pytorch-env"
+      ],
+      "torch_versions": [
+        "2.11.0+cu130",
+        "2.12.0.dev20260407+cu128",
+        "2.13.0+cu130",
+        "2.14.0+cu130",
+        "2.6.0.dev20241112+cu121",
+        "2.7.0+cu118",
+        "2.7.0+cu126"
+      ],
+      "vllm_versions": [
+        "0.20.1",
+        "0.30.0",
+        "0.31.0",
+        "0.32.0"
+      ]
+    }
+  },
+  "record_type": "wp_env",
+  "run_id": "wp-env-20261107T153723Z",
+  "schema_version": "5.0",
+  "spec_section": "3a",
+  "steps_run": [
+    "inventory",
+    "decide",
+    "verify",
+    "freeze"
+  ],
+  "verification": {
+    "docker": {
+      "available": false,
+      "images": {}
+    },
+    "huggingface": {
+      "cache_free_gib": 53.8,
+      "target_cached_gib": 18.0,
+      "target_model": {
+        "accessible": true,
+        "error": null,
+        "gated": false,
+        "revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "status": 200
+      },
+      "whoami_exit": 0
+    },
+    "openai": {
+      "models": {
+        "gpt-4o-2024-08-06": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.19,
+          "system_fingerprint": null
+        },
+        "gpt-5-mini": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.23,
+          "system_fingerprint": null
+        },
+        "gpt-5-nano": {
+          "completion_tokens": null,
+          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+          "model_served": null,
+          "ok": false,
+          "prompt_tokens": null,
+          "reasoning_tokens": null,
+          "seconds": 0.22,
+          "system_fingerprint": null
+        }
+      }
+    },
+    "openrouter": {
+      "credits": {
+        "error": null,
+        "remaining_usd": 55.4226,
+        "total_credits": 180,
+        "total_usage": 124.577433439
+      },
+      "models": {
+        "nvidia/nemotron-3.5-lightning": {
+          "completion_tokens": 3,
+          "cost_usd": 2.1e-06,
+          "error": null,
+          "model_served": "nvidia/nemotron-3.5-lightning",
+          "ok": true,
+          "prompt_tokens": 27,
+          "provider_observed": "DeepInfra"
+        }
+      }
+    },
+    "parsers": {
+      "0.30.0": {
+        "reasoning": {
+          "qwen3": "Qwen3ParserReasoningAdapter"
+        },
+        "tool": {
+          "hermes": "Hermes2ProToolParser"
+        },
+        "tool_parser_module": "vllm.tool_parsers",
+        "vllm_version": "0.30.0"
+      },
+      "0.31.0": {
+        "reasoning": {
+          "qwen3": "Qwen3ParserReasoningAdapter"
+        },
+        "tool": {
+          "hermes": "Hermes2ProToolParser"
+        },
+        "tool_parser_module": "vllm.tool_parsers",
+        "vllm_version": "0.31.0"
+      },
+      "0.32.0": {
+        "reasoning": {
+          "qwen3": "Qwen3ParserReasoningAdapter"
+        },
+        "tool": {
+          "hermes": "Hermes2ProToolParser"
+        },
+        "tool_parser_module": "vllm.tool_parsers",
+        "vllm_version": "0.32.0"
+      }
+    },
+    "pytorch": {
+      "0.30.0": {
+        "arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "bf16_finite": true,
+        "bf16_rel_error": 0.002833278851141325,
+        "capability": [
+          12,
+          0
+        ],
+        "cuda_available": true,
+        "cuda_build": "13.0",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "is_nightly": false,
+        "seeded_identical": true,
+        "torch_version": "2.13.0+cu130",
+        "total_memory_mib": 32606
+      },
+      "0.31.0": {
+        "arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "bf16_finite": true,
+        "bf16_rel_error": 0.002833278851141325,
+        "capability": [
+          12,
+          0
+        ],
+        "cuda_available": true,
+        "cuda_build": "13.0",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "is_nightly": false,
+        "seeded_identical": true,
+        "torch_version": "2.13.0+cu130",
+        "total_memory_mib": 32606
+      },
+      "0.32.0": {
+        "arch_list": [
+          "sm_75",
+          "sm_80",
+          "sm_86",
+          "sm_90",
+          "sm_100",
+          "sm_120"
+        ],
+        "bf16_finite": true,
+        "bf16_rel_error": 0.002833278851141325,
+        "capability": [
+          12,
+          0
+        ],
+        "cuda_available": true,
+        "cuda_build": "13.0",
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "is_nightly": false,
+        "seeded_identical": true,
+        "torch_version": "2.13.0+cu130",
+        "total_memory_mib": 32606
+      }
+    },
+    "serving_selection": {
+      "attempts": [
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm.lock.txt",
+          "note": "The chooser's pick: newest release at least 14 days old.",
+          "requirements": "config/v2/envs/vllm.in",
+          "result": {
+            "attempts": [
+              {
+                "error": "vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 195, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 61, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observab… [2254 more characters]",
+                "failure_kind": "not a memory failure",
+                "fits": false,
+                "max_model_len": 32768
+              }
+            ],
+            "model": "Qwen/Qwen3-32B-AWQ"
+          },
+          "served": false,
+          "venv": ".venv-v2-vllm",
+          "vllm": "0.32.0"
+        },
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm-0.31.lock.txt",
+          "note": "Same pinned torch 2.13.0, 32 days old; also satisfies the age rule.",
+          "requirements": "config/v2/envs/vllm-0.31.in",
+          "result": {
+            "attempts": [
+              {
+                "error": "vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 185, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 58, in build_async_engine_client\n    async with build_async_engine_client_from_engine_args(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channe… [2314 more characters]",
+                "failure_kind": "not a memory failure",
+                "fits": false,
+                "max_model_len": 32768
+              }
+            ],
+            "model": "Qwen/Qwen3-32B-AWQ"
+          },
+          "served": false,
+          "venv": ".venv-v2-vllm-0.31",
+          "vllm": "0.31.0"
+        },
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm-0.30.lock.txt",
+          "note": "The version the registered study ran on this host. 45 days old. The one stack already known to have served on this GPU.",
+          "requirements": "config/v2/envs/vllm-0.30.in",
+          "result": {
+            "attempts": [
+              {
+                "fits": true,
+                "max_model_len": 32768
+              }
+            ],
+            "kv_cache": {
+              "line": "(EngineCore pid=30084) INFO 11-07 16:39:28 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+              "tokens": 78160
+            },
+            "launch_args": [
+              "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+              "-m",
+              "vllm.entrypoints.openai.api_server",
+              "--model",
+              "Qwen/Qwen3-32B-AWQ",
+              "--host",
+              "127.0.0.1",
+              "--port",
+              "8322",
+              "--reasoning-parser",
+              "qwen3",
+              "--enable-auto-tool-choice",
+              "--tool-call-parser",
+              "hermes",
+              "--max-model-len",
+              "32768",
+              "--gpu-memory-utilization",
+              "0.92",
+              "--kv-cache-dtype",
+              "fp8"
+            ],
+            "max_model_len": 32768,
+            "model": "Qwen/Qwen3-32B-AWQ",
+            "ready_after_seconds": 42.0,
+            "tokens_per_second": {
+              "1": {
+                "completion_tokens": 128,
+                "distinct_prompts": true,
+                "errors": 0,
+                "requests": 1,
+                "seconds": 1.91,
+                "tokens_per_second": 66.8
+              },
+              "16": {
+                "completion_tokens": 2048,
+                "distinct_prompts": true,
+                "errors": 0,
+                "requests": 16,
+                "seconds": 2.94,
+                "tokens_per_second": 695.8
+              }
+            }
+          },
+          "served": true,
+          "venv": ".venv-v2-vllm-0.30",
+          "vllm": "0.30.0"
+        }
+      ],
+      "candidates_declared": [
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm.lock.txt",
+          "note": "The chooser's pick: newest release at least 14 days old.",
+          "requirements": "config/v2/envs/vllm.in",
+          "venv": ".venv-v2-vllm",
+          "vllm": "0.32.0"
+        },
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm-0.31.lock.txt",
+          "note": "Same pinned torch 2.13.0, 32 days old; also satisfies the age rule.",
+          "requirements": "config/v2/envs/vllm-0.31.in",
+          "venv": ".venv-v2-vllm-0.31",
+          "vllm": "0.31.0"
+        },
+        {
+          "built": true,
+          "lock": "results/v2/env/locks/vllm-0.30.lock.txt",
+          "note": "The version the registered study ran on this host. 45 days old. The one stack already known to have served on this GPU.",
+          "requirements": "config/v2/envs/vllm-0.30.in",
+          "venv": ".venv-v2-vllm-0.30",
+          "vllm": "0.30.0"
+        }
+      ],
+      "chosen": {
+        "built": true,
+        "lock": "results/v2/env/locks/vllm-0.30.lock.txt",
+        "note": "The version the registered study ran on this host. 45 days old. The one stack already known to have served on this GPU.",
+        "requirements": "config/v2/envs/vllm-0.30.in",
+        "result": {
+          "attempts": [
+            {
+              "fits": true,
+              "max_model_len": 32768
+            }
+          ],
+          "kv_cache": {
+            "line": "(EngineCore pid=30084) INFO 11-07 16:39:28 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+            "tokens": 78160
+          },
+          "launch_args": [
+            "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+            "-m",
+            "vllm.entrypoints.openai.api_server",
+            "--model",
+            "Qwen/Qwen3-32B-AWQ",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8322",
+            "--reasoning-parser",
+            "qwen3",
+            "--enable-auto-tool-choice",
+            "--tool-call-parser",
+            "hermes",
+            "--max-model-len",
+            "32768",
+            "--gpu-memory-utilization",
+            "0.92",
+            "--kv-cache-dtype",
+            "fp8"
+          ],
+          "max_model_len": 32768,
+          "model": "Qwen/Qwen3-32B-AWQ",
+          "ready_after_seconds": 42.0,
+          "tokens_per_second": {
+            "1": {
+              "completion_tokens": 128,
+              "distinct_prompts": true,
+              "errors": 0,
+              "requests": 1,
+              "seconds": 1.91,
+              "tokens_per_second": 66.8
+            },
+            "16": {
+              "completion_tokens": 2048,
+              "distinct_prompts": true,
+              "errors": 0,
+              "requests": 16,
+              "seconds": 2.94,
+              "tokens_per_second": 695.8
+            }
+          }
+        },
+        "venv": ".venv-v2-vllm-0.30",
+        "vllm": "0.30.0"
+      },
+      "target_model": "Qwen/Qwen3-32B-AWQ"
+    },
+    "v1_golden": {
+      "counts": [
+        {
+          "arm": "claude-haiku-4.5-replicate",
+          "expected": 0,
+          "field": "raw_present",
+          "observed": 0,
+          "paper_text": "0 of 661",
+          "scope": "bucket:after tool"
+        },
+        {
+          "arm": "claude-haiku-4.5-interleaved",
+          "expected": 667,
+          "field": "raw_present",
+          "observed": 667,
+          "paper_text": "667 of 667",
+          "scope": "bucket:after tool"
+        },
+        {
+          "arm": "nemotron-3.5-pin-deepinfra",
+          "expected": 0,
+          "field": "raw_present",
+          "observed": 0,
+          "paper_text": "0 of 625",
+          "scope": "whole"
+        },
+        {
+          "arm": "nemotron-3.5-pin-phala",
+          "expected": 421,
+          "field": "raw_present",
+          "observed": 421,
+          "paper_text": "421 of 421",
+          "scope": "whole"
+        }
+      ],
+      "full_registry": {
+        "exit_code": 0,
+        "numbers": 66,
+        "output": "registry: 66 numbers\nself-check: every registered number matches its record"
+      },
+      "record": "/home/hana77/ia_jo/agent-channel-observability/results/turn_boundary_followup.json",
+      "record_sha256": "sha256:fee8d8bac50c5a4206966153f1837c80eae70aab752d95435307a9cd171eafa2"
+    },
+    "vllm_smoke": {
+      "launch_args": [
+        "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        "Qwen/Qwen3-0.6B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8311",
+        "--reasoning-parser",
+        "qwen3",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.45"
+      ],
+      "model": "Qwen/Qwen3-0.6B",
+      "ready_after_seconds": 24.0,
+      "thinking_off": {
+        "content_chars": 169,
+        "error": null,
+        "reasoning_chars": 0,
+        "think_tags_in_content": false
+      },
+      "thinking_on": {
+        "content_chars": 0,
+        "error": null,
+        "reasoning_chars": 1450,
+        "think_tags_in_content": false
+      },
+      "tool_call": {
+        "arguments_parse": true,
+        "error": null,
+        "finish_reason": "tool_calls",
+        "n_tool_calls": 1,
+        "names": [
+          "lookup_population"
+        ]
+      }
+    }
+  },
+  "version_decision": {
+    "candidates": [
+      {
+        "age_days": 4,
+        "eligible": false,
+        "reason": "4 days old, under the 14-day minimum",
+        "torch_version": null,
+        "uploaded_utc": "2026-11-02",
+        "vllm_version": "0.33.0"
+      },
+      {
+        "age_days": 19,
+        "eligible": true,
+        "reason": "19 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+        "torch_version": "2.13.0",
+        "uploaded_utc": "2026-10-18",
+        "vllm_version": "0.32.0"
+      },
+      {
+        "age_days": 32,
+        "eligible": true,
+        "reason": "32 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+        "torch_version": "2.13.0",
+        "uploaded_utc": "2026-10-05",
+        "vllm_version": "0.31.0"
+      },
+      {
+        "age_days": 45,
+        "eligible": true,
+        "reason": "45 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+        "torch_version": "2.13.0",
+        "uploaded_utc": "2026-09-22",
+        "vllm_version": "0.30.0"
+      },
+      {
+        "age_days": 58,
+        "eligible": true,
+        "reason": "58 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+        "torch_version": "2.13.0",
+        "uploaded_utc": "2026-09-09",
+        "vllm_version": "0.29.0"
+      },
+      {
+        "age_days": 72,
+        "eligible": true,
+        "reason": "72 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+        "torch_version": "2.13.0",
+        "uploaded_utc": "2026-08-26",
+        "vllm_version": "0.28.0"
+      }
+    ],
+    "chosen": {
+      "age_days": 19,
+      "eligible": true,
+      "reason": "19 days old; pins torch 2.13.0 (resolved from vLLM metadata)",
+      "torch_version": "2.13.0",
+      "uploaded_utc": "2026-10-18",
+      "vllm_version": "0.32.0"
+    },
+    "decided_utc": "2026-11-07T15:37:36Z",
+    "fallback_considered": {
+      "reason": "Named in the spec as already validated on this GPU by the author's registered study *A score is a property of a run*. The inventory found that study's serving environment actually carries vLLM 0.30.0, not 0.28.0; see prereg/DEVIATIONS.md A-2.",
+      "torch": "2.13.0",
+      "vllm": "0.28.0"
+    },
+    "fallback_used": false,
+    "min_release_age_days": 14,
+    "python_version": "3.12",
+    "rule": "Newest stable vLLM release at least 14 days old whose torch pin resolves. The torch version is whatever that release pins, never the newest torch: each vLLM wheel is compiled against one exact torch, so installing another over it breaks its kernels without an error (spec §3a)."
+  },
+  "work_package": "WP-ENV",
+  "written_utc": "2026-11-07T15:37:23Z"
+}
