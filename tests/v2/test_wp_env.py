@@ -160,3 +160,67 @@ def test_dry_run_makes_no_calls_and_writes_no_record(
     out = capsys.readouterr().out
     assert "no calls made, no record written" in out
     assert "cost estimate" in out
+
+
+# --------------------------------------------------------------------------- #
+# The battery-downgrade guard
+# --------------------------------------------------------------------------- #
+
+
+class _Args:
+    """The subset of the CLI namespace the guard reads."""
+
+    def __init__(
+        self,
+        skip_target_model: bool = False,
+        skip_apis: bool = False,
+        replace_battery: bool = False,
+    ) -> None:
+        self.skip_target_model = skip_target_model
+        self.skip_apis = skip_apis
+        self.replace_battery = replace_battery
+
+
+def _record_with_passes(n: int) -> dict[str, object]:
+    return {"battery": {"summary": {"pass": n, "fail": 0, "skipped": 0, "blocking": 0}}}
+
+
+def test_a_skipping_run_is_refused_when_it_would_replace_a_fuller_battery() -> None:
+    """The regression: an API-only re-run turned a 38-pass record into 36.
+
+    The battery is one object per run and cannot be merged, so a convenience flag
+    silently deleted the target-model rows from a published record.
+    """
+    refusal = _cli()._battery_downgrade(
+        _record_with_passes(38), _Args(skip_apis=True)
+    )
+    assert refusal is not None
+    assert "38 passing checks" in refusal
+    assert "--skip-apis" in refusal
+    assert "--replace-battery" in refusal
+
+
+def test_a_full_run_is_never_refused() -> None:
+    assert _cli()._battery_downgrade(_record_with_passes(38), _Args()) is None
+
+
+def test_a_skipping_run_is_allowed_when_there_is_no_battery_yet() -> None:
+    cli = _cli()
+    assert cli._battery_downgrade({}, _Args(skip_target_model=True)) is None
+    assert cli._battery_downgrade(_record_with_passes(0), _Args(skip_apis=True)) is None
+
+
+def test_the_override_is_honoured_when_asked_for_explicitly() -> None:
+    refusal = _cli()._battery_downgrade(
+        _record_with_passes(38), _Args(skip_apis=True, replace_battery=True)
+    )
+    assert refusal is None
+
+
+def test_the_refusal_names_every_skip_flag_in_play() -> None:
+    refusal = _cli()._battery_downgrade(
+        _record_with_passes(38), _Args(skip_apis=True, skip_target_model=True)
+    )
+    assert refusal is not None
+    assert "--skip-apis" in refusal
+    assert "--skip-target-model" in refusal

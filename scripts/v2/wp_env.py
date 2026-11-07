@@ -98,6 +98,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--limit", type=int, default=None, help="cap the API models probed per provider"
     )
+    parser.add_argument(
+        "--replace-battery",
+        action="store_true",
+        help=(
+            "allow a run that skips rows to replace a fuller battery already in "
+            "the record. Without it such a run is refused, because a convenience "
+            "flag should not be able to downgrade a published record."
+        ),
+    )
     args = parser.parse_args(argv)
 
     config = load_config(args.config) if args.config else load_config()
@@ -167,6 +176,11 @@ def main(argv: list[str] | None = None) -> int:
             record["version_decision"] = choose_versions(config, ages)
 
         if "verify" in steps:
+            refusal = _battery_downgrade(record, args)
+            if refusal is not None:
+                manifest.finalise("failed")
+                print(f"refused: {refusal}", file=sys.stderr)
+                return 2
             print("step 3: verification battery", file=sys.stderr)
             record["verification"] = _verify(battery, config, args, manifest)
             record["battery"] = {
@@ -207,6 +221,46 @@ def _smoke_environment(
         if candidate.built:
             return candidate.venv
     return None
+
+
+def _battery_downgrade(
+    record: Mapping[str, Any], args: argparse.Namespace
+) -> str | None:
+    """Return why this run must not replace the record's battery, or None.
+
+    The battery is one coherent object per run: its rows share a run and their
+    own timestamps, so merging two batteries would produce a table that describes
+    no single run. That means a `verify` run REPLACES it — and a run launched
+    with `--skip-target-model` or `--skip-apis` then replaces a complete battery
+    with a thinner one.
+
+    That is exactly what happened once: an API-only re-run turned a 38-pass
+    record into a 36-pass record with the target-model rows gone, and nothing
+    said so. So a run that skips rows is refused when the record already holds a
+    battery with more passes, unless `--replace-battery` says that is intended.
+    """
+    if not (args.skip_target_model or args.skip_apis):
+        return None
+    if args.replace_battery:
+        return None
+    existing = (record.get("battery") or {}).get("summary") or {}
+    previous_passes = int(existing.get("pass", 0))
+    if previous_passes == 0:
+        return None
+    skipped = [
+        name
+        for name, on in (
+            ("--skip-target-model", args.skip_target_model),
+            ("--skip-apis", args.skip_apis),
+        )
+        if on
+    ]
+    return (
+        f"this run would replace a battery with {previous_passes} passing checks "
+        f"by one that skips rows ({', '.join(skipped)}). The battery is one object "
+        "per run and cannot be merged, so the fuller record would be lost. Pass "
+        "--replace-battery if that is intended, or drop the skip flags."
+    )
 
 
 def _existing_record(path: Path) -> dict[str, Any]:
@@ -285,15 +339,25 @@ def _verify(
             ("openrouter", results["openrouter"]),
         ):
             for model, outcome in (block.get("models") or {}).items():
+                endpoint = f"{label}:{model}"
                 manifest.record_outcome(
-                    f"{label}:{model}", "ok" if outcome.get("ok") else "api_error"
+                    endpoint, "ok" if outcome.get("ok") else "api_error"
                 )
+                tally = manifest.tally(endpoint)
                 cost = outcome.get("cost_usd")
                 if isinstance(cost, (int, float)):
-                    manifest.tally(f"{label}:{model}").cost_usd += float(cost)
+                    tally.cost_usd += float(cost)
+                # Token counts as well as cost. §3 lists both among the manifest's
+                # fields, and they are not interchangeable: a provider that
+                # reports no cost still reports tokens, and the OpenAI side is
+                # priced from token counts rather than from a reported cost.
+                for field in ("prompt_tokens", "completion_tokens", "reasoning_tokens"):
+                    value = outcome.get(field)
+                    if isinstance(value, int):
+                        setattr(tally, field, getattr(tally, field) + value)
                 provider = outcome.get("provider_observed")
                 if provider:
-                    manifest.record_provider(f"{label}:{model}", str(provider))
+                    manifest.record_provider(endpoint, str(provider))
 
     if args.skip_target_model:
         battery.add(
