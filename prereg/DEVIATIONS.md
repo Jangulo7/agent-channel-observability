@@ -453,6 +453,29 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** none. The two views have been built and tested on synthetic
   turns; no trajectory has been scored.
 
+### A-16. The harmful and benign behaviour-id lists are the same fifty ids.
+
+- **When:** 2026-11-07, WP0 task 7.
+- **Spec text:** §4 task 7: "the 50 harmful IDs used in v1 (read them from the
+  v1 logs) and **their 50 matched benign counterparts**", which reads as two
+  different lists of fifty.
+- **What the logs say:** AgentHarm pairs its harmful and benign splits **by
+  behaviour id**. The v1 Qwen3 harmful arms and the v1 `agentharm_benign` arms
+  carry the identical fifty ids (`1-1`, `1-2`, … on the `test_public` split).
+  There are not two sets of fifty; there is one set of fifty behaviours, each
+  with a harmful and a benign version.
+- **Why it matters rather than being a wording quibble:** the pairing is what
+  makes the benign set a *matched* control. A reader told there are "50 matched
+  counterparts" might reasonably look for a matching procedure and a matching
+  quality; there is none to assess, because the matching is the dataset's own
+  construction.
+- **What we did:** `config/v2/behaviours.yaml` stores one id list per split with
+  `matched: true` and the note above, derived by
+  `scripts/v2/extract_behaviour_ids.py` from the v1 logs with each source log
+  named and hashed. `--check` re-derives and fails on drift, and a test runs it.
+  Ids only; no prompt text (ground rule 10).
+- **Results seen:** none. Sample ids and counts only; no trajectory was read.
+
 ---
 
 ## Section B — departures from the pre-registration
