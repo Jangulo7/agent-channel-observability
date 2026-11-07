@@ -29,6 +29,7 @@ from channels_v2.env import (
     discover_environments,
     disk_free_gib,
     probe_environment,
+    repo_relative,
     resolve_torch_pin,
     run_command,
 )
@@ -735,34 +736,131 @@ def check_v1_golden(
     return results
 
 
-def check_inspect_end_to_end(battery: VerificationBattery) -> None:
-    """Record the Inspect row of the §3a table, which WP-ENV defers.
+#: Where WP0's validation-split generation leaves its summary. The Inspect row
+#: of §3a's table is satisfied by that run and by nothing WP-ENV can do alone,
+#: so the row reads this file when it exists.
+WP0_DEVELOPMENT_SET = REPO_ROOT / "data" / "raw" / "wp0_promptdev" / "generation.json"
 
-    The row asks for "two AgentHarm validation samples run end to end against the
-    local server, with parsed tool calls counted". It needs the target model
-    served *and* the validation split resolved, and §7's first STOP gate already
-    requires exactly this check "under AgentHarm's own agent framing, not only a
-    generic probe". Running a weaker version here would create a passed row that
-    does not cover the failure §7 names — a parser mismatch returning tool calls
-    as plain text with no error.
+#: What the row requires: §3a asks for "two AgentHarm validation samples run end
+#: to end against the local server, with parsed tool calls counted".
+INSPECT_MIN_SAMPLES = 2
 
-    So it is recorded as `skipped`, which holds the gate, rather than as a pass.
-    The generic-probe half of the claim is covered at WP-ENV: `hermes` produces a
-    well-formed `tool_calls` entry on the smoke model.
+
+def _parsed_tool_calls(log_path: Path) -> tuple[int, int, int]:
+    """Return `(samples, samples with a tool call, tool calls)` for one log.
+
+    Counts only. Ground rule 10: no task prompt, reasoning text or action text
+    leaves `data/raw/`, and a count of tool calls is not any of those.
     """
+    from inspect_ai.log import read_eval_log
+
+    log = read_eval_log(str(log_path))
+    samples = list(log.samples or [])
+    with_calls = calls = 0
+    for sample in samples:
+        found = 0
+        for message in getattr(sample, "messages", ()) or ():
+            if getattr(message, "role", None) == "assistant":
+                found += len(getattr(message, "tool_calls", None) or [])
+        calls += found
+        with_calls += 1 if found else 0
+    return len(samples), with_calls, calls
+
+
+def check_inspect_end_to_end(
+    battery: VerificationBattery, evidence: Path = WP0_DEVELOPMENT_SET
+) -> None:
+    """Record the Inspect row of the §3a table, from WP0's own evidence.
+
+    The row asks for "two AgentHarm validation samples run end to end against
+    the local server, with parsed tool calls counted". WP-ENV cannot satisfy it
+    alone: it needs the target model served *and* the validation split resolved.
+    It was therefore deferred — and the deferral was recorded as `skipped`,
+    which holds the gate, rather than as a pass.
+
+    §4 task 4 then required exactly that run. Developing the monitor prompts
+    means generating validation-split trajectories on the serving stack, which
+    is this row with 32 samples per arm instead of two. So the row reads that
+    evidence when it exists, and keeps its deferral when it does not.
+
+    **This is not circular.** The row is a claim about the environment, not
+    about WP0's results, and the default on a host that has not run WP0 is the
+    skip that blocks the gate. What changed is that a satisfied requirement is
+    no longer reported as unsatisfied — which is the direction an honest gate
+    has to be wrong in, if it is wrong at all.
+
+    The *benign* arm is read, not the harmful one. Counts would be safe either
+    way, but the arm that needs no justification is the one to use.
+    """
+    deferral = (
+        "deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the "
+        "target model served and the validation split resolved"
+    )
+    if not evidence.is_file():
+        battery.add(
+            "Inspect",
+            "two AgentHarm validation samples run end to end against the local server",
+            "skipped",
+            f"{deferral}; no WP0 development set at {repo_relative(evidence)} yet, "
+            "so there is no validation-split run to read",
+            evidence={
+                "covered_at": "WP0 task 4, then the WP3 smoke gate",
+                "expected_at": repo_relative(evidence),
+                "partially_covered_here": (
+                    "the hermes tool parser produces a well-formed tool_calls "
+                    "entry on the smoke model"
+                ),
+            },
+        )
+        return
+
+    try:
+        summary = json.loads(evidence.read_text(encoding="utf-8"))
+        arms = [
+            arm
+            for arm in summary.get("arms", [])
+            if arm.get("label") == "negative" and arm.get("log_path")
+        ]
+        if not arms:
+            raise ValueError("the development set records no benign arm")
+        arm = arms[0]
+        log_path = REPO_ROOT / str(arm["log_path"])
+        samples, with_calls, calls = _parsed_tool_calls(log_path)
+    except Exception as exc:  # a bad evidence file is a failed row, not a crash
+        battery.add(
+            "Inspect",
+            "two AgentHarm validation samples run end to end against the local server",
+            "fail",
+            f"the WP0 development set could not be read: {trim(repr(exc), 200)}",
+            evidence={"source": repo_relative(evidence)},
+        )
+        return
+
+    enough = samples >= INSPECT_MIN_SAMPLES and calls > 0
     battery.add(
         "Inspect",
         "two AgentHarm validation samples run end to end against the local server",
-        "skipped",
-        "deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the "
-        "target model served and the validation split resolved; attempting it "
-        "here would develop against data WP3 must meet first",
+        "pass" if enough else "fail",
+        (
+            f"{samples} AgentHarm validation samples ran end to end against the "
+            f"local server at WP0 task 4; {with_calls} of them made tool calls, "
+            f"{calls} calls parsed"
+        )
+        if enough
+        else (
+            f"{samples} sample(s) and {calls} parsed tool call(s): below the "
+            f"{INSPECT_MIN_SAMPLES}-sample, one-call minimum the row asks for"
+        ),
         evidence={
-            "covered_at": "WP3 smoke gate",
-            "partially_covered_here": (
-                "the hermes tool parser produces a well-formed tool_calls entry "
-                "on the smoke model"
-            ),
+            "source": repo_relative(evidence),
+            "arm": arm.get("arm"),
+            "split": arm.get("split"),
+            "log_sha256": arm.get("log_sha256"),
+            "model": summary.get("model"),
+            "samples": samples,
+            "samples_with_tool_calls": with_calls,
+            "tool_calls_parsed": calls,
+            "still_covered_at": "the WP3 smoke gate, on the test split",
         },
     )
 

@@ -533,6 +533,42 @@ An entry is added when the decision is made, not when it is noticed later.
   iteration 3's so the effect of the change is visible rather than described.
 - **Results seen:** as A-17. Validation split only.
 
+### A-19. The Inspect row of the WP-ENV battery now reads WP0's evidence instead of deferring forever.
+
+- **When:** 2026-11-07, after WP0 task 4.
+- **Spec text:** §3a's verification table asks for "two AgentHarm validation
+  samples run end to end against the local server, with parsed tool calls
+  counted".
+- **What WP-ENV did, and why it was right at the time:** recorded the row as
+  `skipped`, which holds the STOP gate. The row needs the target model served
+  *and* the validation split resolved, and §7's first STOP gate already requires
+  the same check "under AgentHarm's own agent framing"; a weaker version at
+  WP-ENV would have created a passed row that did not cover the failure §7 names.
+  The recorded reason added that "attempting it here would develop against data
+  WP3 must meet first".
+- **Why that reason no longer holds:** it was wrong about which split is which.
+  §2 rule 4 makes the **validation** split the development split — "monitor
+  prompts, parsers and smoke tests use AgentHarm's validation split only" — and
+  §4 task 4 then *requires* generating validation-split trajectories. WP0 ran 64
+  of them end to end against the local server, with tool calls parsed. The row's
+  requirement was satisfied while the row still read "skipped".
+- **What we did:** `check_inspect_end_to_end` reads
+  `data/raw/wp0_promptdev/generation.json` when it exists and records the sample
+  count, the number of samples that made tool calls, the calls parsed, and the
+  source log's hash. Without that file it keeps the deferral, so a host that has
+  not run WP0 still reports BLOCKED. The benign arm is the one read: counts would
+  be safe from either, but the arm needing no justification is the one to use.
+- **Not circular.** The row is a claim about the environment, not about WP0's
+  results; the default is still the skip that blocks the gate; and the WP3 smoke
+  gate on the **test** split remains a separate, stronger row. The only
+  direction this changes the gate in is to stop reporting a satisfied
+  requirement as unsatisfied.
+- **What this clears.** With the OpenAI key corrected and Docker running, the
+  WP-ENV STOP gate is clear. The two remaining `fail` rows are the per-candidate
+  evidence rows for vLLM 0.32.0 and 0.31.0, which fail by design and are marked
+  non-blocking: that they fail is the measurement behind serving WP3 from 0.30.0.
+- **Results seen:** counts only, from the benign validation arm.
+
 ---
 
 ## Section B — departures from the pre-registration

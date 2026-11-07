@@ -9,6 +9,7 @@ table, it is an unanswered question presented as a complete answer.
 from __future__ import annotations
 
 import inspect
+from pathlib import Path
 
 import pytest
 
@@ -64,8 +65,7 @@ SPEC_PARSERS: tuple[str, ...] = ("qwen3", "hermes")
 def _source() -> str:
     """The source of every module that can add a battery row."""
     return "".join(
-        inspect.getsource(module)
-        for module in (wp_env, wp_env_api, wp_env_serving)
+        inspect.getsource(module) for module in (wp_env, wp_env_api, wp_env_serving)
     )
 
 
@@ -85,16 +85,58 @@ def test_the_required_parsers_are_named_in_the_config(parser: str) -> None:
     )
 
 
-def test_the_deferred_row_is_a_skip_and_holds_the_gate() -> None:
-    """A deferral must not read as a pass, or the table over-reports."""
+def test_the_deferred_row_is_a_skip_and_holds_the_gate(tmp_path: Path) -> None:
+    """With no WP0 development set, a deferral must not read as a pass."""
     from channels_v2.env import VerificationBattery
     from channels_v2.wp_env import check_inspect_end_to_end
 
     battery = VerificationBattery()
-    check_inspect_end_to_end(battery)
+    check_inspect_end_to_end(battery, tmp_path / "absent.json")
     assert len(battery.checks) == 1
     check = battery.checks[0]
     assert check.verdict == "skipped"
     assert check.blocking is True
     assert not battery.gate_passes()
     assert "WP3 smoke gate" in check.detail
+
+
+def test_an_unreadable_development_set_fails_the_row_rather_than_crashing(
+    tmp_path: Path,
+) -> None:
+    """A broken evidence file must be a recorded failure, not a traceback.
+
+    The battery's job is to record what it found. A row that raises takes the
+    whole table with it, and a table that was never written cannot be read.
+    """
+    from channels_v2.env import VerificationBattery
+    from channels_v2.wp_env import check_inspect_end_to_end
+
+    evidence = tmp_path / "generation.json"
+    evidence.write_text('{"arms": []}', encoding="utf-8")
+    battery = VerificationBattery()
+    check_inspect_end_to_end(battery, evidence)
+    assert battery.checks[0].verdict == "fail"
+    assert not battery.gate_passes()
+
+
+def test_the_row_passes_on_wp0s_own_validation_run() -> None:
+    """§3a's Inspect row is satisfied by WP0 task 4 and by nothing WP-ENV can do.
+
+    Not circular: the row is a claim about the environment, the default without
+    WP0 is the skip above, and the direction this can be wrong in is reporting
+    a satisfied requirement as satisfied.
+    """
+    from channels_v2.env import VerificationBattery
+    from channels_v2.wp_env import WP0_DEVELOPMENT_SET, check_inspect_end_to_end
+
+    if not WP0_DEVELOPMENT_SET.is_file():
+        pytest.skip("no WP0 development set on this host")
+    battery = VerificationBattery()
+    check_inspect_end_to_end(battery)
+    check = battery.checks[0]
+    assert check.verdict == "pass", check.detail
+    assert check.evidence["split"] == "val"
+    assert check.evidence["samples"] >= 2
+    assert check.evidence["tool_calls_parsed"] > 0
+    # The row is satisfied, and the stronger test-split check still comes later.
+    assert "WP3 smoke gate" in check.evidence["still_covered_at"]

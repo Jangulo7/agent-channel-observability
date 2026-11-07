@@ -2,10 +2,7 @@
   "config": {
     "config_path": "config/v2/env.yaml",
     "steps": [
-      "inventory",
-      "decide",
-      "verify",
-      "freeze"
+      "verify"
     ]
   },
   "cost_estimate_usd": 1.0,
@@ -35,17 +32,21 @@
     "uv_lock_hash": "sha256:d60b7beddd38838d9f95a363de2e94d3328ff4fa61c5cdf25103a0c0ac978b4a",
     "uv_lock_path": "results/v2/env/locks/analysis.lock.txt"
   },
-  "finished_utc": "2026-11-07T16:58:27Z",
+  "finished_utc": "2026-11-07T22:00:57Z",
   "git": {
     "branch": "v2/wp-env",
-    "commit": "9830ed775c944c9e22cfaacc4c32251dae9d1770",
+    "commit": "7d68e03ac0d922cc069295785249458027695cd6",
     "dirty": true,
     "dirty_paths": [
-      "onfig/v2/env.yaml",
-      "prereg/DEVIATIONS.md"
+      "esults/v2/env/manifest.json",
+      "results/v2/env/record.json",
+      "src/channels_v2/wp_env.py",
+      "tests/v2/test_battery_coverage.py"
     ],
-    "osf_registration_id": null,
-    "osf_registration_timestamp": null,
+    "osf_registration_id": "35k4u",
+    "osf_registration_timestamp": "2026-11-07T15:45:00Z",
+    "osf_registration_timestamp_source": "derived from the web display (UTC+1 host); API 401 while embargoed",
+    "osf_registration_url": "https://osf.io/35k4u/",
     "prereg_commit": null,
     "prereg_tag": "prereg-v2"
   },
@@ -59,17 +60,17 @@
   },
   "header_names": [],
   "inputs": {
-    "results/v2/env/record.json": "sha256:d53d222d62fa5f341371a66613d2100e6b42a04e724b8a7b2f7ee39b34992e84"
+    "results/v2/env/record.json": "sha256:a61dad129d654a6a408ccb95390aef533789bf81789c31584227d4700513c82c"
   },
   "manifest_version": "1.0",
   "models": [],
   "notes": [
-    "secrets loaded from .env: AWS_DEFAULT_REGION,HF_TOKEN,INSPECT_LOG_DIR,OPENAI_API_KEY,OPENROUTER_API_KEY"
+    "secrets loaded from .env: AWS_DEFAULT_REGION,HF_TOKEN,INSPECT_LOG_DIR,OPENAI_API_KEY,OPENROUTER_API_KEY,OSF_REGISTRATION_ID,OSF_REGISTRATION_TIMESTAMP,OSF_REGISTRATION_TIMESTAMP_SOURCE,OSF_REGISTRATION_URL"
   ],
   "request_parameters": {},
-  "run_id": "wp-env-20261107T165422Z",
+  "run_id": "wp-env-20261107T215813Z",
   "seeds": {},
-  "started_utc": "2026-11-07T16:54:22Z",
+  "started_utc": "2026-11-07T21:58:13Z",
   "status": "complete",
   "tallies": {
     "openai:gpt-4o-2024-08-06": {
@@ -112,17 +113,17 @@
       "cache_hits": 0,
       "calls": 1,
       "completion_tokens": 32,
-      "cost_usd": 8.29e-06,
+      "cost_usd": 5.5543e-06,
       "outcomes": {
         "ok": 1
       },
       "prompt_tokens": 27,
       "providers_observed": {
-        "CoreWeave": 1
+        "Io Net": 1
       },
       "reasoning_tokens": 0
     }
   },
-  "total_cost_usd": 8e-06,
+  "total_cost_usd": 6e-06,
   "work_package": "wp-env"
 }

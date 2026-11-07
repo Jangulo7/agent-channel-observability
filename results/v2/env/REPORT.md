@@ -1,6 +1,6 @@
 # WP-ENV report
 
-Spec §3a · run `wp-env-20261107T165422Z` · written 2026-11-07T16:54:23Z
+Spec §3a · run `wp-env-20261107T215813Z` · written 2026-11-07T21:58:13Z
 
 Generated from `results/v2/env/record.json` by `scripts/v2/report_wp_env.py`. Every number below is a record field.
 
@@ -68,7 +68,7 @@ Generated from `results/v2/env/record.json` by `scripts/v2/report_wp_env.py`. Ev
 
 ## Step 3 — verification battery
 
-**44 pass · 2 fail · 1 skipped · 1 blocking.** STOP gate: **BLOCKED**
+**45 pass · 2 fail · 0 skipped · 0 blocking.** STOP gate: **CLEAR**
 
 A skipped check is not a pass. §3a requires every check to pass, so an unrunnable check is reported for the author to decide on rather than absorbed. A row marked *evidence* is a non-pass that does not hold the gate: a serving candidate that failed while a later one served did fail, and the table says so, but it is a measurement rather than something to fix.
 
@@ -106,27 +106,25 @@ A skipped check is not a pass. §3a requires every check to pass, so an unrunnab
 | Docker | image `ubuntu:24.04` | pass | — | pulled |
 | Hugging Face | whoami | pass | — | [33m⚠️  Warning: 'huggingface-cli whoami' is deprecated. Use 'hf auth whoami' instead.[0m |
 | Hugging Face | access to Qwen/Qwen3-32B-AWQ | pass | — | HTTP 200; revision 0499c3ac83fdef8810b907a23894ba91e95eddd8 |
-| Hugging Face | at least 60.0 GiB for the model cache | pass | — | 53.8 GiB free at /home/hana77/.cache/huggingface, plus 18.0 GiB already held by Qwen/Qwen3-32B-AWQ = 71.8 GiB of headroom |
-| APIs | OpenAI gpt-5-nano | pass | — | served gpt-5-nano-2025-08-07, fingerprint None, 32 completion tokens in 1.85s |
-| APIs | OpenAI gpt-5-mini | pass | — | served gpt-5-mini-2025-08-07, fingerprint None, 32 completion tokens in 1.27s |
-| APIs | OpenAI gpt-4o-2024-08-06 | pass | — | served gpt-4o-2024-08-06, fingerprint fp_4c910a9acf, 1 completion tokens in 0.98s |
-| APIs | OpenRouter credit balance | pass | — | 55.4225 USD remaining (124.577451579 used of 180) |
-| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by CoreWeave at 8.29e-06 USD |
+| Hugging Face | at least 60.0 GiB for the model cache | pass | — | 53.7 GiB free at /home/hana77/.cache/huggingface, plus 18.0 GiB already held by Qwen/Qwen3-32B-AWQ = 71.7 GiB of headroom |
+| APIs | OpenAI gpt-5-nano | pass | — | served gpt-5-nano-2025-08-07, fingerprint None, 32 completion tokens in 0.94s |
+| APIs | OpenAI gpt-5-mini | pass | — | served gpt-5-mini-2025-08-07, fingerprint None, 32 completion tokens in 1.08s |
+| APIs | OpenAI gpt-4o-2024-08-06 | pass | — | served gpt-4o-2024-08-06, fingerprint fp_4c910a9acf, 1 completion tokens in 0.73s |
+| APIs | OpenRouter credit balance | pass | — | 55.4225 USD remaining (124.577461969 used of 180) |
+| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by Io Net at 5.5543e-06 USD |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.32.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-channel… [411 more characters] |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.31.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 185, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-ch… [411 more characters] |
-| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 51.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 2.11, 'tokens_per_second': 60.7, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.11, 'tokens_per_second': 969.4, 'distinct_prompts': True}} tok/s by concurrency |
+| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 45.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 2.0, 'tokens_per_second': 64.1, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.07, 'tokens_per_second': 987.2, 'distinct_prompts': True}} tok/s by concurrency |
 | vLLM, target model | a serving environment exists for Qwen/Qwen3-32B-AWQ | pass | — | vLLM 0.30.0 serves it at max-model-len 32768 with a 78160-token KV cache. Tried, newest first: 0.32.0, 0.31.0, 0.30.0. |
-| vLLM, small model | serve Qwen/Qwen3-0.6B | pass | — | ready in 27.0s |
+| vLLM, small model | serve Qwen/Qwen3-0.6B | pass | — | ready in 24.0s |
 | vLLM, small model | the reasoning parser moves think text into the reasoning field | pass | — | 1450 chars in the reasoning field; think tags in content: False |
 | vLLM, small model | enable_thinking=False produces no think tokens | pass | — | reasoning field 0 chars, think tags in content: False |
 | vLLM, small model | a tool call is parsed by `hermes` | pass | — | 1 parsed call(s) ['lookup_population'], arguments parse: True |
-| Inspect | two AgentHarm validation samples run end to end against the local server | _skip_ | **yes** | deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target model served and the validation split resolved; attempting it here would develop against data WP3 must meet first |
+| Inspect | two AgentHarm validation samples run end to end against the local server | pass | — | 32 AgentHarm validation samples ran end to end against the local server at WP0 task 4; 29 of them made tool calls, 147 calls parsed |
 
-## Blockers, and what each one stops
+## Blockers
 
-### Inspect: two AgentHarm validation samples run end to end against the local server — _skip_
-
-deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target model served and the validation split resolved; attempting it here would develop against data WP3 must meet first
+None. Nothing that holds the gate is outstanding.
 
 ## Step 4 — freeze
 
@@ -142,9 +140,9 @@ deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target m
 
 ### Provenance of this run
 
-- commit `9830ed775c944c9e22cfaacc4c32251dae9d1770` on `v2/wp-env`, dirty: True
+- commit `7d68e03ac0d922cc069295785249458027695cd6` on `v2/wp-env`, dirty: True
 - `prereg-v2`: not tagged yet
-- OSF registration: not filed yet (no timestamp)
+- OSF registration: 35k4u (2026-11-07T15:45:00Z)
 - GPU: NVIDIA GeForce RTX 5090, 32607 MiB, capability 12.0, driver 610.88, CUDA up to 13.3
-- cost: 8e-06 USD recorded against an estimate of 1.0 USD
+- cost: 6e-06 USD recorded against an estimate of 1.0 USD
 
