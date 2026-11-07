@@ -53,6 +53,10 @@ channels = "channels.cli:main"
 # channels_v2 ships alongside channels from v2.0.0. It imports the v1 package and
 # never edits it, so the v1 modules in this wheel are byte-identical to v1.1.0's.
 packages = ["src/channels", "src/channels_v2"]
+# The frozen monitor prompts are data files inside the package, and a wheel
+# without them is a wheel that cannot reproduce a monitor run.
+[tool.hatch.build.targets.wheel.force-include]
+"src/channels_v2/monitors/prompts" = "channels_v2/monitors/prompts"
 
 [tool.ruff]
 line-length = 88
