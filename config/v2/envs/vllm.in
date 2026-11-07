@@ -1,0 +1,7 @@
+# .venv-v2-vllm — serving only, for WP3.
+#
+# vLLM pins its own torch; see results/v2/env/version_decision.json for why that
+# pin, and not the newest torch, is the version installed. Nothing else is added
+# to this environment: Inspect talks to the server over its OpenAI-compatible
+# HTTP endpoint from .venv-v2, so no package here can move a measured number.
+vllm==0.32.0

@@ -349,13 +349,38 @@ discipline is the same idea, renamed `uninspectable`.
 ## Layout
 
 ```
-src/channels/        the package: schema, coverage, emission, bound, detectors
+src/channels/        the v1 package: schema, coverage, emission, bound, detectors
+src/channels_v2/     the v2 package (see below); imports channels, never edits it
 coder-kit/           everything a human annotator needs
 scripts/             runners, citation verification, the annotation tool
+scripts/v2/          thin v2 CLIs; the logic lives in src/channels_v2/
+config/v2/           one YAML per v2 work package, plus the environment inputs
+prereg/              the v2 deviation log (the pre-registration lands with WP0)
 data/codebook/       the frozen codebook
 results/             focus records, both paper figures, validation, scoped summary
+results/v2/          v2 records, manifests and schema 5.0
 docs/                data provenance (the analysis plan is private; not registered)
 ```
+
+## v2: what is being added, and what is frozen
+
+v1 is frozen at tag `v1.1.0`. Nothing under `results/` from that tag is edited;
+`results/record_schema.json` (4.2) still describes the v1 records exactly as
+published, and every v1 number still re-derives from its record
+(`make v1-check`). The v2 work lands beside it:
+
+- `src/channels_v2/` imports the v1 classifier and never modifies it, so the v1
+  golden counts remain a test of the v1 code path rather than of an edit to it.
+- `results/v2/record_schema_v5.json` describes the v2 records. Two coverage
+  guards, one per schema version, both of which fail on a record that no branch
+  claims — so a new record shape cannot be published unvalidated.
+- Every v2 record is written through one function that scrubs credentials,
+  validates against 5.0, and writes atomically.
+- `prereg/DEVIATIONS.md` records every departure from the v2 spec, with what
+  changed, why, and whether results had been seen.
+
+The first work package, WP-ENV, builds and verifies the environments. Its record
+and a generated report are in `results/v2/env/`. `make help` lists the targets.
 
 ## Citation
 

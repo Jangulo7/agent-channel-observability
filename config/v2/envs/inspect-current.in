@@ -1,0 +1,7 @@
+# .venv-v2-inspect-current — WP1c and the WP5 H-off-current arm.
+#
+# Deliberately unpinned at the top: the question WP1c asks is what the CURRENT
+# release does, so the version is an observation, recorded in the lock beside
+# this file, not a choice.
+inspect-ai
+openai>=1.0

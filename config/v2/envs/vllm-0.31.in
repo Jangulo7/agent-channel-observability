@@ -1,0 +1,7 @@
+# .venv-v2-vllm-0.31 — serving candidate, second choice.
+#
+# Same pinned torch as 0.32.0 (2.13.0) and 32 days old, so it also satisfies
+# §3a's 14-day rule. Present because "supports sm_120" is a claim about compiled
+# kernels that only a model load can settle, and 0.32.0's AWQ-Marlin GEMM does
+# not satisfy it on this card.
+vllm==0.31.0

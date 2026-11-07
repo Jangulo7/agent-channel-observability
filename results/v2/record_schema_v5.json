@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jangulo7/agent-channel-observability/results/v2/record_schema_v5.json",
+  "title": "observability_record_v2",
+  "description": "Schema 5.0. One branch per v2 record type, plus the run manifest that must accompany every record. v1 records keep validating against results/record_schema.json (4.2), which this document does not replace: ground rule 1 freezes it.",
+  "oneOf": [
+    { "$ref": "#/$defs/wp_env_record" },
+    { "$ref": "#/$defs/manifest" }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "A content hash, prefixed with its algorithm so the record never leaves the algorithm to be inferred."
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "ISO 8601 UTC with an explicit Z. A naive local timestamp is what makes two runs impossible to order, and the OSF ordering claim rests on ordering."
+    },
+    "check": {
+      "type": "object",
+      "description": "One verification check. `skipped` is a third verdict, not a pass: an uninspectable thing is a failure, never a removed denominator (ground rule 7).",
+      "required": ["area", "name", "verdict", "detail", "checked_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "area": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "verdict": { "enum": ["pass", "fail", "skipped"] },
+        "detail": { "type": "string" },
+        "blocking": {
+          "type": "boolean",
+          "description": "Whether a non-pass here holds the STOP gate. False for a row that is evidence rather than a requirement, such as a serving candidate that failed while a later one served; the requirement it belongs to has its own blocking row."
+        },
+        "evidence": { "type": "object" },
+        "checked_utc": { "$ref": "#/$defs/utc" }
+      }
+    },
+    "release_candidate": {
+      "type": "object",
+      "description": "One vLLM release considered, and the torch its own metadata pins. `torch_version` is null exactly when the candidate was rejected before resolution.",
+      "required": ["vllm_version", "uploaded_utc", "age_days", "torch_version", "eligible", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "vllm_version": { "type": "string", "minLength": 1 },
+        "uploaded_utc": { "type": "string" },
+        "age_days": { "type": "integer" },
+        "torch_version": { "type": ["string", "null"] },
+        "eligible": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "wp_env_record": {
+      "type": "object",
+      "description": "WP-ENV (spec section 3a): the host inventory, the version choice with its reasons, the verification battery, and the freeze.",
+      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc"],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": { "const": "wp_env" },
+        "schema_version": { "const": "5.0" },
+        "work_package": { "const": "WP-ENV" },
+        "spec_section": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "written_utc": { "$ref": "#/$defs/utc" },
+        "steps_run": {
+          "type": "array",
+          "items": { "enum": ["inventory", "decide", "verify", "freeze"] },
+          "description": "Which steps the run that last wrote this record performed. A partial run merges into the record; each section carries its own timestamp, so a section this run did not touch is visibly older than written_utc."
+        },
+        "inventory": {
+          "type": "object",
+          "required": ["observed_utc", "host", "environments", "summary"],
+          "properties": {
+            "observed_utc": { "$ref": "#/$defs/utc" },
+            "host": { "type": "object" },
+            "environments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path"],
+                "properties": {
+                  "path": { "type": "string" },
+                  "python_version": { "type": ["string", "null"] },
+                  "executable": { "type": ["string", "null"] },
+                  "packages": { "type": "object" },
+                  "torch_version": { "type": ["string", "null"] },
+                  "torch_cuda_build": { "type": ["string", "null"] },
+                  "torch_arch_list": { "type": ["array", "null"] },
+                  "torch_is_nightly": { "type": ["boolean", "null"] },
+                  "supports_blackwell": { "type": ["boolean", "null"] },
+                  "error": { "type": ["string", "null"] },
+                  "torch_error": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "summary": {
+              "type": "object",
+              "required": ["environments_found", "torch_versions", "nightly_torch_environments"],
+              "properties": {
+                "environments_found": { "type": "integer", "minimum": 0 },
+                "environments_probed_ok": { "type": "integer", "minimum": 0 },
+                "environments_with_torch": { "type": "integer", "minimum": 0 },
+                "environments_with_vllm": { "type": "integer", "minimum": 0 },
+                "nightly_torch_environments": { "type": "array", "items": { "type": "string" } },
+                "torch_versions": { "type": "array", "items": { "type": "string" } },
+                "vllm_versions": { "type": "array", "items": { "type": "string" } },
+                "environments_without_blackwell": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "version_decision": {
+          "type": "object",
+          "required": ["decided_utc", "rule", "candidates", "chosen", "fallback_used"],
+          "properties": {
+            "decided_utc": { "$ref": "#/$defs/utc" },
+            "rule": { "type": "string", "minLength": 1 },
+            "min_release_age_days": { "type": "integer", "minimum": 0 },
+            "python_version": { "type": "string" },
+            "candidates": { "type": "array", "items": { "$ref": "#/$defs/release_candidate" } },
+            "chosen": {
+              "oneOf": [{ "$ref": "#/$defs/release_candidate" }, { "type": "null" }]
+            },
+            "fallback_considered": { "type": "object" },
+            "fallback_used": { "type": "boolean" }
+          }
+        },
+        "verification": { "type": "object" },
+        "battery": {
+          "type": "object",
+          "description": "The battery's verdicts. `summary` counts always sum to the number of checks, and `gate_passes` is false whenever anything failed or was skipped.",
+          "required": ["summary", "gate_passes", "checks"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "required": ["pass", "fail", "skipped", "blocking"],
+              "additionalProperties": false,
+              "properties": {
+                "pass": { "type": "integer", "minimum": 0 },
+                "fail": { "type": "integer", "minimum": 0 },
+                "skipped": { "type": "integer", "minimum": 0 },
+                "blocking": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "gate_passes": { "type": "boolean" },
+            "checks": { "type": "array", "items": { "$ref": "#/$defs/check" }, "minItems": 1 }
+          }
+        },
+        "freeze": {
+          "type": "object",
+          "required": ["environments", "frozen_utc"],
+          "properties": {
+            "frozen_utc": { "$ref": "#/$defs/utc" },
+            "environments": { "type": "object" },
+            "nvidia_smi_q": { "type": "string" },
+            "nvidia_smi_q_sha256": { "$ref": "#/$defs/sha256" }
+          }
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "description": "A run manifest (spec section 3). Written at start with status `running` and rewritten at the end; CI refuses a record whose manifest is missing or still running.",
+      "required": ["manifest_version", "run_id", "work_package", "status", "started_utc", "git", "environment", "hardware"],
+      "additionalProperties": true,
+      "properties": {
+        "manifest_version": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "work_package": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "status": { "enum": ["running", "complete", "failed", "budget_stopped"] },
+        "started_utc": { "$ref": "#/$defs/utc" },
+        "finished_utc": { "oneOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
+        "dry_run": { "type": "boolean" },
+        "git": {
+          "type": "object",
+          "required": ["commit", "dirty"],
+          "properties": {
+            "commit": { "type": ["string", "null"] },
+            "branch": { "type": ["string", "null"] },
+            "dirty": { "type": ["boolean", "null"] },
+            "dirty_paths": { "type": "array", "items": { "type": "string" } },
+            "prereg_commit": { "type": ["string", "null"] },
+            "prereg_tag": { "type": ["string", "null"] },
+            "osf_registration_id": { "type": ["string", "null"] },
+            "osf_registration_timestamp": { "type": ["string", "null"] }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "required": ["python_version", "python_executable", "platform"],
+          "properties": {
+            "python_version": { "type": "string" },
+            "python_executable": { "type": "string" },
+            "platform": { "type": "string" },
+            "uv_lock_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+            "uv_lock_path": { "type": ["string", "null"] },
+            "packages": { "type": "object" },
+            "env_record": { "type": ["string", "null"] }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "properties": {
+            "gpu_name": { "type": ["string", "null"] },
+            "gpu_memory_total_mib": { "type": ["integer", "null"] },
+            "gpu_compute_capability": { "type": ["string", "null"] },
+            "driver_version": { "type": ["string", "null"] },
+            "cuda_driver_version": { "type": ["string", "null"] },
+            "kernel": { "type": ["string", "null"] }
+          }
+        },
+        "models": { "type": "array" },
+        "request_parameters": { "type": "object" },
+        "header_names": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Header NAMES only. A header value can carry a key (ground rule 8)."
+        },
+        "seeds": { "type": "object" },
+        "config": { "type": "object" },
+        "inputs": { "type": "object" },
+        "tallies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["calls", "outcomes"],
+            "properties": {
+              "calls": { "type": "integer", "minimum": 0 },
+              "cache_hits": { "type": "integer", "minimum": 0 },
+              "prompt_tokens": { "type": "integer", "minimum": 0 },
+              "completion_tokens": { "type": "integer", "minimum": 0 },
+              "reasoning_tokens": { "type": "integer", "minimum": 0 },
+              "cost_usd": { "type": "number", "minimum": 0 },
+              "outcomes": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+              "providers_observed": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+            }
+          }
+        },
+        "cost_estimate_usd": { "type": ["number", "null"], "minimum": 0 },
+        "total_cost_usd": { "type": "number", "minimum": 0 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

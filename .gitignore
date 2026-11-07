@@ -21,10 +21,13 @@ logs/
 # Windows "mark of the web" streams that WSL surfaces as real files.
 *:Zone.Identifier
 
-# Virtual environments
-.venv/
-venv/
-env/
+# Virtual environments. Anchored to the repository root on purpose: the
+# unanchored `env/` also matched `results/v2/env/`, which silently excluded the
+# whole WP-ENV record from the repository. Caught 2026-11-07 by `git add -A`
+# staging 35 files and none of the record it had just produced.
+/.venv/
+/venv/
+/env/
 
 # Secrets
 .env
@@ -99,3 +102,11 @@ data/inspect-runs-swebench-smoke/
 
 # Out-of-focus experiments relocated from the paper focus (local only).
 .other-experiments/
+
+# v2 private planning (same rule as .research-plan/): local only, never tracked.
+.v2_experiments/
+
+# v2 environments and raw logs. Only counts and hashes derived from these may be
+# committed (ground rule 10: no corpus text leaves data/raw/).
+.venv-v2*/
+data/raw/

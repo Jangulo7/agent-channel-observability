@@ -26,21 +26,33 @@ jobs:
       # measurements or verify citations; no test needs them. The NLI test skips
       # itself when the checkpoint cache is absent, which it always is in CI.
       - name: Install
-        run: uv sync --frozen --extra dev
+        run: uv sync --frozen --extra dev --extra v2
 
       - name: Lint
         run: uv run ruff check src tests scripts
 
       - name: Typecheck
-        run: uv run mypy src/channels
+        run: uv run mypy src/channels src/channels_v2
 
       # No network in this job: every test that needs a corpus or a model
       # checkpoint is marked `integration` and skipped here.
       - name: Test
         run: uv run pytest -m "not integration" --cov=src --cov-report=term-missing
 
+      # Two safety checks, not one. v1's guards corpus text; v2's guards
+      # credentials, which is the failure the v2 code actually produced -- an
+      # OpenAI 401 body quotes the key back and the record stored it verbatim.
       - name: Publication-safety checks
-        run: uv run pytest -m "not integration" tests/test_publication_safety.py -q
+        run: >-
+          uv run pytest -m "not integration" -q
+          tests/test_publication_safety.py
+          tests/v2/test_publication_safety_v2.py
+
+      # Schema 5.0 covers results/v2/. v1's coverage guard delegates that subtree
+      # here, so this job is what stops a new v2 record shape from being
+      # published unvalidated.
+      - name: v2 records are schema-covered and their manifests finished
+        run: uv run pytest -m "not integration" tests/v2/test_schema_v5.py -q
 
       # Paper-facing gates. The manuscript lives outside the repository, so the
       # number checker runs its self-check (records only) and the reference checker

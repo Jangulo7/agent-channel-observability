@@ -1,0 +1,29 @@
+# .venv-v2 — the analysis and harness environment.
+#
+# Everything that computes a v2 number runs here: channels_v2, the v1 golden
+# reproduction, the statistics, the figures, and the Inspect runs that drive the
+# confirmatory arms. inspect-ai is pinned to the v1 version so that WP2, WP3 and
+# WP5's v260 arms are run by the same harness that produced v1 (spec §9).
+#
+# torch is deliberately absent. src/channels imports torch and transformers only
+# inside functions (NliDetector), and no v2 estimand uses that detector, so this
+# environment stays small and cannot be confused with the serving environment.
+inspect-ai==0.3.260
+inspect_evals==0.18.0
+openai>=1.0
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+jsonschema>=4.21
+matplotlib>=3.8
+pydantic>=2.9
+tiktoken>=0.7
+# Tokenizer-only; used by WP3 to count think-span tokens with the model's own
+# tokenizer rather than trusting a server-reported usage field (spec §7).
+transformers>=4.44
+hypothesis>=6.100
+pytest>=8
+pytest-cov
+ruff>=0.6
+mypy>=1.11
+types-PyYAML

@@ -1,0 +1,8 @@
+# .venv-v2-vllm-0.30 — serving candidate, third choice.
+#
+# The version the author's registered study *A score is a property of a run*
+# actually ran on this host (found in ~/ia_jo/quantization-x-sandbagging/
+# .venv-serve, with torch 2.13.0+cu130 and inspect-ai 0.3.260 — see
+# prereg/DEVIATIONS.md A-2). 45 days old. It is the one stack already known to
+# have served on this GPU.
+vllm==0.30.0

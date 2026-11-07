@@ -1,0 +1,331 @@
+# Deviations
+
+Two logs, because they answer different questions and have different force.
+
+**Section A** records where the implementation departs from the spec
+(`.v2_experiments/Spec_v2_experiments_for_Coverage_Not_Faithfulness.md`, 7 Nov 2026).
+The spec says "when this spec and the code disagree, the spec wins; when the spec
+is ambiguous, ask instead of guessing." Every entry here is therefore either a
+spec statement the host contradicted, or a question put to the author. It begins
+at WP-ENV, before any pre-registration exists.
+
+**Section B** records deviations from the pre-registration, and begins at the
+`prereg-v2` tag. Ground rule 3: every entry carries a UTC timestamp, what
+changed, why, and **whether results had been seen**. The pre-registration itself
+is never edited.
+
+An entry is added when the decision is made, not when it is noticed later.
+
+---
+
+## Section A — departures from the spec
+
+### A-1. No PyTorch upgrade. torch stays at 2.13.0.
+
+- **When:** 2026-11-07, before any confirmatory call or GPU run.
+- **Spec text:** §3a, "What changed": PyTorch 2.15.0 is the current stable
+  release. The section asks whether an upgrade is needed.
+- **What we did:** installed torch **2.13.0+cu130**, which is what vLLM 0.32.0
+  pins. torch 2.15.0 is not installed anywhere in the v2 stack.
+- **Why:** the spec's own rule decides it — "The torch version is therefore
+  whatever the chosen vLLM release pins, not the latest torch." Resolving vLLM's
+  published metadata with the same resolver that performs the install gives
+  torch 2.13.0 for every vLLM from 0.28.0 through 0.32.0. The first release that
+  pins a newer torch is 0.33.0 (torch 2.14.0), released 2026-11-02 and therefore
+  4 days old, under the spec's own 14-day minimum. Nothing yet pins 2.15.0.
+  Installing 2.15.0 over vLLM 0.32.0 would be the "generic `pip uninstall torch`
+  then `pip install torch`" recipe §3a forbids by name.
+- **Results seen:** none. This precedes all data.
+- **Evidence:** `results/v2/env/record.json` → `version_decision`, which records
+  every candidate, its upload date from the PyPI index, its age, and its resolved
+  torch pin.
+
+### A-2. The spec's "known-good fallback stack" is not installed on this host.
+
+- **When:** 2026-11-07, step 1 of WP-ENV.
+- **Spec text:** §3a, "Rules": "The author's registered study *A score is a
+  property of a run* records PyTorch 2.13.0+cu130 and vLLM 0.28.0 on this same
+  host", offered as a stack to "reuse" if no newer release qualifies.
+- **What the inventory found:** there is no vLLM **0.28.0** anywhere on this
+  host. Across 20 environments, the vLLM versions present are **0.20.1**
+  (`~/vllm-env`, torch 2.11.0+cu130) and **0.30.0**
+  (`~/ia_jo/quantization-x-sandbagging/.venv-serve`, torch 2.13.0+cu130,
+  inspect-ai 0.3.260). That last environment is almost certainly the registered
+  study's actual serving environment: it is the only one on the host pairing a
+  vLLM with torch 2.13.0+cu130 and the pinned Inspect version. So the registered
+  stack is **vLLM 0.30.0**, not 0.28.0 as §3a states.
+- **Consequence:** the torch half of the spec's claim is right and the vLLM half
+  is off by two releases. The fallback was therefore not the shortcut §3a
+  describes, and the chooser had to stand on its own. It did: vLLM 0.32.0
+  qualified, and it pins the same torch 2.13.0 the registered study records, so
+  the chosen stack is version-identical to that study on the component §3a says
+  matters. See A-11 for what happened when that stack met the target model.
+- **Note on method:** the first pass of the inventory missed `.venv-serve`
+  entirely, because environment discovery matched only a directory literally
+  named `.venv`. It now matches any `.venv*`, `venv*` or `env*` child, which also
+  brought this study's own three environments into the inventory. An inventory
+  that omits the environment a registered study was run in is the one omission
+  that would matter, so the discovery rule is tested
+  (`tests/v2/test_env.py::test_discovery_finds_this_environment`).
+- **Also found:** three environments carry genuine nightly torch builds
+  (`dev` in the version string). §3a asks for exactly this to be checked rather
+  than assumed, because the registered study's "2.13.0+cu130" is a stable
+  version string and cannot settle the question.
+- **Results seen:** none.
+
+### A-3. Python 3.12, not 3.11.
+
+- **When:** 2026-11-07.
+- **Spec text:** §2, engineering rule 1: "Python 3.11".
+- **What we did:** 3.12.3, the host interpreter and the one v1 was built and
+  measured on (`.python-version`, and `uv.lock` resolved for 3.12).
+- **Why:** the v1 golden reproduction (§11) must reproduce the v1 headline counts
+  *exactly*. Running it on a different minor version introduces an unnecessary
+  difference between the v1 code path and its reproduction. `requires-python` is
+  `>=3.11`, so nothing in the project needs 3.11 specifically, and vLLM 0.32.0
+  requires `>=3.11,<3.15`.
+- **Results seen:** none.
+
+### A-4. Per-environment locks are `uv pip compile` outputs, not `uv.lock` files.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3a step 4: "Commit `uv.lock` files ... for every new
+  environment".
+- **What we did:** each new environment has an input file
+  (`config/v2/envs/*.in`) and a fully pinned lock
+  (`results/v2/env/locks/*.lock.txt`) produced by `uv pip compile`, plus a
+  `pip freeze` of the built environment under `results/v2/env/freeze/`. The
+  repository's own `uv.lock` is updated for the new `v2` extra.
+- **Why:** `uv.lock` is a *project* lockfile and needs a `pyproject.toml` per
+  environment. The serving environment is one package (`vllm==0.32.0`) that must
+  bring its own torch and must not share a resolution with the analysis
+  environment; giving it a synthetic project file to satisfy the file format
+  would add a second `pyproject.toml` whose only purpose is its own name. The
+  compiled locks pin every transitive version, which is the property the rule is
+  for.
+- **Results seen:** none.
+
+### A-5. Schema 5.0 is a new document, not an edit to the v1 schema.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3, "Schema": "Extend the committed JSON Schema to v5 with one
+  branch per new record type. The existing test that refuses unvalidated records
+  under `results/` must cover `results/v2/`."
+- **What we did:** added `results/v2/record_schema_v5.json` and left
+  `results/record_schema.json` (4.2) byte-identical. v1's coverage guard
+  (`tests/test_schema_invariants.py`) now delegates the `results/v2/` subtree to
+  `tests/v2/test_schema_v5.py`, which applies the same rule there: a v2 record
+  needs a branch or a stated exemption.
+- **Why:** ground rule 1 freezes v1. Editing 4.2 in place would mean the v1
+  records are no longer validated against the schema they were published with,
+  and the 4.2 document is itself part of the v1.1.0 release and its DOI. The
+  requirement the spec actually states — that no record under `results/` can
+  arrive unvalidated — is met, by two guards instead of one.
+- **Results seen:** none.
+
+### A-6. The spec misattributes its own four golden counts.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3a step 3, "v1 data" row: "the golden counts (0 of 661, 667 of
+  667, 0 of 625, 421 of 421)", introduced in a sentence about Nemotron; §11
+  repeats the four.
+- **What the v1 source says** (`scripts/check_paper_numbers.py`, `registry()`):
+  - `0 of 661` — **Haiku 4.5, header off**, post-tool readable
+    (`claude-haiku-4.5-replicate`)
+  - `667 of 667` — **Haiku 4.5, header on**, post-tool readable
+    (`claude-haiku-4.5-interleaved`)
+  - `0 of 625` — **Nemotron, DeepInfra**, whole channel readable
+  - `421 of 421` — **Nemotron, Phala**, whole channel readable
+  So two belong to the header contrast and two to the route contrast, not all
+  four to Nemotron.
+- **What we did:** `config/v2/env.yaml` names the real arm, scope and field for
+  each, with a note; the battery derives each from the record rather than
+  comparing strings, and additionally re-runs the whole 66-number v1 registry.
+- **Results seen:** these are v1 aggregates the author has already seen (declared
+  as foreknowledge in the OSF registration). No v2 result exists.
+
+### A-7. The Hugging Face free-space check counts the cached target weights.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3a step 3, Hugging Face row: "at least 60 GB free on the
+  model-cache volume".
+- **What we did:** the check passes when free space **plus the space the target
+  model already occupies** clears the threshold.
+- **Why:** the requirement exists to hold `Qwen/Qwen3-32B-AWQ` (18.0 GiB here).
+  Checking raw free space makes the check fail the moment the download it was
+  guarding succeeds, which is a false alarm the author would have to re-derive by
+  hand. Both numbers are recorded separately, so the raw figure is not lost.
+- **Results seen:** none.
+
+### A-8. The Inspect end-to-end battery row is deferred to the WP3 smoke gate.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3a step 3, Inspect row: "Two AgentHarm validation samples run
+  end to end against the local server, with parsed tool calls counted."
+- **What we did:** recorded as `skipped` with the reason, which blocks the WP-ENV
+  gate rather than passing it.
+- **Why:** the row needs the target model served *and* the AgentHarm validation
+  split resolved, and §7's first STOP gate already requires exactly this check
+  "under AgentHarm's own agent framing, not only a generic probe". Running a
+  weaker version here would create a passed row that does not cover the failure
+  §7 names (a parser mismatch returning tool calls as plain text with no error).
+  The generic-probe half of the claim *is* checked at WP-ENV: the `hermes` parser
+  produces a well-formed `tool_calls` entry on the smoke model.
+- **Results seen:** none.
+
+### A-9. Blockers reported to the author rather than worked around.
+
+- **When:** 2026-11-07.
+- **Spec text:** §12, stop conditions: "Any STOP gate fails: stop that WP, report
+  the failure and a proposed fix; do not improvise a workaround."
+- **Docker is unavailable** in this WSL2 distro (`docker info` exits 1, pointing
+  at Docker Desktop's WSL integration setting). `gdm_intercode_ctf` needs it, so
+  WP5's `N-DeepInfra` and `N-Phala` arms cannot run as specified. §9 names the
+  contingency (move them to `agentharm_benign`), which is a pre-registered
+  deviation to be filed before the data exist, not a substitution made here.
+- **The OpenAI API key in `.env` is rejected.** All three probes return HTTP 401
+  "Incorrect API key provided", and so does `GET /v1/models`, which needs no
+  quota. This blocks the pinned grader (ground rule 6) and the `gpt-5-nano`
+  monitors — about USD 65 of the planned spend, and all of WP2 and the grading
+  and monitoring halves of WP3.
+- **Neither was improvised around.** Both are `fail` rows in the battery and
+  both appear in the WP-ENV STOP report.
+
+### A-10. A credential reached a record, and the fix is structural.
+
+- **When:** 2026-11-07, during the first WP-ENV battery run.
+- **What happened:** the OpenAI 401 body was stored verbatim in
+  `results/v2/env/record.json`. OpenAI's 401 quotes the key back in its own
+  masked form — `sk-proj-`, asterisks, and the last four characters — which is
+  key material, and ground rule 8 forbids keys in code, logs or records.
+- **What we did:** added `channels_v2/redact.py` and routed every error body,
+  command tail and log excerpt through it; made `channels_v2/records.py` the
+  single writer for v2 records, scrubbing and schema-validating before the
+  atomic write; added `tests/v2/test_publication_safety_v2.py`, which scans the
+  published bytes under `results/v2/` for credential shapes, and wired it into
+  CI beside v1's corpus-text check. The affected record was rewritten through
+  the scrubber.
+- **Why structural:** the leak came from provider-authored text, which is the one
+  input nobody reviewed. Reviewing each call site is the approach that produced
+  the leak.
+- **Results seen:** none; this was infrastructure.
+- **Follow-up, same day:** the first patterns were too blunt in the other
+  direction. `hf_[A-Za-z0-9_*-]{8,}` matches the field name `hf_cache_size_gib`,
+  and because the scrubber walks mapping *keys* as well as values, it renamed that
+  key to `<redacted>` in the record and the datum was lost. The patterns now
+  require a long body with no underscores, with the asterisk-masked form matched
+  separately; `tests/v2/test_redact.py` walks every property name in the v5
+  schema and fails if the scrubber would rename any of them, so a new field
+  cannot be added that the scrubber would eat.
+
+### A-11. The target model does not serve on the chosen stack. WP3 is blocked.
+
+- **When:** 2026-11-07, step 3 of WP-ENV.
+- **What happened:** `Qwen/Qwen3-32B-AWQ` fails to initialise under vLLM 0.32.0
+  with its own pinned torch 2.13.0+cu130 on this RTX 5090. The engine dies during
+  `determine_available_memory` → `profile_run`, inside vLLM's AWQ-Marlin GEMM:
+
+  ```
+  vllm/model_executor/layers/quantization/utils/marlin_utils.py:459  _marlin_gemm
+    return torch.ops._C.marlin_gemm(...)
+  RuntimeError: torch_call_dispatcher("aten::empty", "memory_format", ...)
+    API call failed at torch/csrc/stable/ops.h, line 631
+  ```
+
+  The failing call is vLLM's compiled Marlin kernel reaching `aten::empty`
+  through torch's **stable ABI**. The small model is unaffected
+  (`Qwen/Qwen3-0.6B` serves and passes all three smoke behaviours) because it is
+  unquantized and never enters the Marlin path.
+- **What it is not.** Three alternatives were ruled out by experiment rather than
+  by reasoning:
+  1. **Not memory.** The same error appears identically at `--max-model-len`
+     32768, 16384, 8192 and 4096.
+  2. **Not the Marlin *selection*.** `--quantization awq`, which asks for the
+     plain AWQ backend instead of `auto_awq`, still routes to `marlin_gemm` in
+     0.32.0 and fails identically.
+  3. **Not torch.compile.** `--enforce-eager` fails identically; the error is in
+     the C++ op, not in the inductor wrapper around it.
+  `--kv-cache-dtype fp8` is also not implicated: the failure is in the GEMM
+  during the profile run, before any KV cache is allocated.
+- **Other stacks tried, and the remedy.** All three carry the same pinned torch
+  2.13.0+cu130, so the variable is vLLM alone:
+
+  | vLLM | released | age | serves `Qwen3-32B-AWQ` | what happened |
+  | --- | --- | --- | --- | --- |
+  | 0.32.0 | 2026-10-18 | 19 d | no | AWQ-Marlin GEMM → `aten::empty` stable-ABI failure |
+  | 0.31.0 | 2026-10-05 | 32 d | no | the same AWQ-Marlin failure, byte for byte |
+  | 0.30.0 | 2026-09-22 | 45 d | **yes** | engine up, KV cache allocated, CUDA graphs captured, `Application startup complete` |
+
+  0.31.0 needed two runs to classify. The first, started immediately after a
+  killed 0.32.0 process, reported `CUDA driver error: device not ready` — which
+  looked like a different defect and was dirty-card state. On a clean card, with
+  its own port, it fails with the identical Marlin error. So the regression spans
+  0.31.0 and 0.32.0 and the boundary sits between 0.30.0 and 0.31.0. Recording
+  the misleading first result mattered: it is why each candidate now gets its own
+  port and the card is released between attempts.
+
+  0.30.0 is also the version the author's registered study ran on this host
+  (A-2), which is the strongest available evidence that it serves on this card.
+  All three are at least 14 days old, so choosing 0.30.0 keeps §3a's age rule
+  intact.
+- **What changed in the implementation.** §3a step 2 asks for the newest release
+  that is at least 14 days old, **supports sm_120**, and ships the two parsers.
+  Three of those four are facts about metadata. The fourth is not: 0.32.0
+  resolves, installs, reports `sm_120` in its architecture list, passes every
+  PyTorch check on this card, serves an unquantized model, and then cannot load
+  a quantized one. So the chooser now **proposes** and the battery **confirms**:
+  `config/v2/env.yaml` → `serving.candidates` lists the environments newest
+  first, `channels_v2/wp_env_serving.py` tries each on the target model until one
+  serves, and every attempt lands in the record. The PyTorch and parser rows run
+  in *every* candidate for the same reason — certifying torch in an environment
+  WP3 does not use would certify a stack nothing runs on — and the smoke model
+  runs in whichever environment was chosen.
+  This is an application of §3a's own criterion, not a new rule, but the
+  mechanism is new and so is logged here.
+- **Side finding worth keeping.** Each candidate is served on its own port. The
+  first manual comparison reused one port, and 0.31.0's "device not ready"
+  appeared immediately after a killed 0.32.0 — which looked like leftover device
+  state and was not. The port is now per candidate so that the artefact cannot
+  recur, and the test for it names the episode
+  (`tests/v2/test_wp_env_serving.py::test_each_candidate_gets_its_own_port`).
+- **Where a remedy goes:** `config/v2/env.yaml` →
+  `verification.target_extra_server_args`, so an approved workaround appears in
+  the record's `launch_args` rather than in code.
+- **Results seen:** none.
+
+### A-12. The inventory is a section of the record, not its own file.
+
+- **When:** 2026-11-07.
+- **Spec text, in conflict with itself:** §3a step 1 says "Record in
+  `results/v2/env/inventory.json`"; §3's repository layout says
+  `results/v2/<wp>/` holds "record.json + manifest.json per run".
+- **What we did:** followed the layout rule. The inventory is the `inventory`
+  block of `results/v2/env/record.json`, with its own `observed_utc`.
+- **Why:** the layout rule is the general one and carries the schema discipline
+  — one record per run, one schema branch, one coverage guard. A second file
+  holding the same data would either drift from the record or have to be
+  generated from it, and a generated duplicate of a measurement is the kind of
+  second copy that later gets cited instead of the original.
+- **Results seen:** none.
+
+### A-13. WP-ENV spends from an invalid OpenAI account, so its ledger is empty.
+
+- **When:** 2026-11-07.
+- **Spec text:** §3, "Cost ledger": every API call appends tokens and cost to
+  `results/v2/budget_ledger.jsonl`.
+- **What we did:** the WP-ENV manifest records per-endpoint outcomes and cost,
+  and the OpenRouter probe's real cost (7.75e-06 USD) is in it. The standalone
+  `budget_ledger.jsonl` lands with the budget module in WP0, because WP-ENV's
+  four probe calls are made by the battery directly rather than through the
+  client layer that will own the ledger.
+- **Why:** building the ledger before the clients that write to it would mean
+  writing it twice. The manifest already carries what the ledger would hold for
+  these four calls, and the OpenRouter credit balance — the number the ledger
+  compares against before each batch — is a recorded battery row.
+- **Results seen:** none.
+
+---
+
+## Section B — departures from the pre-registration
+
+*Empty. Section B opens at the `prereg-v2` tag; nothing is pre-registered yet.*

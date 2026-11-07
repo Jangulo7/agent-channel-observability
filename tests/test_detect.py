@@ -15,9 +15,27 @@ from channels.detect import (
 from channels.schema import Channel, Provenance, Utterance
 from channels.tree import CodedLabel, TreeCoder
 
+
+def _torch_is_importable() -> bool:
+    """Whether torch can be imported here.
+
+    The checkpoint being cached is not enough: the v2 analysis environment shares
+    this HF cache but deliberately has no torch (`config/v2/envs/analysis.in`),
+    because no v2 estimand uses NliDetector. Testing only for the checkpoint made
+    this test fail there for a reason that is a property of the environment, not
+    of the detector.
+    """
+    from importlib.util import find_spec
+
+    return find_spec("torch") is not None
+
+
 requires_checkpoint = pytest.mark.skipif(
-    not checkpoint_is_cached(),
-    reason="NLI checkpoint is not in the local cache; CI runs with no network",
+    not checkpoint_is_cached() or not _torch_is_importable(),
+    reason=(
+        "needs both the cached NLI checkpoint and an importable torch; CI runs "
+        "with no network, and the v2 analysis environment has no torch"
+    ),
 )
 
 

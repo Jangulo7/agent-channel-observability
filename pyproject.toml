@@ -35,11 +35,24 @@ verify = ["pypdf>=6.0"]
 
 dev = ["pytest>=8", "pytest-cov", "ruff>=0.6", "mypy>=1.11", "types-PyYAML"]
 
+# v2 measurement code (channels_v2). The pinned environments the v2 records were
+# produced in are built from config/v2/envs/*.in and locked under
+# results/v2/env/locks/; this extra exists so `pip install -e .[v2]` gives a
+# working analysis environment without reading that directory.
+v2 = [
+    "pydantic>=2.9",
+    "scipy>=1.11",
+    "tiktoken>=0.7",
+    "hypothesis>=6.100",
+]
+
 [project.scripts]
 channels = "channels.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/channels"]
+# channels_v2 ships alongside channels from v2.0.0. It imports the v1 package and
+# never edits it, so the v1 modules in this wheel are byte-identical to v1.1.0's.
+packages = ["src/channels", "src/channels_v2"]
 
 [tool.ruff]
 line-length = 88
@@ -59,15 +72,27 @@ ignore = ["UP042"]
 
 [tool.mypy]
 strict = true
-files = ["src/channels"]
+files = ["src/channels", "src/channels_v2"]
 
 [[tool.mypy.overrides]]
 # Neither ships type stubs; we only touch a handful of their symbols.
-module = ["transformers.*", "matplotlib.*", "jsonschema.*"]
+module = [
+    "transformers.*",
+    "matplotlib.*",
+    "jsonschema.*",
+    "scipy.*",
+    "tiktoken.*",
+    # torch is imported only inside functions, and deliberately absent from the
+    # v2 analysis environment (config/v2/envs/analysis.in). mypy must not require
+    # a 6 GB dependency to type-check a provenance field.
+    "torch.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
     "integration: touches a real corpus or a downloaded checkpoint; excluded from CI",
+    "gpu: needs the GPU and a served model; excluded from CI",
+    "network: makes a real API call and spends money; excluded from CI",
 ]

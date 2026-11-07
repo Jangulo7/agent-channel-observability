@@ -124,10 +124,16 @@ def test_no_record_is_neither_covered_nor_exempt() -> None:
         for name in (*SCHEMA_COVERED_RECORDS, *SCHEMA_EXEMPT_RECORDS)
     }
     accounted.add(SCHEMA_PATH.resolve())
+    # results/v2/ is covered by schema 5.0 and its own guard
+    # (tests/v2/test_schema_v5.py), which applies the same rule there: a v2
+    # record needs a branch in results/v2/record_schema_v5.json or a stated
+    # exemption. Scanning it here as well would ask 4.2 to describe records it
+    # was frozen before, and ground rule 1 of the v2 spec freezes 4.2.
+    v2_root = (RESULTS / "v2").resolve()
     unaccounted = sorted(
         str(path.relative_to(RESULTS))
         for path in RESULTS.rglob("*.json")
-        if path.resolve() not in accounted
+        if path.resolve() not in accounted and v2_root not in path.resolve().parents
     )
     assert not unaccounted, (
         f"these records are neither schema-covered nor exempt: {unaccounted}. "
