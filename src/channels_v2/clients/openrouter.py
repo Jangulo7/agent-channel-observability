@@ -1,0 +1,78 @@
+"""OpenRouter: the WP4 probe, the WP5 arms, and WP1b's raw-response check.
+
+The account this project exists to be careful about. Two properties matter.
+
+**Cost comes from OpenRouter's own accounting**, because it knows which upstream
+served the call and at what rate (§3). The request must ask for it:
+`usage: {include: true}`, set here rather than left to the caller, since a call
+made without it has an unknown price and an unknown price must not be recorded
+as zero.
+
+**The provider that served the call is recorded.** Requesting a provider is not
+getting one. Three probes of the same model with no routing pinned were served
+by Fireworks, DeepInfra and CoreWeave on one afternoon. WP4 pins a provider and
+disables fallbacks, and `provider_mismatch` marks any call where the upstream
+that answered is not the one asked for — §8: "any mismatch makes that call
+invalid".
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any
+
+from channels_v2.budget import CallCost, price_openrouter_call
+from channels_v2.clients.base import ApiClient, CallResult
+
+__all__ = ["OpenRouterClient", "pin_provider"]
+
+
+def pin_provider(name: str, allow_fallbacks: bool = False) -> dict[str, Any]:
+    """Routing that pins one upstream and, by default, forbids substitution.
+
+    §8: "Provider routing pins one provider with fallbacks disabled". Allowing
+    fallbacks would make a provider-discordance measurement a measurement of
+    OpenRouter's routing policy instead.
+    """
+    return {"order": [name], "allow_fallbacks": allow_fallbacks}
+
+
+class OpenRouterClient(ApiClient):
+    """Chat completions through OpenRouter, with usage accounting always on."""
+
+    account = "openrouter"
+    api_key_env = "OPENROUTER_API_KEY"
+    base_url = "https://openrouter.ai/api/v1"
+
+    def cost_of(self, body: Mapping[str, Any], model: str) -> CallCost:
+        """Use OpenRouter's reported cost; raise if it was not requested."""
+        return price_openrouter_call(body.get("usage") or {})
+
+    def provider_observed(self, body: Mapping[str, Any]) -> str | None:
+        """The upstream OpenRouter reports having served the call."""
+        value = body.get("provider")
+        return str(value) if value else None
+
+    def call(self, route: str, payload: Mapping[str, Any], **kwargs: Any) -> CallResult:
+        """Ensure usage accounting is requested, then call as usual.
+
+        Setting it here rather than trusting the caller: without it the response
+        carries no cost, and §3 makes OpenRouter's own accounting the source of
+        truth for this account.
+        """
+        body = dict(payload)
+        usage = dict(body.get("usage") or {})
+        usage.setdefault("include", True)
+        body["usage"] = usage
+        return super().call(route, body, **kwargs)
+
+    @staticmethod
+    def provider_mismatch(result: CallResult) -> bool:
+        """Whether a different upstream answered than the one requested.
+
+        §8 makes such a call invalid rather than merely noteworthy. Returns False
+        when nothing was requested, because then there is nothing to mismatch.
+        """
+        if not result.provider_requested or not result.provider_observed:
+            return False
+        return result.provider_requested.lower() != result.provider_observed.lower()
