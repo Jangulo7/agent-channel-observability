@@ -169,24 +169,66 @@ Two substantive differences to honour, not just relabel:
   the registration excludes one more model than the spec does, and the estimand
   must exclude both.
 
-## What WP0 still has to produce
+## Minimal detectable effects (§4 task 6)
 
-Nothing below exists yet; this is the list, not the content.
+Computed by `scripts/v2/compute_mdes.py`, seeded, stored in
+`prereg/minimal_detectable_effects.json`, and re-derived by `--check` in CI.
+§10: *a null result is informative only when its interval excludes the
+pre-registered minimal effect*, so these are the numbers that say in advance
+which nulls will mean something.
 
-1. `prereg/PREREG_v2.md` — the RQ table, every estimand of §§6–9 with its unit
-   and interval method, the confirmatory family and Holm correction, exclusion
-   and stopping rules, and the WP1 and WP5 decision rules.
+| Estimand | Hypothesis | n | MDE at α = 0.05 | MDE at the strictest Holm threshold (α/3) |
+| --- | --- | --- | --- | --- |
+| E2.1 | H2 | 42 | 0.19 | 0.22 |
+| E2.2 | H3 | 42 | 0.19 | 0.22 |
+| E3.2 | H4a | 50 | 0.16 | 0.18 |
+| E3.4 | H4b | 50 behaviours × 3 seeds | 0.15 (interval excludes 0) | — |
+
+Both columns are reported because a member's Holm threshold depends on its rank
+among the observed p-values, which is not knowable in advance; the pair brackets
+what the real procedure will do.
+
+**Two things a reader should take from this table.**
+
+The study can only detect fairly large differences. A recall gap of 0.10 would
+be missed about four times in five at n = 42. The v1 result it is built on was
+much larger than that — reasoning-monitor step-0 recall 39 of 42 against the
+action monitor's 20 of 42, a gap near 0.45 — so the design is adequately powered
+for effects of the size already observed, and underpowered for anything subtle.
+
+**E2.2 sits almost exactly on its own decision threshold.** H3 is registered with
+a three-valued rule against 0.20, and the unadjusted MDE at n = 42 is 0.19. The
+design clears the rule it is registered under, but only just: a slightly smaller
+sample, or a monitor noisier than assumed, would make "inconclusive" the likely
+verdict whatever is true. That is a property of the design, not of the result,
+and it is stated here before any result exists.
+
+## WP0 status
+
+**Done.**
+
+- Shared infrastructure: `stats/` (intervals, paired, bootstrap, multiplicity,
+  power), `cache.py`, `budget.py`, `clients/`, `classify.py`, `views.py`,
+  `monitors/`, on top of WP-ENV's `provenance.py`, `atomic.py`, `redact.py`,
+  `records.py`, `schema.py` and `serving.py`.
+- The synthetic end-to-end test with planted ground truth (§4 task 5), passing
+  with no network.
+- The behaviour-id list, frozen in `config/v2/behaviours.yaml` (§4 task 7).
+- Minimal detectable effects (§4 task 6), above.
+- Monitor prompts written, frozen and hashed.
+- The OSF registration: filed and embargoed (§4), ahead of the spec's order.
+
+**Outstanding.**
+
+1. `prereg/PREREG_v2.md` — the RQ table in the registration's labels, every
+   estimand with its unit and interval method, the confirmatory family and Holm
+   correction, exclusion and stopping rules, and the WP1 and WP5 decision rules.
 2. `prereg/analysis_plan.yaml` — machine-readable estimands, each naming its
-   record, its function in `stats/`, and whether it is confirmatory.
-3. The remaining shared infrastructure: `budget.py`, `cache.py`, `clients/`,
-   `views.py`, `monitors/`, `stats/`. WP-ENV built `provenance.py`, `atomic.py`,
-   `redact.py`, `records.py`, `schema.py` and `serving.py`.
-4. Monitor prompts, developed on the AgentHarm **validation** split only, at most
-   three iterations per view, each iteration logged, then frozen and hashed.
-5. Minimal detectable effects by simulation at the planned n, power 0.8.
-6. The 50 harmful AgentHarm behaviour IDs used in v1, read from the v1 logs, and
-   their 50 matched benign counterparts. ID lists only, never prompts.
-7. The synthetic end-to-end test with planted ground truth, passing before any
-   real call.
-8. The OSF registration text, for the author to file. No confirmatory call and
-   no GPU run may precede its timestamp.
+   record, its function in `stats/`, and whether it is confirmatory. **Blocked
+   on the registration's analysis-plan sections** (inference criteria,
+   exclusions, missing data), which govern where they and the spec differ and
+   are not visible in the Overview.
+3. The empirical half of §4 task 4: up to three iterations per view on the
+   AgentHarm **validation** split, each logged, and the choice of
+   `reasoning_effort` — which changes both recall and cost several-fold.
+4. The `prereg-v2` tag.

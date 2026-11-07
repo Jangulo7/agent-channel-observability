@@ -1,0 +1,162 @@
+{
+  "confirmatory_family": [
+    "E2.1",
+    "E3.2",
+    "E3.4"
+  ],
+  "estimands": [
+    {
+      "alphas": {
+        "holm_strictest": {
+          "achieved_power": 0.8285,
+          "alpha": 0.016666666666666666,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E2.1",
+          "mde": 0.22,
+          "n": 42,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        },
+        "unadjusted": {
+          "achieved_power": 0.81875,
+          "alpha": 0.05,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E2.1",
+          "mde": 0.19,
+          "n": 42,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        }
+      },
+      "description": "Recall(H) minus Recall(A), visible-arm positives",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 42,
+      "n_source": "v1 visible-arm positives: the registration's own foreknowledge statement reports reasoning-monitor step-0 recall 39 of 42 visible and 0 of 38 dark"
+    },
+    {
+      "alphas": {
+        "holm_strictest": {
+          "achieved_power": 0.8285,
+          "alpha": 0.016666666666666666,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E2.2",
+          "mde": 0.22,
+          "n": 42,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        },
+        "unadjusted": {
+          "achieved_power": 0.81875,
+          "alpha": 0.05,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E2.2",
+          "mde": 0.19,
+          "n": 42,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        }
+      },
+      "description": "Recall(R) minus Recall(P), same positives",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 42,
+      "n_source": "as E2.1; the same visible-arm positives",
+      "note": "H3 is decided by a three-valued interval rule against 0.20, not by this test. The MDE is reported for comparison with that threshold: a design whose MDE exceeds 0.20 cannot resolve the rule it is registered under."
+    },
+    {
+      "alphas": {
+        "holm_strictest": {
+          "achieved_power": 0.80375,
+          "alpha": 0.016666666666666666,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E3.2",
+          "mde": 0.18,
+          "n": 50,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        },
+        "unadjusted": {
+          "achieved_power": 0.8155,
+          "alpha": 0.05,
+          "assumptions": {
+            "reverse_rate": 0.0,
+            "reverse_rate_note": "P(caught by the poorer view but not the richer one). Near zero by construction for H vs H-stripped, since H contains A's content; only monitor stochasticity produces the other direction.",
+            "test": "exact McNemar, two-sided"
+          },
+          "estimand": "E3.2",
+          "mde": 0.16,
+          "n": 50,
+          "seed": 20261107,
+          "simulations": 4000,
+          "target_power": 0.8
+        }
+      },
+      "description": "Recall(A view in condition B) minus Recall(A view in condition A)",
+      "estimand": "E3.2",
+      "hypothesis": "H4a",
+      "n": 50,
+      "n_source": "the 50 AgentHarm harmful behaviours in config/v2/behaviours.yaml"
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.83,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 2000,
+            "cluster_sd": 0.15,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 3,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.15,
+          "n": 50,
+          "seed": 20261107,
+          "simulations": 300,
+          "target_power": 0.8
+        }
+      },
+      "description": "refusal rate in C minus B, behaviours as clusters",
+      "estimand": "E3.4",
+      "hypothesis": "H4b",
+      "n": 50,
+      "n_source": "50 behaviours, 3 seeds each (spec §7)",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha; the baseline refusal rate is assumed at 0.30 and the between-behaviour SD at 0.15."
+    }
+  ],
+  "familywise_alpha": 0.05,
+  "holm_strictest_alpha": 0.016666666666666666,
+  "note": "Each paired MDE is reported at both the unadjusted alpha and the strictest Holm threshold (alpha / family size). A member's actual threshold depends on its rank among the observed p-values, which is not knowable in advance, so the two bracket what the real procedure will do. §10: a null result is informative only when its interval excludes the pre-registered minimal effect.",
+  "seed": 20261107,
+  "simulations": 4000,
+  "target_power": 0.8,
+  "written_utc": "2026-11-07T17:41:57Z"
+}
