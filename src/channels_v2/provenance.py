@@ -112,7 +112,25 @@ class GitState(BaseModel):
         default=None,
         description="OSF registration the ordering claim rests on (spec §4)",
     )
-    osf_registration_timestamp: str | None = None
+    osf_registration_timestamp: str | None = Field(
+        default=None,
+        description=(
+            "When the registration was created, ISO 8601 UTC. The ordering claim "
+            "— no confirmatory call before the registration existed — is a "
+            "comparison against this value, so it is recorded per run rather "
+            "than asserted once in prose."
+        ),
+    )
+    osf_registration_url: str | None = None
+    osf_registration_timestamp_source: str | None = Field(
+        default=None,
+        description=(
+            "How the timestamp was obtained. It matters: while a registration is "
+            "pending approval the OSF API returns 401, so the only available "
+            "value is the web display in the viewer's timezone, and a derived "
+            "timestamp must say that it was derived."
+        ),
+    )
 
     @classmethod
     def observe(cls, prereg_tag: str = "prereg-v2") -> GitState:
@@ -135,6 +153,10 @@ class GitState(BaseModel):
             osf_registration_id=os.environ.get("OSF_REGISTRATION_ID") or None,
             osf_registration_timestamp=(
                 os.environ.get("OSF_REGISTRATION_TIMESTAMP") or None
+            ),
+            osf_registration_url=os.environ.get("OSF_REGISTRATION_URL") or None,
+            osf_registration_timestamp_source=(
+                os.environ.get("OSF_REGISTRATION_TIMESTAMP_SOURCE") or None
             ),
         )
 

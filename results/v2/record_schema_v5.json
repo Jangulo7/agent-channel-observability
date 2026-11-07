@@ -184,7 +184,9 @@
             "prereg_commit": { "type": ["string", "null"] },
             "prereg_tag": { "type": ["string", "null"] },
             "osf_registration_id": { "type": ["string", "null"] },
-            "osf_registration_timestamp": { "type": ["string", "null"] }
+            "osf_registration_timestamp": { "type": ["string", "null"] },
+            "osf_registration_url": { "type": ["string", "null"] },
+            "osf_registration_timestamp_source": { "type": ["string", "null"] }
           }
         },
         "environment": {

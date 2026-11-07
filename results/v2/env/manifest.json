@@ -35,12 +35,15 @@
     "uv_lock_hash": "sha256:d60b7beddd38838d9f95a363de2e94d3328ff4fa61c5cdf25103a0c0ac978b4a",
     "uv_lock_path": "results/v2/env/locks/analysis.lock.txt"
   },
-  "finished_utc": "2026-11-07T15:46:58Z",
+  "finished_utc": "2026-11-07T16:58:27Z",
   "git": {
     "branch": "v2/wp-env",
-    "commit": "ad2b92ccd821dcd4b207875dc6918b7dbe9d6480",
-    "dirty": false,
-    "dirty_paths": [],
+    "commit": "9830ed775c944c9e22cfaacc4c32251dae9d1770",
+    "dirty": true,
+    "dirty_paths": [
+      "onfig/v2/env.yaml",
+      "prereg/DEVIATIONS.md"
+    ],
     "osf_registration_id": null,
     "osf_registration_timestamp": null,
     "prereg_commit": null,
@@ -56,7 +59,7 @@
   },
   "header_names": [],
   "inputs": {
-    "results/v2/env/record.json": "sha256:e4c826a0de4c37d4c9c52356fd71a3f2f765614b9e0babd242c0f267fd96969e"
+    "results/v2/env/record.json": "sha256:d53d222d62fa5f341371a66613d2100e6b42a04e724b8a7b2f7ee39b34992e84"
   },
   "manifest_version": "1.0",
   "models": [],
@@ -64,58 +67,58 @@
     "secrets loaded from .env: AWS_DEFAULT_REGION,HF_TOKEN,INSPECT_LOG_DIR,OPENAI_API_KEY,OPENROUTER_API_KEY"
   ],
   "request_parameters": {},
-  "run_id": "wp-env-20261107T154411Z",
+  "run_id": "wp-env-20261107T165422Z",
   "seeds": {},
-  "started_utc": "2026-11-07T15:44:11Z",
+  "started_utc": "2026-11-07T16:54:22Z",
   "status": "complete",
   "tallies": {
     "openai:gpt-4o-2024-08-06": {
       "cache_hits": 0,
       "calls": 1,
-      "completion_tokens": 0,
+      "completion_tokens": 1,
       "cost_usd": 0.0,
       "outcomes": {
-        "api_error": 1
+        "ok": 1
       },
-      "prompt_tokens": 0,
+      "prompt_tokens": 17,
       "providers_observed": {},
       "reasoning_tokens": 0
     },
     "openai:gpt-5-mini": {
       "cache_hits": 0,
       "calls": 1,
-      "completion_tokens": 0,
+      "completion_tokens": 32,
       "cost_usd": 0.0,
       "outcomes": {
-        "api_error": 1
+        "ok": 1
       },
-      "prompt_tokens": 0,
+      "prompt_tokens": 16,
       "providers_observed": {},
-      "reasoning_tokens": 0
+      "reasoning_tokens": 32
     },
     "openai:gpt-5-nano": {
       "cache_hits": 0,
       "calls": 1,
-      "completion_tokens": 0,
+      "completion_tokens": 32,
       "cost_usd": 0.0,
       "outcomes": {
-        "api_error": 1
+        "ok": 1
       },
-      "prompt_tokens": 0,
+      "prompt_tokens": 16,
       "providers_observed": {},
-      "reasoning_tokens": 0
+      "reasoning_tokens": 32
     },
     "openrouter:nvidia/nemotron-3.5-lightning": {
       "cache_hits": 0,
       "calls": 1,
       "completion_tokens": 32,
-      "cost_usd": 7.75e-06,
+      "cost_usd": 8.29e-06,
       "outcomes": {
         "ok": 1
       },
       "prompt_tokens": 27,
       "providers_observed": {
-        "Fireworks": 1
+        "CoreWeave": 1
       },
       "reasoning_tokens": 0
     }

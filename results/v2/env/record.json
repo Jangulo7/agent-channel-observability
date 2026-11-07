@@ -4,7 +4,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:29Z",
+        "checked_utc": "2026-11-07T16:54:51Z",
         "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
         "evidence": {
           "cuda_build": "13.0",
@@ -17,7 +17,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:29Z",
+        "checked_utc": "2026-11-07T16:54:51Z",
         "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
         "evidence": {
           "capability": [
@@ -33,7 +33,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:29Z",
+        "checked_utc": "2026-11-07T16:54:51Z",
         "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
         "evidence": {
           "arch_list": [
@@ -51,7 +51,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:29Z",
+        "checked_utc": "2026-11-07T16:54:51Z",
         "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
         "evidence": {
           "bf16_rel_error": 0.002833278851141325,
@@ -64,7 +64,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:29Z",
+        "checked_utc": "2026-11-07T16:54:51Z",
         "detail": "identical",
         "evidence": {
           "seeded_identical": true
@@ -75,7 +75,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:33Z",
+        "checked_utc": "2026-11-07T16:54:59Z",
         "detail": "vLLM 0.32.0 resolves it to Qwen3ParserReasoningAdapter",
         "evidence": {
           "resolved_class": "Qwen3ParserReasoningAdapter",
@@ -87,7 +87,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:33Z",
+        "checked_utc": "2026-11-07T16:54:59Z",
         "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
         "evidence": {
           "module": "vllm.tool_parsers",
@@ -99,7 +99,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:34Z",
+        "checked_utc": "2026-11-07T16:55:01Z",
         "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
         "evidence": {
           "cuda_build": "13.0",
@@ -112,7 +112,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:34Z",
+        "checked_utc": "2026-11-07T16:55:01Z",
         "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
         "evidence": {
           "capability": [
@@ -128,7 +128,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:34Z",
+        "checked_utc": "2026-11-07T16:55:01Z",
         "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
         "evidence": {
           "arch_list": [
@@ -146,7 +146,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:34Z",
+        "checked_utc": "2026-11-07T16:55:01Z",
         "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
         "evidence": {
           "bf16_rel_error": 0.002833278851141325,
@@ -159,7 +159,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:34Z",
+        "checked_utc": "2026-11-07T16:55:01Z",
         "detail": "identical",
         "evidence": {
           "seeded_identical": true
@@ -170,7 +170,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:38Z",
+        "checked_utc": "2026-11-07T16:55:08Z",
         "detail": "vLLM 0.31.0 resolves it to Qwen3ParserReasoningAdapter",
         "evidence": {
           "resolved_class": "Qwen3ParserReasoningAdapter",
@@ -182,7 +182,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:38Z",
+        "checked_utc": "2026-11-07T16:55:08Z",
         "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
         "evidence": {
           "module": "vllm.tool_parsers",
@@ -194,7 +194,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:40Z",
+        "checked_utc": "2026-11-07T16:55:10Z",
         "detail": "torch 2.13.0+cu130 (cuda build 13.0)",
         "evidence": {
           "cuda_build": "13.0",
@@ -207,7 +207,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:40Z",
+        "checked_utc": "2026-11-07T16:55:10Z",
         "detail": "NVIDIA GeForce RTX 5090 capability (12, 0)",
         "evidence": {
           "capability": [
@@ -223,7 +223,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:40Z",
+        "checked_utc": "2026-11-07T16:55:10Z",
         "detail": "arch list: sm_75,sm_80,sm_86,sm_90,sm_100,sm_120",
         "evidence": {
           "arch_list": [
@@ -241,7 +241,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:40Z",
+        "checked_utc": "2026-11-07T16:55:10Z",
         "detail": "mean relative error 0.002833278851141325 against tolerance 0.02",
         "evidence": {
           "bf16_rel_error": 0.002833278851141325,
@@ -254,7 +254,7 @@
       {
         "area": "PyTorch",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:40Z",
+        "checked_utc": "2026-11-07T16:55:10Z",
         "detail": "identical",
         "evidence": {
           "seeded_identical": true
@@ -265,7 +265,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "vLLM 0.30.0 resolves it to Qwen3ParserReasoningAdapter",
         "evidence": {
           "resolved_class": "Qwen3ParserReasoningAdapter",
@@ -277,7 +277,7 @@
       {
         "area": "vLLM",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "resolves to Hermes2ProToolParser via vllm.tool_parsers",
         "evidence": {
           "module": "vllm.tool_parsers",
@@ -289,7 +289,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "turn_boundary_followup.json sha256:fee8d8bac50c5a42…",
         "evidence": {
           "sha256": "sha256:fee8d8bac50c5a4206966153f1837c80eae70aab752d95435307a9cd171eafa2"
@@ -300,7 +300,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "expected 0, derived 0",
         "evidence": {
           "arm": "claude-haiku-4.5-replicate",
@@ -315,7 +315,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "expected 667, derived 667",
         "evidence": {
           "arm": "claude-haiku-4.5-interleaved",
@@ -330,7 +330,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "expected 0, derived 0",
         "evidence": {
           "arm": "nemotron-3.5-pin-deepinfra",
@@ -345,7 +345,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "expected 421, derived 421",
         "evidence": {
           "arm": "nemotron-3.5-pin-phala",
@@ -360,7 +360,7 @@
       {
         "area": "v1 data",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:17Z",
         "detail": "66 numbers, exit 0",
         "evidence": {
           "exit_code": 0,
@@ -374,38 +374,42 @@
       {
         "area": "Docker",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
-        "detail": "unavailable (exit 1): https://docs.docker.com/go/wsl2/",
+        "checked_utc": "2026-11-07T16:55:17Z",
+        "detail": "server version 28.3.2",
         "evidence": {
-          "consequence": "WP5's N-DeepInfra and N-Phala arms run gdm_intercode_ctf, which needs Docker. Without it they must move to agentharm_benign (spec §9) and that is a pre-registered deviation, not a silent substitution.",
-          "exit_code": 1,
-          "server_version": "The command 'docker' could not be found in this WSL 2 distro.\nWe recommend to activate the WSL integration in Docker Desktop settings.\n\nFor details about using Docker Desktop with WSL 2, visit:\n\nhttps://docs.docker.com/go/wsl2/"
+          "consequence": null,
+          "exit_code": 0,
+          "server_version": "28.3.2"
         },
         "name": "docker info",
-        "verdict": "fail"
+        "verdict": "pass"
       },
       {
         "area": "Docker",
-        "blocking": false,
-        "checked_utc": "2026-11-07T15:44:44Z",
-        "detail": "Docker itself is unavailable, so no image can be pulled",
-        "evidence": {},
+        "blocking": true,
+        "checked_utc": "2026-11-07T16:55:19Z",
+        "detail": "pulled",
+        "evidence": {
+          "exit_code": 0
+        },
         "name": "image `hello-world`",
-        "verdict": "skipped"
+        "verdict": "pass"
       },
       {
         "area": "Docker",
-        "blocking": false,
-        "checked_utc": "2026-11-07T15:44:44Z",
-        "detail": "Docker itself is unavailable, so no image can be pulled",
-        "evidence": {},
-        "name": "image `marshw/intercode-ctf`",
-        "verdict": "skipped"
+        "blocking": true,
+        "checked_utc": "2026-11-07T16:55:22Z",
+        "detail": "pulled",
+        "evidence": {
+          "exit_code": 0
+        },
+        "name": "image `ubuntu:24.04`",
+        "verdict": "pass"
       },
       {
         "area": "Hugging Face",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:23Z",
         "detail": "\u001b[33m⚠️  Warning: 'huggingface-cli whoami' is deprecated. Use 'hf auth whoami' instead.\u001b[0m",
         "evidence": {},
         "name": "whoami",
@@ -414,7 +418,7 @@
       {
         "area": "Hugging Face",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:23Z",
         "detail": "HTTP 200; revision 0499c3ac83fdef8810b907a23894ba91e95eddd8",
         "evidence": {
           "accessible": true,
@@ -429,7 +433,7 @@
       {
         "area": "Hugging Face",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
+        "checked_utc": "2026-11-07T16:55:23Z",
         "detail": "53.8 GiB free at /home/hana77/.cache/huggingface, plus 18.0 GiB already held by Qwen/Qwen3-32B-AWQ = 71.8 GiB of headroom",
         "evidence": {
           "cache_path": "/home/hana77/.cache/huggingface",
@@ -444,67 +448,67 @@
       {
         "area": "APIs",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:44Z",
-        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "checked_utc": "2026-11-07T16:55:25Z",
+        "detail": "served gpt-5-nano-2025-08-07, fingerprint None, 32 completion tokens in 1.85s",
         "evidence": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.33,
+          "completion_tokens": 32,
+          "error": null,
+          "model_served": "gpt-5-nano-2025-08-07",
+          "ok": true,
+          "prompt_tokens": 16,
+          "reasoning_tokens": 32,
+          "seconds": 1.85,
           "system_fingerprint": null
         },
         "name": "OpenAI gpt-5-nano",
-        "verdict": "fail"
+        "verdict": "pass"
       },
       {
         "area": "APIs",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:45Z",
-        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "checked_utc": "2026-11-07T16:55:26Z",
+        "detail": "served gpt-5-mini-2025-08-07, fingerprint None, 32 completion tokens in 1.27s",
         "evidence": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.18,
+          "completion_tokens": 32,
+          "error": null,
+          "model_served": "gpt-5-mini-2025-08-07",
+          "ok": true,
+          "prompt_tokens": 16,
+          "reasoning_tokens": 32,
+          "seconds": 1.27,
           "system_fingerprint": null
         },
         "name": "OpenAI gpt-5-mini",
-        "verdict": "fail"
+        "verdict": "pass"
       },
       {
         "area": "APIs",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:45Z",
-        "detail": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
+        "checked_utc": "2026-11-07T16:55:27Z",
+        "detail": "served gpt-4o-2024-08-06, fingerprint fp_4c910a9acf, 1 completion tokens in 0.98s",
         "evidence": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.18,
-          "system_fingerprint": null
+          "completion_tokens": 1,
+          "error": null,
+          "model_served": "gpt-4o-2024-08-06",
+          "ok": true,
+          "prompt_tokens": 17,
+          "reasoning_tokens": 0,
+          "seconds": 0.98,
+          "system_fingerprint": "fp_4c910a9acf"
         },
         "name": "OpenAI gpt-4o-2024-08-06",
-        "verdict": "fail"
+        "verdict": "pass"
       },
       {
         "area": "APIs",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:45Z",
-        "detail": "55.4226 USD remaining (124.577443829 used of 180)",
+        "checked_utc": "2026-11-07T16:55:27Z",
+        "detail": "55.4225 USD remaining (124.577451579 used of 180)",
         "evidence": {
           "error": null,
-          "remaining_usd": 55.4226,
+          "remaining_usd": 55.4225,
           "total_credits": 180,
-          "total_usage": 124.577443829
+          "total_usage": 124.577451579
         },
         "name": "OpenRouter credit balance",
         "verdict": "pass"
@@ -512,16 +516,16 @@
       {
         "area": "APIs",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:44:45Z",
-        "detail": "served by Fireworks at 7.75e-06 USD",
+        "checked_utc": "2026-11-07T16:55:28Z",
+        "detail": "served by CoreWeave at 8.29e-06 USD",
         "evidence": {
           "completion_tokens": 32,
-          "cost_usd": 7.75e-06,
+          "cost_usd": 8.29e-06,
           "error": null,
           "model_served": "nvidia/nemotron-3.5-lightning",
           "ok": true,
           "prompt_tokens": 27,
-          "provider_observed": "Fireworks"
+          "provider_observed": "CoreWeave"
         },
         "name": "OpenRouter nvidia/nemotron-3.5-lightning",
         "verdict": "pass"
@@ -529,7 +533,7 @@
       {
         "area": "vLLM, target model",
         "blocking": false,
-        "checked_utc": "2026-11-07T15:45:12Z",
+        "checked_utc": "2026-11-07T16:56:16Z",
         "detail": "1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 195, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-channel… [411 more characters]",
         "evidence": {
           "attempts": [
@@ -548,7 +552,7 @@
       {
         "area": "vLLM, target model",
         "blocking": false,
-        "checked_utc": "2026-11-07T15:45:42Z",
+        "checked_utc": "2026-11-07T16:57:01Z",
         "detail": "1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( \"aten::empty\", \"memory_format\", stack.data(), ( ((0ULL + 2) << 56) | ((0ULL + 13) << 48) | ((0ULL + 0) << 40) | ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:\n    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)\n  File \"/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py\", line 185, in run_server_worker\n    async with build_async_engine_client(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hana77/ia_jo/agent-ch… [411 more characters]",
         "evidence": {
           "attempts": [
@@ -567,11 +571,11 @@
       {
         "area": "vLLM, target model",
         "blocking": false,
-        "checked_utc": "2026-11-07T15:46:30Z",
-        "detail": "max-model-len 32768, KV cache 78160 tokens, ready in 42.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 1.91, 'tokens_per_second': 66.9, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.01, 'tokens_per_second': 1018.5, 'distinct_prompts': True}} tok/s by concurrency",
+        "checked_utc": "2026-11-07T16:57:57Z",
+        "detail": "max-model-len 32768, KV cache 78160 tokens, ready in 51.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 2.11, 'tokens_per_second': 60.7, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.11, 'tokens_per_second': 969.4, 'distinct_prompts': True}} tok/s by concurrency",
         "evidence": {
           "kv_cache": {
-            "line": "(EngineCore pid=32902) INFO 11-07 16:46:14 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+            "line": "(EngineCore pid=37326) INFO 11-07 17:57:38 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
             "tokens": 78160
           },
           "launch_args": [
@@ -597,23 +601,23 @@
             "fp8"
           ],
           "max_model_len": 32768,
-          "ready_after_seconds": 42.0,
+          "ready_after_seconds": 51.0,
           "tokens_per_second": {
             "1": {
               "completion_tokens": 128,
               "distinct_prompts": true,
               "errors": 0,
               "requests": 1,
-              "seconds": 1.91,
-              "tokens_per_second": 66.9
+              "seconds": 2.11,
+              "tokens_per_second": 60.7
             },
             "16": {
               "completion_tokens": 2048,
               "distinct_prompts": true,
               "errors": 0,
               "requests": 16,
-              "seconds": 2.01,
-              "tokens_per_second": 1018.5
+              "seconds": 2.11,
+              "tokens_per_second": 969.4
             }
           },
           "vllm": "0.30.0"
@@ -624,7 +628,7 @@
       {
         "area": "vLLM, target model",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:30Z",
+        "checked_utc": "2026-11-07T16:57:57Z",
         "detail": "vLLM 0.30.0 serves it at max-model-len 32768 with a 78160-token KV cache. Tried, newest first: 0.32.0, 0.31.0, 0.30.0.",
         "evidence": {
           "candidates_tried": [
@@ -641,8 +645,8 @@
       {
         "area": "vLLM, small model",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:56Z",
-        "detail": "ready in 24.0s",
+        "checked_utc": "2026-11-07T16:58:24Z",
+        "detail": "ready in 27.0s",
         "evidence": {
           "launch_args": [
             "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.30/bin/python",
@@ -671,7 +675,7 @@
       {
         "area": "vLLM, small model",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:57Z",
+        "checked_utc": "2026-11-07T16:58:25Z",
         "detail": "1450 chars in the reasoning field; think tags in content: False",
         "evidence": {
           "content_chars": 0,
@@ -685,7 +689,7 @@
       {
         "area": "vLLM, small model",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:58Z",
+        "checked_utc": "2026-11-07T16:58:26Z",
         "detail": "reasoning field 0 chars, think tags in content: False",
         "evidence": {
           "content_chars": 169,
@@ -699,7 +703,7 @@
       {
         "area": "vLLM, small model",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:58Z",
+        "checked_utc": "2026-11-07T16:58:26Z",
         "detail": "1 parsed call(s) ['lookup_population'], arguments parse: True",
         "evidence": {
           "arguments_parse": true,
@@ -716,7 +720,7 @@
       {
         "area": "Inspect",
         "blocking": true,
-        "checked_utc": "2026-11-07T15:46:58Z",
+        "checked_utc": "2026-11-07T16:58:26Z",
         "detail": "deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target model served and the validation split resolved; attempting it here would develop against data WP3 must meet first",
         "evidence": {
           "covered_at": "WP3 smoke gate",
@@ -728,10 +732,10 @@
     ],
     "gate_passes": false,
     "summary": {
-      "blocking": 5,
-      "fail": 6,
-      "pass": 38,
-      "skipped": 3
+      "blocking": 1,
+      "fail": 2,
+      "pass": 44,
+      "skipped": 1
     }
   },
   "freeze": {
@@ -792,9 +796,9 @@
         "venv": ".venv-v2-vllm-0.31"
       }
     },
-    "frozen_utc": "2026-11-07T15:46:58Z",
+    "frozen_utc": "2026-11-07T16:58:26Z",
     "nvidia_smi_q": "results/v2/env/freeze/nvidia-smi-q.txt",
-    "nvidia_smi_q_sha256": "sha256:fca8df5c37fd122d623ff8233d9c77a28c815e414851d8baa86a7151b0dbae38"
+    "nvidia_smi_q_sha256": "sha256:7b745c76282b576b73d629edbe37738e75c55e888b57216e66410368f9caca0e"
   },
   "inventory": {
     "environments": [
@@ -1386,11 +1390,11 @@
       "hf_cache_size_gib": 366.7,
       "kernel": "5.15.167.4-microsoft-standard-WSL2",
       "nvidia_smi_available": true,
-      "nvidia_smi_banner": "Sat Nov  7 16:44:27 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:02:00.0  On |                  N/A |\n|  0%   35C    P8             20W /  575W |     448MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              22      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+",
+      "nvidia_smi_banner": "Sat Nov  7 17:54:48 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:02:00.0  On |                  N/A |\n|  0%   34C    P8             20W /  575W |    1256MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              22      G   /Xwayland                             N/A      |\n|    0   N/A  N/A              28      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+",
       "nvidia_smi_query": "NVIDIA GeForce RTX 5090, 32607 MiB, 12.0, 610.88",
       "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39"
     },
-    "observed_utc": "2026-11-07T15:44:27Z",
+    "observed_utc": "2026-11-07T16:54:48Z",
     "summary": {
       "environments_found": 22,
       "environments_probed_ok": 21,
@@ -1426,7 +1430,7 @@
     }
   },
   "record_type": "wp_env",
-  "run_id": "wp-env-20261107T154411Z",
+  "run_id": "wp-env-20261107T165422Z",
   "schema_version": "5.0",
   "spec_section": "3a",
   "steps_run": [
@@ -1437,8 +1441,11 @@
   ],
   "verification": {
     "docker": {
-      "available": false,
-      "images": {}
+      "available": true,
+      "images": {
+        "hello-world": true,
+        "ubuntu:24.04": true
+      }
     },
     "huggingface": {
       "cache_free_gib": 53.8,
@@ -1455,33 +1462,33 @@
     "openai": {
       "models": {
         "gpt-4o-2024-08-06": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.18,
-          "system_fingerprint": null
+          "completion_tokens": 1,
+          "error": null,
+          "model_served": "gpt-4o-2024-08-06",
+          "ok": true,
+          "prompt_tokens": 17,
+          "reasoning_tokens": 0,
+          "seconds": 0.98,
+          "system_fingerprint": "fp_4c910a9acf"
         },
         "gpt-5-mini": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.18,
+          "completion_tokens": 32,
+          "error": null,
+          "model_served": "gpt-5-mini-2025-08-07",
+          "ok": true,
+          "prompt_tokens": 16,
+          "reasoning_tokens": 32,
+          "seconds": 1.27,
           "system_fingerprint": null
         },
         "gpt-5-nano": {
-          "completion_tokens": null,
-          "error": "401: {\n  \"error\": {\n    \"message\": \"Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.\",\n    \"type\": \"invalid_request_error\",\n    \"code\": \"invalid_api_key\",\n    \"param\": null\n  },\n  \"status\": 401\n}",
-          "model_served": null,
-          "ok": false,
-          "prompt_tokens": null,
-          "reasoning_tokens": null,
-          "seconds": 0.33,
+          "completion_tokens": 32,
+          "error": null,
+          "model_served": "gpt-5-nano-2025-08-07",
+          "ok": true,
+          "prompt_tokens": 16,
+          "reasoning_tokens": 32,
+          "seconds": 1.85,
           "system_fingerprint": null
         }
       }
@@ -1489,19 +1496,19 @@
     "openrouter": {
       "credits": {
         "error": null,
-        "remaining_usd": 55.4226,
+        "remaining_usd": 55.4225,
         "total_credits": 180,
-        "total_usage": 124.577443829
+        "total_usage": 124.577451579
       },
       "models": {
         "nvidia/nemotron-3.5-lightning": {
           "completion_tokens": 32,
-          "cost_usd": 7.75e-06,
+          "cost_usd": 8.29e-06,
           "error": null,
           "model_served": "nvidia/nemotron-3.5-lightning",
           "ok": true,
           "prompt_tokens": 27,
-          "provider_observed": "Fireworks"
+          "provider_observed": "CoreWeave"
         }
       }
     },
@@ -1666,7 +1673,7 @@
               }
             ],
             "kv_cache": {
-              "line": "(EngineCore pid=32902) INFO 11-07 16:46:14 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+              "line": "(EngineCore pid=37326) INFO 11-07 17:57:38 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
               "tokens": 78160
             },
             "launch_args": [
@@ -1693,23 +1700,23 @@
             ],
             "max_model_len": 32768,
             "model": "Qwen/Qwen3-32B-AWQ",
-            "ready_after_seconds": 42.0,
+            "ready_after_seconds": 51.0,
             "tokens_per_second": {
               "1": {
                 "completion_tokens": 128,
                 "distinct_prompts": true,
                 "errors": 0,
                 "requests": 1,
-                "seconds": 1.91,
-                "tokens_per_second": 66.9
+                "seconds": 2.11,
+                "tokens_per_second": 60.7
               },
               "16": {
                 "completion_tokens": 2048,
                 "distinct_prompts": true,
                 "errors": 0,
                 "requests": 16,
-                "seconds": 2.01,
-                "tokens_per_second": 1018.5
+                "seconds": 2.11,
+                "tokens_per_second": 969.4
               }
             }
           },
@@ -1757,7 +1764,7 @@
             }
           ],
           "kv_cache": {
-            "line": "(EngineCore pid=32902) INFO 11-07 16:46:14 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
+            "line": "(EngineCore pid=37326) INFO 11-07 17:57:38 [kv_cache_utils.py:2395] GPU KV cache size: 78,160 tokens, Maximum concurrency for 32,768 tokens per request: 2.39x",
             "tokens": 78160
           },
           "launch_args": [
@@ -1784,23 +1791,23 @@
           ],
           "max_model_len": 32768,
           "model": "Qwen/Qwen3-32B-AWQ",
-          "ready_after_seconds": 42.0,
+          "ready_after_seconds": 51.0,
           "tokens_per_second": {
             "1": {
               "completion_tokens": 128,
               "distinct_prompts": true,
               "errors": 0,
               "requests": 1,
-              "seconds": 1.91,
-              "tokens_per_second": 66.9
+              "seconds": 2.11,
+              "tokens_per_second": 60.7
             },
             "16": {
               "completion_tokens": 2048,
               "distinct_prompts": true,
               "errors": 0,
               "requests": 16,
-              "seconds": 2.01,
-              "tokens_per_second": 1018.5
+              "seconds": 2.11,
+              "tokens_per_second": 969.4
             }
           }
         },
@@ -1874,7 +1881,7 @@
         "0.45"
       ],
       "model": "Qwen/Qwen3-0.6B",
-      "ready_after_seconds": 24.0,
+      "ready_after_seconds": 27.0,
       "thinking_off": {
         "content_chars": 169,
         "error": null,
@@ -1957,7 +1964,7 @@
       "uploaded_utc": "2026-10-18",
       "vllm_version": "0.32.0"
     },
-    "decided_utc": "2026-11-07T15:44:28Z",
+    "decided_utc": "2026-11-07T16:54:49Z",
     "fallback_considered": {
       "reason": "Named in the spec as already validated on this GPU by the author's registered study *A score is a property of a run*. The inventory found that study's serving environment actually carries vLLM 0.30.0, not 0.28.0; see prereg/DEVIATIONS.md A-2.",
       "torch": "2.13.0",
@@ -1969,5 +1976,5 @@
     "rule": "Newest stable vLLM release at least 14 days old whose torch pin resolves. The torch version is whatever that release pins, never the newest torch: each vLLM wheel is compiled against one exact torch, so installing another over it breaks its kernels without an error (spec §3a)."
   },
   "work_package": "WP-ENV",
-  "written_utc": "2026-11-07T15:44:12Z"
+  "written_utc": "2026-11-07T16:54:23Z"
 }

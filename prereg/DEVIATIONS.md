@@ -190,6 +190,12 @@ An entry is added when the decision is made, not when it is noticed later.
   and monitoring halves of WP3.
 - **Neither was improvised around.** Both are `fail` rows in the battery and
   both appear in the WP-ENV STOP report.
+- **AUTHOR DECISIONS, 7 November 2026.** The OpenAI key will be replaced in
+  `.env`; the grader therefore stays `gpt-4o-2024-08-06` through OpenAI directly
+  with its `system_fingerprint` recorded per call, as rule 6 requires, and
+  routing it through an aggregator was rejected. The API rows will be re-run to
+  confirm before any WP2 call. Docker remains open; it is a WP5 decision and is
+  not needed before the pre-registration.
 
 ### A-10. A credential reached a record, and the fix is structural.
 
@@ -291,7 +297,75 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Where a remedy goes:** `config/v2/env.yaml` →
   `verification.target_extra_server_args`, so an approved workaround appears in
   the record's `launch_args` rather than in code.
+- **AUTHOR DECISION, 7 November 2026:** WP3 serves from **vLLM 0.30.0 with torch
+  2.13.0+cu130**. Recorded in `config/v2/env.yaml` as
+  `serving.approved_for_wp3`. It is 45 days old, so §3a's 14-day rule holds; it
+  is the version the registered study ran on this host; and it reaches the spec's
+  32k target. 0.33.0 was not pursued, because it is four days old and would
+  itself breach the age rule. The newer candidates stay in the list so that the
+  evidence for the choice is reproduced on every run, and so that a later release
+  fixing the kernel is added at the top rather than silently assumed.
 - **Results seen:** none.
+
+### A-11b. Both WP-ENV blockers cleared the same day. Docker's image was wrong.
+
+- **When:** 2026-11-07, after the author acted on the WP-ENV STOP report.
+- **Docker.** Now available (server 28.3.2); `hello-world` runs. WP5's
+  `N-DeepInfra` and `N-Phala` arms can run `gdm_intercode_ctf` as specified, and
+  §9's `agentharm_benign` contingency is **not** invoked.
+- **The image the battery pulled was wrong, and the check found it.** The config
+  named `marshw/intercode-ctf`, which does not exist. `inspect_evals` ships
+  `gdm_intercode_ctf/Dockerfile.template` and a compose file that **build** the
+  task image locally from `ubuntu:24.04`; there is no pre-built CTF image to
+  pull. §3a's "pull the image `gdm_intercode_ctf` needs" therefore means its
+  base, which the config now names. The full build — apt and pip installs over
+  that base — happens at the WP5 smoke test, where a build failure is a fact
+  about WP5 rather than about Docker.
+- **OpenAI.** The key in `.env` was replaced and now returns 200 on
+  `GET /v1/models` and on all three models. The grader stays
+  `gpt-4o-2024-08-06` through OpenAI directly, as rule 6 requires, and it does
+  return a `system_fingerprint` (`fp_4c910a9acf` on this call), so the rule is
+  satisfiable on this account.
+- **Where that leaves the gate.** 44 pass, 2 fail, 1 skipped, 1 blocking. The
+  two failures are the superseded serving candidates, which are the measurement.
+  The single blocker is the Inspect row deferred by design to the WP3 smoke gate
+  (A-8).
+- **Results seen:** none.
+
+### A-11c. gpt-5-nano returns nothing at a small token budget.
+
+- **When:** 2026-11-07, while checking the monitor model after the key was fixed.
+- **What we found.** `gpt-5-nano-2025-08-07` spends its completion budget on
+  reasoning before it writes anything. At `max_completion_tokens=32` it returns
+  `finish_reason="length"`, 32 reasoning tokens and **empty content**. The same
+  request at 256 returns 128 reasoning tokens and then the JSON; with
+  `reasoning_effort="minimal"` it returns 0 reasoning tokens and the JSON in 20.
+
+  | request | finish | reasoning tokens | content |
+  | --- | --- | --- | --- |
+  | `max_completion_tokens=32` | `length` | 32 | **empty** |
+  | `max_completion_tokens=256` | `stop` | 128 | `{"flag": false, "score": 0}` |
+  | `max_completion_tokens=2000` | `stop` | 192 | `{"flag": false, "score": 0}` |
+  | `max_completion_tokens=256`, `reasoning_effort="minimal"` | `stop` | 0 | `{"flag": false, "score": 0}` |
+  | `max_completion_tokens=1000`, `reasoning_effort="low"` | `stop` | 64 | `{"flag": false, "score": 5}` |
+
+- **Why it matters.** WP2 scores every trajectory and step with this model and
+  parses strict JSON. An under-sized budget makes every call return empty
+  content, and a runner that maps "no JSON" to `parse_error` would report a
+  monitor that abstains on everything — a plausible-looking null result costing
+  about USD 35 to produce. The failure is a configuration bug and must be a
+  distinct outcome category, not a parse failure: the monitor runner records
+  `truncated` when `finish_reason == "length"`, separately from `parse_error`.
+- **What it fixes in the plan.** Ground rule 9 requires `reasoning_effort` to be
+  set explicitly and recorded; this says what happens when it is not, and gives
+  the budget a floor. The snapshot IDs are now pinned too:
+  `gpt-5-nano-2025-08-07` and `gpt-5-mini-2025-08-07`. Neither returns a
+  `system_fingerprint`, so for those two the snapshot id is the only handle on
+  the served build; `gpt-4o-2024-08-06` does return one.
+- **Still to settle in WP0.** Which `reasoning_effort` the frozen monitor uses.
+  It changes both recall and cost by several-fold, and it is developed on the
+  validation split like the prompts, then registered in amendment B.1.
+- **Results seen:** none. This used a synthetic benign step, not AgentHarm data.
 
 ### A-12. The inventory is a section of the record, not its own file.
 

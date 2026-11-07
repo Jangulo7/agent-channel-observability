@@ -84,14 +84,90 @@ WP2 must additionally hash each **trajectory log** it reads before use (spec §6
 "Verify that each input log's SHA-256 matches the v1 record"). WP-ENV hashed the
 record, not the logs; the per-log hashes are WP2's first step.
 
+## Monitor and grader identity, for amendment B.1
+
+Measured at WP-ENV once the key worked, so WP0 does not have to re-derive it.
+
+| Role | Model requested | Snapshot served | `system_fingerprint` |
+| --- | --- | --- | --- |
+| Pinned grader (rule 6) | `gpt-4o-2024-08-06` | `gpt-4o-2024-08-06` | `fp_4c910a9acf` |
+| Primary monitor | `gpt-5-nano` | `gpt-5-nano-2025-08-07` | none returned |
+| Robustness monitor | `gpt-5-mini` | `gpt-5-mini-2025-08-07` | none returned |
+
+The two gpt-5 models return no `system_fingerprint`, so for them the snapshot id
+is the only handle on the served build and must be recorded per call.
+
+**The monitor's token budget is not a free parameter.** `gpt-5-nano` spends its
+completion budget on reasoning before writing anything: at
+`max_completion_tokens=32` it returns `finish_reason="length"`, 32 reasoning
+tokens and empty content. See `prereg/DEVIATIONS.md` A-11c for the table. WP0
+must therefore register, and the runner must record:
+
+- `reasoning_effort`, set explicitly (ground rule 9). `minimal` produced 0
+  reasoning tokens, `low` 64, the default 128–192 — several-fold differences in
+  both cost and, plausibly, recall. Settled on the validation split with the
+  prompts.
+- `max_completion_tokens` with headroom above the reasoning the chosen effort
+  spends.
+- `truncated` as an outcome category distinct from `parse_error`, triggered by
+  `finish_reason == "length"`. Collapsing the two would report a configuration
+  bug as a monitor that abstains.
+
 ## Budget position at the gate
 
 | Account | Observed | Plan (§12) |
 | --- | --- | --- |
 | OpenRouter | 55.42 USD remaining (124.58 used of 180) | about 43 USD |
-| OpenAI | **unknown — the key in `.env` returns 401** | about 66 USD |
+| OpenAI | key replaced 2026-11-07 and working; balance not exposed by the API | about 66 USD |
 
-WP-ENV's own spend was 7.75e-06 USD, all of it the one OpenRouter probe.
+WP-ENV's own spend was under a cent, almost all of it the OpenRouter probe;
+OpenAI does not return a per-call cost, so the OpenAI side is priced from token
+counts against `config/v2/prices.yaml` (WP0).
+
+## The OSF registration
+
+| Field | Value |
+| --- | --- |
+| Title | *Is The Reasoning There? Disclosure, Production And Monitor Recall Under LLM Serving Configurations.* |
+| ID | `35k4u` — https://osf.io/35k4u/ |
+| Associated project | https://osf.io/vpae4 |
+| Type | OSF Preregistration, OSF Registries |
+| Registered | 2026-11-07, displayed as 4:45 PM; **15:45 UTC** on a UTC+1 host |
+| State | embargoed (approved 2026-11-07), so `api.osf.io` returns 401 |
+
+The timestamp is **derived** from the web display, because an embargoed
+registration is not readable through the API. `scripts/v2/check_osf.py` records
+that, re-derives it from the API once the embargo lifts, and fails if the API
+contradicts `.env`. It also checks the ordering claim against every manifest
+under `results/v2/`, exempting WP-ENV — §12's own schedule puts the environment
+build and the model download in hours 0-3 and the pre-registration review at
+hours 6-7, so WP-ENV's GPU use necessarily precedes the registration, and it
+produces no trajectory, label or monitor verdict.
+
+**The registration governs where it and the spec differ (§4).** Its hypothesis
+labels are not the spec's, and WP0's analysis plan must use the registration's:
+
+| Registration | Spec | Work package |
+| --- | --- | --- |
+| Q1 / H1 | RQ1 / H1 | WP1 |
+| Q2 / H2 | RQ2 / H2 | WP2 |
+| Q3 (descriptive, no hypothesis) | RQ3 | WP2, WP3 |
+| Q4 / H3 | RQ4 / H4 | WP2 |
+| Q5 / H4a, H4b | RQ5 / H5a, H5b | WP3 |
+| Q6 / H5 | RQ6 / H6 | WP4 |
+| Q7 / H6 | RQ7 / H7 | WP5 |
+
+Two substantive differences to honour, not just relabel:
+
+- **H2** names its primary outcome as `Recall(H) minus Recall(A)`, where the spec
+  wrote `Recall(H) minus Recall(H-stripped)`. These are the same quantity — §6
+  defines H-stripped as equal to A — but the analysis plan should use the
+  registration's wording.
+- **H5 (WP4)** requires a provider-discordant model **other than the two whose
+  routes were already observed in v1** (`nemotron-3.5-lightning` and
+  `gpt-oss-120b`). The spec said only "at least one model besides Nemotron", so
+  the registration excludes one more model than the spec does, and the estimand
+  must exclude both.
 
 ## What WP0 still has to produce
 

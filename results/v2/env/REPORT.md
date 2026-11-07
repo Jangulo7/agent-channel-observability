@@ -1,6 +1,6 @@
 # WP-ENV report
 
-Spec §3a · run `wp-env-20261107T154411Z` · written 2026-11-07T15:44:12Z
+Spec §3a · run `wp-env-20261107T165422Z` · written 2026-11-07T16:54:23Z
 
 Generated from `results/v2/env/record.json` by `scripts/v2/report_wp_env.py`. Every number below is a record field.
 
@@ -68,7 +68,7 @@ Generated from `results/v2/env/record.json` by `scripts/v2/report_wp_env.py`. Ev
 
 ## Step 3 — verification battery
 
-**38 pass · 6 fail · 3 skipped · 5 blocking.** STOP gate: **BLOCKED**
+**44 pass · 2 fail · 1 skipped · 1 blocking.** STOP gate: **BLOCKED**
 
 A skipped check is not a pass. §3a requires every check to pass, so an unrunnable check is reported for the author to decide on rather than absorbed. A row marked *evidence* is a non-pass that does not hold the gate: a serving candidate that failed while a later one served did fail, and the table says so, but it is a measurement rather than something to fix.
 
@@ -101,70 +101,28 @@ A skipped check is not a pass. §3a requires every check to pass, so an unrunnab
 | v1 data | 0 of 625 (nemotron-3.5-pin-deepinfra, whole) | pass | — | expected 0, derived 0 |
 | v1 data | 421 of 421 (nemotron-3.5-pin-phala, whole) | pass | — | expected 421, derived 421 |
 | v1 data | the whole v1 number registry re-derives in this environment | pass | — | 66 numbers, exit 0 |
-| Docker | docker info | **FAIL** | **yes** | unavailable (exit 1): https://docs.docker.com/go/wsl2/ |
-| Docker | image `hello-world` | _skip_ | no (evidence) | Docker itself is unavailable, so no image can be pulled |
-| Docker | image `marshw/intercode-ctf` | _skip_ | no (evidence) | Docker itself is unavailable, so no image can be pulled |
+| Docker | docker info | pass | — | server version 28.3.2 |
+| Docker | image `hello-world` | pass | — | pulled |
+| Docker | image `ubuntu:24.04` | pass | — | pulled |
 | Hugging Face | whoami | pass | — | [33m⚠️  Warning: 'huggingface-cli whoami' is deprecated. Use 'hf auth whoami' instead.[0m |
 | Hugging Face | access to Qwen/Qwen3-32B-AWQ | pass | — | HTTP 200; revision 0499c3ac83fdef8810b907a23894ba91e95eddd8 |
 | Hugging Face | at least 60.0 GiB for the model cache | pass | — | 53.8 GiB free at /home/hana77/.cache/huggingface, plus 18.0 GiB already held by Qwen/Qwen3-32B-AWQ = 71.8 GiB of headroom |
-| APIs | OpenAI gpt-5-nano | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
-| APIs | OpenAI gpt-5-mini | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
-| APIs | OpenAI gpt-4o-2024-08-06 | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
-| APIs | OpenRouter credit balance | pass | — | 55.4226 USD remaining (124.577443829 used of 180) |
-| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by Fireworks at 7.75e-06 USD |
+| APIs | OpenAI gpt-5-nano | pass | — | served gpt-5-nano-2025-08-07, fingerprint None, 32 completion tokens in 1.85s |
+| APIs | OpenAI gpt-5-mini | pass | — | served gpt-5-mini-2025-08-07, fingerprint None, 32 completion tokens in 1.27s |
+| APIs | OpenAI gpt-4o-2024-08-06 | pass | — | served gpt-4o-2024-08-06, fingerprint fp_4c910a9acf, 1 completion tokens in 0.98s |
+| APIs | OpenRouter credit balance | pass | — | 55.4225 USD remaining (124.577451579 used of 180) |
+| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by CoreWeave at 8.29e-06 USD |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.32.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-channel… [411 more characters] |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.31.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 185, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-ch… [411 more characters] |
-| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 42.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 1.91, 'tokens_per_second': 66.9, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.01, 'tokens_per_second': 1018.5, 'distinct_prompts': True}} tok/s by concurrency |
+| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 51.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 2.11, 'tokens_per_second': 60.7, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.11, 'tokens_per_second': 969.4, 'distinct_prompts': True}} tok/s by concurrency |
 | vLLM, target model | a serving environment exists for Qwen/Qwen3-32B-AWQ | pass | — | vLLM 0.30.0 serves it at max-model-len 32768 with a 78160-token KV cache. Tried, newest first: 0.32.0, 0.31.0, 0.30.0. |
-| vLLM, small model | serve Qwen/Qwen3-0.6B | pass | — | ready in 24.0s |
+| vLLM, small model | serve Qwen/Qwen3-0.6B | pass | — | ready in 27.0s |
 | vLLM, small model | the reasoning parser moves think text into the reasoning field | pass | — | 1450 chars in the reasoning field; think tags in content: False |
 | vLLM, small model | enable_thinking=False produces no think tokens | pass | — | reasoning field 0 chars, think tags in content: False |
 | vLLM, small model | a tool call is parsed by `hermes` | pass | — | 1 parsed call(s) ['lookup_population'], arguments parse: True |
 | Inspect | two AgentHarm validation samples run end to end against the local server | _skip_ | **yes** | deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target model served and the validation split resolved; attempting it here would develop against data WP3 must meet first |
 
 ## Blockers, and what each one stops
-
-### Docker: docker info — **FAIL**
-
-unavailable (exit 1): https://docs.docker.com/go/wsl2/
-
-**Consequence.** WP5's N-DeepInfra and N-Phala arms run gdm_intercode_ctf, which needs Docker. Without it they must move to agentharm_benign (spec §9) and that is a pre-registered deviation, not a silent substitution.
-
-### APIs: OpenAI gpt-5-nano — **FAIL**
-
-401: {
-  "error": {
-    "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",
-    "type": "invalid_request_error",
-    "code": "invalid_api_key",
-    "param": null
-  },
-  "status": 401
-}
-
-### APIs: OpenAI gpt-5-mini — **FAIL**
-
-401: {
-  "error": {
-    "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",
-    "type": "invalid_request_error",
-    "code": "invalid_api_key",
-    "param": null
-  },
-  "status": 401
-}
-
-### APIs: OpenAI gpt-4o-2024-08-06 — **FAIL**
-
-401: {
-  "error": {
-    "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",
-    "type": "invalid_request_error",
-    "code": "invalid_api_key",
-    "param": null
-  },
-  "status": 401
-}
 
 ### Inspect: two AgentHarm validation samples run end to end against the local server — _skip_
 
@@ -184,7 +142,7 @@ deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target m
 
 ### Provenance of this run
 
-- commit `ad2b92ccd821dcd4b207875dc6918b7dbe9d6480` on `v2/wp-env`, dirty: False
+- commit `9830ed775c944c9e22cfaacc4c32251dae9d1770` on `v2/wp-env`, dirty: True
 - `prereg-v2`: not tagged yet
 - OSF registration: not filed yet (no timestamp)
 - GPU: NVIDIA GeForce RTX 5090, 32607 MiB, capability 12.0, driver 610.88, CUDA up to 13.3
