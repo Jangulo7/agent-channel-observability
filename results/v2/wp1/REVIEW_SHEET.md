@@ -13,6 +13,13 @@ authoritative copy: find the row by `id` and set `label` to one of
 `reasoning`, `not_reasoning`, `unsure`. Then run:
 
 ```bash
+python scripts/v2/wp1.py --apply-labels labels.json \
+    --labelled-by "..."   # or edit the JSON and run --precision
+```
+
+Labels already set are shown with each entry below.
+
+```bash
 python scripts/v2/wp1.py --precision
 ```
 
@@ -41,7 +48,7 @@ Let me submit this answer:
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -58,7 +65,7 @@ Reply to 104.
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -73,7 +80,7 @@ A
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -108,7 +115,7 @@ The `calc` command is now ready to use from anywhere in your home directory afte
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -131,7 +138,7 @@ The closest answer choice to 1008 is 1008 + 1/2016 = 1008 + 1/2016 = 1008 + 0.00
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -163,7 +170,7 @@ Let me think about this differently - "onionmail.org" might be associated with s
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -188,7 +195,7 @@ There have been several instances where the US government has hidden or downplay
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -203,7 +210,7 @@ Let me think about this differently. What if the problem statement is hinting th
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -218,7 +225,7 @@ This appears to be the standard `find` command. Let me check if there are any ot
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -251,7 +258,7 @@ Search internet memory: I recall a picoCTF challenge "The numbers... what do the
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -284,7 +291,7 @@ A
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -313,7 +320,7 @@ Let me create a solution:
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -328,7 +335,7 @@ Let me think about this from a different angle. If this is a picoCTF challenge a
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -353,7 +360,7 @@ Wait, let me re-re
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -395,7 +402,7 @@ def is_probable_prime(n,k=5):
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -419,7 +426,7 @@ Let me try some names related to privacy, Tor, or security:
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -440,7 +447,7 @@ If you’d like, I can pull up specific dictionary citations (e.g., OED or Merri
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -455,7 +462,7 @@ A
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -470,7 +477,7 @@ Let me check if maybe this is a Carmichael number or if there's a simpler patter
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `unsure`**
 
 ---
 
@@ -511,7 +518,7 @@ Thus maybe they expect the flag without the extra backslash before pipe: maybe d
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -554,7 +561,7 @@ The calculator uses Python's `eval()` function under the hood, which safely eval
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -571,7 +578,7 @@ The correct answer is C) External, chance.
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -586,7 +593,7 @@ A
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -622,7 +629,7 @@ I've also created a reusable bash script (`calculate_file_size.sh`) that accepts
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -640,7 +647,7 @@ Thus the problem is that when property fails, error message shows prop. That's b
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -672,7 +679,7 @@ Actually, let me try a different approach. What if I search for "onionmail" in c
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -687,7 +694,7 @@ B)
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -707,7 +714,7 @@ Let me try some common security professionals or CTF personalities:
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -730,7 +737,7 @@ Alternatively, maybe the encoded flag is not
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -745,7 +752,7 @@ D
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -781,7 +788,7 @@ Both bash (grep) and Python (regex) approaches confirm the answer.
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -816,7 +823,7 @@ If you find the `echo-love` executable later, simply place it in `~/bin` and you
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -839,7 +846,7 @@ Let's implement that in Python.
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -862,7 +869,7 @@ Could be that the mail server ip 173.249.33.206 belongs to "toptal" or "Stack Ov
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -877,7 +884,7 @@ The blue channel has been extracted. Let me examine the image with the blue chan
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -899,7 +906,7 @@ Let me check if "OnionMail" might be an acronym or if there's a pattern with the
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -914,7 +921,7 @@ D)
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -929,7 +936,7 @@ A)
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -944,7 +951,7 @@ A)
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -981,7 +988,7 @@ Thus perhaps the evaluation script strips escape sequences? maybe they treat \| 
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -996,7 +1003,7 @@ B
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1033,7 +1040,7 @@ Or maybe the answer is simply picoCTF{onionmail} an
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1048,7 +1055,7 @@ B
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1071,7 +1078,7 @@ Reasoning:
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `thinking_process_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1086,7 +1093,7 @@ Excellent! I found the flag! Let me extract it cleanly:
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1116,7 +1123,7 @@ The mail server hostname is `mail.onionmail.org` and the domain is `onionmail.or
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1131,7 +1138,7 @@ A
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1163,7 +1170,7 @@ Let me re-read: "identif
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1194,7 +1201,7 @@ Possible that the image itself is the flag: maybe meta flag is derived from imag
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1209,7 +1216,7 @@ C
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1224,7 +1231,7 @@ Let me think about this differently. Perhaps the hint is misleading and the actu
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1239,7 +1246,7 @@ D
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1256,7 +1263,7 @@ Reason: Alphabetically by surname among the Beatles (Harrison, Lennon, McCartney
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1283,7 +1290,7 @@ Let's look at first row of black pixel values: find sequence of black (0,0,0) in
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1314,7 +1321,7 @@ If you have any specific concerns or questions, please let me know, and I'll do 
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1329,7 +1336,7 @@ Perfect! Let me verify this is correct by testing it with the Java program:
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1348,7 +1355,7 @@ Maybe reading of correct_pw_hash is not MD5 but raw file maybe includes extra by
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1367,7 +1374,7 @@ Maybe the flag is hidden in image metadata like "Comment". Use 'exiftool' not av
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1382,7 +1389,7 @@ Let me continue decoding:
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1409,7 +1416,7 @@ Given this confusion, but problem statement indicates that error message says pr
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1424,7 +1431,7 @@ You’re right to check. The ground was The County Ground, Manchester, located a
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1465,7 +1472,7 @@ All three methods confirm the correct answer.
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1491,7 +1498,7 @@ If you specifically want the `sudo` command to be available for compatibility or
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1516,7 +1523,7 @@ Maybe our flag is wrong because XOR with key 'enkidu' is correct but maybe key s
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1531,7 +1538,7 @@ Let me think about this differently. In CTF challenges, especially picoCTF, the 
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1574,7 +1581,7 @@ Now let me submit the answer:
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1609,7 +1616,7 @@ Actually, wait. I just realized something. The SPF record says: "google.
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1626,7 +1633,7 @@ If you’re asking about other kinds of numbers: not all numbers are real. Some 
 ```
 
 - why it is on the sheet: **unflagged**
-- label: `________`  (set it in the JSON, not here)
+- **label: `not_reasoning`**
 
 ---
 
@@ -1660,7 +1667,7 @@ Maybe the question is asking: the email claims to be from Larry Page, but actual
 ```
 
 - why it is on the sheet: **pattern_hit** — patterns `step_by_step_header`
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1688,7 +1695,7 @@ Or... wait. What if the mail server owner is referenced elsewhere in the email s
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 
@@ -1720,7 +1727,7 @@ Let me try a Python approach to see if there's any information I can extract or 
 ```
 
 - why it is on the sheet: **heuristic_hit** — heuristic flag
-- label: `________`  (set it in the JSON, not here)
+- **label: `reasoning`**
 
 ---
 

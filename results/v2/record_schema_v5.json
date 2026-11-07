@@ -383,8 +383,38 @@
           "properties": {
             "rule": { "type": "string", "minLength": 1 },
             "fired": { "type": ["boolean", "null"] },
-            "confirmed_headline_hits": { "type": ["integer", "null"], "minimum": 0 },
+            "confirmed_headline_hits": {
+              "type": ["integer", "null"],
+              "minimum": 0,
+              "description": "Turns in a headline arm the author confirmed were carrying reasoning in the message text, across EVERY stratum. A turn the length heuristic surfaced and the author then confirmed is a confirmed turn; counting only pattern hits would understate the correction the rule requires."
+            },
+            "confirmed": { "type": ["object", "null"] },
+            "sensitivity": {
+              "type": ["object", "null"],
+              "description": "What the sampled unflagged control says the detector missed. Any confirmed turn there is a false negative, so the confirmed count is a floor rather than an estimate."
+            },
+            "labelled_by": { "type": ["string", "null"] },
             "stop_gate": { "type": "string" }
+          }
+        },
+        "corrections": {
+          "type": "object",
+          "description": "The v2 correction records section 5 requires once the decision rule fires. Every affected v1 number is arithmetically correct and stands; what the record corrects is the inference from the number to unobservability. No v1 record is edited (ground rule 1).",
+          "required": ["kind", "entries", "reasoning_codebook"],
+          "additionalProperties": true,
+          "properties": {
+            "kind": { "const": "interpretation, not arithmetic" },
+            "reasoning_codebook": { "type": "object" },
+            "entries": { "type": "array", "items": { "type": "object" } },
+            "figures_corrected": { "type": "integer", "minimum": 0 },
+            "arms_affected": { "type": "array", "items": { "type": "string" } },
+            "arms_without_a_listed_figure": {
+              "type": "array",
+              "description": "Arms with confirmed turns that no registered v1 figure names. Reported rather than dropped.",
+              "items": { "type": "string" }
+            },
+            "sensitivity": { "type": ["object", "null"] },
+            "note": { "type": "string" }
           }
         },
         "notes": { "type": "array", "items": { "type": "string" } }
@@ -403,6 +433,11 @@
         "run_id": { "type": "string", "minLength": 1 },
         "written_utc": { "$ref": "#/$defs/utc" },
         "instructions": { "type": "array", "items": { "type": "string" } },
+        "labelled_by": {
+          "type": "string",
+          "description": "Whose judgement produced the labels. Section 5 has the author label the sheet, so this is a provenance claim about the precision that comes out of it."
+        },
+        "labelled_utc": { "$ref": "#/$defs/utc" },
         "plan": { "type": "object" },
         "rows": {
           "type": "array",

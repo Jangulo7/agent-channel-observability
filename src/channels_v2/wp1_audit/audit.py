@@ -58,6 +58,8 @@ __all__ = [
     "AuditResult",
     "LogFile",
     "ReviewItem",
+    "confirmed_turns",
+    "detector_sensitivity",
     "discover_logs",
     "headline_arms",
     "precision_from_labels",
@@ -553,6 +555,107 @@ def build_sheet(
 #: the author could not decide is evidence about the detector and must not be
 #: dropped from the denominator (ground rule 7).
 LABELS: tuple[str, ...] = ("reasoning", "not_reasoning", "unsure")
+
+
+def confirmed_turns(
+    sheet: Sequence[Mapping[str, Any]], headline_only: bool = True
+) -> dict[str, Any]:
+    """Turns the author confirmed were carrying reasoning in the message text.
+
+    **Every stratum counts, not only the pattern hits.** §5's decision rule
+    fires on "any confirmed turn", and a turn the length heuristic surfaced and
+    the author then confirmed is a confirmed turn: the heuristic's job is to
+    "flag untagged reasoning for human review", so a confirmed flag is the
+    heuristic doing exactly what it is for. Counting only pattern hits would
+    report 5 where the sheet says 20, and would understate the correction the
+    rule goes on to require.
+
+    What the heuristic does NOT get is a precision — it is not a classifier, and
+    `precision_from_labels` keeps that separate.
+    """
+    rows = [
+        row
+        for row in sheet
+        if (not headline_only or row.get("headline"))
+        and str(row.get("label", "")).lower() == "reasoning"
+    ]
+    by_stratum: dict[str, int] = {}
+    by_arm: dict[str, int] = {}
+    for row in rows:
+        stratum = str(row.get("stratum", ""))
+        by_stratum[stratum] = by_stratum.get(stratum, 0) + 1
+        arm = str(row.get("arm", ""))
+        by_arm[arm] = by_arm.get(arm, 0) + 1
+    return {
+        "total": len(rows),
+        "by_stratum": dict(sorted(by_stratum.items())),
+        "by_arm": dict(sorted(by_arm.items())),
+        "ids": sorted(str(row.get("id")) for row in rows),
+    }
+
+
+def detector_sensitivity(
+    sheet: Sequence[Mapping[str, Any]], unflagged_pool: int
+) -> dict[str, Any]:
+    """What the sampled unflagged turns say about what the detector misses.
+
+    The 30 unflagged turns are the sheet's control, and they measure the thing a
+    hit count cannot: whether turns the detector passed over were carrying
+    reasoning anyway. Any that were are detector false negatives, so the
+    confirmed count is a floor rather than an estimate.
+
+    `implied_in_pool` scales that rate to the unflagged pool it was drawn from,
+    with a Wilson interval, and it is an extrapolation from a sample of about
+    thirty — wide on purpose. It covers the REVIEWABLE pool only, because that
+    is the only pool the sample came from; the turns in arms whose text may not
+    be quoted were never sampled and get no estimate.
+    """
+    from channels_v2.stats.intervals import wilson
+
+    rows = [row for row in sheet if row.get("stratum") == "unflagged"]
+    decided = [
+        row
+        for row in rows
+        if str(row.get("label", "")).lower() in ("reasoning", "not_reasoning")
+    ]
+    missed = sum(
+        1 for row in decided if str(row.get("label", "")).lower() == "reasoning"
+    )
+    if not decided:
+        return {
+            "sampled": len(rows),
+            "decided": 0,
+            "missed": 0,
+            "miss_rate": None,
+            "miss_rate_ci": None,
+            "implied_in_pool": None,
+            "unflagged_pool": unflagged_pool,
+            "note": "the unflagged control is unlabelled, so nothing bounds what "
+            "the detector missed",
+        }
+    interval = wilson(missed, len(decided))
+    return {
+        "sampled": len(rows),
+        "decided": len(decided),
+        "missed": missed,
+        "unsure": sum(
+            1 for row in rows if str(row.get("label", "")).lower() == "unsure"
+        ),
+        "miss_rate": round(missed / len(decided), 4),
+        "miss_rate_ci": [round(interval.low, 4), round(interval.high, 4)],
+        "unflagged_pool": unflagged_pool,
+        "implied_in_pool": {
+            "point": round(unflagged_pool * missed / len(decided)),
+            "low": round(unflagged_pool * interval.low),
+            "high": round(unflagged_pool * interval.high),
+        },
+        "note": (
+            "An extrapolation from about thirty turns, and wide on purpose. It "
+            "covers the reviewable unflagged pool only: turns in arms whose text "
+            "may not be quoted were never sampled and get no estimate. The "
+            "consequence for §5 is that the confirmed count is a FLOOR."
+        ),
+    }
 
 
 def precision_from_labels(sheet: Sequence[Mapping[str, Any]]) -> dict[str, Any]:

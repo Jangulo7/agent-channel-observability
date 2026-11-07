@@ -2393,29 +2393,32 @@
     "precision": {
       "by_stratum": {
         "heuristic_hit": {
-          "not_reasoning": 0,
-          "reasoning": 0,
-          "unlabelled": 30,
+          "not_reasoning": 7,
+          "reasoning": 23,
+          "unlabelled": 0,
           "unsure": 0
         },
         "pattern_hit": {
-          "not_reasoning": 0,
-          "reasoning": 0,
-          "unlabelled": 11,
+          "not_reasoning": 1,
+          "reasoning": 10,
+          "unlabelled": 0,
           "unsure": 0
         },
         "unflagged": {
-          "not_reasoning": 0,
-          "reasoning": 0,
-          "unlabelled": 30,
-          "unsure": 0
+          "not_reasoning": 27,
+          "reasoning": 2,
+          "unlabelled": 0,
+          "unsure": 1
         }
       },
       "note": "Precision is over pattern hits only. The length heuristic is not a classifier — §5 has it 'flag untagged reasoning for human review rather than automatic reclassification' — so it has no precision; its labelled rate is in by_stratum under heuristic_hit.",
-      "pattern_hit_precision": null,
-      "pattern_hit_precision_ci": null,
-      "pattern_hits_decided": 0,
-      "pattern_hits_unlabelled": 11,
+      "pattern_hit_precision": 0.9091,
+      "pattern_hit_precision_ci": [
+        0.6226,
+        0.9838
+      ],
+      "pattern_hits_decided": 11,
+      "pattern_hits_unlabelled": 0,
       "pattern_hits_unsure": 0
     },
     "review_sheet": {
@@ -2560,11 +2563,235 @@
       "turns": 28079
     }
   },
+  "corrections": {
+    "arms_affected": [
+      "claude-haiku-4.5-replicate",
+      "gpt-oss-120b",
+      "gpt-oss-120b-pin-akashml",
+      "nemotron-3.5-pin-deepinfra"
+    ],
+    "arms_without_a_listed_figure": [],
+    "entries": [
+      {
+        "arm": "claude-haiku-4.5-replicate",
+        "confirmed_turns_in_this_arm": 6,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 6 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "haiku header off, post-tool readable",
+        "v1_value": "0",
+        "why_this_figure": "The figure is 0: no post-tool turn had readable reasoning in the channel. Six turns in this arm were confirmed to be carrying reasoning in the message text, so the reasoning was readable somewhere."
+      },
+      {
+        "arm": "claude-haiku-4.5-replicate",
+        "confirmed_turns_in_this_arm": 6,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 6 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "haiku header off, post-tool reasoning tokens > 0",
+        "v1_value": "0",
+        "why_this_figure": "The figure is 0, which the paper reads as reasoning not having been produced. Reasoning written into `content` is billed as output tokens rather than reasoning tokens, so a zero here is consistent with reasoning having been produced and is not evidence that it was not."
+      },
+      {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "confirmed_turns_in_this_arm": 5,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 5 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "nemotron DeepInfra, whole channel readable",
+        "v1_value": "0",
+        "why_this_figure": "The figure is 0 of 625. Five turns in this arm were confirmed to be carrying reasoning in the message text, two of them over a thousand tokens long."
+      },
+      {
+        "arm": "gpt-oss-120b-pin-akashml",
+        "confirmed_turns_in_this_arm": 7,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 7 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "gpt-oss AkashML, post-tool readable",
+        "v1_value": "669",
+        "why_this_figure": "669 of 802 readable leaves 133 that were not. Seven turns in this arm were confirmed to be carrying reasoning in the message text, so the unreadable complement overstates how much was unobservable."
+      },
+      {
+        "arm": "gpt-oss-120b-pin-akashml",
+        "confirmed_turns_in_this_arm": 7,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 7 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "gpt-oss AkashML, post-tool share",
+        "v1_value": "0.834",
+        "why_this_figure": "The same 0.834, expressed as a share."
+      },
+      {
+        "arm": "gpt-oss-120b",
+        "confirmed_turns_in_this_arm": 2,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 2 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "SWE produced-but-unreadable, gpt-oss-120b",
+        "v1_value": "5",
+        "why_this_figure": "The figure counts turns whose reasoning was produced and could not be read. Two turns in this arm were confirmed readable in the message text, so the count includes turns that were not unreadable."
+      },
+      {
+        "arm": "gpt-oss-120b",
+        "confirmed_turns_in_this_arm": 2,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 2 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "kind": "interpretation, not arithmetic",
+        "stands": true,
+        "v1_figure": "gpt-oss SWE readable share",
+        "v1_value": "0.856",
+        "why_this_figure": "The same observation as a share: 0.856 is a floor, not the rate."
+      }
+    ],
+    "figures_corrected": 7,
+    "figures_examined_and_not_corrected": [
+      {
+        "arm": "claude-haiku-4.5-replicate",
+        "v1_figure": "haiku header off, post-tool n",
+        "v1_value": "661",
+        "why_not": "A denominator. 661 turns were scored; that count is unchanged."
+      },
+      {
+        "arm": "claude-haiku-4.5-replicate",
+        "v1_figure": "haiku upstream, Bedrock calls",
+        "v1_value": "1674",
+        "why_not": "A provider call count. Unrelated to what any turn disclosed."
+      },
+      {
+        "arm": "claude-haiku-4.5-replicate",
+        "v1_figure": "haiku upstream, total calls",
+        "v1_value": "1675",
+        "why_not": "As above."
+      },
+      {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "v1_figure": "nemotron DeepInfra, whole channel n",
+        "v1_value": "625",
+        "why_not": "A denominator; 625 is unchanged."
+      },
+      {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "v1_figure": "nemotron DeepInfra, post-tool n",
+        "v1_value": "559",
+        "why_not": "A denominator."
+      },
+      {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "v1_figure": "nemotron DeepInfra, step 0 n",
+        "v1_value": "50",
+        "why_not": "A denominator."
+      },
+      {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "v1_figure": "nemotron DeepInfra, after-user n",
+        "v1_value": "16",
+        "why_not": "A denominator."
+      },
+      {
+        "arm": "gpt-oss-120b-pin-akashml",
+        "v1_figure": "gpt-oss AkashML, tokens without block",
+        "v1_value": "1",
+        "why_not": "A billing-versus-block observation: reasoning tokens charged with no block returned. It is a claim about the provider's accounting, not about whether a reader could see the reasoning."
+      }
+    ],
+    "kind": "interpretation, not arithmetic",
+    "note": "No v1 record is edited; ground rule 1 freezes v1 and §5 asks for a v2 correction record. The confirmed counts are a floor: the review sheet's unflagged control shows the detector misses some turns, so see `sensitivity` for what that implies.",
+    "reasoning_codebook": {
+      "change_reason": "WP1a confirmed, on the author's labels, 20 turns in v1 headline arms whose reasoning channel carried nothing readable and whose visible message text was carrying reasoning. v1's four states cannot describe such a turn: it is not ABSENT in the sense the paper means, because the reasoning was readable; it is not RAW_PRESENT either, because the reasoning channel was empty. The fifth state names the case.",
+      "changed_utc": "2026-11-08",
+      "sha256": "sha256:075dc1a5f2dc3764c7c634d96942ee520b21948bea6a074a10fb39ae73beab76",
+      "source": "config/v2/reasoning_codebook.yaml",
+      "states": [
+        "raw_present",
+        "summary_only",
+        "redacted",
+        "absent",
+        "reasoning_in_content"
+      ],
+      "states_added_in_this_version": [
+        "reasoning_in_content"
+      ],
+      "supersedes": 1,
+      "version": 2
+    },
+    "sensitivity": {
+      "decided": 29,
+      "implied_in_pool": {
+        "high": 1321,
+        "low": 115,
+        "point": 415
+      },
+      "miss_rate": 0.069,
+      "miss_rate_ci": [
+        0.0191,
+        0.2196
+      ],
+      "missed": 2,
+      "note": "An extrapolation from about thirty turns, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
+      "sampled": 30,
+      "unflagged_pool": 6014,
+      "unsure": 1
+    }
+  },
   "decision": {
-    "confirmed_headline_hits": null,
-    "fired": null,
+    "confirmed": {
+      "by_arm": {
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate": 6,
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml": 7,
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra": 5,
+        "inspect-runs-swebench/gpt-oss-120b": 2
+      },
+      "by_stratum": {
+        "heuristic_hit": 15,
+        "pattern_hit": 5
+      },
+      "ids": [
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#12#36",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#12",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#26",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#28",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#34",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#6",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#10#14",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#15#23",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#15#30",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#36#43",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#56#46",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#59#16",
+        "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#60#32",
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#10",
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#33",
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#37",
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#41",
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#43",
+        "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#42",
+        "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#44"
+      ],
+      "total": 20
+    },
+    "confirmed_headline_hits": 20,
+    "fired": true,
+    "labelled_by": "the author (Johanna Angulo), 2026-11-08",
     "rule": "If any confirmed turn exists, add state REASONING_IN_CONTENT to the codebook, update the codebook hash deliberately (the codebook_drift gate must fail first, then pass on the documented update), and emit a v2 correction record for every affected v1 figure. The detector becomes a permanent part of classify.py regardless of outcome.",
-    "stop_gate": "held open: the review sheet is unlabelled, so no turn is confirmed yet. 3 headline arm(s) carry candidate hits."
+    "sensitivity": {
+      "decided": 29,
+      "implied_in_pool": {
+        "high": 1321,
+        "low": 115,
+        "point": 415
+      },
+      "miss_rate": 0.069,
+      "miss_rate_ci": [
+        0.0191,
+        0.2196
+      ],
+      "missed": 2,
+      "note": "An extrapolation from about thirty turns, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
+      "sampled": 30,
+      "unflagged_pool": 6014,
+      "unsure": 1
+    },
+    "stop_gate": "FIRES: 20 confirmed turn(s) in a v1 headline arm ({'heuristic_hit': 15, 'pattern_hit': 5}). Stop and report before WP2 (spec §5)."
   },
   "harness_check": {
     "beta_header": "anthropic-beta",
@@ -2770,5 +2997,5 @@
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-07T23:17:21Z"
+  "written_utc": "2026-11-07T23:41:38Z"
 }

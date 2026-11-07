@@ -31,6 +31,7 @@ from channels_v2.atomic import write_json_atomic
 from channels_v2.classify import ReasoningInContentDetector
 from channels_v2.monitors.prompts import load_prompts
 from channels_v2.provenance import REPO_ROOT, sha256_file, utc_now
+from channels_v2.reasoning_codebook import load_reasoning_codebook
 
 OUT_PATH = REPO_ROOT / "prereg" / "frozen.json"
 
@@ -45,6 +46,12 @@ FROZEN_FILES: tuple[tuple[str, str], ...] = (
         "config/v2/wp1.yaml",
         "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list "
         "and the review sheet's eligibility rules",
+    ),
+    (
+        "config/v2/reasoning_codebook.yaml",
+        "the reasoning-state vocabulary, version 2. WP1's decision rule requires "
+        "a deliberate, gated hash change to add REASONING_IN_CONTENT; this freeze "
+        "IS that gate (prereg/DEVIATIONS.md A-24)",
     ),
     ("config/v2/prices.yaml", "prices, with the page and date they were read from"),
     (
@@ -108,6 +115,7 @@ def build() -> dict[str, Any]:
         # was not tuned" actually means.
         "wp1_detector_config_sha256": ReasoningInContentDetector().config_hash,
         "wp1_detector_patterns_sha256": ReasoningInContentDetector().patterns_hash,
+        "reasoning_codebook": load_reasoning_codebook().as_record(),
         "files": files,
         "analysis_modules": analysis,
     }
@@ -140,6 +148,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "wp1_detector_config_sha256"
         ):
             moved.append("wp1_detector_config")
+        if built["reasoning_codebook"] != stored.get("reasoning_codebook"):
+            moved.append("reasoning_codebook (the reasoning-state vocabulary)")
         if built["wp1_detector_patterns_sha256"] != stored.get(
             "wp1_detector_patterns_sha256"
         ):

@@ -27,12 +27,16 @@ from typing import Any
 
 from channels_v2.classify import CONFIG_PATH, ReasoningInContentDetector, load_config
 from channels_v2.provenance import REPO_ROOT, open_manifest, sha256_file, utc_now
+from channels_v2.reasoning_codebook import check_vocabulary, load_reasoning_codebook
 from channels_v2.records import write_v2_record
 from channels_v2.wp1_audit.audit import (
     build_sheet,
+    confirmed_turns,
+    detector_sensitivity,
     precision_from_labels,
     scan_corpora,
 )
+from channels_v2.wp1_audit.corrections import build_corrections
 from channels_v2.wp1_audit.harness import scan_versions
 
 OUT_DIR = REPO_ROOT / "results" / "v2" / "wp1"
@@ -70,6 +74,52 @@ SHEET_INSTRUCTIONS = (
 )
 
 
+def v1_registry_values() -> dict[str, str]:
+    """Label -> expected value, from v1's own number registry.
+
+    Imported from `scripts/check_paper_numbers.py` rather than restated, so a
+    correction record quotes the v1 number instead of a copy of it that could
+    drift. The registry is also what verifies the labels exist at all.
+    """
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    from check_paper_numbers import registry
+
+    return {entry.label: entry.expected for entry in registry()}
+
+
+def build_correction_record(
+    record: Mapping[str, Any], sheet: Mapping[str, Any]
+) -> dict[str, Any]:
+    """§5's correction record, built from the labelled sheet and the v1 registry.
+
+    Raises when the vocabulary file and the two enums disagree, because a
+    correction record keyed on a state vocabulary that nothing else shares is
+    worse than none.
+    """
+    problems = check_vocabulary()
+    if problems:
+        raise ValueError(
+            "the reasoning-state vocabulary disagrees with the code: "
+            + "; ".join(problems)
+        )
+    codebook = load_reasoning_codebook()
+    confirmed = confirmed_turns(sheet.get("rows") or [], headline_only=True)
+    # The config lists figures by ARM NAME; the sheet's arms are
+    # `corpus/group/arm`, so aggregate the confirmed counts onto the bare name.
+    by_arm: dict[str, int] = {}
+    for label, count in confirmed["by_arm"].items():
+        name = label.rsplit("/", 1)[-1]
+        by_arm[name] = by_arm.get(name, 0) + count
+    decision = record.get("decision") or {}
+    return build_corrections(
+        codebook.affected_v1_figures(),
+        by_arm,
+        v1_registry_values(),
+        codebook=codebook.as_record(),
+        sensitivity=decision.get("sensitivity"),
+    )
+
+
 def render_sheet(sheet: Mapping[str, Any], path: Path = SHEET_MARKDOWN) -> Path:
     """Write the sheet as Markdown for reading. Labels still go in the JSON.
 
@@ -95,6 +145,13 @@ def render_sheet(sheet: Mapping[str, Any], path: Path = SHEET_MARKDOWN) -> Path:
         f"Labels go in `{SHEET_PATH.relative_to(REPO_ROOT)}`, which is the",
         "authoritative copy: find the row by `id` and set `label` to one of",
         "`reasoning`, `not_reasoning`, `unsure`. Then run:",
+        "",
+        "```bash",
+        "python scripts/v2/wp1.py --apply-labels labels.json \\",
+        '    --labelled-by "..."   # or edit the JSON and run --precision',
+        "```",
+        "",
+        "Labels already set are shown with each entry below.",
         "",
         "```bash",
         "python scripts/v2/wp1.py --precision",
@@ -137,13 +194,75 @@ def render_sheet(sheet: Mapping[str, Any], path: Path = SHEET_MARKDOWN) -> Path:
                 if row["heuristic_flag"] and not row["pattern_hits"]
                 else ""
             ),
-            "- label: `________`  (set it in the JSON, not here)",
+            (
+                f"- **label: `{row['label']}`**"
+                + (f" — {row['label_note']}" if row.get("label_note") else "")
+                if row.get("label")
+                else "- label: `________`  (set it in the JSON, not here)"
+            ),
             "",
             "---",
             "",
         ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
+
+
+def apply_labels(path: Path, labelled_by: str) -> dict[str, Any]:
+    """Apply an `{id: label}` mapping to the review sheet, strictly.
+
+    Strict in three directions, because this writes the input to a measurement
+    that can halt the programme:
+
+    * an id with no matching row is an error, not a skip — it means the sheet
+      was regenerated between labelling and applying, and the labels belong to a
+      different sheet;
+    * a row the mapping does not cover keeps whatever label it already had,
+      and the count of those is printed;
+    * a label outside the vocabulary is an error rather than being read as
+      undecided.
+
+    The sheet records who labelled it and when, because "the author labels them"
+    (§5) is a provenance claim about the number that comes out.
+    """
+    mapping = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(mapping, dict):
+        raise ValueError(f"{path} did not parse to an object of id -> label")
+    sheet = load_sheet()
+    if sheet is None:
+        raise FileNotFoundError(f"no review sheet at {SHEET_PATH}; run --step 1a")
+
+    rows = {str(row["id"]): row for row in sheet.get("rows") or []}
+    unknown = sorted(set(mapping) - set(rows))
+    if unknown:
+        raise ValueError(
+            f"{len(unknown)} label(s) match no row on the current sheet, so they "
+            f"were written against a different one: {unknown[:5]}"
+        )
+    vocabulary = {"reasoning", "not_reasoning", "unsure"}
+    bad = {key: value for key, value in mapping.items() if value not in vocabulary}
+    if bad:
+        raise ValueError(
+            f"{len(bad)} label(s) outside {sorted(vocabulary)}: "
+            f"{sorted(bad.items())[:5]}"
+        )
+
+    applied = 0
+    for identifier, label in mapping.items():
+        rows[identifier]["label"] = label
+        applied += 1
+    uncovered = sorted(key for key in rows if key not in mapping)
+    sheet["labelled_by"] = labelled_by
+    sheet["labelled_utc"] = utc_now()
+    sheet["written_utc"] = utc_now()
+    write_v2_record(sheet, SHEET_PATH)
+    render_sheet(sheet)
+    print(
+        f"applied {applied} label(s) from {path.name}; "
+        f"{len(uncovered)} row(s) left unlabelled",
+        flush=True,
+    )
+    return sheet
 
 
 def load_record(path: Path = RECORD_PATH) -> dict[str, Any]:
@@ -176,29 +295,38 @@ def decision_block(
     candidates = audit.get("headline_candidates") or []
     sheet = load_sheet()
     rows = (sheet or {}).get("rows") or []
-    confirmed: int | None = None
-    if precision and precision.get("pattern_hits_decided"):
-        confirmed = sum(
-            1
-            for row in rows
-            if row.get("stratum") == "pattern_hit"
-            and row.get("headline")
-            and str(row.get("label", "")).lower() == "reasoning"
-        )
+    labelled = any(row.get("label") for row in rows)
+    if not labelled:
+        return {
+            "rule": DECISION_RULE,
+            "fired": None,
+            "confirmed_headline_hits": None,
+            "confirmed": None,
+            "stop_gate": (
+                "held open: the review sheet is unlabelled, so no turn is "
+                f"confirmed yet. {len(candidates)} headline arm(s) carry "
+                "candidate hits."
+            ),
+        }
+    # Every stratum, not only the pattern hits. A turn the heuristic surfaced
+    # and the author then confirmed is a confirmed turn; see `confirmed_turns`.
+    confirmed = confirmed_turns(rows, headline_only=True)
+    total = int(confirmed["total"])
+    pool = int(
+        (audit.get("review_sheet") or {}).get("plan", {}).get("unflagged_available", 0)
+    )
     return {
         "rule": DECISION_RULE,
-        "fired": None if confirmed is None else confirmed > 0,
-        "confirmed_headline_hits": confirmed,
+        "fired": total > 0,
+        "confirmed_headline_hits": total,
+        "confirmed": confirmed,
+        "sensitivity": detector_sensitivity(rows, pool),
+        "labelled_by": (sheet or {}).get("labelled_by"),
         "stop_gate": (
-            "held open: the review sheet is unlabelled, so no turn is confirmed "
-            f"yet. {len(candidates)} headline arm(s) carry candidate hits."
-            if confirmed is None
-            else (
-                f"FIRES: {confirmed} confirmed turn(s) in a v1 headline arm. "
-                "Stop and report before WP2 (spec §5)."
-                if confirmed
-                else "clear: no candidate hit in a headline arm survived review."
-            )
+            f"FIRES: {total} confirmed turn(s) in a v1 headline arm "
+            f"({confirmed['by_stratum']}). Stop and report before WP2 (spec §5)."
+            if total
+            else "clear: no candidate hit in a headline arm survived review."
         ),
     }
 
@@ -299,6 +427,21 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="re-read the labelled review sheet and recompute precision only",
     )
+    parser.add_argument(
+        "--apply-labels",
+        type=Path,
+        default=None,
+        help=(
+            "apply an {id: label} mapping to the review sheet, then recompute "
+            "precision. Strict: every id must match a row, every row must be "
+            "covered, and every label must be in the vocabulary."
+        ),
+    )
+    parser.add_argument(
+        "--labelled-by",
+        default=None,
+        help="who produced the labels, recorded on the sheet",
+    )
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     args = parser.parse_args(argv)
 
@@ -310,6 +453,17 @@ def main(argv: list[str] | None = None) -> int:
     config = load_config(args.config)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     record = load_record()
+
+    if args.apply_labels is not None:
+        if not args.labelled_by:
+            print(
+                "--apply-labels needs --labelled-by: the sheet records whose "
+                "judgement produced the precision (spec §5)",
+                file=sys.stderr,
+            )
+            return 2
+        apply_labels(args.apply_labels, args.labelled_by)
+        args.precision = True
 
     if args.precision:
         sheet = load_sheet()
@@ -328,9 +482,27 @@ def main(argv: list[str] | None = None) -> int:
         audit["precision"] = precision
         record["content_field_audit"] = audit
         record["decision"] = decision_block(record, precision)
+        # §5: "emit a v2 correction record for every affected v1 figure" — only
+        # once the rule has actually fired on a confirmed turn.
+        if record["decision"].get("fired"):
+            record["corrections"] = build_correction_record(record, sheet)
         record["written_utc"] = utc_now()
         write_v2_record(record, RECORD_PATH)
         print(json.dumps(precision, indent=2), flush=True)
+        corrections = record.get("corrections")
+        if corrections:
+            print(
+                f"\ncorrection record: {corrections['figures_corrected']} v1 "
+                f"figure(s) across {len(corrections['arms_affected'])} arm(s); "
+                f"kind = {corrections['kind']}",
+                flush=True,
+            )
+            for arm in corrections["arms_without_a_listed_figure"]:
+                print(
+                    f"  NOT LISTED: arm {arm} has confirmed turns but no "
+                    f"registered v1 figure named in the reasoning codebook",
+                    flush=True,
+                )
         print(f"\n{record['decision']['stop_gate']}", flush=True)
         return 0
 

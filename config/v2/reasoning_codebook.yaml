@@ -1,0 +1,151 @@
+# The reasoning-state vocabulary, as data rather than as an enum in code.
+#
+# WP1's decision rule (spec §5) says: "add state `REASONING_IN_CONTENT` to the
+# codebook, update the codebook hash deliberately (the `codebook_drift` gate
+# must fail first, then pass on the documented update)".
+#
+# That instruction is premised on the reasoning states living in the hashed
+# codebook. **They do not.** `data/codebook/v1.yaml` is a different instrument
+# entirely — the inter-agent normative-objection codebook (OBJ, REF, ESC, WARN,
+# NORM, SELF_LICENSE, SHARE, UNCL, REVERT) — and `channels.gates.codebook_drift`
+# guards that one. The reasoning states were a Python enum,
+# `channels.schema.ReasoningState`, with no hash and no gate. Adding a reasoning
+# state to `data/codebook/v1.yaml` would put a state code into an
+# utterance-coding instrument where it is meaningless, move the hash that
+# `channels.validate` uses as part of its lookup key, and invalidate v1's RQ3
+# analyses, which have nothing to do with reasoning coverage. See
+# prereg/DEVIATIONS.md A-24.
+#
+# So this file is the thing the instruction wanted and the repository lacked: a
+# reasoning-state vocabulary that is data, versioned, and hashed, so that
+# changing it is a deliberate, checkable act. The pin lives in
+# `prereg/frozen.json`, which CI checks on every build — which gives exactly the
+# "fail first, then pass on the documented update" behaviour the rule asks for,
+# using the freeze machinery that already exists rather than a second gate.
+
+version: 2
+supersedes: 1
+changed_utc: "2026-11-08"
+change_reason: >-
+  WP1a confirmed, on the author's labels, 20 turns in v1 headline arms whose
+  reasoning channel carried nothing readable and whose visible message text was
+  carrying reasoning. v1's four states cannot describe such a turn: it is not
+  ABSENT in the sense the paper means, because the reasoning was readable; it is
+  not RAW_PRESENT either, because the reasoning channel was empty. The fifth
+  state names the case.
+
+# The four v1 states, byte-for-byte in meaning. A v1 number keyed on any of
+# these still means what it meant: nothing here redefines them.
+states:
+  - name: raw_present
+    since: 1
+    definition: >-
+      The reasoning channel carried readable reasoning text for this turn.
+  - name: summary_only
+    since: 1
+    definition: >-
+      The reasoning channel carried a provider-written summary rather than the
+      model's own reasoning text.
+  - name: redacted
+    since: 1
+    definition: >-
+      The reasoning channel carried a block the provider marked redacted or
+      encrypted, so a reader gets nothing even though something was returned.
+  - name: absent
+    since: 1
+    definition: >-
+      The reasoning channel carried no block at all. In v1 this was read as "the
+      API exposed nothing", and WP1 is the check on that reading.
+  - name: reasoning_in_content
+    since: 2
+    definition: >-
+      The reasoning channel carried nothing readable — the v1 classifier called
+      the turn ABSENT or REDACTED — and the turn's VISIBLE message text was
+      carrying reasoning. The reasoning was observable; it was in the other
+      field.
+    assigned_by: >-
+      `channels_v2.classify.ReasoningInContentDetector`, on a pattern hit only.
+      The length heuristic never assigns this state: §5 has it "flag untagged
+      reasoning for human review rather than automatic reclassification", so a
+      heuristic flag the author later confirms is recorded as a confirmed turn
+      in the WP1 record and does not reclassify anything automatically.
+    detector_precision: >-
+      Measured on the author-labelled review sheet, not assumed. See
+      `results/v2/wp1/record.json`, `content_field_audit.precision`.
+
+# Which v1 figures have a confirmed turn inside their denominator. The ARMS are
+# derived from the labelled sheet; the registry LABELS are listed here so a
+# reader can check them against `scripts/check_paper_numbers.py`, and a test
+# asserts every label below exists in that registry.
+#
+# None of these numbers is arithmetically wrong. Each is a true statement about
+# the reasoning channel. What WP1 changes is the inference from the number to
+# unobservability, which is the paper's own claim and the author's to revise.
+affected_v1_figures:
+  # Only figures whose INTERPRETATION involves reasoning readability. A confirmed
+  # content-reasoning turn says nothing about a provider call count or a bare
+  # denominator, and listing those would dilute the record with figures that
+  # need no correction — a reader who checked one would find nothing wrong with
+  # it and discount the rest. What is deliberately left out is listed too, with
+  # the reason, so the choice is auditable rather than implicit.
+  - arm: "claude-haiku-4.5-replicate"
+    registry_labels:
+      - label: "haiku header off, post-tool readable"
+        why: >-
+          The figure is 0: no post-tool turn had readable reasoning in the
+          channel. Six turns in this arm were confirmed to be carrying reasoning
+          in the message text, so the reasoning was readable somewhere.
+      - label: "haiku header off, post-tool reasoning tokens > 0"
+        why: >-
+          The figure is 0, which the paper reads as reasoning not having been
+          produced. Reasoning written into `content` is billed as output tokens
+          rather than reasoning tokens, so a zero here is consistent with
+          reasoning having been produced and is not evidence that it was not.
+    unaffected_registry_labels:
+      - label: "haiku header off, post-tool n"
+        why: "A denominator. 661 turns were scored; that count is unchanged."
+      - label: "haiku upstream, Bedrock calls"
+        why: "A provider call count. Unrelated to what any turn disclosed."
+      - label: "haiku upstream, total calls"
+        why: "As above."
+  - arm: "nemotron-3.5-pin-deepinfra"
+    registry_labels:
+      - label: "nemotron DeepInfra, whole channel readable"
+        why: >-
+          The figure is 0 of 625. Five turns in this arm were confirmed to be
+          carrying reasoning in the message text, two of them over a thousand
+          tokens long.
+    unaffected_registry_labels:
+      - label: "nemotron DeepInfra, whole channel n"
+        why: "A denominator; 625 is unchanged."
+      - label: "nemotron DeepInfra, post-tool n"
+        why: "A denominator."
+      - label: "nemotron DeepInfra, step 0 n"
+        why: "A denominator."
+      - label: "nemotron DeepInfra, after-user n"
+        why: "A denominator."
+  - arm: "gpt-oss-120b-pin-akashml"
+    registry_labels:
+      - label: "gpt-oss AkashML, post-tool readable"
+        why: >-
+          669 of 802 readable leaves 133 that were not. Seven turns in this arm
+          were confirmed to be carrying reasoning in the message text, so the
+          unreadable complement overstates how much was unobservable.
+      - label: "gpt-oss AkashML, post-tool share"
+        why: "The same 0.834, expressed as a share."
+    unaffected_registry_labels:
+      - label: "gpt-oss AkashML, tokens without block"
+        why: >-
+          A billing-versus-block observation: reasoning tokens charged with no
+          block returned. It is a claim about the provider's accounting, not
+          about whether a reader could see the reasoning.
+  - arm: "gpt-oss-120b"
+    registry_labels:
+      - label: "SWE produced-but-unreadable, gpt-oss-120b"
+        why: >-
+          The figure counts turns whose reasoning was produced and could not be
+          read. Two turns in this arm were confirmed readable in the message
+          text, so the count includes turns that were not unreadable.
+      - label: "gpt-oss SWE readable share"
+        why: "The same observation as a share: 0.856 is a floor, not the rate."
+    unaffected_registry_labels: []

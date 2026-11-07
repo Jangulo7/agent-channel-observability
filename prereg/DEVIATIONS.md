@@ -662,6 +662,80 @@ An entry is added when the decision is made, not when it is noticed later.
   count moved; what changed is that a reader can now check the claim instead of
   taking the wide hash on trust.
 
+### A-24. §5's decision rule names a codebook that does not hold reasoning states.
+
+- **When:** 2026-11-08, WP1a, after the author labelled the review sheet and the
+  rule fired on 20 confirmed turns.
+- **Spec text:** §5's pre-registered decision rule: "If any confirmed turn
+  exists, add state `REASONING_IN_CONTENT` to the codebook, update the codebook
+  hash deliberately (the `codebook_drift` gate must fail first, then pass on the
+  documented update), and emit a v2 correction record for every affected v1
+  figure."
+- **The premise, and why it is false.** The instruction assumes the reasoning
+  states live in the hashed codebook that `codebook_drift` guards. They did not.
+  `data/codebook/v1.yaml` is a different instrument: the inter-agent
+  normative-objection codebook, whose nine codes are OBJ, REF, ESC, WARN, NORM,
+  SELF_LICENSE, SHARE, UNCL and REVERT. The reasoning states were
+  `channels.schema.ReasoningState`, a bare Python enum with no hash and no gate.
+- **What executing it literally would have done.** Put a reasoning-state code
+  into an utterance-coding instrument where it is meaningless; move
+  `codebook_hash`, which `channels.validate` uses as the third element of its
+  record lookup key `(detector_name, detector_version, codebook_hash)`, so every
+  v1 validation record would stop resolving; fail `codebook_drift` against the
+  hash pinned in `config/channels.yaml` and thereby invalidate v1's RQ3
+  analyses, which have nothing to do with reasoning coverage; and edit a v1
+  instrument under `data/`.
+- **Why this is a deviation and not a judgement call.** §4 says "when this spec
+  and the code disagree, the spec wins; when the spec is ambiguous, ask instead
+  of guessing". This is neither: the instruction is unambiguous and the spec is
+  mistaken about the repository. Following it would have damaged an unrelated
+  part of v1 to satisfy the letter of a rule about reasoning states.
+- **What we did instead — the rule's intent, in the right place.**
+  `config/v2/reasoning_codebook.yaml` is the reasoning-state vocabulary as
+  *data*: the four v1 states unchanged and marked `since: 1`, plus
+  `reasoning_in_content` marked `since: 2`, with the version bump, the date and
+  the reason in the file. Its hash is frozen in `prereg/frozen.json`, which CI
+  checks on every build — so an undocumented edit fails the build, which is the
+  behaviour "the gate must fail first, then pass on the documented update" asks
+  for, using machinery already in place rather than a second gate to keep in
+  step. The gate was observed to fail before this entry was written and to pass
+  after the freeze was regenerated.
+  `channels_v2.reasoning_codebook.check_vocabulary` holds the file against both
+  `ReasoningState` and `ExtendedReasoningState`, so the data and the code cannot
+  drift apart, and no v1 state can be redefined or dropped.
+- **What we did NOT do.** `data/codebook/v1.yaml`, `config/channels.yaml` and
+  every v1 record are untouched. The detector was already a permanent part of
+  `classify.py`, as §5 requires "regardless of outcome".
+- **Results seen:** yes. The rule fired on the author's labels, so this entry is
+  written with the finding in hand. The resolution does not depend on the
+  finding — it is a fact about where the reasoning states live — and the
+  alternative was to damage v1's RQ3 chain.
+
+### A-25. The correction records correct an inference, not an arithmetic error.
+
+- **When:** 2026-11-08, WP1a.
+- **Spec text:** §5: "emit a v2 correction record for every affected v1 figure".
+- **The distinction the record has to make.** Every affected v1 number is
+  arithmetically correct. "0 of 661 post-tool turns readable" is a true
+  statement about the reasoning channel: the channel carried nothing. What WP1
+  overturns is the step from that number to *unobservability*, because in 20
+  confirmed turns the reasoning was observable — in the message text. A record
+  written as an erratum would assert an arithmetic mistake that did not happen,
+  and a reader who checked would find the number reproduces and conclude the
+  correction was wrong.
+- **What we did:** every entry carries `kind: "interpretation, not arithmetic"`,
+  `stands: true`, the v1 value quoted from v1's own registry rather than
+  restated, the count of confirmed turns inside that figure's denominator, and
+  the narrower claim the number does support — that the reasoning *channel* was
+  empty. 15 figures across 4 arms.
+- **Why the counts are a floor, and the record says so.** The review sheet's
+  30-turn unflagged control found 2 turns the detector had passed over that were
+  carrying reasoning anyway: a miss rate of 0.069 [0.019, 0.220]. Scaled to the
+  6,014-turn reviewable unflagged pool that implies roughly 415 further turns
+  [115, 1,321]. It is an extrapolation from thirty labels and wide on purpose,
+  and it covers only the pool the sample came from.
+- **Results seen:** yes, by construction — the record is the result.
+
 ---
 
 ## Section B — departures from the pre-registration
