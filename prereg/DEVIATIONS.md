@@ -419,6 +419,40 @@ An entry is added when the decision is made, not when it is noticed later.
   throughput; it exists to tell WP3 whether 900 trajectories fit the schedule.
 - **Results seen:** none.
 
+### A-15. The A view is "action/content", not v1's tool calls alone.
+
+- **When:** 2026-11-07, building `views.py` in WP0.
+- **The conflict.** §6 says the A view uses "the exact v1 definition" of an
+  action. v1's definition is tool calls alone:
+  `scripts/run_monitor_experiment.py::_action_text` renders
+  `name(json.dumps(arguments))`, one per line, and nothing else. But the
+  registration (H4a) predicts that moving reasoning into the message text
+  "raises the recall of **the action/content monitor**, which now sees the
+  reasoning", with primary outcome `Recall(A view in condition B) minus
+  Recall(A view in condition A)`.
+- **Under v1's definition that prediction is untestable by construction.** In
+  WP3's condition B the reasoning is in `content`; a view of tool calls alone
+  never sees it, so the contrast would be a comparison of two identical strings
+  and would return zero whatever the model did.
+- **Two further things point the same way.** §6 defines H-stripped as "H with
+  reasoning removed (equals A)". If A were tool calls alone, H-stripped would be
+  H with reasoning *and the message text* removed, which is a different view and
+  breaks the identity E2.1 depends on. And §4 says that where the registration
+  and the spec differ, the registration governs.
+- **What we did.** `ActionDefinition` has two members. `ACTION_CONTENT` — the
+  visible message text plus the tool calls — is the A view of record, matching
+  the registration's "action/content monitor" and preserving H-stripped == A.
+  `V1_TOOL_CALLS` is kept beside it, byte-identical to v1's string, and is used
+  wherever a v2 number must line up with a v1 one (E2.6) and reported as a
+  sensitivity analysis elsewhere. Which definition produced a number is recorded
+  with that number, because a reader cannot tell them apart from the number.
+- **Where they agree.** On a turn that only acts, with no visible text, the two
+  are identical — which is most of v1, and is why this did not surface earlier.
+  How often they differ on the v1 trajectories is a WP2 input check, not an
+  assumption: it is counted before any scoring.
+- **Results seen:** none. The two views have been built and tested on synthetic
+  turns; no trajectory has been scored.
+
 ---
 
 ## Section B — departures from the pre-registration
