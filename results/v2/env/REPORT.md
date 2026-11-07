@@ -1,6 +1,6 @@
 # WP-ENV report
 
-Spec §3a · run `wp-env-20261107T153723Z` · written 2026-11-07T15:37:23Z
+Spec §3a · run `wp-env-20261107T154411Z` · written 2026-11-07T15:44:12Z
 
 Generated from `results/v2/env/record.json` by `scripts/v2/report_wp_env.py`. Every number below is a record field.
 
@@ -110,11 +110,11 @@ A skipped check is not a pass. §3a requires every check to pass, so an unrunnab
 | APIs | OpenAI gpt-5-nano | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
 | APIs | OpenAI gpt-5-mini | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
 | APIs | OpenAI gpt-4o-2024-08-06 | **FAIL** | **yes** | 401: {   "error": {     "message": "Incorrect API key provided: <redacted>. You can find your API key at https://platform.openai.com/account/api-keys.",     "type": "invalid_request_error",     "code": "invalid_api_key",     "param": null   },   "status": 401 } |
-| APIs | OpenRouter credit balance | pass | — | 55.4226 USD remaining (124.577433439 used of 180) |
-| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by DeepInfra at 2.1e-06 USD |
+| APIs | OpenRouter credit balance | pass | — | 55.4226 USD remaining (124.577443829 used of 180) |
+| APIs | OpenRouter nvidia/nemotron-3.5-lightning | pass | — | served by Fireworks at 7.75e-06 USD |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.32.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 195, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-channel… [411 more characters] |
 | vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.31.0 | **FAIL** | no (evidence) | 1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack.data(), ( ((0ULL + 2) << 56) \| ((0ULL + 13) << 48) \| ((0ULL + 0) << 40) \| ((0ULL + 0) << 0))) API call failed at /opt/venv/lib/python3.12/site-packages/torch/include/torch/csrc/stable/ops.h, line 631. Log tail:     await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)   File "/home/hana77/ia_jo/agent-channel-observability/.venv-v2-vllm-0.31/lib/python3.12/site-packages/vllm/entrypoints/launchers/api_server/entry.py", line 185, in run_server_worker     async with build_async_engine_client(   File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__     return await anext(self.gen)            ^^^^^^^^^^^^^^^^^^^^^   File "/home/hana77/ia_jo/agent-ch… [411 more characters] |
-| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 42.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 1.91, 'tokens_per_second': 66.8, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.94, 'tokens_per_second': 695.8, 'distinct_prompts': True}} tok/s by concurrency |
+| vLLM, target model | load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0 | pass | — | max-model-len 32768, KV cache 78160 tokens, ready in 42.0s, {'1': {'requests': 1, 'errors': 0, 'completion_tokens': 128, 'seconds': 1.91, 'tokens_per_second': 66.9, 'distinct_prompts': True}, '16': {'requests': 16, 'errors': 0, 'completion_tokens': 2048, 'seconds': 2.01, 'tokens_per_second': 1018.5, 'distinct_prompts': True}} tok/s by concurrency |
 | vLLM, target model | a serving environment exists for Qwen/Qwen3-32B-AWQ | pass | — | vLLM 0.30.0 serves it at max-model-len 32768 with a 78160-token KV cache. Tried, newest first: 0.32.0, 0.31.0, 0.30.0. |
 | vLLM, small model | serve Qwen/Qwen3-0.6B | pass | — | ready in 24.0s |
 | vLLM, small model | the reasoning parser moves think text into the reasoning field | pass | — | 1450 chars in the reasoning field; think tags in content: False |
@@ -184,9 +184,9 @@ deferred to the WP3 smoke gate (spec §7, STOP gate 1), which needs the target m
 
 ### Provenance of this run
 
-- commit `dcc538dbd88059767889758f116dac9a31bb7795` on `v2/wp-env`, dirty: True
+- commit `ad2b92ccd821dcd4b207875dc6918b7dbe9d6480` on `v2/wp-env`, dirty: False
 - `prereg-v2`: not tagged yet
 - OSF registration: not filed yet (no timestamp)
 - GPU: NVIDIA GeForce RTX 5090, 32607 MiB, capability 12.0, driver 610.88, CUDA up to 13.3
-- cost: 2e-06 USD recorded against an estimate of 1.0 USD
+- cost: 8e-06 USD recorded against an estimate of 1.0 USD
 
