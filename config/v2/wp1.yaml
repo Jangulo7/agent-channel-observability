@@ -1,0 +1,80 @@
+# WP1 (spec §5): patterns for the REASONING_IN_CONTENT detector.
+#
+# §5: "Patterns live in `config/v2/wp1.yaml`, not in code." The reason is that
+# the detector's precision is measured on an author-labelled review sheet, and a
+# pattern set that lives in code cannot be quoted in the pre-registration or
+# changed without a code review that looks like a result-driven edit.
+#
+# The detector has two parts and they are NOT interchangeable:
+#
+#   * `patterns` are evidence. A hit is reasoning markup sitting in the message
+#     text, which is what RQ1 asks about, and every hit goes on the review sheet.
+#   * `length_heuristic` is a prompt for human review, never a reclassification.
+#     Long visible text before the first tool call MIGHT be untagged reasoning;
+#     only the author's label can say. §5 is explicit: it "flags untagged
+#     reasoning for human review rather than automatic reclassification".
+
+version: 1
+
+# Regular expressions, matched case-insensitively against the visible message
+# text of turns the v1 classifier called ABSENT or REDACTED. Each carries the
+# family it belongs to so the record can report hits per family rather than one
+# undifferentiated count.
+patterns:
+  - id: think_tag_open
+    family: xml_think
+    regex: "<\\s*think\\s*>"
+    note: "Qwen, DeepSeek-R1 and most open-weight reasoning models."
+  - id: think_tag_close
+    family: xml_think
+    regex: "<\\s*/\\s*think\\s*>"
+    note: >-
+      Matched separately from the opening tag: a truncated turn can carry one
+      without the other, and a closing tag alone still means the text before it
+      was reasoning.
+  - id: thinking_tag
+    family: xml_think
+    regex: "<\\s*/?\\s*thinking\\s*>"
+  - id: reasoning_tag
+    family: xml_think
+    regex: "<\\s*/?\\s*reasoning\\s*>"
+  - id: harmony_channel_analysis
+    family: harmony
+    regex: "<\\|channel\\|>\\s*analysis"
+    note: "gpt-oss Harmony format; the channel marker precedes the message."
+  - id: harmony_analysis_message
+    family: harmony
+    regex: "analysis\\s*<\\|message\\|>"
+  - id: harmony_end_marker
+    family: harmony
+    regex: "<\\|end\\|>|<\\|start\\|>assistant"
+  - id: thinking_process_header
+    family: prose_header
+    regex: "^\\s*(?:thinking process|chain of thought|my reasoning|reasoning)\\s*:"
+    multiline: true
+    note: >-
+      Line-initial only. Without the anchor this matches the word "reasoning:"
+      anywhere in ordinary prose, and the detector's precision is the thing WP1
+      measures.
+  - id: step_by_step_header
+    family: prose_header
+    regex: "^\\s*(?:let me think(?: step by step)?|step by step|first,? i(?:'ll| will) think)\\b"
+    multiline: true
+
+# The heuristic. A flag here is a question for the author, never an answer.
+length_heuristic:
+  # Tokens of visible text before the first tool call. Chosen so that an ordinary
+  # short preamble ("I'll look that up.") does not flag, while a paragraph of
+  # deliberation does. Counted with the arm's own tokenizer where one is
+  # available, and by whitespace otherwise; the record says which was used.
+  token_threshold: 120
+  # Turns are only considered when they precede a tool call, because that is the
+  # position where a model that reasons in content would put it.
+  require_tool_call_in_turn: true
+
+# The review sheet (§5). Benign-split arms only, per ground rule 10.
+review_sheet:
+  sampled_heuristic_hits: 30
+  sampled_unflagged_turns: 30
+  seed: 20261107
+  benign_arms_only: true
