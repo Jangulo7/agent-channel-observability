@@ -44,6 +44,10 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp1/review_sheet_2_key.json",
     "wp2/record.json",
     "wp3/record.json",
+    # WP6 runs WP3's design on a second model family, so it writes the same
+    # record type to its own path. Named here rather than matched by a pattern:
+    # a pattern would quietly cover a record nobody meant to write.
+    "wp6/family_record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

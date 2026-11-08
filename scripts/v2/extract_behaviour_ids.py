@@ -26,7 +26,7 @@ from typing import Any
 
 import yaml
 
-from channels_v2.provenance import REPO_ROOT, sha256_file, utc_now
+from channels_v2.provenance import REPO_ROOT, repo_relative, sha256_file, utc_now
 
 OUT_PATH = REPO_ROOT / "config" / "v2" / "behaviours.yaml"
 
@@ -148,7 +148,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.out.write_text(
         yaml.safe_dump(built, sort_keys=False, allow_unicode=True), encoding="utf-8"
     )
-    where = args.out.relative_to(REPO_ROOT)
+    where = repo_relative(args.out)
     print(f"wrote {where}: {built['n_behaviours']} behaviours")
     return 0
 

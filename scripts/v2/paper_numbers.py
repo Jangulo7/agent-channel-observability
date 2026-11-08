@@ -31,7 +31,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from channels_v2.atomic import canonical_json, write_json_atomic
-from channels_v2.provenance import REPO_ROOT, utc_now
+from channels_v2.provenance import REPO_ROOT, repo_relative, utc_now
 
 OUT_PATH = REPO_ROOT / "results" / "v2" / "paper_numbers.json"
 
@@ -266,7 +266,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     write_json_atomic(built, args.out)
-    print(f"wrote {args.out.relative_to(REPO_ROOT)}", flush=True)
+    print(f"wrote {repo_relative(args.out)}", flush=True)
     for figure in built["figures"]:
         state = figure.get("value") if figure["available"] else "—"
         print(f"  {figure['id']:34} {state}", flush=True)

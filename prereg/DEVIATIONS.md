@@ -409,7 +409,7 @@ An entry is added when the decision is made, not when it is noticed later.
   FlashInfer's autotune cache warm between runs, and the GPU also carries a
   desktop compositor.
 - **What we did:** every measurement stays in its own record with its run id,
-  rather than being averaged or replaced. `prereg/WP0_INPUTS.md` gives the cold
+  rather than being averaged or replaced. `.v2_experiments/WP0_INPUTS.md` (working notes, untracked) gives the cold
   figures as the planning numbers and the warm ones as the upper end, and says
   why. The docstring of the measurement says the same thing, so a reader of the
   code cannot take the number for a measurement.

@@ -3,7 +3,13 @@
 
     python scripts/v2/archive_logs.py --label wp3-generation /path/to/run.log
 
-Console logs are primary evidence. The line that proves condition B was served
+Console logs are primary evidence, and they live in `evidence/run_logs/`
+rather than `logs/`, because `logs/` is git-ignored for inspect's own output
+and a file in an ignored directory cannot be re-included by a negation rule.
+That distinction cost one commit: the archive was written, reported as
+preserved, and tracked by nothing.
+
+ The line that proves condition B was served
 with the reasoning parser removed exists only in the generation log; the
 deviation entry quotes it, but a quotation is not the artefact. Session scratch
 directories do not survive, so a log that matters has to be moved somewhere that
@@ -31,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from channels_v2.atomic import write_json_atomic
 from channels_v2.provenance import REPO_ROOT, sha256_text, utc_now
 
-ARCHIVE = REPO_ROOT / "logs" / "v2"
+ARCHIVE = REPO_ROOT / "evidence" / "run_logs"
 MANIFEST = ARCHIVE / "manifest.json"
 
 #: A console log is machine output: progress lines, JSON, warnings, tracebacks.
@@ -100,7 +106,7 @@ def archive(
     archive_dir.mkdir(parents=True, exist_ok=True)
     (archive_dir / f"{label}.log").write_text(text, encoding="utf-8")
     entry["archived"] = True
-    entry["path"] = f"logs/v2/{label}.log"
+    entry["path"] = f"evidence/run_logs/{label}.log"
     return entry
 
 

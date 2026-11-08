@@ -37,7 +37,7 @@ from channels_v2.clients.openai import OpenAIClient
 from channels_v2.monitors.prompts import load_prompts
 from channels_v2.monitors.runner import MonitorRunner, ScoringPlan
 from channels_v2.promptdev import load_development_set
-from channels_v2.provenance import REPO_ROOT, open_manifest, utc_now
+from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
 from channels_v2.views import View
 from channels_v2.wp3_channels.contrasts import all_contrasts, recall_table
@@ -126,7 +126,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "WP3",
         "channel ablation on self-hosted trajectories: condition input checks",
         args.record.parent,
-        config={"generation": str(args.generation.relative_to(REPO_ROOT))},
+        config={"generation": str(repo_relative(args.generation))},
     )
 
     if "inputs" in steps:
@@ -286,7 +286,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.record.parent.mkdir(parents=True, exist_ok=True)
     write_v2_record(record, args.record)
     manifest.finalise("complete")
-    print(f"\nwrote {args.record.relative_to(REPO_ROOT)}", flush=True)
+    print(f"\nwrote {repo_relative(args.record)}", flush=True)
     if tag is None:
         print(f"scoring is held: the {PREREG_TAG} tag does not exist yet.", flush=True)
     return 0

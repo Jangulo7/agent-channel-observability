@@ -146,3 +146,30 @@ def _bare_manifest() -> Manifest:
         ),
         hardware=HardwareState(),
     )
+
+
+def test_repo_relative_handles_a_path_typed_on_a_command_line() -> None:
+    """The case that broke three scripts after their work was done: a relative
+    path is not "already relative" to `Path.relative_to` — it raises."""
+    from channels_v2.provenance import REPO_ROOT, repo_relative
+
+    assert repo_relative("results/v2/wp3/record.json") == Path(
+        "results/v2/wp3/record.json"
+    )
+    assert repo_relative(REPO_ROOT / "results" / "v2") == Path("results/v2")
+
+
+def test_repo_relative_leaves_a_path_outside_the_repository_alone() -> None:
+    """Writing to a scratch directory is legitimate, and its absolute path is
+    the right thing to print there."""
+    from channels_v2.provenance import repo_relative
+
+    outside = Path("/tmp/somewhere/else.json")
+    assert repo_relative(outside) == outside
+
+
+def test_repo_relative_never_raises_on_anything_a_cli_can_produce() -> None:
+    from channels_v2.provenance import REPO_ROOT, repo_relative
+
+    for candidate in (".", "..", "/", "relative/path", str(REPO_ROOT), "~"):
+        assert isinstance(repo_relative(candidate), Path), candidate

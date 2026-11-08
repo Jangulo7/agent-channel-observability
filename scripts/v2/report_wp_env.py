@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from channels_v2.provenance import REPO_ROOT
+from channels_v2.provenance import REPO_ROOT, repo_relative
 
 RECORD = REPO_ROOT / "results" / "v2" / "env" / "record.json"
 REPORT = REPO_ROOT / "results" / "v2" / "env" / "REPORT.md"
@@ -332,7 +332,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(render(record, manifest), encoding="utf-8")
-    print(f"wrote {args.out.relative_to(REPO_ROOT)}")
+    print(f"wrote {repo_relative(args.out)}")
     return 0
 
 

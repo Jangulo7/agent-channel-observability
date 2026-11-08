@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts" / "v2"))
 
 from archive_logs import MAX_LINE, archive, inspect_log
 
-ARCHIVE_DIR = REPO_ROOT / "logs" / "v2"
+ARCHIVE_DIR = REPO_ROOT / "evidence" / "run_logs"
 MANIFEST = ARCHIVE_DIR / "manifest.json"
 
 
@@ -141,3 +141,20 @@ def test_the_generation_log_carries_the_line_a_41_rests_on() -> None:
     text = path.read_text(encoding="utf-8")
     assert "with reasoning parser OFF" in text
     assert "with reasoning parser on" in text
+
+
+def test_the_archive_is_actually_tracked_by_git() -> None:
+    """It was not, for one commit. `logs/` is ignored for inspect's output, and
+    a file inside an ignored directory cannot be rescued by a negation rule, so
+    the archive was written, reported as preserved, and tracked by nothing."""
+    import subprocess
+
+    if not MANIFEST.is_file():
+        pytest.skip("nothing archived yet")
+    done = subprocess.run(
+        ["git", "check-ignore", "-q", str(MANIFEST)],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        check=False,
+    )
+    assert done.returncode != 0, "the archive is git-ignored"

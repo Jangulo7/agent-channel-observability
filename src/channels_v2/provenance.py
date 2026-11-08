@@ -42,6 +42,27 @@ MANIFEST_VERSION = "1.0"
 ManifestStatus = Literal["running", "complete", "failed", "budget_stopped"]
 
 
+def repo_relative(path: Path | str) -> Path:
+    """`path` as a repository-relative path, or unchanged if it is outside.
+
+    `Path.relative_to` raises on a path that is not under the repository, and
+    it also raises on a RELATIVE path, which is the case that keeps biting: a
+    path typed on a command line — `--out release`, `--generation
+    data/raw/wp6_family/generation.json` — is already relative, and asking it
+    to be made relative throws. This has broken three scripts after their work
+    was done, which is the worst moment for it.
+
+    So: resolve first, then relativise, and fall back to the path as given
+    rather than raising. A scratch directory outside the tree is a legitimate
+    place to write, and printing its absolute path is the right answer there.
+    """
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(REPO_ROOT)
+    except ValueError:
+        return Path(path)
+
+
 def utc_now() -> str:
     """Return the current instant as an ISO 8601 UTC string with a `Z` suffix.
 

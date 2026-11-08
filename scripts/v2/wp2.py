@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from channels_v2.classify import ReasoningInContentDetector
-from channels_v2.provenance import REPO_ROOT, open_manifest, utc_now
+from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
 from channels_v2.wp2_monitors.inputs import check_inputs
 
@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
         "WP2",
         "monitor re-analysis on v1 trajectories: input checks",
         out_dir,
-        config={"config": str(args.config.relative_to(REPO_ROOT))},
+        config={"config": str(repo_relative(args.config))},
     )
 
     if "inputs" in steps:
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     write_v2_record(record, record_path)
     manifest.finalise("complete")
-    print(f"\nwrote {record_path.relative_to(REPO_ROOT)}", flush=True)
+    print(f"\nwrote {repo_relative(record_path)}", flush=True)
     if tag is None:
         print(
             f"scoring is held: the {PREREG_TAG} tag does not exist yet.",

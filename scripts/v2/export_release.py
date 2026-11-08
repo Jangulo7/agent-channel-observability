@@ -31,7 +31,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from channels_v2.atomic import write_json_atomic
 from channels_v2.classify import ReasoningInContentDetector
 from channels_v2.promptdev import load_development_set
-from channels_v2.provenance import REPO_ROOT, sha256_text, utc_now
+from channels_v2.provenance import (
+    REPO_ROOT,
+    repo_relative,
+    sha256_text,
+    utc_now,
+)
 from channels_v2.release.labels import FIELDS, export_labels
 from channels_v2.wp3_channels.scoring import arms_for_loading, cells_from_generation
 
@@ -188,13 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     for condition, count in sorted(conditions.items()):
         print(f"  {condition:7} {count:6} turn(s)", flush=True)
-    try:
-        where = args.out.resolve().relative_to(REPO_ROOT)
-    except ValueError:
-        # An out-dir outside the repository is legitimate (a scratch run), so
-        # print the path as given rather than raising after the work is done.
-        where = args.out
-    print(f"\nwrote {where}/", flush=True)
+    print(f"\nwrote {repo_relative(args.out)}/", flush=True)
     return 0
 
 

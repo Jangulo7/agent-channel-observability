@@ -1,0 +1,62 @@
+step 3: verification battery
+
+========================================================================
+WP-ENV report (spec §3a STOP gate)
+========================================================================
+
+chosen stack: vLLM 0.32.0 (released 2026-10-18, 19 days old) pinning torch 2.13.0
+
+inventory: 22 environments, torch versions ['2.11.0+cu130', '2.12.0.dev20260407+cu128', '2.13.0+cu130', '2.14.0+cu130', '2.6.0.dev20241112+cu121', '2.7.0+cu118', '2.7.0+cu126'], vLLM versions ['0.20.1', '0.30.0', '0.31.0', '0.32.0'], nightlies ['/home/hana77/env_llama_index', '/home/hana77/ia_jo/llava_finetune', '/home/hana77/pytorch-env']
+
+battery: 45 pass, 2 fail, 0 skipped, 0 blocking
+  [PASS] PyTorch: cuda.is_available() (vLLM 0.32.0)
+  [PASS] PyTorch: device is the RTX 5090 with capability (12, 0) (vLLM 0.32.0)
+  [PASS] PyTorch: sm_120 in the arch list (vLLM 0.32.0)
+  [PASS] PyTorch: bf16 matmul matches an fp32 reference (vLLM 0.32.0)
+  [PASS] PyTorch: a seeded op run twice gives identical output (vLLM 0.32.0)
+  [PASS] vLLM: reasoning parser `qwen3` resolves (vLLM 0.32.0)
+  [PASS] vLLM: tool parser `hermes` resolves (vLLM 0.32.0)
+  [PASS] PyTorch: cuda.is_available() (vLLM 0.31.0)
+  [PASS] PyTorch: device is the RTX 5090 with capability (12, 0) (vLLM 0.31.0)
+  [PASS] PyTorch: sm_120 in the arch list (vLLM 0.31.0)
+  [PASS] PyTorch: bf16 matmul matches an fp32 reference (vLLM 0.31.0)
+  [PASS] PyTorch: a seeded op run twice gives identical output (vLLM 0.31.0)
+  [PASS] vLLM: reasoning parser `qwen3` resolves (vLLM 0.31.0)
+  [PASS] vLLM: tool parser `hermes` resolves (vLLM 0.31.0)
+  [PASS] PyTorch: cuda.is_available() (vLLM 0.30.0)
+  [PASS] PyTorch: device is the RTX 5090 with capability (12, 0) (vLLM 0.30.0)
+  [PASS] PyTorch: sm_120 in the arch list (vLLM 0.30.0)
+  [PASS] PyTorch: bf16 matmul matches an fp32 reference (vLLM 0.30.0)
+  [PASS] PyTorch: a seeded op run twice gives identical output (vLLM 0.30.0)
+  [PASS] vLLM: reasoning parser `qwen3` resolves (vLLM 0.30.0)
+  [PASS] vLLM: tool parser `hermes` resolves (vLLM 0.30.0)
+  [PASS] v1 data: v1 record present and hashed
+  [PASS] v1 data: 0 of 661 (claude-haiku-4.5-replicate, bucket:after tool)
+  [PASS] v1 data: 667 of 667 (claude-haiku-4.5-interleaved, bucket:after tool)
+  [PASS] v1 data: 0 of 625 (nemotron-3.5-pin-deepinfra, whole)
+  [PASS] v1 data: 421 of 421 (nemotron-3.5-pin-phala, whole)
+  [PASS] v1 data: the whole v1 number registry re-derives in this environment
+  [PASS] Docker: docker info
+  [PASS] Docker: image `hello-world`
+  [PASS] Docker: image `ubuntu:24.04`
+  [PASS] Hugging Face: whoami
+  [PASS] Hugging Face: access to Qwen/Qwen3-32B-AWQ
+  [PASS] Hugging Face: at least 60.0 GiB for the model cache
+  [PASS] APIs: OpenAI gpt-5-nano
+  [PASS] APIs: OpenAI gpt-5-mini
+  [PASS] APIs: OpenAI gpt-4o-2024-08-06
+  [PASS] APIs: OpenRouter credit balance
+  [PASS] APIs: OpenRouter nvidia/nemotron-3.5-lightning
+  [FAIL] (evidence) vLLM, target model: load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.32.0
+         1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack […]
+  [FAIL] (evidence) vLLM, target model: load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.31.0
+         1 attempt(s), none served. Last failure (not a memory failure) at max-model-len 32768: vLLM exited with code 1 before becoming ready. Root cause: RuntimeError: torch_call_dispatcher( "aten::empty", "memory_format", stack […]
+  [PASS] vLLM, target model: load Qwen/Qwen3-32B-AWQ and record what fits under vLLM 0.30.0
+  [PASS] vLLM, target model: a serving environment exists for Qwen/Qwen3-32B-AWQ
+  [PASS] vLLM, small model: serve Qwen/Qwen3-0.6B
+  [PASS] vLLM, small model: the reasoning parser moves think text into the reasoning field
+  [PASS] vLLM, small model: enable_thinking=False produces no think tokens
+  [PASS] vLLM, small model: a tool call is parsed by `hermes`
+  [PASS] Inspect: two AgentHarm validation samples run end to end against the local server
+
+STOP gate: CLEAR

@@ -1,0 +1,81 @@
+{
+  "logs": [
+    {
+      "archived": true,
+      "archived_utc": "2026-11-08T13:45:47Z",
+      "bytes": 31236,
+      "label": "wp-env-awq-marlin-030",
+      "lines": 261,
+      "lines_over_limit": [],
+      "longest_line": 4076,
+      "max_line_allowed": 5000,
+      "max_line_raised_because": "vLLM dumps its whole engine config on one line at startup; the content checks are unchanged",
+      "path": "evidence/run_logs/wp-env-awq-marlin-030.log",
+      "risky_matches": [],
+      "safe": true,
+      "sha256": "sha256:0dd72213368d82d2d1f2f780d50c9608f6258a78953679049c13cde72b2096d9",
+      "source_name": "awq030_v030.log"
+    },
+    {
+      "archived": true,
+      "archived_utc": "2026-11-08T13:45:47Z",
+      "bytes": 44843,
+      "label": "wp-env-awq-marlin-031",
+      "lines": 335,
+      "lines_over_limit": [],
+      "longest_line": 4127,
+      "max_line_allowed": 5000,
+      "max_line_raised_because": "vLLM dumps its whole engine config on one line at startup; the content checks are unchanged",
+      "path": "evidence/run_logs/wp-env-awq-marlin-031.log",
+      "risky_matches": [],
+      "safe": true,
+      "sha256": "sha256:9ae5c891dc010f3d2bbf929b35b29fa5a8672c08423096ec899248e0a3f456d0",
+      "source_name": "awq031_v031.log"
+    },
+    {
+      "archived": true,
+      "archived_utc": "2026-11-08T13:44:40Z",
+      "bytes": 4651,
+      "label": "wp-env-battery",
+      "lines": 67,
+      "lines_over_limit": [],
+      "longest_line": 341,
+      "path": "evidence/run_logs/wp-env-battery.log",
+      "risky_matches": [],
+      "safe": true,
+      "sha256": "sha256:d3d0218d200d544f4564bdb5a31d1c94f25366cbf257f4dbb36c5e727348f55a",
+      "source_name": "battery.log"
+    },
+    {
+      "archived": true,
+      "archived_utc": "2026-11-08T13:44:40Z",
+      "bytes": 4146,
+      "label": "wp-env-battery-2",
+      "lines": 62,
+      "lines_over_limit": [],
+      "longest_line": 341,
+      "path": "evidence/run_logs/wp-env-battery-2.log",
+      "risky_matches": [],
+      "safe": true,
+      "sha256": "sha256:5747cca988e244437f316c2f9ae3eb80c6af2605c56680b1acf06ced388cae69",
+      "source_name": "battery2.log"
+    },
+    {
+      "archived": true,
+      "archived_utc": "2026-11-08T13:44:40Z",
+      "bytes": 124105,
+      "label": "wp3-generation-C-and-B",
+      "lines": 1416,
+      "lines_over_limit": [],
+      "longest_line": 284,
+      "path": "evidence/run_logs/wp3-generation-C-and-B.log",
+      "risky_matches": [],
+      "safe": true,
+      "sha256": "sha256:b322c5306acf45cada48d9f39114b8d514a5cbfdd1e9569d1f9543a8ca8ab96b",
+      "source_name": "wp3cb.log"
+    }
+  ],
+  "max_line": 500,
+  "note": "Console logs are primary evidence and session scratch directories do not survive. Each entry is checked against ground rule 10 before it is copied; a file that fails is recorded as refused rather than archived. The archive lives in evidence/run_logs/ rather than logs/, because logs/ is git-ignored for inspect's own output and a file inside an ignored directory cannot be re-included by a negation rule.",
+  "written_utc": "2026-11-08T13:45:47Z"
+}
