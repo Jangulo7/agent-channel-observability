@@ -10,9 +10,21 @@ version: 1
 model:
   id: "openai/gpt-oss-20b"
   revision: null          # pinned on first successful serve, as WP3's was
+  # The same vLLM build the battery approved, the same record it was approved
+  # in, and a different port so a WP6 server cannot be mistaken for a WP3 one.
+  serving_env: "vllm_0_30"
+  record: "results/v2/env/record.json"
+  port: 8345
   note: >-
     MXFP4. Served by the same vLLM build WP-ENV approved for Qwen3, so the
     stack is held fixed and the family is the only thing that changes.
+  # Only the two parser names differ. Quantisation, context length, memory
+  # fraction and KV cache dtype are inherited from the approved serving
+  # configuration rather than restated, so a second launch line cannot drift
+  # from the first.
+  serving_overrides:
+    reasoning_parser: "openai_gptoss"
+    tool_call_parser: "openai"
 
 # The condition mapping is NOT a copy of WP3's. gpt-oss has no enable_thinking
 # flag, so condition C has no equivalent, and that is reported as a result

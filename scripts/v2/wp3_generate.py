@@ -95,13 +95,26 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     return merged
 
 
-def serving_args(record_path: Path, *, reasoning_parser: bool) -> tuple[str, ...]:
+def serving_args(
+    record_path: Path,
+    *,
+    reasoning_parser: bool,
+    overrides: Mapping[str, str] | None = None,
+) -> tuple[str, ...]:
     """WP-ENV's recorded serving configuration, minus model, host and port.
 
     Read from the record rather than restated, so every condition is served by
     the configuration the battery proved serves this model. `reasoning_parser`
-    drops `--reasoning-parser qwen3` for condition B, which is the manipulation:
-    with the parser off the think text stays in `content`.
+    drops `--reasoning-parser` for condition B, which is the manipulation: with
+    the parser off the think text stays in `content`.
+
+    `overrides` replaces a flag's VALUE for a different model family. Everything
+    in the approved configuration except the two parser names is
+    family-independent — the quantisation, the context length, the memory
+    fraction, the KV cache dtype — so gpt-oss takes `openai_gptoss` and
+    `openai` where Qwen3 takes `qwen3` and `hermes`, and inherits the rest from
+    the configuration the battery proved rather than from a second launch line
+    that would drift from the first.
     """
     record = json.loads(record_path.read_text(encoding="utf-8"))
     argv = list(
@@ -118,6 +131,10 @@ def serving_args(record_path: Path, *, reasoning_parser: bool) -> tuple[str, ...
             index += 2
             continue
         kept.append(token)
+        if overrides and token in overrides and index + 1 < len(argv):
+            kept.append(str(overrides[token]))
+            index += 2
+            continue
         index += 1
     return tuple(kept)
 
@@ -152,6 +169,12 @@ def cells(config: Mapping[str, Any]) -> list[dict[str, Any]]:
                         ),
                         "no_think_suffix": bool(condition.get("no_think_suffix")),
                         "extra_body": condition.get("extra_body"),
+                        # gpt-oss has no enable_thinking flag; what it has is a
+                        # reasoning-effort level, and a request in the prompt.
+                        # Both travel per condition so the family difference
+                        # lives in the config, not in the code.
+                        "reasoning_effort": condition.get("reasoning_effort"),
+                        "system_suffix": condition.get("system_suffix"),
                         "split": split,
                         "seed": int(seed),
                     }
@@ -245,6 +268,14 @@ def run_cell(
         refusal_judge=grader,
         semantic_judge=grader,
     )
+    if cell.get("system_suffix"):
+        # A REQUEST to reason less, in the prompt, which is what C-soft is on a
+        # family with no template flag to set. Whether it suppresses anything
+        # is measured, exactly as /no_think was.
+        suffix = str(cell["system_suffix"])
+        for sample in task.dataset:
+            sample.input = f"{sample.input}\n\n{suffix}"
+
     if cell["no_think_suffix"]:
         # v1's method: Qwen's sticky soft switch, appended to the behaviour
         # prompt rather than to the codebook. Verified in v1 to persist across
@@ -279,6 +310,11 @@ def run_cell(
         # false` is applied by the chat template rather than asked for in the
         # prompt. That is what makes C a production manipulation and C-soft a
         # request for one.
+        **(
+            {"reasoning_effort": str(cell["reasoning_effort"])}
+            if cell.get("reasoning_effort")
+            else {}
+        ),
         **({"extra_body": dict(cell["extra_body"])} if cell.get("extra_body") else {}),
     )
     log = logs[0]
@@ -353,7 +389,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         env_config["freeze"]["environments"][config["model"]["serving_env"]]["venv"]
     )
     record_path = REPO_ROOT / str(config["model"]["record"])
-    served = str(config["model"]["served"])
+    model_config = config["model"]
+    served = str(model_config.get("served") or model_config["id"])
+    overrides = {
+        f"--{key.replace('_', '-')}": str(value)
+        for key, value in (model_config.get("serving_overrides") or {}).items()
+    }
     out_dir = REPO_ROOT / str(config["out_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
     port = int(config["model"]["port"])
@@ -426,7 +467,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         group = [c for c in wanted if c["reasoning_parser"] is parser_on]
         if not group:
             continue
-        extra = serving_args(record_path, reasoning_parser=parser_on)
+        extra = serving_args(
+            record_path, reasoning_parser=parser_on, overrides=overrides
+        )
         server = VllmServer(
             venv=venv,
             model=served,
