@@ -20,7 +20,7 @@
     },
     "config/v2/reasoning_codebook.yaml": {
       "purpose": "the reasoning-state vocabulary, version 2. WP1's decision rule requires a deliberate, gated hash change to add REASONING_IN_CONTENT; this freeze IS that gate (prereg/DEVIATIONS.md A-24)",
-      "sha256": "sha256:1178bd8ff5bd4c2c07e755510e8feb85968e88c1dc6eaa6ee55715f506018398"
+      "sha256": "sha256:4ed9f4f5f28512f7031f2005062c2c159a56aa1b33924a1dffa9d70d00f80392"
     },
     "config/v2/wp1.yaml": {
       "purpose": "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list and the review sheet's eligibility rules",
@@ -68,7 +68,7 @@
   "reasoning_codebook": {
     "change_reason": "WP1a confirmed, on the author's labels, 20 turns in v1 headline arms whose reasoning channel carried nothing readable and whose visible message text was carrying reasoning. v1's four states cannot describe such a turn: it is not ABSENT in the sense the paper means, because the reasoning was readable; it is not RAW_PRESENT either, because the reasoning channel was empty. The fifth state names the case.",
     "changed_utc": "2026-11-08",
-    "sha256": "sha256:88cfbafde47e127b39c54453aa4d7b1621f3c1e66e18290631a589de85f4b818",
+    "sha256": "sha256:d7dd42b54a841ab3cdb846d2fb204f978f29984935ac10c001f3c3d7adfa0902",
     "source": "config/v2/reasoning_codebook.yaml",
     "states": [
       "raw_present",
@@ -85,5 +85,5 @@
   },
   "wp1_detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-08T12:52:45Z"
+  "written_utc": "2026-11-08T13:47:50Z"
 }

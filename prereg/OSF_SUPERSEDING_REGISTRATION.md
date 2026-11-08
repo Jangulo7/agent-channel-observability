@@ -548,4 +548,4 @@ vocabulary, the behaviour-id lists, the price table, the record schema and the
 analysis modules are committed files with SHA-256 hashes in
 `prereg/frozen.json`, checked on every build. Monitor prompt set:
 `sha256:9c49a637…`. Reasoning-state vocabulary: version 2,
-`sha256:88cfbafd…`. Design commit: `9ecbc746fb8e`.
+`sha256:d7dd42b5…`. Design commit: `9ecbc746fb8e`.

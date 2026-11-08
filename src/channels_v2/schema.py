@@ -53,7 +53,21 @@ MANIFEST_NAME = "manifest.json"
 
 #: Files under results/v2/ that are deliberately outside the record schema, with
 #: the reason. Kept short on purpose: an exemption is a decision, not a default.
-SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = ()
+SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
+    # Probe evidence, not a work-package record. `message_shape.json` is the
+    # output of scripts/v2/probe_message_shape.py: block-type counts for two
+    # cells, which is the independent confirmation of DEVIATIONS.md A-41.
+    # It has no run, no manifest and no estimand, so giving it a record branch
+    # would say it is something it is not. Its shape is held by the script's
+    # own tests instead.
+    "wp3/message_shape.json",
+    # Generated quotable figures, not a record of a run. Every entry names the
+    # record and path it was read from, so this file adds no fact; it exists so
+    # the manuscript can cite an id instead of retyping a number, and so a test
+    # can hold prose to the records. scripts/v2/paper_numbers.py --check is its
+    # guard.
+    "paper_numbers.json",
+)
 
 #: The spend ledger (§3, §13). One JSON object per line, append-only, so it is
 #: not a `.json` document and the record guard does not reach it; it has its own

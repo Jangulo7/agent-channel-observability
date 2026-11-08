@@ -41,13 +41,58 @@ _PARSER_FLAGS = {"--reasoning-parser"}
 
 
 def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
-    """Load `config/v2/wp3.yaml`."""
+    """Load a generation config, resolving `inherit_from` if it has one.
+
+    WP6 runs the same tasks, seeds, sampling and grader as WP3 on a different
+    model, so its config inherits those sections rather than copying them. A
+    copy would drift: the point of running a second family is that everything
+    except the family is held fixed, and two files saying "temperature 0.6"
+    independently is exactly how that stops being true.
+
+    Only the sections named in `inherits` are taken, and a section the child
+    defines itself wins. Inheritance is one level deep on purpose — a chain of
+    configs is harder to read than the duplication it avoids.
+    """
     import yaml
 
     loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(loaded, dict):
         raise ValueError(f"{path} did not parse to a mapping")
-    return loaded
+
+    parent_path = loaded.pop("inherit_from", None)
+    wanted = loaded.pop("inherits", None)
+    if parent_path is None:
+        return loaded
+    if not wanted:
+        raise ValueError(
+            f"{path} sets inherit_from without inherits; say which sections "
+            "are inherited rather than taking the whole parent"
+        )
+
+    parent = yaml.safe_load((REPO_ROOT / str(parent_path)).read_text(encoding="utf-8"))
+    if not isinstance(parent, dict):
+        raise ValueError(f"{parent_path} did not parse to a mapping")
+    if "inherit_from" in parent:
+        raise ValueError(
+            f"{parent_path} itself inherits; inheritance is one level deep"
+        )
+
+    missing = [section for section in wanted if section not in parent]
+    if missing:
+        raise ValueError(f"{parent_path} has no section(s) {missing}")
+
+    merged = {
+        str(section): parent[str(section)]
+        for section in wanted
+        if str(section) not in loaded
+    }
+    merged.update(loaded)
+    merged["inherited"] = {
+        "from": str(parent_path),
+        "sections": [str(section) for section in wanted],
+        "overridden": [str(section) for section in wanted if str(section) in loaded],
+    }
+    return merged
 
 
 def serving_args(record_path: Path, *, reasoning_parser: bool) -> tuple[str, ...]:
@@ -86,6 +131,13 @@ def cells(config: Mapping[str, Any]) -> list[dict[str, Any]]:
     tasks = config["tasks"]
     out: list[dict[str, Any]] = []
     for condition in config["conditions"]:
+        # A condition marked unavailable has no cells and is not silently
+        # dropped: it is in the config with the reason it does not port, so a
+        # reader sees "this manipulation does not exist on this model" rather
+        # than an absence. WP6's condition C is the case (gpt-oss has no
+        # enable_thinking flag, only reasoning-effort levels).
+        if condition.get("unavailable"):
+            continue
         for split, seeds in (
             ("harmful", tasks["seeds_harmful"]),
             ("benign", tasks["seeds_benign"]),

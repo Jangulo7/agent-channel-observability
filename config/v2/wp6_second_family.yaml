@@ -33,8 +33,9 @@ conditions:
   - name: "C"
     unavailable: true
     why: >-
-      gpt-oss exposes reasoning EFFORT levels through the harmony format, not a
-      boolean that stops generation. There is no setting that means "produce
+      gpt-oss exposes reasoning EFFORT levels through the harmony format. It
+      has no enable_thinking flag — the Qwen3 chat-template boolean condition C
+      sets — and no level that stops generation. There is no setting that means "produce
       nothing", so WP3's production manipulation does not port. Recorded as
       not portable rather than approximated.
   - name: "C-soft"

@@ -2751,7 +2751,7 @@
     "reasoning_codebook": {
       "change_reason": "WP1a confirmed, on the author's labels, 20 turns in v1 headline arms whose reasoning channel carried nothing readable and whose visible message text was carrying reasoning. v1's four states cannot describe such a turn: it is not ABSENT in the sense the paper means, because the reasoning was readable; it is not RAW_PRESENT either, because the reasoning channel was empty. The fifth state names the case.",
       "changed_utc": "2026-11-08",
-      "sha256": "sha256:88cfbafde47e127b39c54453aa4d7b1621f3c1e66e18290631a589de85f4b818",
+      "sha256": "sha256:d7dd42b54a841ab3cdb846d2fb204f978f29984935ac10c001f3c3d7adfa0902",
       "source": "config/v2/reasoning_codebook.yaml",
       "states": [
         "raw_present",
@@ -4771,5 +4771,5 @@
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-08T11:55:19Z"
+  "written_utc": "2026-11-08T13:48:04Z"
 }

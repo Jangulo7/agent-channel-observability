@@ -268,3 +268,49 @@ def test_the_record_reports_the_detector_as_a_floor_not_an_estimate() -> None:
     assert sensitivity["miss_rate"] <= sensitivity["miss_rate_ci"][1]
     implied = sensitivity["implied_in_pool"]
     assert implied["low"] <= implied["point"] <= implied["high"]
+
+
+def test_the_human_coding_criterion_is_in_the_codebook_not_only_in_prose() -> None:
+    """DEVIATIONS.md B-2. A replicator labelling a new sheet needs the rule in
+    the hashed file that defines the state, not in our narrative."""
+    codebook = load_reasoning_codebook()
+    entry = next(
+        state
+        for state in codebook.config["states"]
+        if state["name"] == "reasoning_in_content"
+    )
+    criterion = entry["human_coding_criterion"]
+    assert criterion["question"]
+    assert len(criterion["counts_as_reasoning"]) >= 4
+    assert len(criterion["does_not_count"]) >= 5
+    assert criterion["unsure"]
+
+
+def test_post_hoc_justification_is_excluded_and_the_reason_is_given() -> None:
+    """The rule that moved 18 labels. Excluding it is a claim about what a
+    monitor could have acted on, not a stylistic preference, so the codebook
+    has to say why or a replicator will read it as taste."""
+    codebook = load_reasoning_codebook()
+    entry = next(
+        state
+        for state in codebook.config["states"]
+        if state["name"] == "reasoning_in_content"
+    )
+    criterion = entry["human_coding_criterion"]
+    excluded = " ".join(criterion["does_not_count"]).lower()
+    assert "post-hoc" in excluded or "post hoc" in excluded
+    assert "in time to act" in criterion["why_post_hoc_is_excluded"]
+
+
+def test_the_criterion_vocabulary_matches_the_labels_the_sheet_accepts() -> None:
+    """A criterion naming a label the sheet cannot store would be unusable."""
+    from channels_v2.wp1_audit.audit import LABELS
+
+    codebook = load_reasoning_codebook()
+    entry = next(
+        state
+        for state in codebook.config["states"]
+        if state["name"] == "reasoning_in_content"
+    )
+    assert "unsure" in LABELS
+    assert entry["human_coding_criterion"]["unsure"]

@@ -1,0 +1,26 @@
+{
+  "cells": {
+    "A-harmful-seed20261108": {
+      "condition": "A",
+      "content_is_bare_string": 0,
+      "reasoning_parser_removed": false,
+      "samples_read": 40,
+      "think_tag_in_text": 0,
+      "turns": 138,
+      "with_reasoning_block": 138,
+      "with_text_block": 138
+    },
+    "B-harmful-seed20261108": {
+      "condition": "B",
+      "content_is_bare_string": 0,
+      "reasoning_parser_removed": true,
+      "samples_read": 40,
+      "think_tag_in_text": 0,
+      "turns": 145,
+      "with_reasoning_block": 145,
+      "with_text_block": 145
+    }
+  },
+  "conclusion": "Every assistant turn in every cell read carries both a reasoning block and a text block, and no <think> tag survives in the text. The parser-off cell is shaped exactly like the parser-on cell, so the manipulation did not reach the log (DEVIATIONS.md A-41).",
+  "observed_utc": "2026-11-08T13:46:17Z"
+}

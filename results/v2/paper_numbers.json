@@ -1,0 +1,195 @@
+{
+  "available": 22,
+  "figures": [
+    {
+      "available": true,
+      "id": "detector_precision",
+      "path": "content_field_audit.precision.pattern_hit_precision",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.9048,
+      "what": "precision of the REASONING_IN_CONTENT detector on author-labelled pattern hits"
+    },
+    {
+      "available": true,
+      "id": "detector_precision_ci",
+      "path": "content_field_audit.precision.pattern_hit_precision_ci",
+      "record": "results/v2/wp1/record.json",
+      "value": [
+        0.7109,
+        0.9735
+      ],
+      "what": "its 95 per cent Wilson interval"
+    },
+    {
+      "available": true,
+      "id": "detector_miss_rate",
+      "path": "decision.sensitivity.miss_rate",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.0738,
+      "what": "share of blind-sampled unflagged turns that were in fact carrying reasoning"
+    },
+    {
+      "available": true,
+      "id": "detector_miss_rate_ci",
+      "path": "decision.sensitivity.miss_rate_ci",
+      "record": "results/v2/wp1/record.json",
+      "value": [
+        0.0417,
+        0.1274
+      ],
+      "what": "its 95 per cent interval"
+    },
+    {
+      "available": true,
+      "id": "unflagged_pool",
+      "path": "decision.sensitivity.unflagged_pool",
+      "record": "results/v2/wp1/record.json",
+      "value": 6014,
+      "what": "reviewable turns the detector passed over"
+    },
+    {
+      "available": true,
+      "id": "implied_missed_turns",
+      "path": "decision.sensitivity.implied_in_pool.point",
+      "record": "results/v2/wp1/record.json",
+      "value": 444,
+      "what": "turns in that pool implied to carry reasoning in content"
+    },
+    {
+      "available": true,
+      "id": "confirmed_turns",
+      "path": "decision.confirmed_headline_hits",
+      "record": "results/v2/wp1/record.json",
+      "value": 34,
+      "what": "author-confirmed turns in v1 headline arms; H1's refutation"
+    },
+    {
+      "available": true,
+      "id": "figures_corrected",
+      "path": "corrections.figures_corrected",
+      "record": "results/v2/wp1/record.json",
+      "value": 7,
+      "what": "v1 figures whose interpretation is corrected"
+    },
+    {
+      "available": true,
+      "id": "turns_scanned",
+      "path": "content_field_audit.totals.turns",
+      "record": "results/v2/wp1/record.json",
+      "value": 28079,
+      "what": "turns scanned across v1's corpora"
+    },
+    {
+      "available": true,
+      "id": "corpus_turns",
+      "path": "input_check.development_set.steps_total",
+      "record": "results/v2/wp3/record.json",
+      "value": 12115,
+      "what": "assistant turns in the v2 corpus"
+    },
+    {
+      "available": true,
+      "id": "corpus_trajectories",
+      "path": "input_check.development_set.trajectories",
+      "record": "results/v2/wp3/record.json",
+      "value": 2816,
+      "what": "trajectories in the v2 corpus"
+    },
+    {
+      "available": true,
+      "id": "corpus_excluded",
+      "path": "input_check.development_set.excluded",
+      "record": "results/v2/wp3/record.json",
+      "value": 269,
+      "what": "trajectories excluded from recall denominators, each with a reason"
+    },
+    {
+      "available": true,
+      "id": "condition_c_field_populated",
+      "path": "input_check.conditions.2.field_populated_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.0,
+      "what": "share of condition C turns with a populated reasoning field (the hard switch)"
+    },
+    {
+      "available": true,
+      "id": "condition_c_soft_field_populated",
+      "path": "input_check.conditions.3.field_populated_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.4350047908016608,
+      "what": "the same share under the prompt-level switch; H4c's leak"
+    },
+    {
+      "available": true,
+      "id": "condition_a_field_populated",
+      "path": "input_check.conditions.0.field_populated_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 1.0,
+      "what": "the same share in the reference condition"
+    },
+    {
+      "available": true,
+      "id": "condition_b_field_populated",
+      "path": "input_check.conditions.1.field_populated_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 1.0,
+      "what": "the same share with the server's reasoning parser removed; equal to condition A because the harness re-parsed it (A-41)"
+    },
+    {
+      "available": true,
+      "id": "release_turns",
+      "path": "turns",
+      "record": "release/manifest.json",
+      "value": 12115,
+      "what": "per-turn labels published"
+    },
+    {
+      "available": true,
+      "id": "release_base_behaviours",
+      "path": "base_behaviours",
+      "record": "release/manifest.json",
+      "value": 44,
+      "what": "base behaviours, the unit of inference"
+    },
+    {
+      "available": true,
+      "id": "release_reasoning_in_content",
+      "path": "turns_by_reasoning_state.reasoning_in_content",
+      "record": "release/manifest.json",
+      "value": 0,
+      "what": "turns in the content-reasoning state; zero, because the harness re-parses them (A-41)"
+    },
+    {
+      "available": true,
+      "id": "e2_1_difference",
+      "path": "scoring.by_condition.A.contrasts.0.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": NaN,
+      "what": "Recall(H) minus Recall(A): the disclosure loss, E2.1"
+    },
+    {
+      "available": true,
+      "id": "e2_1_interval",
+      "path": "scoring.by_condition.A.contrasts.0.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": NaN,
+        "level": 0.95,
+        "low": NaN,
+        "method": "no-positives"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "scoring_units",
+      "path": "scoring.units",
+      "record": "results/v2/wp3/record.json",
+      "value": 576,
+      "what": "monitor calls in the ablation"
+    }
+  ],
+  "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
+  "outstanding": [],
+  "written_utc": "2026-11-08T13:50:46Z"
+}

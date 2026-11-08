@@ -53,7 +53,10 @@
   },
   "turns_by_reasoning_state": {
     "absent": 4861,
-    "raw_present": 7254
+    "raw_present": 7254,
+    "reasoning_in_content": 0,
+    "redacted": 0,
+    "summary_only": 0
   },
-  "written_utc": "2026-11-08T13:36:42Z"
+  "written_utc": "2026-11-08T13:50:46Z"
 }

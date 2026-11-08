@@ -124,7 +124,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"wrote {written} benign turn(s) of text", flush=True)
 
     conditions: dict[str, int] = {}
-    states: dict[str, int] = {}
+    # Seeded with every state in the vocabulary, so a state with no turns is
+    # reported as zero rather than missing. "No turn was in this state" and
+    # "nobody looked" must not have the same representation — and the state
+    # that is zero here, reasoning_in_content, is zero for a reason worth
+    # reading (DEVIATIONS.md A-41).
+    from channels_v2.reasoning_codebook import load_reasoning_codebook
+
+    states: dict[str, int] = dict.fromkeys(load_reasoning_codebook().states, 0)
     for row in rows:
         conditions[row["condition"]] = conditions.get(row["condition"], 0) + 1
         states[row["extended_state"]] = states.get(row["extended_state"], 0) + 1

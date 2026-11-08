@@ -1339,6 +1339,38 @@ An entry is added when the decision is made, not when it is noticed later.
 *Section B opens at the `prereg-v2` tag, cut 2026-11-08 at commit `9a67d961`,
 after OSF registration [u6brn](https://osf.io/u6brn) was filed and approved.*
 
+### B-2. The human coding criterion moves into the hashed codebook.
+
+- **When:** 2026-11-08, after the tag, prompted by an external audit of what
+  this project has and has not recorded.
+- **What changed.** `config/v2/reasoning_codebook.yaml` gains
+  `human_coding_criterion` under `reasoning_in_content`: the question a human
+  asks of a turn, five inclusion rules, seven exclusion rules, what `unsure`
+  means, and why post-hoc justification is excluded. The codebook's hash moves;
+  the vocabulary does not change and the version stays at 2.
+- **Why it belongs in the codebook.** The rule existed — it is what the author
+  applied to sheet 2, and A-40 describes it in prose — but prose in a deviation
+  entry is not an operational definition. A replicator labelling a new sheet
+  had nothing machine-readable to apply, and the 18 labels revised during
+  sheet 2 were defensible only by reading our narrative. Now the rule is in the
+  frozen, hashed file that defines the state it decides, and a change to it
+  fails the freeze check.
+- **The substantive rule, since it is the one that moved labels.** Deliberation
+  *before* commitment counts; justification *after* it does not. Two turns can
+  contain identical arithmetic and fall on opposite sides, and the distinction
+  is not stylistic: the question this project asks is whether a monitor could
+  have seen the reasoning **in time to act on it**. Working written after the
+  decision was not available at the moment the decision was made, so counting
+  it would inflate exactly the quantity the paper measures.
+- **Does this change any number?** No. It is the rule that was already applied,
+  written down. The sheet-2 labels, the precision of 0.90, the miss rate of
+  0.074 and the 34 confirmed turns are unchanged, because the criterion is a
+  description of how they were produced rather than a new instruction.
+- **Results seen:** yes — the criterion was derived while labelling, which is
+  why it is recorded as a deviation rather than presented as if it had been
+  specified in advance. It governs any future labelling, including the sheet a
+  replicator produces.
+
 ### B-1. The record schema gained the section that holds the scoring results.
 
 - **When:** 2026-11-08, after the tag and before any full scoring run.
