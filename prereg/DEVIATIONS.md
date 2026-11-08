@@ -1017,6 +1017,71 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** none from the powered design; generation began after this
   entry was written.
 
+### A-35. inspect-ai's own model calls now reach the budget ledger.
+
+- **When:** 2026-11-08, before the powered grading run.
+- **Spec text:** §3: "Every API call appends tokens and cost to
+  `results/v2/budget_ledger.jsonl`."
+- **It was not true.** `channels_v2.clients` routes every call this project
+  makes, but AgentHarm's refusal judge and semantic judge are called **by
+  inspect-ai**, inside `inspect_eval`, and never touched the ledger. WP0's
+  development set and WP1b were fully ledgered; the grader spend behind them was
+  invisible. A spend record that cannot see the most expensive account in a run
+  is not a spend record.
+- **What we did.** `channels_v2.inspect_ledger` reads what inspect already
+  records: with `log_model_api=True` every call is a `ModelEvent` carrying its
+  model and its per-call token usage, so the ledger gets **one line per call**
+  rather than a per-run summary, which is what §3 asks for. No wrapping and no
+  patching of inspect.
+- **Three accounting decisions.** `openai-api/<service>/...` is an
+  OpenAI-*compatible* endpoint and not OpenAI — it is how the local vLLM server
+  is addressed — so it is priced at zero from a named source (the RTX 5090) in
+  its own `self_hosted` account; pricing it as OpenAI would have made a free
+  run appear to cost hundreds of dollars. A failed call is recorded with its
+  error rather than dropped. And the per-call totals are **reconciled against
+  inspect's own aggregate** (`log.stats.model_usage`), because the point of
+  reading per-call events is to be able to check that they add up; a mismatch is
+  reported rather than smoothed over.
+- **Backfilled.** `--ledger-only` puts the calls of any log already on disk
+  through the ledger, so the runs that completed before the instrumentation
+  landed are covered. WP3's first eight cells: **8,132 calls, USD 3.74 of
+  pinned-grader spend**, previously invisible, reconciling exactly.
+- **Results seen:** the generation had completed; no estimand had been computed.
+  Nothing about the measurement changed, only what the spend record can see.
+
+### A-36. The soft `/no_think` switch leaks, so condition C was added.
+
+- **When:** 2026-11-08, from the first powered generation.
+- **What the design assumed.** §7 lists C (hard switch at the chat template) and
+  C-soft (`/no_think` in the user turn, "as in v1"), and describes C-soft as
+  measuring leakage. The first version of `config/v2/wp3.yaml` **omitted C
+  entirely** and used C-soft as the production-off condition. That was my error,
+  and it was caught by the measurement C-soft was supposed to provide.
+- **What the measurement says.** Over 176 ids and three seeds on the self-hosted
+  stack, C-soft leaves **43 per cent of assistant turns still disclosing
+  reasoning** — 439 of 770 steps ABSENT, the rest `raw_present` — with mean
+  reasoning length falling from about 2,200 characters to about 800. Condition C,
+  added and smoke-tested, gives **100 per cent ABSENT, zero reasoning
+  characters and zero think tags in content**.
+- **So "turning reasoning off" is not one manipulation.** Asking for it in the
+  prompt and setting the template flag differ by 43 points of disclosure. A study
+  that uses `/no_think` as a production manipulation is confounding production
+  with disclosure. This is now **H4c**, a hypothesis in its own right.
+- **What it does and does not say about v1.** v1's dark arm used the soft switch
+  and, served through OpenRouter, showed 93 per cent of its turns ABSENT (168 of
+  180 in WP2's input check). The leak is therefore a property of the switch *and*
+  the serving stack, not of the switch alone — which is itself a coverage
+  finding. We do not claim v1's arm leaked; we claim the same manipulation has
+  materially different effects on different stacks, and that C-soft cannot be
+  used as production-off on ours.
+- **What we did.** Condition C added with
+  `extra_body.chat_template_kwargs.enable_thinking = false`, verified on a smoke
+  run before the full cells. C-soft is retained as the v1 replication and the
+  leak measurement, relabelled in the config so nothing downstream reads it as
+  production-off. E3.3's leak rate stops being a footnote and becomes a result.
+- **Results seen:** yes — this deviation exists because of a measurement. No
+  confirmatory estimand has been computed.
+
 ---
 
 ## Section B — departures from the pre-registration

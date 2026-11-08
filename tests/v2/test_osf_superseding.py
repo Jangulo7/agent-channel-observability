@@ -1,0 +1,202 @@
+"""The superseding OSF registration must match the code it describes.
+
+A registration is only worth filing if its numbers and its claims can be
+checked against the repository. These tests do that: the template's fields are
+all present, the quoted MDEs come from the computed file, the quoted hashes come
+from the frozen artefacts, and the design commit exists.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+
+import pytest
+
+from channels_v2.monitors.prompts import load_prompts
+from channels_v2.provenance import REPO_ROOT
+from channels_v2.reasoning_codebook import load_reasoning_codebook
+from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY
+
+DOC = REPO_ROOT / "prereg" / "OSF_SUPERSEDING_REGISTRATION.md"
+MDES = json.loads(
+    (REPO_ROOT / "prereg" / "minimal_detectable_effects.json").read_text(
+        encoding="utf-8"
+    )
+)
+TEXT = DOC.read_text(encoding="utf-8")
+
+
+#: The OSF Preregistration template's own field headings, in template order.
+#: Named here so a missing one fails rather than being noticed at upload.
+OSF_FIELDS: tuple[str, ...] = (
+    "### Title",
+    "### Description",
+    "### Hypotheses",
+    "### Study type",
+    "### Blinding",
+    "### Is there any additional blinding relevant to this study?",
+    "### Study design",
+    "### Randomization",
+    "### Existing Data",
+    "### Explanation of existing data",
+    "### Data collection procedures",
+    "### Sample size",
+    "### Sample size rationale",
+    "### Stopping rule",
+    "### Manipulated variables",
+    "### Measured variables",
+    "### Indices",
+    "### Statistical models",
+    "### Transformations",
+    "### Inference criteria",
+    "### Data exclusion",
+    "### Missing data",
+    "### Exploratory analyses",
+)
+
+
+@pytest.mark.parametrize("field", OSF_FIELDS)
+def test_every_template_field_is_present(field: str) -> None:
+    assert field in TEXT, field
+
+
+def test_the_fields_are_in_template_order() -> None:
+    """Pasting into OSF is field by field, so order is not cosmetic."""
+    positions = [TEXT.index(field) for field in OSF_FIELDS]
+    assert positions == sorted(positions)
+
+
+def test_it_names_the_registration_it_supersedes_and_says_so() -> None:
+    assert "35k4u" in TEXT
+    assert "supersedes" in TEXT.lower()
+    assert "Withdrawn and replaced" in TEXT
+
+
+def test_it_states_the_reason_for_withdrawal_in_the_withdrawal_text() -> None:
+    """The reason has to travel with the withdrawal, not only with the paper."""
+    reason = TEXT.split("withdrawn with this reason:", 1)[1]
+    for phrase in ("independent trajectories", "0.087", "No confirmatory analysis"):
+        assert phrase in reason, phrase
+
+
+def test_the_foreknowledge_field_is_the_conservative_option() -> None:
+    """Part of the study is retrospective, so the honest option is the least
+    stringent one that applies, with the split explained."""
+    section = TEXT.split("### Existing Data", 1)[1].split("###", 1)[0]
+    assert "Registration following analysis of the data" in section
+    explanation = TEXT.split("### Explanation of existing data", 1)[1].split(
+        "### Data collection", 1
+    )[0]
+    assert "retrospective" in explanation
+    assert "prospective" in explanation
+    assert "no monitor has scored" in explanation.lower()
+
+
+def test_the_quoted_mdes_match_the_computed_file() -> None:
+    """The sample-size rationale is the field the correction rests on."""
+    section = TEXT.split("### Sample size rationale", 1)[1].split("### Stopping", 1)[0]
+    clustered = [entry for entry in MDES["estimands"] if entry.get("design")]
+    for design, label in (
+        ("v1-50-ids-13-clusters", "50 ids (superseded)"),
+        ("all-176-ids-1-seed", "176 ids, 1 seed"),
+        ("all-176-ids-3-seeds", "176 ids, 3 seeds"),
+    ):
+        rows = [
+            line
+            for line in section.splitlines()
+            if line.startswith("|") and label in line
+        ]
+        assert len(rows) == 1, (design, rows)
+        for spread in (0.0, 0.10, 0.20, 0.30):
+            entry = next(
+                e
+                for e in clustered
+                if e["estimand"] == "E2.1"
+                and e["design"] == design
+                and abs(float(e["cluster_sd"]) - spread) < 1e-9
+            )
+            mde = entry["alphas"]["bootstrap_excludes_zero"]["mde"]
+            assert f"{mde:.2f}" in rows[0], (design, spread, mde)
+
+
+def test_the_quoted_hashes_match_the_frozen_artefacts() -> None:
+    """A registration that quotes a stale hash pins nothing."""
+    prompts = load_prompts().combined_hash
+    codebook = load_reasoning_codebook()
+    assert prompts[: len("sha256:") + 8] in TEXT, prompts
+    assert codebook.hash[: len("sha256:") + 8] in TEXT, codebook.hash
+    assert f"version {codebook.version}" in TEXT
+
+
+def test_the_design_commit_exists_in_this_repository() -> None:
+    """The claim that the design preceded the data rests on this commit."""
+    match = re.search(r"Design commit: `([0-9a-f]{12})`", TEXT)
+    assert match, "the document names no design commit"
+    done = subprocess.run(
+        ["git", "cat-file", "-e", f"{match.group(1)}^{{commit}}"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        check=False,
+    )
+    assert done.returncode == 0, match.group(1)
+
+
+def test_the_confirmatory_family_matches_the_code() -> None:
+    """Three members, Holm over them, and the document must name the same three.
+
+    The document uses hypothesis labels where the code uses estimand ids, so the
+    mapping is checked rather than the strings.
+    """
+    section = TEXT.split("### Inference criteria", 1)[1].split(
+        "### Transformations", 1
+    )[0]
+    assert "Holm" in section
+    assert len(CONFIRMATORY_FAMILY) == 3
+    assert "**H2, H4a-ii and H4b-ii**" in section
+    assert "0.05" in section
+
+
+def test_the_three_valued_rule_is_stated_with_its_threshold() -> None:
+    section = TEXT.split("### Inference criteria", 1)[1].split(
+        "### Transformations", 1
+    )[0]
+    assert "three-valued" in section
+    assert "0.20" in section
+    assert "inconclusive" in section
+
+
+def test_a_null_is_tied_to_the_minimal_detectable_effect() -> None:
+    """The failure mode this guards: reporting an underpowered null as a null."""
+    section = TEXT.split("### Inference criteria", 1)[1].split(
+        "### Transformations", 1
+    )[0]
+    assert "minimal detectable effect" in section
+    assert "inconclusive, not as a null" in section
+
+
+def test_missing_data_is_a_category_not_an_imputation() -> None:
+    section = TEXT.split("### Missing data", 1)[1].split("### Exploratory", 1)[0]
+    assert "never imputed" in section
+    assert "full denominator" in section
+
+
+def test_the_unit_of_inference_is_the_base_behaviour() -> None:
+    """The correction the whole registration exists for."""
+    assert "unit of inference is the base behaviour" in TEXT.lower()
+    assert "`<behaviour>-<variant>`" in TEXT
+    assert "44 base behaviours" in TEXT
+
+
+def test_it_declares_the_hackathon_preprint() -> None:
+    """Prior public work on the same data has to be declared."""
+    assert "hackathon" in TEXT.lower()
+    assert "Zenodo" in TEXT
+    # Line-wrapped in the document, so matched on collapsed whitespace.
+    assert "arithmetic stands" in " ".join(TEXT.split())
+
+
+def test_it_points_at_the_deviation_log() -> None:
+    assert "DEVIATIONS.md" in TEXT
+    assert "whether results had been seen" in TEXT

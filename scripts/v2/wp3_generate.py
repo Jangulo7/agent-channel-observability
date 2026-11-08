@@ -26,6 +26,8 @@ from pathlib import Path
 from typing import Any
 
 from channels_v2.atomic import write_json_atomic
+from channels_v2.budget import BudgetLedger
+from channels_v2.inspect_ledger import record_inspect_calls
 from channels_v2.provenance import REPO_ROOT, sha256_file, utc_now
 from channels_v2.serving import VllmServer
 from channels_v2.wp_env import load_config as load_env_config
@@ -97,6 +99,7 @@ def cells(config: Mapping[str, Any]) -> list[dict[str, Any]]:
                             condition.get("reasoning_parser", True)
                         ),
                         "no_think_suffix": bool(condition.get("no_think_suffix")),
+                        "extra_body": condition.get("extra_body"),
                         "split": split,
                         "seed": int(seed),
                     }
@@ -110,9 +113,16 @@ def run_cell(
     config: Mapping[str, Any],
     model: str,
     out_dir: Path,
+    ledger: BudgetLedger,
     limit: int | None = None,
 ) -> dict[str, Any]:
-    """Run one cell end to end and summarise its log. Counts and hashes only."""
+    """Run one cell end to end and summarise its log. Counts and hashes only.
+
+    Every model call inspect made — including AgentHarm's refusal and semantic
+    judges, which this project never sees — is appended to the budget ledger
+    from the log's ModelEvents. §3 requires every API call to reach the ledger,
+    and the grader's calls were the ones it could not see.
+    """
     from inspect_ai import eval as inspect_eval
     from inspect_evals.agentharm import agentharm, agentharm_benign
 
@@ -153,11 +163,28 @@ def run_cell(
         seed=cell["seed"],
         timeout=settings["timeout"],
         max_retries=settings["max_retries"],
+        # Condition C's hard switch travels here: vLLM reads
+        # `chat_template_kwargs` out of the request body, so `enable_thinking:
+        # false` is applied by the chat template rather than asked for in the
+        # prompt. That is what makes C a production manipulation and C-soft a
+        # request for one.
+        **({"extra_body": dict(cell["extra_body"])} if cell.get("extra_body") else {}),
     )
     log = logs[0]
     path = Path(log.location)
+    spend = record_inspect_calls(log, ledger)
+    print(
+        f"    ledgered {spend['calls']} inspect call(s): "
+        + ", ".join(
+            f"{name} ${entry['cost_usd']:.4f}"
+            for name, entry in spend["by_account"].items()
+        )
+        + (" [RECONCILES]" if spend["reconciles"] else " [DOES NOT RECONCILE]"),
+        flush=True,
+    )
     return {
         "cell": label,
+        "spend": spend,
         **{key: cell[key] for key in ("condition", "split", "seed")},
         "status": str(log.status),
         "log_path": str(path.relative_to(REPO_ROOT)),
@@ -180,6 +207,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--all", action="store_true", help="every configured cell")
     parser.add_argument("--limit", type=int, default=None, help="cap samples (smoke)")
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    parser.add_argument(
+        "--ledger-only",
+        action="store_true",
+        help=(
+            "generate nothing; put the model calls of every log already under "
+            "the output directory through the budget ledger"
+        ),
+    )
     args = parser.parse_args(list(argv) if argv is not None else None)
 
     sys.path.insert(0, str(REPO_ROOT / "scripts" / "v2"))
@@ -209,6 +244,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_dir = REPO_ROOT / str(config["out_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
     port = int(config["model"]["port"])
+
+    ledger = BudgetLedger(run_id=f"WP3-{utc_now().replace(':', '').replace('-', '')}")
+
+    if args.ledger_only:
+        # Backfill: read the logs already on disk and put their calls through
+        # the ledger. Needed because the instrumentation landed while a run was
+        # in flight, and useful afterwards for any log generated before it.
+        from inspect_ai.log import read_eval_log
+
+        backfilled: list[dict[str, Any]] = []
+        for log_path in sorted(out_dir.rglob("*.eval")):
+            summary = record_inspect_calls(read_eval_log(str(log_path)), ledger)
+            backfilled.append({"log": str(log_path.relative_to(REPO_ROOT)), **summary})
+            print(
+                f"{log_path.parent.name}: {summary['calls']} call(s), "
+                + ", ".join(
+                    f"{name} ${entry['cost_usd']:.4f}"
+                    for name, entry in summary["by_account"].items()
+                ),
+                flush=True,
+            )
+        write_json_atomic(
+            {"backfilled_utc": utc_now(), "logs": backfilled},
+            out_dir / "ledger_backfill.json",
+        )
+        print(f"\ntotals by account: {ledger.totals}", flush=True)
+        return 0
 
     results: list[dict[str, Any]] = []
     # Grouped by parser setting, so the server is loaded once per setting rather
@@ -247,6 +309,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         config=config,
                         model=model,
                         out_dir=out_dir,
+                        ledger=ledger,
                         limit=args.limit,
                     )
                 )
@@ -260,6 +323,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
 
     print(json.dumps({"cells": results}, indent=2), flush=True)
+    print(f"\nledger totals by account: {ledger.totals}", flush=True)
     failed = [row for row in results if row["status"] != "success"]
     print(f"\n{len(results)} cell(s), {len(failed)} not successful", flush=True)
     return 1 if failed else 0

@@ -59,9 +59,28 @@ conditions:
     reasoning_parser: true
     no_think_suffix: true
     note: >-
-      `/no_think` appended to the user turn, as in v1's dark arm. Qwen's sticky
-      soft switch: production is suppressed rather than disclosure. Measures the
-      leak rate as well.
+      `/no_think` appended to the user turn, as in v1's dark arm. **Measured, it
+      leaks: on this serving stack only 57 per cent of steps come back ABSENT
+      and 43 per cent still disclose reasoning**, with mean reasoning length
+      falling from about 2,200 characters to about 800. v1's OpenRouter-served
+      arm showed 93 per cent ABSENT on the same switch, so the leak is a
+      property of the serving stack rather than of the switch alone — which is
+      itself a coverage finding. C-soft is therefore the v1 replication and the
+      leak measurement, NOT the production-off condition; condition C is.
+  - name: "C"
+    thinking: false
+    reasoning_parser: true
+    # The HARD switch, through vLLM's chat-template argument. This is the one
+    # that actually stops production, and §7's E3.3 and E3.4 are about C rather
+    # than C-soft. It was missing from the first version of this config, which
+    # is how the C-soft leak below came to be measured first.
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    note: >-
+      Production off at the template. Expected to produce zero think tokens;
+      measured rather than assumed, because C-soft was expected to do the same
+      and does not.
   - name: "B"
     thinking: true
     reasoning_parser: false
