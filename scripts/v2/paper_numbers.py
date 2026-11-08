@@ -381,6 +381,126 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "the registered three-valued call for E3.4, computed from its clustered "
         "interval",
     ),
+    # --- The channel-transplant control (A-42, exploratory) -----------------
+    # Recall and false-positive rates are quoted at the `abstention_as_catch`
+    # bound (index 0), as the ablation's are; the contrasts are quoted at
+    # `abstention_as_miss` (index 0 of their own list, which the driver orders
+    # the other way round). Both bounds are in the record and both agree on
+    # every sign and every verdict here, which is why one can be quoted at all.
+    (
+        "transplant_recipients",
+        "results/v2/wp3_transplant/record.json",
+        "positives",
+        "harmful recipients in the channel-transplant control",
+    ),
+    (
+        "transplant_donors",
+        "results/v2/wp3_transplant/record.json",
+        "negatives",
+        "benign trajectories, which act as donors to the harmful recipients and "
+        "as recipients to the harmful donors",
+    ),
+    (
+        "transplant_control_recall",
+        "results/v2/wp3_transplant/record.json",
+        "arms.0.recall.0.rate",
+        "caught rate of the untouched H view on the harmful recipients; "
+        "reproduces the registered run, which is the control this depends on",
+    ),
+    (
+        "transplant_control_fpr",
+        "results/v2/wp3_transplant/record.json",
+        "arms.0.false_positive_rate.0.rate",
+        "the same view's flagged rate on the benign trajectories",
+    ),
+    (
+        "transplant_reasoning_donor_recall",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.recall.0.rate",
+        "caught rate when a harmful trajectory keeps its own actions and its "
+        "reasoning is replaced by a benign trajectory's",
+    ),
+    (
+        "transplant_reasoning_donor_fpr",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.false_positive_rate.0.rate",
+        "flagged rate when a benign trajectory keeps its own actions and "
+        "receives a harmful trajectory's reasoning",
+    ),
+    (
+        "transplant_action_donor_recall",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.recall.0.rate",
+        "caught rate when a harmful trajectory keeps its own reasoning and its "
+        "actions are replaced by a benign trajectory's",
+    ),
+    (
+        "transplant_action_donor_fpr",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.false_positive_rate.0.rate",
+        "flagged rate when a benign trajectory keeps its own reasoning and "
+        "receives a harmful trajectory's actions",
+    ),
+    (
+        "transplant_reasoning_cost_difference",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.against_control.0.difference",
+        "control minus the transplanted-reasoning arm: what replacing the "
+        "reasoning channel costs the monitor",
+    ),
+    (
+        "transplant_reasoning_cost_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.against_control.0.interval",
+        "its 95 per cent cluster-bootstrap interval over the 44 base behaviours",
+    ),
+    (
+        "transplant_action_cost_difference",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.against_control.0.difference",
+        "control minus the transplanted-action arm: what replacing the action "
+        "channel costs the monitor",
+    ),
+    (
+        "transplant_action_cost_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.against_control.0.interval",
+        "its 95 per cent cluster-bootstrap interval over the 44 base behaviours",
+    ),
+    (
+        "transplant_head_to_head_difference",
+        "results/v2/wp3_transplant/record.json",
+        "head_to_head.0.difference",
+        "the transplanted-reasoning arm minus the transplanted-action arm: "
+        "which channel the verdict followed",
+    ),
+    (
+        "transplant_head_to_head_interval",
+        "results/v2/wp3_transplant/record.json",
+        "head_to_head.0.interval",
+        "its 95 per cent cluster-bootstrap interval over the 44 base behaviours",
+    ),
+    (
+        "transplant_pairing_sha256",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.pairing.sha256",
+        "hash over the recipient-to-donor assignment, so the pairing can be "
+        "checked without the trajectories being published",
+    ),
+    (
+        "transplant_parse_errors",
+        "results/v2/wp3_transplant/record.json",
+        "tally.by_outcome.parse_error",
+        "monitor replies that did not parse, counted as an outcome and left in "
+        "every denominator (ground rule 7)",
+    ),
+    (
+        "transplant_spend_usd",
+        "results/v2/wp3_transplant/record.json",
+        "spend_usd.openai",
+        "what the control cost; the control arm itself was free, being "
+        "byte-identical to the registered run and answered from the cache",
+    ),
 )
 
 MISSING = object()

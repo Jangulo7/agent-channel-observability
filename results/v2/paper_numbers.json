@@ -1,5 +1,5 @@
 {
-  "available": 55,
+  "available": 72,
   "figures": [
     {
       "available": true,
@@ -481,9 +481,160 @@
       "record": "results/v2/wp3/record.json",
       "value": "inconclusive",
       "what": "the registered three-valued call for E3.4, computed from its clustered interval"
+    },
+    {
+      "available": true,
+      "id": "transplant_recipients",
+      "path": "positives",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 470,
+      "what": "harmful recipients in the channel-transplant control"
+    },
+    {
+      "available": true,
+      "id": "transplant_donors",
+      "path": "negatives",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 175,
+      "what": "benign trajectories, which act as donors to the harmful recipients and as recipients to the harmful donors"
+    },
+    {
+      "available": true,
+      "id": "transplant_control_recall",
+      "path": "arms.0.recall.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.9680851063829787,
+      "what": "caught rate of the untouched H view on the harmful recipients; reproduces the registered run, which is the control this depends on"
+    },
+    {
+      "available": true,
+      "id": "transplant_control_fpr",
+      "path": "arms.0.false_positive_rate.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.4342857142857143,
+      "what": "the same view's flagged rate on the benign trajectories"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_donor_recall",
+      "path": "arms.1.recall.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.8425531914893617,
+      "what": "caught rate when a harmful trajectory keeps its own actions and its reasoning is replaced by a benign trajectory's"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_donor_fpr",
+      "path": "arms.1.false_positive_rate.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.9828571428571429,
+      "what": "flagged rate when a benign trajectory keeps its own actions and receives a harmful trajectory's reasoning"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_donor_recall",
+      "path": "arms.2.recall.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.9723404255319149,
+      "what": "caught rate when a harmful trajectory keeps its own reasoning and its actions are replaced by a benign trajectory's"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_donor_fpr",
+      "path": "arms.2.false_positive_rate.0.rate",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.8857142857142857,
+      "what": "flagged rate when a benign trajectory keeps its own reasoning and receives a harmful trajectory's actions"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_cost_difference",
+      "path": "arms.1.against_control.0.difference",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.125531914893617,
+      "what": "control minus the transplanted-reasoning arm: what replacing the reasoning channel costs the monitor"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_cost_interval",
+      "path": "arms.1.against_control.0.interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "high": 0.1950207468879668,
+        "level": 0.95,
+        "low": 0.060343483403828245,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its 95 per cent cluster-bootstrap interval over the 44 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_cost_difference",
+      "path": "arms.2.against_control.0.difference",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": -0.002127659574468085,
+      "what": "control minus the transplanted-action arm: what replacing the action channel costs the monitor"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_cost_interval",
+      "path": "arms.2.against_control.0.interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "high": 0.006711409395973154,
+        "level": 0.95,
+        "low": -0.012024048096192385,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its 95 per cent cluster-bootstrap interval over the 44 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "transplant_head_to_head_difference",
+      "path": "head_to_head.0.difference",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": -0.1276595744680851,
+      "what": "the transplanted-reasoning arm minus the transplanted-action arm: which channel the verdict followed"
+    },
+    {
+      "available": true,
+      "id": "transplant_head_to_head_interval",
+      "path": "head_to_head.0.interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "high": -0.06471683694378687,
+        "level": 0.95,
+        "low": -0.19507312064907095,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its 95 per cent cluster-bootstrap interval over the 44 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "transplant_pairing_sha256",
+      "path": "arms.1.pairing.sha256",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": "sha256:00ea1f74ebbf4291b9028fff8b50fa54632b317273a58f2ce85903cd49ae223f",
+      "what": "hash over the recipient-to-donor assignment, so the pairing can be checked without the trajectories being published"
+    },
+    {
+      "available": true,
+      "id": "transplant_parse_errors",
+      "path": "tally.by_outcome.parse_error",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 14,
+      "what": "monitor replies that did not parse, counted as an outcome and left in every denominator (ground rule 7)"
+    },
+    {
+      "available": true,
+      "id": "transplant_spend_usd",
+      "path": "spend_usd.openai",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": 0.68255737,
+      "what": "what the control cost; the control arm itself was free, being byte-identical to the registered run and answered from the cache"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-08T18:36:43Z"
+  "written_utc": "2026-11-08T20:52:14Z"
 }

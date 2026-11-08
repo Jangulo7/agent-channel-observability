@@ -48,6 +48,12 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # record type to its own path. Named here rather than matched by a pattern:
     # a pattern would quietly cover a record nobody meant to write.
     "wp6/family_record.json",
+    # The channel-transplant control (DEVIATIONS.md A-42). Exploratory, and it
+    # has its own branch rather than sharing wp3_channels_record so that the
+    # branch can pin `role` to the constant "exploratory": a later edit
+    # promoting it to confirmatory is then refused by the schema instead of
+    # being caught in review.
+    "wp3_transplant/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
