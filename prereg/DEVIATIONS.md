@@ -862,6 +862,50 @@ An entry is added when the decision is made, not when it is noticed later.
   check is worse than no check.
 - **Results seen:** no monitor call has been made. Counts only.
 
+### A-31. Review sheet 2 is blind, because sheet 1 anchored the labeller.
+
+- **When:** 2026-11-08, after sheet 1 was labelled and before sheet 2 was.
+- **Spec text:** §5 asks for "a review sheet for the author with all pattern
+  hits plus 30 randomly sampled heuristic hits and 30 random unflagged turns".
+  It says nothing about what the sheet may tell the labeller.
+- **The problem.** Sheet 1's rows carried `stratum`, `pattern_hits`,
+  `families`, `heuristic_flag` and `visible_tokens`, and the rendered Markdown
+  printed "why it is on the sheet". Three of those give the answer away, and the
+  fourth gives it away indirectly: the length heuristic fires at 120 tokens, so
+  a token count **is** the heuristic flag in another form. The real id is
+  `corpus/group/arm#sample#index`, and the arm correlates with the stratum
+  because the heuristic flags cluster in the agentic corpora.
+- **Why it matters most for the thing sheet 2 exists to measure.** The detector's
+  miss rate is the rate at which it passed over a turn that *was* carrying
+  reasoning. A row stamped `unflagged` tells the labeller the detector passed it
+  over, before they read a word of the text. It also bears on E1.2: sheet 1's
+  precision of 10 of 11 rests on labels made with `pattern_hit` printed on the
+  row.
+- **What we did.** Sheet 2 is blind. A row carries the text, the eval task and
+  the v1 state under an opaque 16-character id, and nothing else; the
+  id-to-stratum mapping is a separate record, `review_sheet_2_key.json`, whose
+  hash is named on the sheet so a label set cannot be re-joined against a key
+  built from a different draw. The Markdown rendering drops the "why it is on
+  the sheet" line, and a test scans the rendered body for the stratum words.
+- **The 11 pattern hits are re-presented blind.** Eleven extra rows, and they
+  turn sheet 1's anchoring from a caveat into a measurement: a blind precision
+  for E1.2, plus `anchoring_agreement`, which compares the two label sets on the
+  same turns. Where they differ the blind label stands, because it was made
+  without the detector's verdict on the row.
+- **The primary miss rate is blind-only.** Sheet 1's 30 unflagged turns are
+  reported beside it as a sensitivity analysis rather than pooled: pooling a
+  blind sample with an anchored one mixes two different quantities, and 150
+  blind turns give a tighter interval than 180 mixed ones deserve.
+- **What this is not.** A procedural blind, not an information-theoretic one. In
+  a one-author repository nothing prevents the key being opened before
+  labelling. What the design buys is that the labels are committed against ids
+  that do not encode the stratum, so anchoring would have to be deliberate
+  rather than incidental — and that the artefact a reader audits shows which.
+- **Results seen:** sheet 1's labels and the miss rate they produced were in
+  hand. The change does not depend on them; it is a property of what the sheet
+  printed. Sheet 1 is left exactly as labelled, and its limitation is recorded
+  here rather than repaired by re-labelling it.
+
 ---
 
 ## Section B — departures from the pre-registration

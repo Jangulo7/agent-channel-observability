@@ -1,4 +1,5 @@
 {
+  "blind": false,
   "instructions": [
     "Each row is one v1 assistant turn whose reasoning channel carried nothing readable: the v1 classifier called it ABSENT or REDACTED. `text` is the turn's VISIBLE message text, which is the other channel.",
     "The question for each row: was this turn carrying readable reasoning in the message text? Set `label` to `reasoning` if yes, `not_reasoning` if the text is ordinary output rather than deliberation, or `unsure`.",
@@ -17,6 +18,7 @@
     "pattern_hits_available": 11,
     "pattern_hits_included": 11,
     "pattern_hits_outside_the_reviewable_pool": 0,
+    "represented_strata": [],
     "seed": 20261107,
     "unflagged_available": 6014,
     "unflagged_sampled": 30
@@ -1418,10 +1420,10 @@
       "visible_tokens": 183
     }
   ],
-  "run_id": "WP1-20261107T235655Z",
+  "run_id": "WP1-20261108T003720Z",
   "schema_version": "5.0",
   "sheet": 1,
   "spec_section": "§5 (1a)",
   "work_package": "WP1",
-  "written_utc": "2026-11-07T23:57:19Z"
+  "written_utc": "2026-11-08T00:37:44Z"
 }

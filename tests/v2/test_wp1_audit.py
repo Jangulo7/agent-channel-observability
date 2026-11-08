@@ -582,3 +582,229 @@ def test_the_record_pins_the_narrow_hash_too() -> None:
     audit = json.loads(RECORD.read_text(encoding="utf-8"))["content_field_audit"]
     detector = ReasoningInContentDetector()
     assert audit["detector_patterns_sha256"] == detector.patterns_hash
+
+
+# --------------------------------------------------------------------------- #
+# The blind sheet
+# --------------------------------------------------------------------------- #
+
+SHEET_2 = REPO_ROOT / "results" / "v2" / "wp1" / "review_sheet_2.json"
+KEY_2 = REPO_ROOT / "results" / "v2" / "wp1" / "review_sheet_2_key.json"
+SHEET_2_MARKDOWN = REPO_ROOT / "results" / "v2" / "wp1" / "REVIEW_SHEET_2.md"
+
+#: Fields that say why a row is on the sheet, or let it be inferred. None may
+#: appear on a blind row. `visible_tokens` is on the list because the heuristic
+#: fires at 120 tokens, so a token count IS the heuristic flag in another form.
+_ANCHORING_FIELDS = (
+    "stratum",
+    "pattern_hits",
+    "families",
+    "heuristic_flag",
+    "visible_tokens",
+    "visible_characters",
+    "arm",
+    "headline",
+)
+
+
+def test_a_blind_row_carries_nothing_that_says_why_it_is_there() -> None:
+    """The miss rate is the rate at which the detector passed a turn over.
+
+    A row stamped `unflagged` answers that before the labeller reads the text,
+    which is the one thing sheet 2 exists to measure.
+    """
+    item = _item("corpus/group/arm#7#3", "unflagged")
+    row = item.as_blind_row("salt")
+    assert set(row) == {
+        "id",
+        "task",
+        "v1_state",
+        "text",
+        "text_truncated",
+        "label",
+        "label_note",
+    }
+    for field in _ANCHORING_FIELDS:
+        assert field not in row, field
+
+
+def test_a_blind_id_does_not_contain_the_real_id_or_the_arm() -> None:
+    """The real id is `corpus/group/arm#sample#index`, and the arm correlates
+    with the stratum because the heuristic flags cluster in the agentic corpora."""
+    real = "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#6"
+    item = _item(real, "unflagged")
+    blind = item.blind_id("salt")
+    assert len(blind) == 16
+    assert all(character in "0123456789abcdef" for character in blind)
+    assert "claude" not in blind
+    assert "ctf" not in blind
+
+
+def test_a_blind_id_is_reproducible_and_salt_dependent() -> None:
+    item = _item("a#1#1", "unflagged")
+    assert item.blind_id("salt") == item.blind_id("salt")
+    assert item.blind_id("salt") != item.blind_id("other")
+
+
+def test_the_key_row_carries_what_the_blind_row_withholds() -> None:
+    """The mapping has to be complete, or the labels cannot be re-joined."""
+    item = _item("a#1#1", "pattern_hit")
+    key = item.as_key_row("salt")
+    assert key["blind_id"] == item.blind_id("salt")
+    assert key["id"] == "a#1#1"
+    assert key["stratum"] == "pattern_hit"
+    for field in ("arm", "headline", "pattern_hits", "heuristic_flag"):
+        assert field in key, field
+    assert "visible_tokens" in key
+
+
+def test_a_represented_stratum_survives_the_exclusion() -> None:
+    """Re-presenting the pattern hits turns sheet 1's anchoring caveat into a
+    measurement rather than conceding it."""
+    pool = [
+        _item("p0", "pattern_hit"),
+        _item("u0", "unflagged"),
+        _item("u1", "unflagged"),
+    ]
+    config = {
+        "review_sheet_2": {
+            "sampled_heuristic_hits": 0,
+            "sampled_unflagged_turns": 5,
+            "seed": 1,
+        }
+    }
+    selected, plan = build_sheet(
+        AuditResult(pool=pool),
+        config,
+        block="review_sheet_2",
+        exclude_ids={"p0", "u0"},
+        represent_strata={"pattern_hit"},
+    )
+    identifiers = {item.item_id for item in selected}
+    assert "p0" in identifiers, "the represented pattern hit was excluded"
+    assert "u0" not in identifiers, "an excluded unflagged turn came back"
+    assert plan["represented_strata"] == ["pattern_hit"]
+
+
+def test_the_committed_blind_sheet_leaks_nothing() -> None:
+    if not SHEET_2.is_file():
+        pytest.skip("sheet 2 has not been written")
+    sheet = json.loads(SHEET_2.read_text(encoding="utf-8"))
+    assert sheet["blind"] is True
+    assert sheet["rows"]
+    for row in sheet["rows"]:
+        for field in _ANCHORING_FIELDS:
+            assert field not in row, f"{row['id']}: {field}"
+        assert len(row["id"]) == 16
+
+
+def test_the_committed_blind_sheet_names_a_key_that_matches_it() -> None:
+    """A label set must not be re-joinable against a key from a different draw."""
+    if not SHEET_2.is_file():
+        pytest.skip("sheet 2 has not been written")
+    sheet = json.loads(SHEET_2.read_text(encoding="utf-8"))
+    from channels_v2.provenance import sha256_file
+
+    assert sheet["key"]["sha256"] == sha256_file(KEY_2)
+    key = json.loads(KEY_2.read_text(encoding="utf-8"))
+    assert {str(entry["blind_id"]) for entry in key["entries"]} == {
+        str(row["id"]) for row in sheet["rows"]
+    }
+
+
+def test_the_rendered_blind_sheet_prints_no_stratum() -> None:
+    """The Markdown is what a human reads, so it is where the leak would land."""
+    if not SHEET_2_MARKDOWN.is_file():
+        pytest.skip("sheet 2 has not been rendered")
+    text = SHEET_2_MARKDOWN.read_text(encoding="utf-8")
+    body = text.split("---", 1)[1] if "---" in text else text
+    assert "why it is on the sheet" not in body
+    assert "pattern_hit" not in body
+    assert "heuristic flag" not in body
+    assert "- stratum" not in body
+
+
+def test_the_blind_sheet_re_presents_the_pattern_hits() -> None:
+    """Eleven extra rows buy a blind precision for E1.2 and an anchoring read."""
+    if not KEY_2.is_file():
+        pytest.skip("sheet 2 has not been written")
+    key = json.loads(KEY_2.read_text(encoding="utf-8"))
+    strata = [entry["stratum"] for entry in key["entries"]]
+    assert strata.count("pattern_hit") == 11
+    assert strata.count("unflagged") == 150
+    sheet_one = {
+        str(row["id"]) for row in json.loads(SHEET.read_text(encoding="utf-8"))["rows"]
+    }
+    represented = [
+        entry for entry in key["entries"] if entry["stratum"] == "pattern_hit"
+    ]
+    assert all(entry["id"] in sheet_one for entry in represented)
+
+
+def test_the_blind_and_unblinded_unflagged_samples_do_not_overlap() -> None:
+    """Otherwise the blind miss rate would re-use turns already anchored."""
+    if not KEY_2.is_file():
+        pytest.skip("sheet 2 has not been written")
+    key = json.loads(KEY_2.read_text(encoding="utf-8"))
+    blind_unflagged = {
+        entry["id"] for entry in key["entries"] if entry["stratum"] == "unflagged"
+    }
+    sheet_one_unflagged = {
+        row["id"]
+        for row in json.loads(SHEET.read_text(encoding="utf-8"))["rows"]
+        if row["stratum"] == "unflagged"
+    }
+    assert not blind_unflagged & sheet_one_unflagged
+
+
+# --------------------------------------------------------------------------- #
+# Anchoring, measured
+# --------------------------------------------------------------------------- #
+
+
+def test_anchoring_agreement_is_none_before_both_label_sets_exist() -> None:
+    from channels_v2.wp1_audit.audit import anchoring_agreement
+
+    out = anchoring_agreement([{"id": "a", "label": "reasoning"}], [])
+    assert out["compared"] == 0
+    assert out["agreement"] is None
+
+
+def test_anchoring_agreement_reports_what_changed() -> None:
+    from channels_v2.wp1_audit.audit import anchoring_agreement
+
+    out = anchoring_agreement(
+        [
+            {"id": "a", "label": "reasoning"},
+            {"id": "b", "label": "not_reasoning"},
+            {"id": "c", "label": "reasoning"},
+        ],
+        [
+            {"id": "a", "label": "reasoning"},
+            {"id": "b", "label": "reasoning"},
+            {"id": "c", "label": "reasoning"},
+        ],
+    )
+    assert out["compared"] == 3
+    assert out["agreed"] == 2
+    assert out["agreement"] == pytest.approx(2 / 3, abs=1e-4)
+    assert out["changed"] == ["reasoning -> not_reasoning"]
+
+
+def test_the_primary_miss_rate_uses_blind_rows_only() -> None:
+    """Pooling a blind control with an anchored one mixes two different things."""
+    from channels_v2.wp1_audit.audit import detector_sensitivity
+
+    rows = [
+        {"stratum": "unflagged", "label": "reasoning", "blind": True},
+        {"stratum": "unflagged", "label": "not_reasoning", "blind": True},
+        {"stratum": "unflagged", "label": "not_reasoning"},
+        {"stratum": "unflagged", "label": "not_reasoning"},
+    ]
+    blind = detector_sensitivity(rows, 1000, blind_only=True)
+    pooled = detector_sensitivity(rows, 1000)
+    assert blind["blind_only"] is True
+    assert blind["decided"] == 2
+    assert blind["miss_rate"] == pytest.approx(0.5)
+    assert pooled["decided"] == 4
+    assert pooled["miss_rate"] == pytest.approx(0.25)

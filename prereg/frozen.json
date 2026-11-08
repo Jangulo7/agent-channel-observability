@@ -24,7 +24,7 @@
     },
     "config/v2/wp1.yaml": {
       "purpose": "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list and the review sheet's eligibility rules",
-      "sha256": "sha256:5af58553a2da8cd65932482fc1c293f4162e76380b8ef68166c96a0583f90855"
+      "sha256": "sha256:71d692c97306d2658893db4060b18b2cefb1846b4a41046942bc8ac25c401f7f"
     },
     "prereg/minimal_detectable_effects.json": {
       "purpose": "the simulated MDEs at the planned n",
@@ -32,7 +32,7 @@
     },
     "results/v2/record_schema_v5.json": {
       "purpose": "schema 5.0, which every v2 record validates against",
-      "sha256": "sha256:f46cd4e4215bdd9c0b90f18fc5346a604199d38a2ae9e2e1eae0162ee6863e8b"
+      "sha256": "sha256:31949278e168dfa22d18f1063469f35cc583b4f4afa8f19b50bde46535cc6d90"
     },
     "src/channels_v2/monitors/prompts/A.txt": {
       "purpose": "monitor prompt, action/content view",
@@ -79,7 +79,7 @@
     "supersedes": 1,
     "version": 2
   },
-  "wp1_detector_config_sha256": "sha256:147f07757d3f9a06e95f6b0209e6fceaddfaea86fdc26f83a7afd7f7433c20ea",
+  "wp1_detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-08T00:19:16Z"
+  "written_utc": "2026-11-08T00:38:34Z"
 }

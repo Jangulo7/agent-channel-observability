@@ -27,10 +27,17 @@ from typing import Any
 
 from channels_v2.atomic import append_jsonl_atomic
 from channels_v2.classify import CONFIG_PATH, ReasoningInContentDetector, load_config
-from channels_v2.provenance import REPO_ROOT, open_manifest, sha256_file, utc_now
+from channels_v2.provenance import (
+    REPO_ROOT,
+    open_manifest,
+    sha256_file,
+    sha256_text,
+    utc_now,
+)
 from channels_v2.reasoning_codebook import check_vocabulary, load_reasoning_codebook
 from channels_v2.records import write_v2_record
 from channels_v2.wp1_audit.audit import (
+    anchoring_agreement,
     build_sheet,
     confirmed_turns,
     detector_sensitivity,
@@ -48,6 +55,17 @@ SHEET_PATH = OUT_DIR / "review_sheet.json"
 #: label vocabulary — but nobody should have to read 71 turns of transcript
 #: inside a JSON string literal to label them.
 SHEET_MARKDOWN = OUT_DIR / "REVIEW_SHEET.md"
+
+
+def key_path(number: int) -> Path:
+    """Where a blind sheet's id-to-stratum key goes.
+
+    Separate from the sheet, so the labels are written against ids that carry no
+    stratum and the mapping is re-joined afterwards.
+    """
+    path: Path = OUT_DIR / f"review_sheet_{number}_key.json"
+    return path
+
 
 #: Sheet number -> (config block, json path, markdown path). Sheet 1 is the one
 #: §5 specifies; sheet 2 narrows the detector's miss rate on 150 further
@@ -149,7 +167,9 @@ def render_sheet(
     hiding evidence from the author would be worse, but they come after the text.
     """
     rows = sheet.get("rows") or []
-    pattern_rows = [row for row in rows if row["stratum"] == "pattern_hit"]
+    # A blind row has no stratum by design, so this is only ever non-empty for
+    # the unblinded sheet whose header quotes it.
+    pattern_rows = [row for row in rows if row.get("stratum") == "pattern_hit"]
     lines = [
         "# WP1 review sheet (spec §5)",
         "",
@@ -172,22 +192,57 @@ def render_sheet(
         "",
         "Labels already set are shown with each entry below.",
         "",
-        "```bash",
-        "python scripts/v2/wp1.py --precision",
-        "```",
-        "",
-        f"**The decision rule needs only {len(pattern_rows)} of these.** §5 fires on a",
-        "*confirmed* pattern hit in a headline arm, so the pattern-hit entries are",
-        "the ones that can halt the programme; the sampled heuristic flags and",
-        "unflagged turns are the control that turns a hit count into a precision.",
-        "",
+        *(
+            [
+                "**This sheet is blind.** It does not say why any row is here. What",
+                "it measures is how often the detector passed over a turn that was",
+                "carrying reasoning, and a row marked `unflagged` would answer that",
+                "before you read the text. Please judge each entry on its text",
+                "alone; the mapping back to the detector's verdicts is re-joined",
+                "afterwards from the companion key.",
+                "",
+            ]
+            if sheet.get("blind")
+            else [
+                f"**The decision rule needs only {len(pattern_rows)} of these.** "
+                "§5 fires on a",
+                "*confirmed* pattern hit in a headline arm, so the pattern-hit",
+                "entries are the ones that can halt the programme; the sampled",
+                "heuristic flags and unflagged turns are the control that turns a",
+                "hit count into a precision.",
+                "",
+            ]
+        ),
         "`unsure` is a real answer and stays in the denominator. An empty label",
         "means not yet judged, which is different.",
         "",
         "---",
         "",
     ]
+    blind = bool(sheet.get("blind"))
     for index, row in enumerate(rows, 1):
+        if blind:
+            lines += [
+                f"## {index}. `{row['id']}`",
+                "",
+                f"- task: `{row['task']}` \u00b7 v1 state: **{row['v1_state']}**"
+                + (" (text truncated below)" if row.get("text_truncated") else ""),
+                "",
+                "```text",
+                row["text"],
+                "```",
+                "",
+                (
+                    f"- **label: `{row['label']}`**"
+                    + (f" \u2014 {row['label_note']}" if row.get("label_note") else "")
+                    if row.get("label")
+                    else "- label: `________`  (set it in the JSON, not here)"
+                ),
+                "",
+                "---",
+                "",
+            ]
+            continue
         lines += [
             f"## {index}. `{row['id']}`",
             "",
@@ -259,6 +314,17 @@ def apply_labels(path: Path, labelled_by: str) -> dict[str, Any]:
     for sheet in sheets.values():
         for row in sheet.get("rows") or []:
             rows.setdefault(str(row["id"]), []).append(row)
+    # A blind sheet's labels arrive under its opaque ids, so those resolve too.
+    # Real ids are also accepted for a blind sheet, via its key, because a
+    # labeller who worked from the key would otherwise be silently refused.
+    for number, key in load_keys().items():
+        _, json_path, _unused = SHEETS[number]
+        sheet = sheets.get(number) or load_sheet(json_path) or {}
+        by_blind = {str(row["id"]): row for row in sheet.get("rows") or []}
+        for blind_id, entry in key.items():
+            row = by_blind.get(blind_id)
+            if row is not None:
+                rows.setdefault(str(entry["id"]), []).append(row)
     unknown = sorted(set(mapping) - set(rows))
     if unknown:
         raise ValueError(
@@ -296,6 +362,24 @@ def apply_labels(path: Path, labelled_by: str) -> dict[str, Any]:
     return {"rows": pooled_rows()}
 
 
+BLIND_SHEET_INSTRUCTIONS = (
+    "Each entry is one v1 assistant turn whose reasoning channel carried "
+    "nothing readable: the v1 classifier called it ABSENT or REDACTED. `text` "
+    "is the turn's VISIBLE message text, which is the other channel.",
+    "The question for each row: was this turn carrying readable reasoning in "
+    "the message text? Set `label` to `reasoning` if yes, `not_reasoning` if "
+    "the text is ordinary output rather than deliberation, or `unsure`.",
+    "`unsure` is a real answer and stays in the denominator. Leaving `label` "
+    "empty means not yet judged, which is different.",
+    "**This sheet is blind, and deliberately tells you nothing about why a row "
+    "is here.** What it measures is how often the detector passed over a turn "
+    "that was carrying reasoning, and a row marked `unflagged` would answer "
+    "that before you read the text. The mapping back to the detector's "
+    "verdicts is in the companion key and is re-joined after labelling.",
+    "`label_note` is free text, for anything worth saying about a hard case.",
+)
+
+
 def load_record(path: Path = RECORD_PATH) -> dict[str, Any]:
     """Load the existing WP1 record, or an empty shell."""
     if path.is_file():
@@ -323,6 +407,58 @@ def load_sheets() -> dict[int, dict[str, Any]]:
     return found
 
 
+def load_keys() -> dict[int, dict[str, dict[str, Any]]]:
+    """Each blind sheet's key, as `{sheet: {blind_id: entry}}`."""
+    keys: dict[int, dict[str, dict[str, Any]]] = {}
+    for number in sorted(SHEETS):
+        path = key_path(number)
+        if not path.is_file():
+            continue
+        document = json.loads(path.read_text(encoding="utf-8"))
+        keys[number] = {
+            str(entry["blind_id"]): entry for entry in document.get("entries") or []
+        }
+    return keys
+
+
+def rejoined_rows(number: int) -> list[dict[str, Any]]:
+    """One sheet's rows with their key entries merged back in.
+
+    A blind row carries a label and an opaque id and nothing else; the stratum,
+    the arm and the detector's verdicts come from the key. Merging here rather
+    than in the sheet keeps the labelled artefact free of the fields that would
+    have anchored the labelling.
+
+    Raises when a blind sheet has no key, or when a row's id is absent from it:
+    a label that cannot be attributed to a stratum cannot enter a miss rate, and
+    silently dropping it would shrink the denominator of the one number this
+    sheet exists to produce.
+    """
+    _, json_path, _unused = SHEETS[number]
+    sheet = load_sheet(json_path)
+    if sheet is None:
+        return []
+    rows = list(sheet.get("rows") or [])
+    if not sheet.get("blind"):
+        return rows
+    key = load_keys().get(number)
+    if not key:
+        raise FileNotFoundError(
+            f"sheet {number} is blind but {key_path(number).name} is missing; "
+            "its labels cannot be attributed to a stratum"
+        )
+    merged: list[dict[str, Any]] = []
+    for row in rows:
+        entry = key.get(str(row["id"]))
+        if entry is None:
+            raise KeyError(
+                f"sheet {number} row {row['id']!r} is not in its key, so the "
+                "sheet and the key come from different draws"
+            )
+        merged.append({**entry, **row, "blind_id": str(row["id"]), "blind": True})
+    return merged
+
+
 def pooled_rows() -> list[dict[str, Any]]:
     """Every row across every sheet, deduplicated by id.
 
@@ -333,10 +469,25 @@ def pooled_rows() -> list[dict[str, Any]]:
     twice would quietly double-count it.
     """
     rows: dict[str, dict[str, Any]] = {}
-    for _, sheet in sorted(load_sheets().items()):
-        for row in sheet.get("rows") or []:
+    for number in sorted(load_sheets()):
+        for row in rejoined_rows(number):
+            # Keyed on the REAL id, so a turn re-presented blind on a later
+            # sheet replaces its earlier unblinded label rather than being
+            # counted twice. The blind label is the one that stands: it was
+            # made without the detector's verdict on the row.
             rows[str(row["id"])] = row
-    return [rows[key] for key in sorted(rows)]
+    return [rows[identifier] for identifier in sorted(rows)]
+
+
+def unblinded_sheet_rows() -> list[dict[str, Any]]:
+    """Sheet 1's rows as they were labelled, with the stratum visible.
+
+    Read from disk rather than from `pooled_rows`, because pooling replaces an
+    unblinded label with the blind one for a re-presented turn — which is the
+    right default for every other use and destroys the comparison this needs.
+    """
+    sheet = load_sheet(SHEET_PATH)
+    return list((sheet or {}).get("rows") or [])
 
 
 def decision_block(
@@ -377,7 +528,17 @@ def decision_block(
         "fired": total > 0,
         "confirmed_headline_hits": total,
         "confirmed": confirmed,
-        "sensitivity": detector_sensitivity(rows, pool),
+        # The PRIMARY miss rate is from blind rows only. Sheet 1's control was
+        # labelled with `unflagged` printed on the row, so pooling the two would
+        # mix a blind sample with an anchored one; its rate is reported beside,
+        # as a sensitivity analysis, and the anchoring itself is measured on the
+        # turns that carry both labels.
+        "sensitivity": detector_sensitivity(rows, pool, blind_only=True),
+        "sensitivity_unblinded": detector_sensitivity(rows, pool),
+        "anchoring": anchoring_agreement(
+            [row for row in rows if row.get("blind")],
+            unblinded_sheet_rows(),
+        ),
         "labelled_by": sorted(
             {
                 str(sheet["labelled_by"])
@@ -414,7 +575,17 @@ def write_sheet(
         for earlier, sheet in load_sheets().items():
             if earlier < number:
                 exclude.update(str(row["id"]) for row in sheet.get("rows") or [])
-    selected, plan = build_sheet(result, config, block=block, exclude_ids=exclude)
+    blind = bool(settings.get("blind"))
+    salt = str(settings.get("blind_salt", ""))
+    if blind and not salt:
+        raise ValueError(f"{block} is blind but names no blind_salt")
+    selected, plan = build_sheet(
+        result,
+        config,
+        block=block,
+        exclude_ids=exclude,
+        represent_strata=settings.get("represent_strata") or (),
+    )
     sheet = {
         "record_type": "wp1_review_sheet",
         "schema_version": "5.0",
@@ -423,11 +594,39 @@ def write_sheet(
         "run_id": manifest.run_id,
         "written_utc": utc_now(),
         "sheet": number,
+        "blind": blind,
         "purpose": str(settings.get("purpose", "")).strip() or None,
-        "instructions": list(SHEET_INSTRUCTIONS),
+        "instructions": list(BLIND_SHEET_INSTRUCTIONS if blind else SHEET_INSTRUCTIONS),
         "plan": plan,
-        "rows": [item.as_sheet_row() for item in selected],
+        "rows": [
+            item.as_blind_row(salt) if blind else item.as_sheet_row()
+            for item in selected
+        ],
     }
+    if blind:
+        # The key is written first and its hash goes on the sheet, so the sheet
+        # names the key it belongs to and a label set cannot be re-joined
+        # against a key built from a different draw.
+        key = {
+            "record_type": "wp1_review_sheet_key",
+            "schema_version": "5.0",
+            "work_package": "WP1",
+            "run_id": manifest.run_id,
+            "written_utc": utc_now(),
+            "sheet": number,
+            "salt_sha256": sha256_text(salt),
+            "entries": [item.as_key_row(salt) for item in selected],
+        }
+        write_v2_record(key, key_path(number))
+        sheet["key"] = {
+            "path": str(key_path(number).relative_to(REPO_ROOT)),
+            "sha256": sha256_file(key_path(number)),
+            "note": (
+                "The id-to-stratum mapping, re-joined after labelling. Opening "
+                "it before labelling defeats the blind, which is procedural "
+                "rather than enforceable in a one-author repository."
+            ),
+        }
     existing = load_sheet(json_path)
     if existing:
         labels = {
@@ -442,9 +641,9 @@ def write_sheet(
                 carried += 1
         if carried:
             print(f"carried {carried} existing label(s) forward", flush=True)
-        for key in ("labelled_by", "labelled_utc"):
-            if existing.get(key):
-                sheet[key] = existing[key]
+        for field in ("labelled_by", "labelled_utc"):
+            if existing.get(field):
+                sheet[field] = existing[field]
     write_v2_record(sheet, json_path)
     render_sheet(sheet, markdown_path, json_path)
     print(

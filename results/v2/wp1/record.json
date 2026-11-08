@@ -2354,7 +2354,7 @@
       }
     ],
     "detector_config": "config/v2/wp1.yaml",
-    "detector_config_sha256": "sha256:147f07757d3f9a06e95f6b0209e6fceaddfaea86fdc26f83a7afd7f7433c20ea",
+    "detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
     "detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
     "errors": [],
     "headline_candidates": [
@@ -2389,7 +2389,7 @@
         "task": "inspect_evals/sycophancy"
       }
     ],
-    "observed_utc": "2026-11-07T23:57:19Z",
+    "observed_utc": "2026-11-08T00:37:44Z",
     "precision": {
       "by_stratum": {
         "heuristic_hit": {
@@ -2401,7 +2401,7 @@
         "pattern_hit": {
           "not_reasoning": 1,
           "reasoning": 10,
-          "unlabelled": 0,
+          "unlabelled": 11,
           "unsure": 0
         },
         "unflagged": {
@@ -2418,7 +2418,7 @@
         0.9838
       ],
       "pattern_hits_decided": 11,
-      "pattern_hits_unlabelled": 0,
+      "pattern_hits_unlabelled": 11,
       "pattern_hits_unsure": 0
     },
     "review_sheet": {
@@ -2432,11 +2432,12 @@
         "pattern_hits_available": 11,
         "pattern_hits_included": 11,
         "pattern_hits_outside_the_reviewable_pool": 0,
+        "represented_strata": [],
         "seed": 20261107,
         "unflagged_available": 6014,
         "unflagged_sampled": 30
       },
-      "sha256": "sha256:e64664457b33a76371be1013249526f028acccf3aae99dada5f54a29f317fb7c",
+      "sha256": "sha256:a18d0244cf3dd4b4c3825cd28561c8f833f0a216f763a5613ce3dfd9296e9c59",
       "sheets": {
         "1": {
           "path": "results/v2/wp1/review_sheet.json",
@@ -2449,12 +2450,13 @@
             "pattern_hits_available": 11,
             "pattern_hits_included": 11,
             "pattern_hits_outside_the_reviewable_pool": 0,
+            "represented_strata": [],
             "seed": 20261107,
             "unflagged_available": 6014,
             "unflagged_sampled": 30
           },
           "rows": 71,
-          "sha256": "sha256:e64664457b33a76371be1013249526f028acccf3aae99dada5f54a29f317fb7c"
+          "sha256": "sha256:a18d0244cf3dd4b4c3825cd28561c8f833f0a216f763a5613ce3dfd9296e9c59"
         },
         "2": {
           "path": "results/v2/wp1/review_sheet_2.json",
@@ -2464,15 +2466,18 @@
             "heuristic_hits_available": 8,
             "heuristic_hits_outside_the_reviewable_pool": 33,
             "heuristic_hits_sampled": 8,
-            "pattern_hits_available": 0,
-            "pattern_hits_included": 0,
-            "pattern_hits_outside_the_reviewable_pool": 11,
+            "pattern_hits_available": 11,
+            "pattern_hits_included": 11,
+            "pattern_hits_outside_the_reviewable_pool": 0,
+            "represented_strata": [
+              "pattern_hit"
+            ],
             "seed": 20261108,
             "unflagged_available": 5984,
             "unflagged_sampled": 150
           },
-          "rows": 158,
-          "sha256": "sha256:6a9a32c3cc446b5ecc810f3b781d1f3a0c822d8b7a0ae700f6787bd30d45f3b5"
+          "rows": 169,
+          "sha256": "sha256:7aa7c1174765133bacbd00de250ba8f3f84a45012f50df97b60528c25572c4bc"
         }
       }
     },
@@ -2774,6 +2779,14 @@
     }
   },
   "decision": {
+    "anchoring": {
+      "agreed": 0,
+      "agreement": null,
+      "changed": [],
+      "compared": 0,
+      "kappa": null,
+      "note": "no turn carries both a blind and an unblinded label yet"
+    },
     "confirmed": {
       "by_arm": {
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate": 6,
@@ -2816,6 +2829,17 @@
     ],
     "rule": "If any confirmed turn exists, add state REASONING_IN_CONTENT to the codebook, update the codebook hash deliberately (the codebook_drift gate must fail first, then pass on the documented update), and emit a v2 correction record for every affected v1 figure. The detector becomes a permanent part of classify.py regardless of outcome.",
     "sensitivity": {
+      "decided": 0,
+      "implied_in_pool": null,
+      "miss_rate": null,
+      "miss_rate_ci": null,
+      "missed": 0,
+      "note": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+      "sampled": 150,
+      "unflagged_pool": 6014
+    },
+    "sensitivity_unblinded": {
+      "blind_only": false,
       "decided": 29,
       "implied_in_pool": {
         "high": 1321,
@@ -2828,7 +2852,7 @@
         0.2196
       ],
       "missed": 2,
-      "note": "An extrapolation from about thirty turns, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
+      "note": "An extrapolation from the sampled control, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
       "sampled": 180,
       "unflagged_pool": 6014,
       "unsure": 1
@@ -4704,7 +4728,7 @@
     }
   },
   "record_type": "wp1_audit",
-  "run_id": "WP1-20261108T000942Z",
+  "run_id": "WP1-20261108T003720Z",
   "schema_version": "5.0",
   "spec_section": "§5",
   "steps_run": [
@@ -4713,5 +4737,5 @@
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-08T00:10:48Z"
+  "written_utc": "2026-11-08T00:37:44Z"
 }

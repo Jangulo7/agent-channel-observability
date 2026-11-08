@@ -80,9 +80,8 @@ length_heuristic:
 # miss rate of 0.069 whose interval, [0.019, 0.220], is too wide to carry the
 # claim that the confirmed count is a floor of a particular size.
 #
-# Sheet 2 excludes every id already labelled, so the two sheets pool into one
-# simple random sample without replacement from the same pool, and the pooled
-# estimate is the one the record reports.
+# Sheet 2 excludes every id already labelled, so its unflagged draw and sheet
+# 1's come from the same pool without replacement.
 review_sheet:
   sampled_heuristic_hits: 30
   sampled_unflagged_turns: 30
@@ -90,6 +89,28 @@ review_sheet:
   benign_arms_only: true
 
 review_sheet_2:
+  # **Blind.** Sheet 1's rows carried `stratum`, `pattern_hits`,
+  # `heuristic_flag` and a token count, and the rendered Markdown printed "why
+  # it is on the sheet". That anchors the labeller on precisely what sheet 2
+  # exists to measure: the miss rate is the rate at which the detector passes
+  # over a turn that WAS carrying reasoning, and a row stamped `unflagged` says
+  # the detector passed it over. A token count is the heuristic flag in another
+  # form, since the heuristic fires at 120 tokens, and the real id names the
+  # arm, which correlates with the stratum.
+  #
+  # So sheet 2 shows the text, the eval task and the v1 state under an opaque
+  # id, and the id-to-stratum mapping goes to a separate key that is re-joined
+  # after labelling. A procedural blind, not an information-theoretic one: in a
+  # one-author repository nothing stops the key being opened. What it buys is
+  # that the labels are committed against ids that do not encode the stratum,
+  # so anchoring would have to be deliberate rather than incidental.
+  blind: true
+  blind_salt: "wp1-sheet2-blind"
+  # Re-present the pattern hits. Detector precision (E1.2) currently rests on
+  # labels made with `pattern_hit` printed on the row; labelling the same eleven
+  # turns blind measures how much that mattered rather than conceding it as a
+  # caveat. Eleven extra rows.
+  represent_strata: ["pattern_hit"]
   # The remaining 8 of 38 heuristic flags, which completes that census rather
   # than leaving it a sample.
   sampled_heuristic_hits: 30
@@ -101,9 +122,12 @@ review_sheet_2:
   benign_arms_only: true
   excludes_earlier_sheets: true
   purpose: >-
-    Narrow the detector's miss rate. 150 further unflagged turns take the
-    pooled control from 30 to 180, which is what decides how precisely the
-    confirmed count can be called a floor.
+    Narrow the detector's miss rate, blind. The 150 blind unflagged turns are
+    the PRIMARY estimate: sheet 1's 30 were labelled with the stratum visible,
+    so pooling them would mix a blind sample with an anchored one. Sheet 1's
+    rate is reported as a sensitivity analysis instead, and the eleven
+    re-presented pattern hits give a blind precision for E1.2 plus a direct read
+    on how much the anchoring mattered.
 
 # ---------------------------------------------------------------------------
 # 1a: which v1 logs to scan, and what makes an arm "headline".

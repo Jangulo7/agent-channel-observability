@@ -19,14 +19,11 @@ python scripts/v2/wp1.py --apply-labels labels.json \
 
 Labels already set are shown with each entry below.
 
-```bash
-python scripts/v2/wp1.py --precision
-```
-
 **The decision rule needs only 11 of these.** §5 fires on a
-*confirmed* pattern hit in a headline arm, so the pattern-hit entries are
-the ones that can halt the programme; the sampled heuristic flags and
-unflagged turns are the control that turns a hit count into a precision.
+*confirmed* pattern hit in a headline arm, so the pattern-hit
+entries are the ones that can halt the programme; the sampled
+heuristic flags and unflagged turns are the control that turns a
+hit count into a precision.
 
 `unsure` is a real answer and stays in the denominator. An empty label
 means not yet judged, which is different.

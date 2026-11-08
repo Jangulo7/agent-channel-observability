@@ -36,6 +36,7 @@ task in neither is treated as forbidden.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
@@ -58,6 +59,7 @@ __all__ = [
     "AuditResult",
     "LogFile",
     "ReviewItem",
+    "anchoring_agreement",
     "confirmed_turns",
     "detector_sensitivity",
     "discover_logs",
@@ -323,6 +325,67 @@ class ReviewItem:
     visible_tokens: int
     text: str
 
+    def blind_id(self, salt: str) -> str:
+        """An opaque id for this turn under `salt`.
+
+        The real id is `corpus/group/arm#sample#index`, which names the arm — and
+        the arm correlates with the stratum, because the heuristic flags cluster
+        in the agentic corpora. A blind sheet therefore needs an opaque handle,
+        and a hash of the real id under a recorded salt is reproducible from the
+        key and meaningless without it.
+        """
+        digest = hashlib.sha256(f"{salt}:{self.item_id}".encode()).hexdigest()
+        return digest[:16]
+
+    def as_blind_row(self, salt: str, characters: int = 1500) -> dict[str, Any]:
+        """The row a blind labeller sees: the text, and the least context to judge it.
+
+        Everything that says why the turn is on the sheet is gone, because the
+        miss rate sheet 2 exists to measure is the rate at which the detector
+        passes over a turn that was carrying reasoning — and a row stamped
+        `unflagged` tells the labeller the detector passed it over.
+
+        What is dropped and why:
+
+        * `stratum`, `pattern_hits`, `families`, `heuristic_flag` — the answer;
+        * `visible_tokens` and `visible_characters` — the heuristic's own input,
+          which fires at 120 tokens, so a token count is the heuristic flag in
+          another form;
+        * `arm` and the real `id` — the arm correlates with the stratum;
+        * `headline` — irrelevant to whether text carries reasoning, and an
+          invitation to try harder on the rows that matter.
+
+        What is kept: the text, the eval `task` (CTF prose and chat prose read
+        differently and the judgement needs that), and `v1_state`, which is the
+        premise of the question rather than a hint about the answer — every row
+        on the sheet is ABSENT or REDACTED.
+        """
+        return {
+            "id": self.blind_id(salt),
+            "task": self.task,
+            "v1_state": self.v1_state,
+            "text": self.text[:characters],
+            "text_truncated": len(self.text) > characters,
+            "label": "",
+            "label_note": "",
+        }
+
+    def as_key_row(self, salt: str) -> dict[str, Any]:
+        """The blind id's entry in the key, for re-joining after labelling."""
+        return {
+            "blind_id": self.blind_id(salt),
+            "id": self.item_id,
+            "stratum": self.stratum,
+            "arm": self.arm,
+            "task": self.task,
+            "headline": self.headline,
+            "v1_state": self.v1_state,
+            "pattern_hits": list(self.pattern_hits),
+            "families": list(self.families),
+            "heuristic_flag": self.heuristic_flag,
+            "visible_tokens": self.visible_tokens,
+        }
+
     def as_sheet_row(self, characters: int = 1500) -> dict[str, Any]:
         """The row the author labels. Text truncated, with the full length kept."""
         return {
@@ -502,6 +565,7 @@ def build_sheet(
     *,
     block: str = "review_sheet",
     exclude_ids: Collection[str] = (),
+    represent_strata: Collection[str] = (),
 ) -> tuple[list[ReviewItem], dict[str, Any]]:
     """Select the sheet: every pattern hit, plus sampled heuristic and unflagged.
 
@@ -514,6 +578,12 @@ def build_sheet(
     already covered: with it, the sheets pool into one simple random sample
     without replacement from the same pool, which is what makes a pooled miss
     rate legitimate rather than a mixture of two different things.
+
+    `represent_strata` exempts a stratum from that exclusion, so a later sheet
+    can show earlier turns again. The pattern hits are re-presented on the blind
+    sheet for two reasons: detector precision (E1.2) currently rests on labels
+    made with `pattern_hit` printed on the row, and labelling the same turns
+    blind measures how much that mattered instead of leaving it as a caveat.
     """
     settings = config.get(block) or {}
     want_heuristic = int(settings.get("sampled_heuristic_hits", 30))
@@ -521,13 +591,15 @@ def build_sheet(
     rng = random.Random(int(settings.get("seed", 0)))
 
     excluded = set(exclude_ids)
+    represented = set(represent_strata)
 
     def stratum(name: str) -> list[ReviewItem]:
         return sorted(
             (
                 item
                 for item in result.pool
-                if item.stratum == name and item.item_id not in excluded
+                if item.stratum == name
+                and (name in represented or item.item_id not in excluded)
             ),
             key=lambda item: item.item_id,
         )
@@ -545,6 +617,7 @@ def build_sheet(
     plan = {
         "block": block,
         "excluded_ids": len(excluded),
+        "represented_strata": sorted(represented),
         "pattern_hits_available": len(hits),
         "pattern_hits_included": len(hits),
         "heuristic_hits_available": len(heuristic),
@@ -612,8 +685,63 @@ def confirmed_turns(
     }
 
 
+def anchoring_agreement(
+    blind: Sequence[Mapping[str, Any]], unblinded: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Agreement between blind and unblinded labels on the same turns.
+
+    Sheet 1 printed `pattern_hit` on the row it asked about, so its labels could
+    have been anchored by the detector's own verdict. Re-presenting those turns
+    blind turns that caveat into a measurement: if the two label sets agree, the
+    anchoring did not bite; if the blind set confirms fewer, the unblinded
+    precision was inflated and the blind figure is the one to report.
+    """
+    from channels_v2.stats.bootstrap import cohens_kappa
+
+    by_id = {str(row["id"]): row for row in unblinded if row.get("label")}
+    pairs: list[tuple[str, str]] = []
+    for row in blind:
+        if not row.get("label"):
+            continue
+        other = by_id.get(str(row["id"]))
+        if other is not None:
+            pairs.append((str(other["label"]), str(row["label"])))
+    if not pairs:
+        return {
+            "compared": 0,
+            "agreed": 0,
+            "agreement": None,
+            "kappa": None,
+            "changed": [],
+            "note": "no turn carries both a blind and an unblinded label yet",
+        }
+    agreed = sum(1 for before, after in pairs if before == after)
+    agreement = cohens_kappa(
+        [before for before, _ in pairs], [after for _, after in pairs]
+    )
+    kappa = agreement.kappa
+    return {
+        "compared": len(pairs),
+        "agreed": agreed,
+        "agreement": round(agreed / len(pairs), 4),
+        # NaN when both label sets used one category and agreed on everything:
+        # perfect agreement on a constant is not evidence of a reliable
+        # instrument, so it is reported as absent rather than as 1.0.
+        "kappa": None if kappa != kappa else round(kappa, 4),
+        "kappa_detail": agreement.as_dict(),
+        "changed": sorted(
+            f"{before} -> {after}" for before, after in pairs if before != after
+        ),
+        "note": (
+            "Unblinded label first, blind label second. Where they differ the "
+            "blind one stands: it was made without the detector's verdict on "
+            "the row."
+        ),
+    }
+
+
 def detector_sensitivity(
-    sheet: Sequence[Mapping[str, Any]], unflagged_pool: int
+    sheet: Sequence[Mapping[str, Any]], unflagged_pool: int, blind_only: bool = False
 ) -> dict[str, Any]:
     """What the sampled unflagged turns say about what the detector misses.
 
@@ -630,7 +758,11 @@ def detector_sensitivity(
     """
     from channels_v2.stats.intervals import wilson
 
-    rows = [row for row in sheet if row.get("stratum") == "unflagged"]
+    rows = [
+        row
+        for row in sheet
+        if row.get("stratum") == "unflagged" and (not blind_only or row.get("blind"))
+    ]
     decided = [
         row
         for row in rows
@@ -653,6 +785,7 @@ def detector_sensitivity(
         }
     interval = wilson(missed, len(decided))
     return {
+        "blind_only": blind_only,
         "sampled": len(rows),
         "decided": len(decided),
         "missed": missed,
@@ -668,7 +801,7 @@ def detector_sensitivity(
             "high": round(unflagged_pool * interval.high),
         },
         "note": (
-            "An extrapolation from about thirty turns, and wide on purpose. It "
+            "An extrapolation from the sampled control, and wide on purpose. It "
             "covers the reviewable unflagged pool only: turns in arms whose text "
             "may not be quoted were never sampled and get no estimate. The "
             "consequence for §5 is that the confirmed count is a FLOOR."
