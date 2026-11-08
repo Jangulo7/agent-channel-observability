@@ -26,6 +26,7 @@ RECORD_TYPES: tuple[str, ...] = (
     "wp2_monitors",
     "wp3_selfhost",
     "wp3_channels",
+    "wp3_transplant",
     "wp4_probe",
     "wp5_replication",
 )

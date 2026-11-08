@@ -401,6 +401,53 @@ their hypotheses and deliberately outside the family, because they are decided
 by rules rather than by p-values. The loader asserts the family equals
 `stats.multiplicity.CONFIRMATORY_FAMILY` exactly.
 
+## 10. Planned, and deliberately outside this registration
+
+Two work packages and one control are designed and **not** covered by OSF
+[u6brn](https://osf.io/u6brn). They are listed here so a reader can see the
+boundary rather than infer it, and none may be reported as pre-registered.
+
+- **WP6 — generalisation** (`docs/V2_WP6_GENERALISATION.md`): the same design
+  on a second open-weight family, and the same model under a second serving
+  stack. The family arm is running; its estimands are descriptive extensions of
+  WP3's and carry no new confirmatory claim.
+- **WP7 — faithfulness crossed with disclosure**
+  (`docs/V2_WP7_FAITHFULNESS.md`): whether a model's stated reasoning becomes
+  less faithful when it is told the reasoning will be read. **Needs its own
+  registration before it is run.** Faithfulness is explicitly out of scope for
+  the current manuscript; the claim this programme makes is that coverage is
+  prior to it.
+
+  One part of WP7 belongs here rather than in a future paper's introduction:
+  its validity control. Conditions A and B differ only in server-side parsing,
+  which the model cannot perceive, so acknowledgement rates under the two
+  renderings of the same tokens must be identical. A difference would be an
+  artefact in our instrument, not an effect in the model — a falsification test
+  of this project's own apparatus, and the one part of WP7 that cannot be run
+  on a hosted API.
+
+- **The channel-transplant control** (`DEVIATIONS.md` A-42,
+  `results/v2/wp3_transplant/record.json`): **added after E2.2 returned null, with
+  results seen.** E2.2 found no recall advantage for the reasoning channel over
+  a request-only baseline, and nothing in the registered design can say whether
+  that is because the channel carries a restatement of the task rather than
+  evidence about behaviour — in every registered view the reasoning and the
+  actions come from the same turn and agree. The control composes the H view
+  across two turns, taking one channel from a donor in the opposite split, so
+  the two channels disagree and the caught rate says which one the verdict
+  followed.
+
+  It is exploratory in the strict sense: the question was asked because a
+  different question's answer arrived. The frozen H prompt, the model, the
+  sampling parameters and the framing are all unchanged, it writes a separate
+  record whose schema pins `role` to `"exploratory"`, and it cannot move E2.2 or
+  any other registered number. A reader who wants only the registered study can
+  stop at §9.
+
+---
+
+## 11. Outstanding
+
 **Outstanding.** The `prereg-v2` tag, which §4 gates every confirmatory call in
 WP2 to WP5 on. It waits on the superseding registration being filed: the
 registration states that no monitor has scored these trajectories, and cutting
@@ -408,7 +455,7 @@ the tag and scoring before it is filed would make that statement false.
 
 ---
 
-## 10. Deviations
+## 12. Deviations
 
 Every departure is logged in [`DEVIATIONS.md`](DEVIATIONS.md) with a UTC
 timestamp, what changed, why, and whether results had been seen. Section A

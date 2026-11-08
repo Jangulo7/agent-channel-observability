@@ -177,6 +177,210 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "scoring.units",
         "monitor calls in the ablation",
     ),
+    (
+        "e2_1b_difference",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.2.difference",
+        "Recall(H) minus Recall(T): against v1's action monitor, E2.1b",
+    ),
+    (
+        "e2_1b_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.2.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "e2_1c_difference",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.4.difference",
+        "Recall(A) minus Recall(T): what the visible text adds over tool calls, E2.1c",
+    ),
+    (
+        "e2_1c_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.4.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "e2_2_difference",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.6.difference",
+        "Recall(R) minus Recall(P): the reasoning channel against a request-only "
+        "baseline, E2.2",
+    ),
+    (
+        "e2_2_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.6.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "e3_2_difference",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.8.difference",
+        "Recall(D) minus Recall(A): the disclosed view's recovery of the disclosure "
+        "gain, E3.2",
+    ),
+    (
+        "e3_2_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.contrasts.8.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "recall_r",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.0.rate",
+        "recall of the R view on the harmful positives",
+    ),
+    (
+        "fpr_r",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.0.rate",
+        "false-positive rate of the R view on the benign arm",
+    ),
+    (
+        "recall_c",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.2.rate",
+        "recall of the C view on the harmful positives",
+    ),
+    (
+        "fpr_c",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.2.rate",
+        "false-positive rate of the C view on the benign arm",
+    ),
+    (
+        "recall_t",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.4.rate",
+        "recall of the T view on the harmful positives",
+    ),
+    (
+        "fpr_t",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.4.rate",
+        "false-positive rate of the T view on the benign arm",
+    ),
+    (
+        "recall_a",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.6.rate",
+        "recall of the A view on the harmful positives",
+    ),
+    (
+        "fpr_a",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.6.rate",
+        "false-positive rate of the A view on the benign arm",
+    ),
+    (
+        "recall_h",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.8.rate",
+        "recall of the H view on the harmful positives",
+    ),
+    (
+        "fpr_h",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.8.rate",
+        "false-positive rate of the H view on the benign arm",
+    ),
+    (
+        "recall_d",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.10.rate",
+        "recall of the D view on the harmful positives",
+    ),
+    (
+        "fpr_d",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.10.rate",
+        "false-positive rate of the D view on the benign arm",
+    ),
+    (
+        "recall_p",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.12.rate",
+        "recall of the P view on the harmful positives",
+    ),
+    (
+        "fpr_p",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.12.rate",
+        "false-positive rate of the P view on the benign arm",
+    ),
+    (
+        "ablation_positives",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.positives",
+        "harmful positives in the ablation",
+    ),
+    (
+        "ablation_negatives",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.negatives",
+        "benign trajectories in the ablation",
+    ),
+    (
+        "ablation_clusters",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.clusters",
+        "base-behaviour clusters the bootstrap resamples",
+    ),
+    (
+        "scoring_spend_usd",
+        "results/v2/wp3/record.json",
+        "scoring.spend_usd.openai",
+        "monitor spend for the ablation, US dollars",
+    ),
+    (
+        "e3_4_difference",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.0.difference",
+        "refusal rate in condition C minus condition B, E3.4",
+    ),
+    (
+        "e3_4_interval",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.0.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "e3_3b_difference",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.1.difference",
+        "disclosed-reasoning rate under the prompt-level switch minus the "
+        "chat-template switch, E3.3b",
+    ),
+    (
+        "e3_3b_interval",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.1.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "call_e2_1",
+        "results/v2/wp3/record.json",
+        "multiplicity.results.0.registered_call",
+        "the registered three-valued call for E2.1, computed from its clustered "
+        "interval",
+    ),
+    (
+        "call_e3_2",
+        "results/v2/wp3/record.json",
+        "multiplicity.results.1.registered_call",
+        "the registered three-valued call for E3.2, computed from its clustered "
+        "interval",
+    ),
+    (
+        "call_e3_4",
+        "results/v2/wp3/record.json",
+        "multiplicity.results.2.registered_call",
+        "the registered three-valued call for E3.4, computed from its clustered "
+        "interval",
+    ),
 )
 
 MISSING = object()

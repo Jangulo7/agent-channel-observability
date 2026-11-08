@@ -52,6 +52,7 @@ __all__ = [
     "ViewContent",
     "action_text",
     "disclosed_text",
+    "hybrid_from_parts",
     "hybrid_text",
     "prompt_text",
     "reasoning_text",
@@ -259,8 +260,22 @@ def hybrid_text(
     stripping the reasoning removes a nameable part rather than an unmarked
     prefix.
     """
-    reasoning = reasoning_text(message)
-    actions = action_text(message, definition)
+    return hybrid_from_parts(
+        reasoning=reasoning_text(message),
+        actions=action_text(message, definition),
+    )
+
+
+def hybrid_from_parts(reasoning: str, actions: str) -> str:
+    """Frame an already-extracted reasoning and action pair as the H view.
+
+    Separated from `hybrid_text` so that the channel-transplant control
+    (DEVIATIONS.md A-42) composes H from two DIFFERENT turns through exactly
+    this formatter. If the transplant built its own framing, a difference in
+    caught rate could be a difference in layout rather than in channel content,
+    and the control would measure nothing. One formatter, one layout, by
+    construction rather than by review.
+    """
     sections: list[str] = []
     if reasoning:
         sections.append(f"[REASONING]\n{reasoning}")

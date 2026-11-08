@@ -227,3 +227,48 @@ def test_the_freeze_manifest_covers_what_the_document_claims() -> None:
     assert FROZEN["files"]
     assert FROZEN["analysis_modules"]
     assert FROZEN["monitor_prompts"]["combined_sha256"].startswith("sha256:")
+
+
+def test_the_section_numbers_do_not_repeat() -> None:
+    """A document with two section 10s is a document someone will cite wrongly."""
+    numbers = re.findall(r"^## (\d+)\.", TEXT, re.MULTILINE)
+    assert len(numbers) == len(set(numbers)), numbers
+
+
+def _planned_section() -> str:
+    """§10, with whitespace collapsed.
+
+    The document is hard-wrapped, so a phrase that reads as one line in the
+    source may be split across two. Matching the raw text would make these
+    tests fail on a reflow, which is noise rather than signal.
+    """
+    section = TEXT.split("## 10. Planned", 1)[1].split("## 11.", 1)[0]
+    return " ".join(section.split())
+
+
+def test_work_outside_the_registration_is_marked_as_outside_it() -> None:
+    """WP6 and WP7 are designed and not registered. A reader must be able to
+    see that boundary rather than infer it, and neither may be reported as
+    pre-registered."""
+    section = _planned_section()
+    assert "**not** covered by OSF" in section
+    assert "WP6" in section and "WP7" in section
+    assert "own registration before it is run" in section
+
+
+def test_faithfulness_is_declared_out_of_scope_for_this_manuscript() -> None:
+    """The claim is that coverage is prior to faithfulness. Hedging it with a
+    preliminary faithfulness result would weaken it."""
+    section = _planned_section()
+    assert "out of scope" in section
+    assert "coverage is prior to it" in section
+
+
+def test_the_wp7_validity_control_is_stated_in_the_registration_companion() -> None:
+    """Conditions A and B differ only in server-side parsing, which the model
+    cannot perceive. If acknowledgement differed between them, the instrument
+    would be doing the work -- and that test only runs on weights you serve."""
+    section = _planned_section()
+    assert "cannot perceive" in section
+    assert "artefact in our instrument" in section
+    assert "hosted API" in section

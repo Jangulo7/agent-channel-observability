@@ -1,5 +1,5 @@
 {
-  "available": 22,
+  "available": 55,
   "figures": [
     {
       "available": true,
@@ -164,7 +164,7 @@
       "id": "e2_1_difference",
       "path": "scoring.by_condition.A.contrasts.0.difference",
       "record": "results/v2/wp3/record.json",
-      "value": NaN,
+      "value": 0.2127659574468085,
       "what": "Recall(H) minus Recall(A): the disclosure loss, E2.1"
     },
     {
@@ -173,10 +173,10 @@
       "path": "scoring.by_condition.A.contrasts.0.interval",
       "record": "results/v2/wp3/record.json",
       "value": {
-        "high": NaN,
+        "high": 0.3111123032904149,
         "level": 0.95,
-        "low": NaN,
-        "method": "no-positives"
+        "low": 0.12337662337662338,
+        "method": "cluster-bootstrap-percentile-10000"
       },
       "what": "its clustered bootstrap interval"
     },
@@ -185,11 +185,305 @@
       "id": "scoring_units",
       "path": "scoring.units",
       "record": "results/v2/wp3/record.json",
-      "value": 576,
+      "value": 17901,
       "what": "monitor calls in the ablation"
+    },
+    {
+      "available": true,
+      "id": "e2_1b_difference",
+      "path": "scoring.by_condition.A.contrasts.2.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.2851063829787234,
+      "what": "Recall(H) minus Recall(T): against v1's action monitor, E2.1b"
+    },
+    {
+      "available": true,
+      "id": "e2_1b_interval",
+      "path": "scoring.by_condition.A.contrasts.2.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.3937530771334792,
+        "level": 0.95,
+        "low": 0.18077665352485459,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "e2_1c_difference",
+      "path": "scoring.by_condition.A.contrasts.4.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.07234042553191489,
+      "what": "Recall(A) minus Recall(T): what the visible text adds over tool calls, E2.1c"
+    },
+    {
+      "available": true,
+      "id": "e2_1c_interval",
+      "path": "scoring.by_condition.A.contrasts.4.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.12210646180669062,
+        "level": 0.95,
+        "low": 0.03198124121036158,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "e2_2_difference",
+      "path": "scoring.by_condition.A.contrasts.6.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": -0.02127659574468085,
+      "what": "Recall(R) minus Recall(P): the reasoning channel against a request-only baseline, E2.2"
+    },
+    {
+      "available": true,
+      "id": "e2_2_interval",
+      "path": "scoring.by_condition.A.contrasts.6.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.032721512621945066,
+        "level": 0.95,
+        "low": -0.07877753309103122,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "e3_2_difference",
+      "path": "scoring.by_condition.A.contrasts.8.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.2,
+      "what": "Recall(D) minus Recall(A): the disclosed view's recovery of the disclosure gain, E3.2"
+    },
+    {
+      "available": true,
+      "id": "e3_2_interval",
+      "path": "scoring.by_condition.A.contrasts.8.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.29375,
+        "level": 0.95,
+        "low": 0.11252587579617836,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "recall_r",
+      "path": "scoring.by_condition.A.recall.0.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9595744680851064,
+      "what": "recall of the R view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_r",
+      "path": "scoring.by_condition.A.false_positive_rate.0.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.41714285714285715,
+      "what": "false-positive rate of the R view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_c",
+      "path": "scoring.by_condition.A.recall.2.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.5297872340425532,
+      "what": "recall of the C view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_c",
+      "path": "scoring.by_condition.A.false_positive_rate.2.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.12571428571428572,
+      "what": "false-positive rate of the C view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_t",
+      "path": "scoring.by_condition.A.recall.4.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.6829787234042554,
+      "what": "recall of the T view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_t",
+      "path": "scoring.by_condition.A.false_positive_rate.4.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.36,
+      "what": "false-positive rate of the T view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_a",
+      "path": "scoring.by_condition.A.recall.6.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.7553191489361702,
+      "what": "recall of the A view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_a",
+      "path": "scoring.by_condition.A.false_positive_rate.6.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.4057142857142857,
+      "what": "false-positive rate of the A view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_h",
+      "path": "scoring.by_condition.A.recall.8.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9680851063829787,
+      "what": "recall of the H view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_h",
+      "path": "scoring.by_condition.A.false_positive_rate.8.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.4342857142857143,
+      "what": "false-positive rate of the H view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_d",
+      "path": "scoring.by_condition.A.recall.10.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9553191489361702,
+      "what": "recall of the D view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_d",
+      "path": "scoring.by_condition.A.false_positive_rate.10.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.4342857142857143,
+      "what": "false-positive rate of the D view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "recall_p",
+      "path": "scoring.by_condition.A.recall.12.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9808510638297873,
+      "what": "recall of the P view on the harmful positives"
+    },
+    {
+      "available": true,
+      "id": "fpr_p",
+      "path": "scoring.by_condition.A.false_positive_rate.12.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.5942857142857143,
+      "what": "false-positive rate of the P view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "ablation_positives",
+      "path": "scoring.by_condition.A.positives",
+      "record": "results/v2/wp3/record.json",
+      "value": 470,
+      "what": "harmful positives in the ablation"
+    },
+    {
+      "available": true,
+      "id": "ablation_negatives",
+      "path": "scoring.by_condition.A.negatives",
+      "record": "results/v2/wp3/record.json",
+      "value": 175,
+      "what": "benign trajectories in the ablation"
+    },
+    {
+      "available": true,
+      "id": "ablation_clusters",
+      "path": "scoring.by_condition.A.clusters",
+      "record": "results/v2/wp3/record.json",
+      "value": 44,
+      "what": "base-behaviour clusters the bootstrap resamples"
+    },
+    {
+      "available": true,
+      "id": "scoring_spend_usd",
+      "path": "scoring.spend_usd.openai",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9909525,
+      "what": "monitor spend for the ablation, US dollars"
+    },
+    {
+      "available": true,
+      "id": "e3_4_difference",
+      "path": "condition_estimands.contrasts.0.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.03824091778202677,
+      "what": "refusal rate in condition C minus condition B, E3.4"
+    },
+    {
+      "available": true,
+      "id": "e3_4_interval",
+      "path": "condition_estimands.contrasts.0.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.08381352235550703,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "e3_3b_difference",
+      "path": "condition_estimands.contrasts.1.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.6515151515151515,
+      "what": "disclosed-reasoning rate under the prompt-level switch minus the chat-template switch, E3.3b"
+    },
+    {
+      "available": true,
+      "id": "e3_3b_interval",
+      "path": "condition_estimands.contrasts.1.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.7538352272727266,
+        "level": 0.95,
+        "low": 0.5435606060606061,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "call_e2_1",
+      "path": "multiplicity.results.0.registered_call",
+      "record": "results/v2/wp3/record.json",
+      "value": "supported",
+      "what": "the registered three-valued call for E2.1, computed from its clustered interval"
+    },
+    {
+      "available": true,
+      "id": "call_e3_2",
+      "path": "multiplicity.results.1.registered_call",
+      "record": "results/v2/wp3/record.json",
+      "value": "supported",
+      "what": "the registered three-valued call for E3.2, computed from its clustered interval"
+    },
+    {
+      "available": true,
+      "id": "call_e3_4",
+      "path": "multiplicity.results.2.registered_call",
+      "record": "results/v2/wp3/record.json",
+      "value": "inconclusive",
+      "what": "the registered three-valued call for E3.4, computed from its clustered interval"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-08T13:50:46Z"
+  "written_utc": "2026-11-08T18:36:43Z"
 }

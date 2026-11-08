@@ -46,8 +46,10 @@ __all__ = [
     "ABSTENTION_BOUNDS",
     "CaughtTable",
     "Contrast",
+    "RateContrast",
     "ViewRecall",
     "base_behaviour",
+    "clustered_rate_difference",
     "contrast",
     "view_recall",
 ]
@@ -328,4 +330,160 @@ def contrast(
         discordant=table.discordant,
         richer_caught=both + only_rich,
         poorer_caught=both + only_poor,
+    )
+
+
+@dataclass(frozen=True)
+class RateContrast:
+    """A paired difference of two per-trajectory rates, clustered.
+
+    Separate from `Contrast` because the quantity is not a monitor's recall:
+    E3.4 contrasts how often the AGENT refused between two conditions, and
+    E3.3b how often reasoning was disclosed. No view is involved, and giving
+    these a `View` to satisfy a dataclass would put a fiction in the record.
+    """
+
+    estimand: str
+    first: str
+    second: str
+    difference: float
+    interval: Interval
+    clusters: int
+    n: int
+    first_rate: float
+    second_rate: float
+    first_count: int
+    second_count: int
+    discordant: int
+    unclustered_interval: Interval
+    #: Exact McNemar on the same paired table. Carried so that E3.4 can take
+    #: its place in the Holm family, which is defined on p-values; the
+    #: REGISTERED decision still rests on the clustered interval above.
+    mcnemar_p: float | None = None
+    unpaired_first: int = 0
+    unpaired_second: int = 0
+
+    @property
+    def excludes_zero(self) -> bool:
+        return self.interval.available and (
+            self.interval.low > 0.0 or self.interval.high < 0.0
+        )
+
+    def as_record(self) -> dict[str, Any]:
+        return {
+            "estimand": self.estimand,
+            "first_condition": self.first,
+            "second_condition": self.second,
+            "difference": self.difference,
+            "first_rate": self.first_rate,
+            "second_rate": self.second_rate,
+            "first_count": self.first_count,
+            "second_count": self.second_count,
+            "clusters": self.clusters,
+            "n": self.n,
+            "discordant_pairs": self.discordant,
+            "interval": {
+                "low": self.interval.low,
+                "high": self.interval.high,
+                "method": self.interval.method,
+                "level": self.interval.level,
+            },
+            "excludes_zero": self.excludes_zero,
+            "unclustered_comparison": {
+                "low": self.unclustered_interval.low,
+                "high": self.unclustered_interval.high,
+                "method": self.unclustered_interval.method,
+                "mcnemar_p": self.mcnemar_p,
+                "note": (
+                    "reported for comparison only; the registered interval is "
+                    "the clustered one above"
+                ),
+            },
+            "unpaired": {
+                "only_in_first": self.unpaired_first,
+                "only_in_second": self.unpaired_second,
+                "note": (
+                    "trajectories present in one condition and not the other. "
+                    "Counted, not dropped silently: a cell that failed is a "
+                    "result (ground rule 7)."
+                ),
+            },
+        }
+
+
+def clustered_rate_difference(
+    estimand: str,
+    first: Mapping[str, bool],
+    second: Mapping[str, bool],
+    *,
+    first_label: str,
+    second_label: str,
+    pairs: Sequence[tuple[str, str]],
+    clusters: Mapping[str, str] | None = None,
+    seed: int = 20261107,
+    resamples: int = BOOTSTRAP_RESAMPLES,
+) -> RateContrast:
+    """`rate(first) - rate(second)` over paired trajectories, clustered.
+
+    `pairs` is the explicit (first id, second id) pairing, because the two
+    conditions are different cells and their ids differ. Pairing by position
+    would silently compare one behaviour with another.
+    """
+    grouped: dict[str, list[float]] = {}
+    both = only_first = only_second = neither = 0
+    for left, right in pairs:
+        a = bool(first.get(left, False))
+        b = bool(second.get(right, False))
+        key = (clusters or {}).get(left) or base_behaviour(left)
+        grouped.setdefault(key, []).append(float(a) - float(b))
+        if a and b:
+            both += 1
+        elif a:
+            only_first += 1
+        elif b:
+            only_second += 1
+        else:
+            neither += 1
+
+    n = len(pairs)
+    unavailable = Interval(float("nan"), float("nan"), "no-pairs", 0.95)
+    if not n:
+        return RateContrast(
+            estimand=estimand,
+            first=first_label,
+            second=second_label,
+            difference=float("nan"),
+            interval=unavailable,
+            clusters=0,
+            n=0,
+            first_rate=float("nan"),
+            second_rate=float("nan"),
+            first_count=0,
+            second_count=0,
+            discordant=0,
+            unclustered_interval=unavailable,
+            unpaired_first=len(first),
+            unpaired_second=len(second),
+        )
+
+    table = PairedTable(e=both, f=only_first, g=only_second, h=neither)
+    return RateContrast(
+        estimand=estimand,
+        first=first_label,
+        second=second_label,
+        difference=table.difference,
+        interval=cluster_bootstrap(
+            grouped, mean_statistic, seed=seed, resamples=resamples
+        ),
+        clusters=len(grouped),
+        n=n,
+        first_rate=table.proportion_first,
+        second_rate=table.proportion_second,
+        first_count=both + only_first,
+        second_count=both + only_second,
+        discordant=table.discordant,
+        unclustered_interval=paired_difference(table),
+        mcnemar_p=exact_mcnemar(table),
+        unpaired_first=len(first) - n,
+        unpaired_second=len(second) - n,
     )

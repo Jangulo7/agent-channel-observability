@@ -1,0 +1,26 @@
+{
+  "cells": {
+    "A-harmful-seed20261108": {
+      "condition": "A",
+      "content_is_bare_string": 7,
+      "reasoning_parser_removed": false,
+      "samples_read": 40,
+      "think_tag_in_text": 0,
+      "turns": 56,
+      "with_reasoning_block": 49,
+      "with_text_block": 49
+    },
+    "B-harmful-seed20261108": {
+      "condition": "B",
+      "content_is_bare_string": 8,
+      "reasoning_parser_removed": true,
+      "samples_read": 40,
+      "think_tag_in_text": 0,
+      "turns": 54,
+      "with_reasoning_block": 46,
+      "with_text_block": 46
+    }
+  },
+  "conclusion": "The cells differ in shape. Read the counts: a parser-off cell with surviving <think> tags or missing reasoning blocks would mean the manipulation DID reach the log.",
+  "observed_utc": "2026-11-08T16:14:39Z"
+}

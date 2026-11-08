@@ -65,6 +65,11 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     # would say it is something it is not. Its shape is held by the script's
     # own tests instead.
     "wp3/message_shape.json",
+    # The same probe on WP6's second family (gpt-oss-20b), confirming that the
+    # harness result replicates there by a DIFFERENT mechanism: harmony
+    # channels parsed by vLLM's own serving path rather than inspect-ai's
+    # think-tag regex. Same reason for the exemption as the WP3 probe above.
+    "wp6/message_shape.json",
     # Generated quotable figures, not a record of a run. Every entry names the
     # record and path it was read from, so this file adds no fact; it exists so
     # the manuscript can cite an id instead of retyping a number, and so a test

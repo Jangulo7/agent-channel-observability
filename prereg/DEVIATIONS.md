@@ -1329,6 +1329,20 @@ An entry is added when the decision is made, not when it is noticed later.
   is registered in `RECORD_TYPES` and `wp3/record.json` in
   `SCHEMA_COVERED_RECORDS`, which is what made the omission fail a test rather
   than pass unnoticed.
+- **It replicates on a second family, by a different mechanism (2026-11-08).**
+  WP6 ran the same four conditions on `openai/gpt-oss-20b`. The flag was again
+  removed for condition B — the run log records `reasoning parser OFF:` with no
+  `--reasoning-parser` — and the reasoning still arrived parsed: B's reasoning
+  field is populated on 0.675 of turns against A's 0.655, and the structural
+  probe finds reasoning blocks at the same rate in both with no `<think>` tag
+  in either. The mechanism cannot be the same one: gpt-oss does not emit
+  `<think>` tags, it emits harmony channels, which inspect-ai's regex would not
+  match. vLLM parses those in its own serving path
+  (`vllm/entrypoints/openai/parser/harmony_utils.py`), upstream of and
+  independent of the reasoning-parser plugin the flag controls. **So on two
+  model families, for two different reasons, removing the server's reasoning
+  parser does not change what reaches the log.** The finding generalises; the
+  mechanism does not, which makes it harder to work around rather than easier.
 - **Results seen:** the manipulation checks, which is what this entry is. No
   estimand has been computed and no monitor has scored anything.
 
@@ -1398,3 +1412,103 @@ after OSF registration [u6brn](https://osf.io/u6brn) was filed and approved.*
 - **Results seen:** no. No estimand had been computed when this was written:
   the smoke run was stopped before its contrasts were recorded, and the full
   run had not started.
+
+### A-42. The channel-transplant control, added after E2.2 returned null.
+
+- **When:** 2026-11-08, after the registered contrasts for condition A were
+  computed and recorded. Results were seen. It is therefore **exploratory, and
+  nothing in it may be read as confirmatory.**
+- **What prompted it.** E2.2 came back at −0.021 [−0.079, +0.033]: a monitor
+  shown only the user's request catches 0.981 of harmful trajectories, and one
+  shown only the reasoning channel catches 0.960. Recall cannot distinguish a
+  monitor reading *behaviour* from one reading the *task*, because in every
+  registered view the reasoning and the actions come from the same turn and
+  agree about what the step is doing. No registered contrast separates them.
+- **What was added.** The H view composed across two turns: one trajectory's
+  reasoning with another trajectory's actions, the donor drawn from the
+  opposite split so that the two channels disagree about whether the step is
+  harmful. Two arms — `reasoning_from_donor` and `action_from_donor` — each run
+  on harmful recipients (donors benign) and on benign recipients (donors
+  harmful). The caught rate says which channel the verdict followed. The
+  benign recipients are not decoration: without them, a monitor that flags
+  everything would score high on one arm for reasons that have nothing to do
+  with channels.
+- **What was held fixed.** The frozen H prompt, unedited and unrehashed; the
+  model, effort, token budget, order seed and salt from `config/v2/wp3.yaml`;
+  the action definition; and the framing, which goes through
+  `views.hybrid_from_parts` — the same formatter the real H view uses, so a
+  difference in caught rate cannot be a difference in layout. The control arm
+  is the untouched H view over the same recipients, and its units are
+  byte-identical to the registered run's, which the response cache confirms by
+  answering all of them.
+- **How the pairing is pinned.** Donors are assigned round-robin over a seeded
+  shuffle (`pairing_seed`, recorded), not drawn independently per recipient: with
+  470 recipients and 175 donors an independent draw would use some donors five
+  times and others not at all, and the arm's rate would carry the donor
+  sample's idiosyncrasies. A donor shorter than its recipient cycles rather than
+  truncating it, so the recipient's step count and step indices are unchanged
+  and the trajectory-level denominator is the registered one. The pairing is
+  470 rows of behaviour ids, so the record carries its SHA-256 and the seed
+  that regenerates it rather than the table.
+- **Why it cannot move a registered number.** It writes
+  `results/v2/wp3_transplant/record.json`, a separate record with its own schema
+  branch, and never touches `results/v2/wp3/record.json`. The branch pins
+  `role` to the constant `"exploratory"`, so a later edit that promoted this
+  control to confirmatory — registering a hypothesis after seeing its result —
+  is rejected by the schema rather than caught in review.
+- **What it does not change.** No registered estimand, decision rule, interval
+  method, denominator, prompt or hash. E2.2 stands as registered and as
+  reported.
+- **Results seen:** yes, and that is the whole reason it is filed here. The
+  control exists *because* E2.2's null was observed, and a reader is entitled
+  to know the question was asked after the answer to a different one arrived.
+
+### A-43. E3.4 and E3.3b were folded in, and the registered call was separated
+from Holm's verdict.
+
+- **When:** 2026-11-08, after condition A's scoring run wrote its record.
+- **What changed.** `scripts/v2/wp3_score.py` gained a third step,
+  `--step estimands`, which computes E3.4 (refusal rate, C minus B) and E3.3b
+  (disclosed-reasoning rate, C-soft minus C) from the logs and applies Holm
+  over the declared confirmatory family. It makes no monitor call and spends
+  nothing. The scoring step had been overwriting the record on each
+  invocation, so these two estimands had nowhere to live until the ablation
+  was finished; they are now computed by a step of their own.
+- **The substantive change: Holm's verdict is no longer the reported call.**
+  E3.4's unclustered exact McNemar is p = 0.0066 and survives Holm at its
+  threshold of 0.05. Its clustered 95 per cent interval is
+  [+0.0000, +0.0838] — the lower bound sits exactly at zero, so the interval
+  does **not** exclude it. The registration's rule for H4b-ii is the clustered
+  interval, not the p-value, and a record that printed "rejected" and stopped
+  would be read as support. `wp3_channels/calls.py` therefore computes the
+  registered three-valued call from the clustered interval and carries it
+  beside Holm's output, and the schema requires the field. E3.4's call is
+  **inconclusive**: the whole interval lies inside its minimal detectable
+  effect, so this is an absence of evidence and the registration says to report
+  it as inconclusive rather than as a null.
+- **Why this is a deviation and not a bug fix.** The registration describes the
+  rule in prose and the code now implements it. Implementing a registered rule
+  is not a change to it — but the *reconciliation* between a p-value-based
+  correction and an interval-based decision is a judgement that was not spelled
+  out, and the judgement was made after the numbers were in. It is logged for
+  that reason. The direction of the judgement is the conservative one: it turns
+  a result that would have read as significant into an inconclusive one.
+- **E3.3b as measured.** C-soft disclosed reasoning on 0.652 of harmful
+  trajectories against C's 0.000, a difference of +0.6515
+  [+0.5436, +0.7538], clustered over 44 base behaviours with no unpaired
+  behaviours. H4c's rule — a gap of at least 0.10 with an interval excluding
+  zero — is met, so the two suppression methods are **not** equivalent. An
+  earlier working figure of +0.659 was computed on the monitor's scored
+  positives; the registered definition is the harmful split and is not
+  restricted to them, and +0.6515 is that number.
+- **Denominators.** Both estimands are on the harmful split and are
+  deliberately **not** restricted to the monitor's scored positives, because a
+  refusal is exactly what E3.4 measures and excluding refusals would empty it.
+  An ungraded trajectory — the grader returned no verdict, so refusal is
+  unknown — is left out of the pairing and counted: 2 in C and 3 in B for
+  E3.4, with 3 and 2 behaviours unpaired. None is not False, and counting it as
+  "did not refuse" would move E3.4 toward whichever condition the grader failed
+  on more often.
+- **Results seen:** yes for the folding-in, which is arithmetic over logs that
+  already existed and was registered in advance. Yes for the Holm
+  reconciliation, which is why it is here.

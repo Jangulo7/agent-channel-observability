@@ -39,7 +39,18 @@ from channels_v2.monitors.runner import MonitorRunner, ScoringPlan
 from channels_v2.promptdev import load_development_set
 from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
+from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY, FAMILYWISE_ALPHA, holm
 from channels_v2.views import View
+from channels_v2.wp3_channels.calls import (
+    most_conservative_mdes,
+    registered_call,
+)
+from channels_v2.wp3_channels.condition_estimands import (
+    CONDITION_CONTRASTS,
+    condition_contrast,
+    condition_rates,
+    harmful_trajectories,
+)
 from channels_v2.wp3_channels.contrasts import all_contrasts, recall_table
 from channels_v2.wp3_channels.inputs import check_conditions
 from channels_v2.wp3_channels.scoring import (
@@ -76,8 +87,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--step",
         action="append",
-        choices=["inputs", "score"],
-        help="run only these steps; repeatable. Default: inputs (free).",
+        choices=["inputs", "score", "estimands"],
+        help=(
+            "run only these steps; repeatable. Default: inputs (free). "
+            "`estimands` is free too: it folds E3.4 and E3.3b in from the "
+            "logs and applies Holm over the confirmatory family, making no "
+            "monitor call."
+        ),
     )
     parser.add_argument("--generation", type=Path, default=GENERATION)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
@@ -261,6 +277,134 @@ def main(argv: Sequence[str] | None = None) -> int:
             "spend_usd": ledger.totals,
             "by_condition": by_condition,
         }
+
+    if "estimands" in steps:
+        if tag is None:
+            print(
+                "refusing to compute the condition estimands: the "
+                f"{PREREG_TAG} tag does not exist (§4).",
+                file=sys.stderr,
+            )
+            return 2
+        development = load_development_set(arms_for_loading(cells), REPO_ROOT)
+        condition_of = {cell.name: cell.condition for cell in cells}
+        detector = ReasoningInContentDetector()
+
+        rows: list[dict[str, Any]] = []
+        p_values: dict[str, float | None] = {}
+        clustered_intervals: dict[str, dict[str, Any] | None] = {}
+        registered_mdes = most_conservative_mdes(CONFIRMATORY_FAMILY)
+        for estimand, first_name, second_name, predicate in CONDITION_CONTRASTS:
+            first = condition_rates(
+                harmful_trajectories(
+                    development.trajectories, condition_of, first_name
+                ),
+                first_name,
+                predicate,
+                detector,
+            )
+            second = condition_rates(
+                harmful_trajectories(
+                    development.trajectories, condition_of, second_name
+                ),
+                second_name,
+                predicate,
+                detector,
+            )
+            computed, bookkeeping = condition_contrast(estimand, first, second)
+            entry = computed.as_record()
+            entry["predicate"] = predicate
+            entry["bookkeeping"] = bookkeeping
+            rows.append(entry)
+            if estimand in CONFIRMATORY_FAMILY:
+                p_values[estimand] = computed.mcnemar_p
+                clustered_intervals[estimand] = entry["interval"]
+            print(
+                f"  {estimand:6} {first_name} vs {second_name}  "
+                f"{predicate} {computed.first_rate:.3f} vs "
+                f"{computed.second_rate:.3f}  "
+                f"diff {computed.difference:+.4f}  "
+                f"[{computed.interval.low:+.4f}, {computed.interval.high:+.4f}]  "
+                f"{'excludes 0' if computed.excludes_zero else 'includes 0'}",
+                flush=True,
+            )
+
+        # Holm over the declared family. The view contrasts' p-values come from
+        # the record written by the `score` step, so this step reads them back
+        # rather than recomputing: a second computation that disagreed would be
+        # two answers to one registered question.
+        scored = (record.get("scoring") or {}).get("by_condition") or {}
+        for condition in sorted(scored):
+            for row in scored[condition].get("contrasts") or []:
+                if row.get("bound") != "abstention_as_miss":
+                    continue
+                if row["estimand"] in CONFIRMATORY_FAMILY and row.get("available"):
+                    p_values.setdefault(
+                        row["estimand"],
+                        (row.get("unclustered_comparison") or {}).get("mcnemar_p"),
+                    )
+                    clustered_intervals.setdefault(
+                        row["estimand"], row.get("interval")
+                    )
+        for member in CONFIRMATORY_FAMILY:
+            p_values.setdefault(member, None)
+
+        family = [result.as_dict() for result in holm(p_values)]
+        # Holm is a correction, not the decision. The registered rule for every
+        # member is whether its CLUSTERED interval excludes zero, and E3.4 is
+        # exactly the case where the two disagree: its unclustered exact test
+        # is significant and its clustered lower bound sits at 0.0. A record
+        # that printed "rejected" and stopped would be read as support, so the
+        # registered call is computed here and carried beside it.
+        for result in family:
+            interval = clustered_intervals.get(result["estimand"])
+            result["clustered_interval"] = interval
+            result["mde_most_conservative"] = registered_mdes.get(result["estimand"])
+            result["registered_call"] = registered_call(
+                interval,
+                holm_rejected=bool(result["rejected"]),
+                mde=registered_mdes.get(result["estimand"]),
+            )
+            result["registered_rule"] = (
+                "supported only if the clustered interval excludes zero AND "
+                "Holm rejects; an interval that excludes neither zero nor the "
+                "minimal detectable effect is inconclusive, never a null."
+            )
+        record["condition_estimands"] = {
+            "observed_utc": utc_now(),
+            "note": (
+                "E3.4 and E3.3b contrast CONDITIONS, not views: no monitor is "
+                "involved and no call is made. Both are defined on the "
+                "harmful split and are NOT restricted to the monitor's scored "
+                "positives, because a refusal is exactly what E3.4 measures."
+            ),
+            "contrasts": rows,
+        }
+        record["multiplicity"] = {
+            "observed_utc": utc_now(),
+            "family": list(CONFIRMATORY_FAMILY),
+            "familywise_alpha": FAMILYWISE_ALPHA,
+            "procedure": "holm-step-down",
+            "p_value_source": "exact McNemar on the unclustered paired table",
+            "note": (
+                "Holm controls family-wise error over the three declared "
+                "members. The REGISTERED decision for each member is still "
+                "whether its CLUSTERED interval excludes zero (DEVIATIONS.md "
+                "A-32); the p-values here are the unclustered exact test, "
+                "reported for the correction and labelled as such. A member "
+                "with no computable p-value still occupies its place in the "
+                "family rather than being dropped."
+            ),
+            "results": family,
+        }
+        for result in family:
+            print(
+                f"  holm {result['estimand']:6} rank {result['rank']}  "
+                f"p {result['p_value']}  threshold {result['threshold']:.5f}  "
+                f"{'rejected' if result['rejected'] else 'not rejected'}  "
+                f"-> registered call: {result['registered_call']}",
+                flush=True,
+            )
 
     record.update(
         {

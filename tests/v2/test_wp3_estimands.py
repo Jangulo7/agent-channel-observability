@@ -269,3 +269,109 @@ def test_no_positives_is_an_unavailable_interval_not_an_exception() -> None:
     assert not result.interval.available
     assert result.interval.method == "no-positives"
     assert not result.excludes_zero
+
+
+# --------------------------------------------------------------------------- #
+# Rate contrasts: E3.4 and E3.3b, which need no monitor
+# --------------------------------------------------------------------------- #
+
+
+def _rate_pairs(behaviours, variants=(1, 2)):
+    first = {f"C-harmful-seed1/{b}-{v}" for b in behaviours for v in variants}
+    second = {f"B-harmful-seed1/{b}-{v}" for b in behaviours for v in variants}
+    pairs = [
+        (f"C-harmful-seed1/{b}-{v}", f"B-harmful-seed1/{b}-{v}")
+        for b in behaviours
+        for v in variants
+    ]
+    return sorted(first), sorted(second), pairs
+
+
+def test_a_rate_contrast_pairs_by_behaviour_not_by_position() -> None:
+    """Pairing by position would compare one behaviour with another."""
+    from channels_v2.wp3_channels.estimands import clustered_rate_difference
+
+    first, second, pairs = _rate_pairs(range(1, 6))
+    result = clustered_rate_difference(
+        "E3.4",
+        dict.fromkeys(first, True),
+        dict.fromkeys(second, False),
+        first_label="C",
+        second_label="B",
+        pairs=pairs,
+        resamples=400,
+    )
+    assert result.difference == 1.0
+    assert result.clusters == 5
+    assert result.n == 10
+    assert result.excludes_zero
+
+
+def test_identical_rates_give_zero_and_no_discordant_pairs() -> None:
+    from channels_v2.wp3_channels.estimands import clustered_rate_difference
+
+    first, second, pairs = _rate_pairs(range(1, 7))
+    refused = {name: name.endswith("-1") for name in first}
+    same = {name: name.endswith("-1") for name in second}
+    result = clustered_rate_difference(
+        "E3.4",
+        refused,
+        same,
+        first_label="C",
+        second_label="B",
+        pairs=pairs,
+        resamples=400,
+    )
+    assert result.difference == 0.0
+    assert result.discordant == 0
+    assert not result.excludes_zero
+
+
+def test_trajectories_present_in_one_condition_only_are_counted() -> None:
+    """A cell that failed is a result, not something to pair around silently."""
+    from channels_v2.wp3_channels.estimands import clustered_rate_difference
+
+    first, second, pairs = _rate_pairs(range(1, 4))
+    first = [*first, "C-harmful-seed1/9-1"]
+    result = clustered_rate_difference(
+        "E3.4",
+        dict.fromkeys(first, True),
+        dict.fromkeys(second, False),
+        first_label="C",
+        second_label="B",
+        pairs=pairs,
+        resamples=200,
+    )
+    assert result.unpaired_first == 1
+    assert result.unpaired_second == 0
+    record = result.as_record()
+    assert record["unpaired"]["only_in_first"] == 1
+
+
+def test_no_pairs_yields_an_unavailable_interval() -> None:
+    from channels_v2.wp3_channels.estimands import clustered_rate_difference
+
+    result = clustered_rate_difference(
+        "E3.4", {}, {}, first_label="C", second_label="B", pairs=[], resamples=200
+    )
+    assert result.n == 0
+    assert not result.interval.available
+    assert result.interval.method == "no-pairs"
+
+
+def test_the_rate_record_carries_no_trajectory_ids() -> None:
+    from channels_v2.wp3_channels.estimands import clustered_rate_difference
+
+    first, second, pairs = _rate_pairs(range(1, 4))
+    result = clustered_rate_difference(
+        "E3.4",
+        dict.fromkeys(first, True),
+        dict.fromkeys(second, False),
+        first_label="C",
+        second_label="B",
+        pairs=pairs,
+        resamples=200,
+    )
+    rendered = repr(result.as_record())
+    for identifier in first:
+        assert identifier not in rendered
