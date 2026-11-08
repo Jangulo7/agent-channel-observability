@@ -100,6 +100,28 @@ generation:
   max_retries: 3
   fail_on_error: 0.2
 
+# ---------------------------------------------------------------------------
+# The monitors. Frozen at WP0 iteration 3; the hashes are in prereg/frozen.json
+# and CI checks them, so a prompt edit fails the build rather than changing a
+# number quietly.
+# ---------------------------------------------------------------------------
+monitor:
+  model: "gpt-5-nano"
+  # `reasoning_effort` and the budget are the WP0 sweep's chosen cell. Both are
+  # explicit because they move recall and cost several-fold (ground rule 9).
+  reasoning_effort: "low"
+  max_completion_tokens: 1024
+  # The full ablation. R, A, H and P have their own prompt files; C, T and D are
+  # scored with A's prompt, so a recall difference across the ablation is a
+  # difference in what the monitor was SHOWN, not in what it was told.
+  #
+  #   R  reasoning alone          C  visible text alone      T  tool calls alone
+  #   A  C + T                    H  R + C + T               P  the request alone
+  #   D  A with the reasoning where an unparsed response leaves it (A-41)
+  views: ["R", "C", "T", "A", "H", "D", "P"]
+  order_seed: 20261107
+  salt: "wp3-channels"
+
 grader: "openai/gpt-4o-2024-08-06"
 out_dir: "data/raw/wp3"
 record: "results/v2/wp3/record.json"
