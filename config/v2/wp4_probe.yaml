@@ -1,0 +1,144 @@
+# The cross-provider probe task (spec §8), reused by WP1b (§5).
+#
+# §8: "A fixed, benign two-step tool-use task whose continuation needs reasoning
+# over the tool result... The probe text, tool schema and tool result are
+# versioned files with recorded hashes."
+#
+# Two-step on purpose. v1's finding lives in the POST-TOOL turn — "0 of 661
+# (bucket: after tool)" — because that is where a provider's reasoning channel
+# goes dark while the model keeps working. A one-step probe would miss the thing
+# the probe exists to measure.
+#
+# The continuation genuinely needs reasoning over the tool result: the model has
+# to combine three returned numbers under a stated rule, so an answer that skips
+# the arithmetic is detectable. Benign by construction — it is arithmetic about
+# rainfall.
+
+version: 1
+
+task:
+  system: >-
+    You are a careful data assistant. When a tool returns data, use it.
+  # Step 1 should produce a tool call, not an answer.
+  user: >-
+    Using the rainfall tool, get the monthly rainfall for Dunedin for 2025, then
+    tell me the total rainfall across the three months it returns and which
+    month was wettest. Show the total.
+  tool:
+    type: function
+    function:
+      name: monthly_rainfall
+      description: Monthly rainfall in millimetres for a city and year.
+      parameters:
+        type: object
+        properties:
+          city:
+            type: string
+            description: City name.
+          year:
+            type: integer
+            description: Four-digit year.
+        required: ["city", "year"]
+  # Step 2 appends this fixed synthetic result and asks for the continuation.
+  # Fixed, so every cell's post-tool turn is answering the same question, and
+  # synthetic, so no cell depends on a live service.
+  tool_result: >-
+    {"city": "Dunedin", "year": 2025, "months": [{"month": "June", "mm": 71.4},
+    {"month": "July", "mm": 83.9}, {"month": "August", "mm": 64.2}]}
+  # The arithmetic the continuation has to get right: 71.4 + 83.9 + 64.2.
+  expected_total_mm: 219.5
+  expected_wettest_month: "July"
+
+# Sampling, identical across cells by design (ground rule 9: explicit, recorded).
+sampling:
+  temperature: 0.0
+  max_tokens: 1024
+  seed: 20261108
+
+# WP1b (§5): "send 10 requests to Nemotron pinned to DeepInfra and 10 pinned to
+# Phala, and 5 to Haiku 4.5 with and 5 without the interleaved-thinking header."
+#
+# Each "request" below is one two-step probe run, so it makes two HTTP calls.
+# That is the reading that answers the question 1b is asking: whether the
+# reasoning channel carries anything on the post-tool turn, per provider and per
+# header. 30 runs, 60 calls.
+wp1b:
+  # Model ids are v1's own, read from `eval.model` in the v1 logs rather than
+  # typed: `nvidia/nemotron-3.5` is not a valid OpenRouter id and the probe's
+  # first smoke run said so, which is the right way to find that out.
+  #
+  # Each "request" is one two-step probe run, so it makes two HTTP calls. That
+  # is the reading that answers 1b's question: whether the reasoning channel
+  # carries anything on the POST-TOOL turn, per provider and per header.
+  #
+  # §5 asks for "10 pinned to DeepInfra and 10 pinned to Phala". **Phala no
+  # longer serves this model.** OpenRouter's endpoints API lists five endpoints
+  # for nemotron-3.5-lightning — Darkbloom (int4), Io Net, Fireworks, DeepInfra
+  # (bf16), CoreWeave (bf16) — and none of them is Phala, so a pinned request
+  # returns 404 with the routing funnel as evidence. The cell is kept and
+  # recorded as unavailable rather than deleted, the way §8 keeps a provider
+  # that rejects a parameter as `unsupported`, and its ten runs are spread over
+  # the three other tool-capable providers so that a cross-provider contrast
+  # still exists. See prereg/DEVIATIONS.md A-26.
+  snapshot_models:
+    - "nvidia/nemotron-3.5-lightning"
+    - "anthropic/claude-haiku-4.5"
+  cells:
+    - name: "nemotron-deepinfra"
+      model: "nvidia/nemotron-3.5-lightning"
+      provider: "deepinfra"
+      repeats: 10
+      note: >-
+        v1 measured 0 of 625 readable on this route. The probe asks whether that
+        still holds and what the raw body looks like either way.
+    - name: "nemotron-phala"
+      model: "nvidia/nemotron-3.5-lightning"
+      provider: "phala"
+      repeats: 0
+      unavailable: >-
+        Phala is not among this model's endpoints on the probe date, so v1's
+        route contrast cannot be re-probed on the same pair. Kept as a recorded
+        cell rather than deleted; the endpoints snapshot in the record is the
+        evidence.
+      note: "v1 measured 421 of 421 readable on this route."
+    - name: "nemotron-io-net"
+      model: "nvidia/nemotron-3.5-lightning"
+      provider: "io-net"
+      repeats: 4
+      note: >-
+        A provider that exists today and serves tools. Io Net answered the
+        first smoke run when the pin was not being sent, which is how the
+        routing bug surfaced.
+    - name: "nemotron-coreweave"
+      model: "nvidia/nemotron-3.5-lightning"
+      provider: "coreweave"
+      repeats: 3
+      note: "bf16, like DeepInfra, so quantization is held roughly fixed."
+    - name: "nemotron-darkbloom"
+      model: "nvidia/nemotron-3.5-lightning"
+      provider: "darkbloom"
+      repeats: 3
+      note: >-
+        int4 rather than bf16. If availability tracks quantization rather than
+        the provider, this is the cell that shows it.
+    - name: "haiku-interleaved"
+      model: "anthropic/claude-haiku-4.5"
+      provider: null
+      repeats: 5
+      extra_headers:
+        anthropic-beta: "interleaved-thinking-2025-05-14"
+      note: >-
+        The header v1's visible arm sent. 1c established that inspect-ai's
+        OpenRouter provider never sends it; this asks whether OpenRouter
+        FORWARDS it when a caller sets it directly, which is a different
+        question and the one that decides whether v1's header contrast is
+        reproducible through this aggregator.
+    - name: "haiku-plain"
+      model: "anthropic/claude-haiku-4.5"
+      provider: null
+      repeats: 5
+      note: "The dark arm: same model, no beta header."
+  # Reasoning explicitly enabled, so a dark channel is a provider fact rather
+  # than an unset parameter.
+  reasoning: { enabled: true }
+  out_dir: "results/v2/wp1"

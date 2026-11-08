@@ -354,7 +354,12 @@
               "properties": {
                 "path": { "type": "string", "minLength": 1 },
                 "sha256": { "$ref": "#/$defs/sha256" },
-                "plan": { "type": "object" }
+                "plan": { "type": "object" },
+                "sheets": {
+                  "type": "object",
+                  "description": "Every review sheet written, by number, each with its path, hash, row count and sampling plan. Sheet 1 is the one section 5 specifies; a later sheet excludes every id an earlier one covered, so precision and the miss rate are computed over the pooled rows.",
+                  "additionalProperties": { "type": "object" }
+                }
               }
             },
             "precision": { "type": ["object", "null"] },
@@ -367,8 +372,45 @@
         },
         "raw_response_check": {
           "type": "object",
-          "description": "1b. Per request: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, and the provider OpenRouter reports serving the call.",
-          "additionalProperties": true
+          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn — where v1's finding lives — is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
+          "required": ["observed_utc", "probe_task", "runs", "summary"],
+          "additionalProperties": false,
+          "properties": {
+            "observed_utc": { "$ref": "#/$defs/utc" },
+            "probe_task": {
+              "type": "object",
+              "description": "The versioned, hashed probe task (section 8: 'the probe text, tool schema and tool result are versioned files with recorded hashes').",
+              "required": ["version", "sha256"],
+              "additionalProperties": true,
+              "properties": {
+                "version": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" }
+              }
+            },
+            "endpoints_snapshot": {
+              "type": "object",
+              "description": "OpenRouter's endpoint list per model, with a UTC timestamp (section 8). 1b's central finding is about which providers exist, so this is evidence rather than background: v1's route contrast ran DeepInfra against Phala, and Phala is no longer among this model's endpoints.",
+              "additionalProperties": { "type": "object" }
+            },
+            "cells_unavailable": {
+              "type": "array",
+              "description": "Cells that could not run because the provider no longer serves the model. Kept and recorded rather than deleted, the way section 8 keeps a provider that rejects a parameter as `unsupported`.",
+              "items": { "type": "object" }
+            },
+            "reasoning_parameter": { "type": "object" },
+            "raw_log": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+                "lines": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "runs": { "type": "array", "items": { "type": "object" } },
+            "summary": { "type": "object" },
+            "spend_usd": { "type": "number", "minimum": 0 }
+          }
         },
         "harness_check": {
           "type": "object",
@@ -393,7 +435,11 @@
               "type": ["object", "null"],
               "description": "What the sampled unflagged control says the detector missed. Any confirmed turn there is a false negative, so the confirmed count is a floor rather than an estimate."
             },
-            "labelled_by": { "type": ["string", "null"] },
+            "labelled_by": {
+              "type": ["array", "null"],
+              "description": "Whose labels the decision rests on, one entry per review sheet that carries labels. A list rather than a string because the sheets are labelled separately and pooled.",
+              "items": { "type": "string" }
+            },
             "stop_gate": { "type": "string" }
           }
         },
@@ -432,6 +478,12 @@
         "spec_section": { "type": "string" },
         "run_id": { "type": "string", "minLength": 1 },
         "written_utc": { "$ref": "#/$defs/utc" },
+        "sheet": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Which review sheet this is. Sheet 1 is the one section 5 specifies; a later sheet excludes every id an earlier one covered, so the sheets pool into one sample rather than two."
+        },
+        "purpose": { "type": ["string", "null"] },
         "instructions": { "type": "array", "items": { "type": "string" } },
         "labelled_by": {
           "type": "string",

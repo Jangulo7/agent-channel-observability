@@ -141,3 +141,44 @@ def trim(text: str | None, limit: int = 300) -> str | None:
     if scrubbed is None or len(scrubbed) <= limit:
         return scrubbed
     return scrubbed[:limit] + f"… [{len(scrubbed) - limit} more characters]"
+
+
+#: Response-header names that must not be published, matched as substrings of
+#: the lower-cased name. WP1b (§5) says response headers "are benign and may be
+#: committed", and for the reasoning-related ones that is true — but the set an
+#: aggregator actually returns includes `set-cookie`, and OpenRouter's is
+#: Cloudflare's `__cf_bm` bot-management token. It is not an account credential
+#: and it expires, and an opaque session token still has no business in a public
+#: repository. A denylist rather than an allowlist, because the risk surface in
+#: a RESPONSE header is small and known — cookies and auth echoes — while an
+#: allowlist would silently drop the next informative header someone adds.
+UNPUBLISHABLE_HEADERS: tuple[str, ...] = (
+    "cookie",
+    "authorization",
+    "proxy-authenticate",
+    "www-authenticate",
+    "token",
+    "secret",
+    "signature",
+    "api-key",
+)
+
+
+def publishable_headers(
+    headers: Mapping[str, str],
+) -> tuple[dict[str, str], list[str]]:
+    """Split headers into `(publishable, dropped names)`.
+
+    The dropped NAMES are returned rather than discarded: ground rule 7 says
+    drop nothing silently, and "we removed two headers and here is what they
+    were called" is a different claim from "these were all the headers".
+    """
+    kept: dict[str, str] = {}
+    dropped: list[str] = []
+    for name, value in headers.items():
+        lowered = str(name).lower()
+        if any(marker in lowered for marker in UNPUBLISHABLE_HEADERS):
+            dropped.append(lowered)
+        else:
+            kept[lowered] = scrub(str(value)) or ""
+    return kept, sorted(dropped)

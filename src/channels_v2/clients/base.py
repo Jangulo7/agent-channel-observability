@@ -85,6 +85,13 @@ class CallResult:
     provider_observed: str | None = None
     cost: CallCost | None = None
     seconds: float = 0.0
+    #: Response headers, lower-cased. Kept because WP1b (§5) requires "the full
+    #: raw HTTP response body and response headers", and because the header is
+    #: where an aggregator says which upstream served a call. Deliberately NOT
+    #: in `as_record()`: most records want counts, and a header block in every
+    #: one of them would be noise. A cache hit has none, which is itself worth
+    #: knowing and is why the field is empty rather than absent.
+    response_headers: dict[str, str] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -160,12 +167,19 @@ class ApiClient:
         extra_headers: Mapping[str, str] | None = None,
         provider_routing: Any = None,
         provider_requested: str | None = None,
+        observation: int = 0,
     ) -> CallResult:
         """Make one call, through the cache and the ledger. Never raises on HTTP.
 
         `prompt_template_hash` is part of the cache key, so editing a frozen
         monitor prompt invalidates every verdict it produced rather than silently
         reusing them.
+
+        `observation` separates a REPEAT from a re-ask. Leave it at 0 when one
+        answer per distinct request is what you want — that is the monitor
+        runner's case. Pass the repeat index when you want independent draws of
+        the same request, because at temperature 0 with a fixed seed those are
+        byte-identical and would otherwise all be served from the first one.
         """
         headers = {**self.auth_headers(), **dict(extra_headers or {})}
         model = str(payload.get("model", ""))
@@ -182,6 +196,7 @@ class ApiClient:
                 "header_names": sorted(headers),
                 "messages": payload.get("messages"),
                 "prompt_template_hash": prompt_template_hash,
+                "observation": observation,
             }
         )
 
@@ -195,6 +210,9 @@ class ApiClient:
                 provider_requested=provider_requested,
                 provider_observed=self.provider_observed(stored),
                 cost=CallCost(cost_usd=0.0, source="cache hit"),
+                # The stored headers, so an artefact that includes them
+                # regenerates from cache with no spend (§11).
+                response_headers=dict(self.cache.last_headers),
             )
             self._record(route, model, result)
             return result
@@ -208,7 +226,7 @@ class ApiClient:
             except Exception as exc:
                 # A pricing gap must not discard a response that was paid for.
                 result.cost = CallCost(cost_usd=0.0, source=f"unpriced: {exc}")
-            self.cache.put(key, result.body)
+            self.cache.put(key, result.body, result.response_headers)
         else:
             result.cost = CallCost(cost_usd=0.0, source="no response")
         self._record(route, model, result)
@@ -245,12 +263,17 @@ class ApiClient:
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     body = json.loads(response.read().decode("utf-8"))
+                    received = {
+                        str(name).lower(): str(value)
+                        for name, value in response.headers.items()
+                    }
                 return CallResult(
                     outcome="ok",
                     body=dict(body),
                     attempts=attempt,
                     status=response.status,
                     seconds=time.monotonic() - started,
+                    response_headers=received,
                 )
             except urllib.error.HTTPError as exc:
                 text = exc.read().decode("utf-8", "replace")

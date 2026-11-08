@@ -736,6 +736,105 @@ An entry is added when the decision is made, not when it is noticed later.
   and it covers only the pool the sample came from.
 - **Results seen:** yes, by construction — the record is the result.
 
+### A-26. Phala no longer serves the model v1's route contrast used.
+
+- **When:** 2026-11-08, WP1b.
+- **Spec text:** §5 (1b): "send 10 requests to Nemotron pinned to DeepInfra and
+  10 pinned to Phala".
+- **What we found:** OpenRouter lists five endpoints for
+  `nvidia/nemotron-3.5-lightning` on the probe date — Darkbloom (int4), Io Net,
+  Fireworks, DeepInfra (bf16), CoreWeave (bf16) — and **none of them is Phala**.
+  A pinned request returns 404 with the routing funnel naming the candidates it
+  removed. v1's route contrast (DeepInfra 0 of 625 readable against Phala 421 of
+  421) therefore cannot be re-probed on the same pair.
+- **What we did:** kept the Phala cell and recorded it as unavailable with the
+  dated endpoints snapshot as evidence, the way §8 keeps a provider that rejects
+  a parameter as `unsupported` rather than dropping it. Its ten runs were spread
+  over the three other tool-capable providers (Io Net 4, CoreWeave 3, Darkbloom
+  3) so that a cross-provider contrast still exists, and Fireworks is recorded
+  with `supports_tools: false` rather than omitted. Thirty runs either way.
+- **Why the substitution and not just the gap:** 1b exists to say what a raw
+  response contains per route. A record with one route and a hole answers less
+  than a record with four routes and a documented hole, and the three
+  substitutes include one int4 endpoint, so if availability tracks quantization
+  rather than the provider the cells can show it.
+- **Results seen:** the smoke run had returned before the substitution was
+  chosen, so DeepInfra's behaviour was known. The substitution does not depend
+  on it: Phala's absence is the aggregator's answer, not ours.
+
+### A-27. A pinned provider never reached the wire.
+
+- **When:** 2026-11-08, WP1b, found by the probe's first smoke run.
+- **What was wrong:** `ApiClient.call` takes `provider_routing` and used it in
+  the **cache key** — correctly, since two calls that asked for different
+  upstreams are different calls — but never put it in the request body. A caller
+  that pinned a provider got whatever OpenRouter chose, and the record stored the
+  pin as though it had been honoured.
+- **How it surfaced:** the first smoke run asked for DeepInfra and was answered
+  by Io Net. Both Nemotron routes were then answered by the same two upstreams,
+  which is what made it obvious rather than plausible.
+- **Why it matters beyond 1b:** §8 requires "provider routing pins one provider
+  with fallbacks disabled", and WP4's whole design is per-(model, provider)
+  cells. Every cell would have been a cell in name only, and `provider_observed`
+  would have recorded the drift without anything flagging it.
+- **What we did:** `OpenRouterClient.call` now puts the routing in the body,
+  where an OpenRouter-specific parameter belongs, and leaves an explicit
+  `provider` in the payload alone. A test asserts the body carries it. After the
+  fix every one of 60 calls was served by the pinned provider.
+- **Results seen:** a two-run smoke test. No measurement had been taken.
+
+### A-28. Five "repeats" were one call served four more times from cache.
+
+- **When:** 2026-11-08, WP1b.
+- **Spec text:** §8: "Five repeats per cell at a fixed temperature and seed."
+- **The contradiction in that sentence, which the cache made real.** At
+  temperature 0 with a fixed seed, five repeats are five **byte-identical**
+  requests. The response cache is content-addressed, so the last four were hits:
+  each cell reported ten observations and held one. Confirmed from the
+  aggregator's own `x-generation-id`, which showed two distinct ids per cell —
+  one per step — across all repeats.
+- **Why it would have been invisible:** nothing was wrong. The runs completed,
+  the measurements agreed, and agreement is exactly what repeats of one cached
+  answer produce. WP4's `discordant` definition is a readable share "across the
+  5 repeats", which would have been 0 or 1 by construction and would have looked
+  like a clean result.
+- **What we did:** `observation` is now a **required** field of the cache key —
+  `REQUIRED_KEY_FIELDS`, so a partial description still raises — and the probe
+  passes the repeat index. A caller wanting one answer per distinct request
+  passes 0, which is the monitor runner's case and is right there. Re-run: 60
+  distinct generation ids for 60 turns, nothing cached.
+- **Cost:** the existing response cache was invalidated. That cache held WP0's
+  monitor verdicts, about USD 0.35 of calls, and the records derived from them
+  are committed.
+- **Results seen:** 1b's first full run. Its numbers did not change direction
+  after the fix — all twenty Nemotron post-tool turns return readable reasoning
+  either way — but they went from 4 independent observations to 20.
+
+### A-29. Response headers are filtered before they are committed.
+
+- **When:** 2026-11-08, WP1b.
+- **Spec text:** §5 (1b): "Log the full raw HTTP response body and response
+  headers, **which are benign and may be committed**."
+- **Where that is not quite right:** the header set an aggregator actually
+  returns includes `set-cookie`, and OpenRouter's is Cloudflare's `__cf_bm`
+  bot-management token — ten distinct opaque values across thirty runs. It is
+  not an account credential and it expires, and it still has no business in a
+  public repository. The spec is right about the headers it had in mind.
+- **What we did:** `redact.publishable_headers` splits a header set into what
+  may be published and the NAMES of what was dropped, and the names are recorded
+  beside the rest — "we removed one header and it was called `set-cookie`" is a
+  different claim from "these were all the headers". A denylist rather than an
+  allowlist, because the risk surface in a response header is small and known
+  while an allowlist would silently drop the next informative header. A test
+  scans the committed log for cookies.
+- **Also fixed here:** the cache stored bodies but not headers, so a cached
+  rerun wrote an empty header block — which reads as "the provider sent no
+  headers" rather than "this run did not ask the network". §11 requires every
+  record to regenerate from cache with no spend, so the cache now stores the
+  publishable headers and replays them. Verified: a cached rerun of 1b costs
+  USD 0.00 and reproduces every measurement with headers intact.
+- **Results seen:** 1b's first full run.
+
 ---
 
 ## Section B — departures from the pre-registration

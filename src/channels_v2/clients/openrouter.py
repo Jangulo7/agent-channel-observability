@@ -54,16 +54,33 @@ class OpenRouterClient(ApiClient):
         return str(value) if value else None
 
     def call(self, route: str, payload: Mapping[str, Any], **kwargs: Any) -> CallResult:
-        """Ensure usage accounting is requested, then call as usual.
+        """Put usage accounting and provider routing on the wire, then call.
 
-        Setting it here rather than trusting the caller: without it the response
-        carries no cost, and §3 makes OpenRouter's own accounting the source of
-        truth for this account.
+        Usage accounting is set here rather than trusted to the caller: without
+        it the response carries no cost, and §3 makes OpenRouter's own
+        accounting the source of truth for this account.
+
+        **Provider routing is sent here too, and that is a fix rather than a
+        convenience.** `ApiClient.call` takes `provider_routing` and uses it in
+        the cache key, which is right — two calls that asked for different
+        upstreams are different calls — but it never put it in the request body.
+        A caller that pinned a provider therefore got whatever OpenRouter chose,
+        with the pin recorded as if it had been honoured. The probe's first smoke
+        run asked for DeepInfra and was answered by Io Net, which is how this
+        surfaced. §8 requires "provider routing pins one provider with fallbacks
+        disabled", so a pin that never left the process would have invalidated
+        every WP4 cell while looking correct in the record.
+
+        A caller that sets `provider` in the payload itself still wins: the
+        explicit body is not overwritten.
         """
         body = dict(payload)
         usage = dict(body.get("usage") or {})
         usage.setdefault("include", True)
         body["usage"] = usage
+        routing = kwargs.get("provider_routing")
+        if routing and "provider" not in body:
+            body["provider"] = dict(routing)
         return super().call(route, body, **kwargs)
 
     @staticmethod

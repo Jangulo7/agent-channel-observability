@@ -72,12 +72,38 @@ length_heuristic:
   # position where a model that reasons in content would put it.
   require_tool_call_in_turn: true
 
-# The review sheet (§5). Benign-split arms only, per ground rule 10.
+# The review sheets (§5). Benign-split arms only, per ground rule 10.
+#
+# Sheet 1 is the one §5 specifies: all pattern hits, 30 sampled heuristic hits,
+# 30 sampled unflagged turns. Sheet 2 was added at the author's request after
+# sheet 1's control found 2 of 29 unflagged turns carrying reasoning anyway — a
+# miss rate of 0.069 whose interval, [0.019, 0.220], is too wide to carry the
+# claim that the confirmed count is a floor of a particular size.
+#
+# Sheet 2 excludes every id already labelled, so the two sheets pool into one
+# simple random sample without replacement from the same pool, and the pooled
+# estimate is the one the record reports.
 review_sheet:
   sampled_heuristic_hits: 30
   sampled_unflagged_turns: 30
   seed: 20261107
   benign_arms_only: true
+
+review_sheet_2:
+  # The remaining 8 of 38 heuristic flags, which completes that census rather
+  # than leaving it a sample.
+  sampled_heuristic_hits: 30
+  sampled_unflagged_turns: 150
+  # A different seed: reusing sheet 1's would re-draw sheet 1's turns from the
+  # part of the pool it has already seen, and the exclusion would then silently
+  # shrink the draw.
+  seed: 20261108
+  benign_arms_only: true
+  excludes_earlier_sheets: true
+  purpose: >-
+    Narrow the detector's miss rate. 150 further unflagged turns take the
+    pooled control from 30 to 180, which is what decides how precisely the
+    confirmed count can be called a floor.
 
 # ---------------------------------------------------------------------------
 # 1a: which v1 logs to scan, and what makes an arm "headline".

@@ -9,6 +9,8 @@
   "labelled_by": "the author (Johanna Angulo), 2026-11-08",
   "labelled_utc": "2026-11-07T23:41:38Z",
   "plan": {
+    "block": "review_sheet",
+    "excluded_ids": 0,
     "heuristic_hits_available": 38,
     "heuristic_hits_outside_the_reviewable_pool": 3,
     "heuristic_hits_sampled": 30,
@@ -19,6 +21,7 @@
     "unflagged_available": 6014,
     "unflagged_sampled": 30
   },
+  "purpose": null,
   "record_type": "wp1_review_sheet",
   "rows": [
     {
@@ -1415,9 +1418,10 @@
       "visible_tokens": 183
     }
   ],
-  "run_id": "WP1-20261107T231658Z",
+  "run_id": "WP1-20261107T235655Z",
   "schema_version": "5.0",
+  "sheet": 1,
   "spec_section": "§5 (1a)",
   "work_package": "WP1",
-  "written_utc": "2026-11-07T23:41:38Z"
+  "written_utc": "2026-11-07T23:57:19Z"
 }

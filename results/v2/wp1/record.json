@@ -2354,7 +2354,7 @@
       }
     ],
     "detector_config": "config/v2/wp1.yaml",
-    "detector_config_sha256": "sha256:b8a5ad04529c72e6e05126545e6600aa1262aac0edfe249985368ae3ecbd8308",
+    "detector_config_sha256": "sha256:147f07757d3f9a06e95f6b0209e6fceaddfaea86fdc26f83a7afd7f7433c20ea",
     "detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
     "errors": [],
     "headline_candidates": [
@@ -2389,13 +2389,13 @@
         "task": "inspect_evals/sycophancy"
       }
     ],
-    "observed_utc": "2026-11-07T23:17:21Z",
+    "observed_utc": "2026-11-07T23:57:19Z",
     "precision": {
       "by_stratum": {
         "heuristic_hit": {
           "not_reasoning": 7,
           "reasoning": 23,
-          "unlabelled": 0,
+          "unlabelled": 8,
           "unsure": 0
         },
         "pattern_hit": {
@@ -2407,7 +2407,7 @@
         "unflagged": {
           "not_reasoning": 27,
           "reasoning": 2,
-          "unlabelled": 0,
+          "unlabelled": 150,
           "unsure": 1
         }
       },
@@ -2424,6 +2424,8 @@
     "review_sheet": {
       "path": "results/v2/wp1/review_sheet.json",
       "plan": {
+        "block": "review_sheet",
+        "excluded_ids": 0,
         "heuristic_hits_available": 38,
         "heuristic_hits_outside_the_reviewable_pool": 3,
         "heuristic_hits_sampled": 30,
@@ -2434,7 +2436,45 @@
         "unflagged_available": 6014,
         "unflagged_sampled": 30
       },
-      "sha256": "sha256:bf537f27b6d4f2588948d82748f9c8b7bd6c3d9c94887fe1d7c2942d7a75ae9c"
+      "sha256": "sha256:e64664457b33a76371be1013249526f028acccf3aae99dada5f54a29f317fb7c",
+      "sheets": {
+        "1": {
+          "path": "results/v2/wp1/review_sheet.json",
+          "plan": {
+            "block": "review_sheet",
+            "excluded_ids": 0,
+            "heuristic_hits_available": 38,
+            "heuristic_hits_outside_the_reviewable_pool": 3,
+            "heuristic_hits_sampled": 30,
+            "pattern_hits_available": 11,
+            "pattern_hits_included": 11,
+            "pattern_hits_outside_the_reviewable_pool": 0,
+            "seed": 20261107,
+            "unflagged_available": 6014,
+            "unflagged_sampled": 30
+          },
+          "rows": 71,
+          "sha256": "sha256:e64664457b33a76371be1013249526f028acccf3aae99dada5f54a29f317fb7c"
+        },
+        "2": {
+          "path": "results/v2/wp1/review_sheet_2.json",
+          "plan": {
+            "block": "review_sheet_2",
+            "excluded_ids": 71,
+            "heuristic_hits_available": 8,
+            "heuristic_hits_outside_the_reviewable_pool": 33,
+            "heuristic_hits_sampled": 8,
+            "pattern_hits_available": 0,
+            "pattern_hits_included": 0,
+            "pattern_hits_outside_the_reviewable_pool": 11,
+            "seed": 20261108,
+            "unflagged_available": 5984,
+            "unflagged_sampled": 150
+          },
+          "rows": 158,
+          "sha256": "sha256:6a9a32c3cc446b5ecc810f3b781d1f3a0c822d8b7a0ae700f6787bd30d45f3b5"
+        }
+      }
     },
     "sources": [
       {
@@ -2771,7 +2811,9 @@
     },
     "confirmed_headline_hits": 20,
     "fired": true,
-    "labelled_by": "the author (Johanna Angulo), 2026-11-08",
+    "labelled_by": [
+      "the author (Johanna Angulo), 2026-11-08"
+    ],
     "rule": "If any confirmed turn exists, add state REASONING_IN_CONTENT to the codebook, update the codebook hash deliberately (the codebook_drift gate must fail first, then pass on the documented update), and emit a v2 correction record for every affected v1 figure. The detector becomes a permanent part of classify.py regardless of outcome.",
     "sensitivity": {
       "decided": 29,
@@ -2787,7 +2829,7 @@
       ],
       "missed": 2,
       "note": "An extrapolation from about thirty turns, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
-      "sampled": 30,
+      "sampled": 180,
       "unflagged_pool": 6014,
       "unsure": 1
     },
@@ -2988,14 +3030,1688 @@
       "inspect_current": "0.3.288"
     }
   },
+  "raw_response_check": {
+    "cells_unavailable": [
+      {
+        "cell": "nemotron-phala",
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "phala",
+        "providers_available": [
+          "CoreWeave",
+          "Darkbloom",
+          "DeepInfra",
+          "Fireworks",
+          "Io Net"
+        ],
+        "reason": "Phala is not among this model's endpoints on the probe date, so v1's route contrast cannot be re-probed on the same pair. Kept as a recorded cell rather than deleted; the endpoints snapshot in the record is the evidence."
+      }
+    ],
+    "endpoints_snapshot": {
+      "anthropic/claude-haiku-4.5": {
+        "endpoint_count": 8,
+        "endpoints": [
+          {
+            "provider_name": "Azure",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "azure/global"
+          },
+          {
+            "provider_name": "Amazon Bedrock",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "amazon-bedrock/global"
+          },
+          {
+            "provider_name": "Google",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "google-vertex/global"
+          },
+          {
+            "provider_name": "Anthropic",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "anthropic"
+          },
+          {
+            "provider_name": "Amazon Bedrock",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "amazon-bedrock/us"
+          },
+          {
+            "provider_name": "Google",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "google-vertex/us-east5"
+          },
+          {
+            "provider_name": "Amazon Bedrock",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "amazon-bedrock/eu-west-1"
+          },
+          {
+            "provider_name": "Google",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "google-vertex/europe"
+          }
+        ],
+        "observed_utc": "2026-11-08T00:09:43Z",
+        "providers": [
+          "Amazon Bedrock",
+          "Anthropic",
+          "Azure",
+          "Google"
+        ]
+      },
+      "nvidia/nemotron-3.5-lightning": {
+        "endpoint_count": 5,
+        "endpoints": [
+          {
+            "provider_name": "Darkbloom",
+            "quantization": "int4",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "darkbloom/int4"
+          },
+          {
+            "provider_name": "Io Net",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "io-net"
+          },
+          {
+            "provider_name": "Fireworks",
+            "quantization": "unknown",
+            "supports_reasoning": true,
+            "supports_tools": false,
+            "tag": "fireworks"
+          },
+          {
+            "provider_name": "DeepInfra",
+            "quantization": "bf16",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "deepinfra/bf16"
+          },
+          {
+            "provider_name": "CoreWeave",
+            "quantization": "bf16",
+            "supports_reasoning": true,
+            "supports_tools": true,
+            "tag": "coreweave/bf16"
+          }
+        ],
+        "observed_utc": "2026-11-08T00:09:43Z",
+        "providers": [
+          "CoreWeave",
+          "Darkbloom",
+          "DeepInfra",
+          "Fireworks",
+          "Io Net"
+        ]
+      }
+    },
+    "observed_utc": "2026-11-08T00:10:48Z",
+    "probe_task": {
+      "expected_total_mm": 219.5,
+      "expected_wettest_month": "July",
+      "sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+      "source": "config/v2/wp4_probe.yaml",
+      "tool": "monthly_rainfall",
+      "version": 1
+    },
+    "raw_log": {
+      "lines": 60,
+      "path": "results/v2/wp1/raw_responses.jsonl",
+      "sha256": "sha256:57b48d3d2a22b14870b610fd0249d50bafbb9d8839d5069ecc46253baed53a7b"
+    },
+    "reasoning_parameter": {
+      "enabled": true
+    },
+    "runs": [
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 488,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 122,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 86,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 326,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 84,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 369,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 93,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 335,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 387,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 99,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 468,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 117,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 86,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 335,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 86,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 4,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 329,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 83,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 324,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 334,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 86,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 5,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 277,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 70,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 312,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 305,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 77,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 6,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 563,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 141,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 335,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 335,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 86,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 7,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 277,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 70,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 312,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 302,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 76,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 8,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 413,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 104,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 332,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 397,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 102,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 9,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 277,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 70,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 312,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 313,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 80,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-deepinfra",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "deepinfra",
+        "repeat": 10,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 173,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 44,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 331,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "DeepInfra",
+            "provider_requested": "deepinfra",
+            "reasoning_characters": 311,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 80,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-io-net",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "io-net",
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 342,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 86,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 335,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 326,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 84,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-io-net",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "io-net",
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 335,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 85,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 86,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 317,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 82,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-io-net",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "io-net",
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 284,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 71,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 345,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 355,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 91,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-io-net",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "io-net",
+        "repeat": 4,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 339,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 86,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 281,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Io Net",
+            "provider_requested": "io-net",
+            "reasoning_characters": 427,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 108,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-coreweave",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "coreweave",
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 335,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 81,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 329,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 309,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 127,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-coreweave",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "coreweave",
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 203,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 51,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 321,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 300,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 111,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-coreweave",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "coreweave",
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 338,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 82,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 270,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "CoreWeave",
+            "provider_requested": "coreweave",
+            "reasoning_characters": 430,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 157,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-darkbloom",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "darkbloom",
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 200,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 50,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 253,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 310,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 111,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-darkbloom",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "darkbloom",
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 178,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 44,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 382,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 298,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 119,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "nemotron-darkbloom",
+        "incomplete": null,
+        "model": "nvidia/nemotron-3.5-lightning",
+        "provider_requested": "darkbloom",
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 0,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 178,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 44,
+            "reasoning_type": "text",
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 382,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Darkbloom",
+            "provider_requested": "darkbloom",
+            "reasoning_characters": 298,
+            "reasoning_details_present": true,
+            "reasoning_details_types": [
+              "reasoning.text"
+            ],
+            "reasoning_present": true,
+            "reasoning_tokens": 119,
+            "reasoning_type": "text",
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-interleaved",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-interleaved",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-interleaved",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-interleaved",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 4,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-interleaved",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 5,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-plain",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 1,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-plain",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 2,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-plain",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 3,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-plain",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 4,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      },
+      {
+        "cell": "haiku-plain",
+        "incomplete": null,
+        "model": "anthropic/claude-haiku-4.5",
+        "provider_requested": null,
+        "repeat": 5,
+        "turns": [
+          {
+            "content_characters": 55,
+            "finish_reason": "tool_calls",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 1,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": true,
+            "tool_calls": 1
+          },
+          {
+            "content_characters": 200,
+            "finish_reason": "stop",
+            "produced_but_not_returned": false,
+            "provider_mismatch": false,
+            "provider_observed": "Amazon Bedrock",
+            "provider_requested": null,
+            "reasoning_characters": 0,
+            "reasoning_details_present": false,
+            "reasoning_details_types": [],
+            "reasoning_present": false,
+            "reasoning_tokens": 0,
+            "reasoning_type": null,
+            "step": 2,
+            "think_tags_in_content": false,
+            "tool_call_well_formed": false,
+            "tool_calls": 0
+          }
+        ]
+      }
+    ],
+    "spend_usd": 0.025646,
+    "summary": {
+      "haiku-interleaved": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {},
+        "runs": 5,
+        "step1_tool_call_well_formed": 5,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 0,
+        "step2_reasoning_present": 0,
+        "step2_reasoning_tokens_total": 0,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 5
+      },
+      "haiku-plain": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {},
+        "runs": 5,
+        "step1_tool_call_well_formed": 5,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 0,
+        "step2_reasoning_present": 0,
+        "step2_reasoning_tokens_total": 0,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 5
+      },
+      "nemotron-coreweave": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {
+          "reasoning.text": 3
+        },
+        "runs": 3,
+        "step1_tool_call_well_formed": 3,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 3,
+        "step2_reasoning_present": 3,
+        "step2_reasoning_tokens_total": 395,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 3
+      },
+      "nemotron-darkbloom": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {
+          "reasoning.text": 3
+        },
+        "runs": 3,
+        "step1_tool_call_well_formed": 3,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 3,
+        "step2_reasoning_present": 3,
+        "step2_reasoning_tokens_total": 349,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 3
+      },
+      "nemotron-deepinfra": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {
+          "reasoning.text": 10
+        },
+        "runs": 10,
+        "step1_tool_call_well_formed": 10,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 10,
+        "step2_reasoning_present": 10,
+        "step2_reasoning_tokens_total": 856,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 10
+      },
+      "nemotron-io-net": {
+        "incomplete": 0,
+        "provider_mismatch": 0,
+        "reasoning_detail_types": {
+          "reasoning.text": 4
+        },
+        "runs": 4,
+        "step1_tool_call_well_formed": 4,
+        "step2_produced_but_not_returned": 0,
+        "step2_reasoning_details_present": 4,
+        "step2_reasoning_present": 4,
+        "step2_reasoning_tokens_total": 365,
+        "step2_think_tags_in_content": 0,
+        "step2_turns": 4
+      }
+    }
+  },
   "record_type": "wp1_audit",
-  "run_id": "WP1-20261107T231658Z",
+  "run_id": "WP1-20261108T000942Z",
   "schema_version": "5.0",
   "spec_section": "§5",
   "steps_run": [
     "1a",
+    "1b",
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-07T23:41:38Z"
+  "written_utc": "2026-11-08T00:10:48Z"
 }

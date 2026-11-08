@@ -111,6 +111,7 @@ class TurnClassification:
     #: question for the author, not a classification, and never moves a state.
     heuristic_flag: bool = False
     visible_tokens: int = 0
+
     #: True when the two classifiers disagree. The quantity RQ1 is about.
     @property
     def reclassified(self) -> bool:

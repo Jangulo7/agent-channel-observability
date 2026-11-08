@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 from channels_v2.provenance import REPO_ROOT, utc_now
-from channels_v2.redact import scrub_payload
+from channels_v2.redact import publishable_headers, scrub_payload
 
 __all__ = ["CACHE_ROOT", "CacheKey", "CacheStats", "ResponseCache"]
 
@@ -51,7 +51,17 @@ REQUIRED_KEY_FIELDS: tuple[str, ...] = (
     "header_names",
     "messages",
     "prompt_template_hash",
+    "observation",
 )
+
+#: `observation` distinguishes a REPEAT from a re-ask of the same question, and
+#: it exists because of a bug it would have hidden. §8 asks for "five repeats per
+#: cell at a fixed temperature and seed" — and at temperature 0 with a fixed
+#: seed, five repeats are five byte-identical requests. Without this field the
+#: last four are cache hits, so a cell reports five observations and holds one.
+#: WP4's whole "discordant" test is a share "across the 5 repeats", which would
+#: then be 0 or 1 by construction. A caller wanting one observation passes 0; a
+#: caller wanting repeats passes the repeat index.
 
 #: Headers whose presence says nothing about what the model will answer. Excluded
 #: from the key so that rotating a credential does not invalidate the whole cache.
@@ -148,6 +158,11 @@ class ResponseCache:
         self.root = root
         self.enabled = enabled
         self.stats = CacheStats()
+        #: Headers of the most recent cache HIT, so a cached rerun can rebuild
+        #: an artefact that includes them. Reset on every `get`, so a stale set
+        #: cannot be attributed to a later call.
+        self.last_headers: dict[str, str] = {}
+        self.last_headers_dropped: list[str] = []
 
     def path_for(self, key: CacheKey) -> Path:
         """Where `key`'s entry lives."""
@@ -160,6 +175,8 @@ class ResponseCache:
         A corrupt entry counts as a miss and is left on disk rather than deleted:
         it is evidence about a bug, and the next write replaces it anyway.
         """
+        self.last_headers = {}
+        self.last_headers_dropped = []
         if not self.enabled:
             self.stats.misses += 1
             return None
@@ -174,21 +191,40 @@ class ResponseCache:
             return None
         self.stats.hits += 1
         response = entry.get("response")
-        return dict(response) if isinstance(response, dict) else None
+        if not isinstance(response, dict):
+            return None
+        stored = entry.get("response_headers")
+        self.last_headers = dict(stored) if isinstance(stored, dict) else {}
+        self.last_headers_dropped = list(entry.get("response_headers_dropped") or [])
+        return dict(response)
 
-    def put(self, key: CacheKey, response: Mapping[str, Any]) -> Path:
+    def put(
+        self,
+        key: CacheKey,
+        response: Mapping[str, Any],
+        headers: Mapping[str, str] | None = None,
+    ) -> Path:
         """Store `response` under `key`, atomically. Returns the path written.
 
         The entry keeps the key payload beside the response, so an entry can be
         audited on its own: a cache whose keys cannot be inspected cannot be
         shown to have keyed on the right things.
+
+        Response headers are stored when given, and only the publishable ones:
+        WP1b's artefact is the raw body AND headers, and §11 requires every
+        record to regenerate from cache with no spend. Without them a cached
+        rerun would write an empty header block, which reads as "the provider
+        sent no headers" rather than "this run did not ask the network".
         """
         path = self.path_for(key)
         path.parent.mkdir(parents=True, exist_ok=True)
+        publishable, dropped = publishable_headers(headers or {})
         entry = {
             "key": key.digest,
             "request": scrub_payload(key.payload),
             "response": scrub_payload(dict(response)),
+            "response_headers": publishable,
+            "response_headers_dropped": dropped,
             "stored_utc": utc_now(),
         }
         text = json.dumps(entry, sort_keys=True, ensure_ascii=False, indent=2) + "\n"

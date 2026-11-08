@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import json
 import random
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -497,22 +497,38 @@ def scan_corpora(
 
 
 def build_sheet(
-    result: AuditResult, config: Mapping[str, Any]
+    result: AuditResult,
+    config: Mapping[str, Any],
+    *,
+    block: str = "review_sheet",
+    exclude_ids: Collection[str] = (),
 ) -> tuple[list[ReviewItem], dict[str, Any]]:
     """Select the sheet: every pattern hit, plus sampled heuristic and unflagged.
 
     Sampling is seeded from the config and the pool is sorted first, so the
     selection is reproducible and does not depend on the order the logs happened
     to be walked in.
+
+    `block` names the config section, so a second sheet is a config entry rather
+    than a special case in code. `exclude_ids` removes turns an earlier sheet
+    already covered: with it, the sheets pool into one simple random sample
+    without replacement from the same pool, which is what makes a pooled miss
+    rate legitimate rather than a mixture of two different things.
     """
-    settings = config.get("review_sheet") or {}
+    settings = config.get(block) or {}
     want_heuristic = int(settings.get("sampled_heuristic_hits", 30))
     want_unflagged = int(settings.get("sampled_unflagged_turns", 30))
     rng = random.Random(int(settings.get("seed", 0)))
 
+    excluded = set(exclude_ids)
+
     def stratum(name: str) -> list[ReviewItem]:
         return sorted(
-            (item for item in result.pool if item.stratum == name),
+            (
+                item
+                for item in result.pool
+                if item.stratum == name and item.item_id not in excluded
+            ),
             key=lambda item: item.item_id,
         )
 
@@ -527,6 +543,8 @@ def build_sheet(
     # stratum an item came from before they have read it.
     rng.shuffle(selected)
     plan = {
+        "block": block,
+        "excluded_ids": len(excluded),
         "pattern_hits_available": len(hits),
         "pattern_hits_included": len(hits),
         "heuristic_hits_available": len(heuristic),

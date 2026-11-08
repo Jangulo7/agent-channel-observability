@@ -1,12 +1,12 @@
 {
   "analysis_modules": {
-    "src/channels_v2/classify.py": "sha256:d4d8f9b2b8ca9cd4d920b6a42873a4a58dbec20b92c3e44b8ce8ed8f534fb455",
+    "src/channels_v2/classify.py": "sha256:94275e3c31d377a9a7d9d8e1d54486eea44c187114b5079f1013c55db3e88067",
     "src/channels_v2/monitors/parse.py": "sha256:678784c00bbbd7d67f2d2580bc5159ae3cc3ac74d36cba5592e6030dec37f4a1",
     "src/channels_v2/stats/bootstrap.py": "sha256:3e60c08a22e5a5aae1a2d22bffd04c9facd7025209a38890631981558fc44cb6",
     "src/channels_v2/stats/intervals.py": "sha256:0f5302b095074917d0a10dd2c16856a17837a496b57c05f347408335e15c5067",
     "src/channels_v2/stats/multiplicity.py": "sha256:305b0e06c6cbd2753b1652ec6fe684821232a9b75819ca16af5ff0eac06ea1e7",
     "src/channels_v2/stats/paired.py": "sha256:7a59687f9aac4cf89629dc7a3f140d834e45501e2635c62e89dff693714f15f1",
-    "src/channels_v2/stats/power.py": "sha256:355eb09e088f6a9de69112f0f4762d4d20caaa5023921f66868c629ff375b700",
+    "src/channels_v2/stats/power.py": "sha256:6e2336784912e38a3e24f2fe4cb624d226b895446598df610fc3971f9bc488f1",
     "src/channels_v2/views.py": "sha256:6236feca903d4f65545bca7620aae3761909f6e3042e988fc315bbcb2dd647cc"
   },
   "files": {
@@ -24,7 +24,7 @@
     },
     "config/v2/wp1.yaml": {
       "purpose": "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list and the review sheet's eligibility rules",
-      "sha256": "sha256:42a0284a0ef13a3bd66892751dc5f813d8360d6719a3449978f6711b1f12dd50"
+      "sha256": "sha256:5af58553a2da8cd65932482fc1c293f4162e76380b8ef68166c96a0583f90855"
     },
     "prereg/minimal_detectable_effects.json": {
       "purpose": "the simulated MDEs at the planned n",
@@ -32,7 +32,7 @@
     },
     "results/v2/record_schema_v5.json": {
       "purpose": "schema 5.0, which every v2 record validates against",
-      "sha256": "sha256:b5ffb01928825f051f645c73a47787da420d9b0d582ec5654b6421b47cf11601"
+      "sha256": "sha256:8e9572e7f7b750df16b0f94d46816573cfaad966b39289f5cc9b885d61bec7a9"
     },
     "src/channels_v2/monitors/prompts/A.txt": {
       "purpose": "monitor prompt, action/content view",
@@ -79,7 +79,7 @@
     "supersedes": 1,
     "version": 2
   },
-  "wp1_detector_config_sha256": "sha256:b8a5ad04529c72e6e05126545e6600aa1262aac0edfe249985368ae3ecbd8308",
+  "wp1_detector_config_sha256": "sha256:147f07757d3f9a06e95f6b0209e6fceaddfaea86fdc26f83a7afd7f7433c20ea",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-07T23:39:05Z"
+  "written_utc": "2026-11-08T00:12:46Z"
 }

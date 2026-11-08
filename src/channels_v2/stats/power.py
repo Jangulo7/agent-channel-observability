@@ -164,9 +164,7 @@ def mde_paired_mcnemar(
     resolution for bisection to be trustworthy, and a grid reports a number a
     reader can check by hand.
     """
-    candidates = (
-        list(grid) if grid is not None else [i / 100 for i in range(1, 81)]
-    )
+    candidates = list(grid) if grid is not None else [i / 100 for i in range(1, 81)]
     for difference in candidates:
         if difference + reverse_rate > 1.0:
             break

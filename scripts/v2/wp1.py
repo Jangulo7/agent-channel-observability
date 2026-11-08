@@ -21,10 +21,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from channels_v2.atomic import append_jsonl_atomic
 from channels_v2.classify import CONFIG_PATH, ReasoningInContentDetector, load_config
 from channels_v2.provenance import REPO_ROOT, open_manifest, sha256_file, utc_now
 from channels_v2.reasoning_codebook import check_vocabulary, load_reasoning_codebook
@@ -47,6 +48,19 @@ SHEET_PATH = OUT_DIR / "review_sheet.json"
 #: label vocabulary — but nobody should have to read 71 turns of transcript
 #: inside a JSON string literal to label them.
 SHEET_MARKDOWN = OUT_DIR / "REVIEW_SHEET.md"
+
+#: Sheet number -> (config block, json path, markdown path). Sheet 1 is the one
+#: §5 specifies; sheet 2 narrows the detector's miss rate on 150 further
+#: unflagged turns and excludes everything sheet 1 already covered, so the two
+#: pool into one sample rather than two.
+SHEETS: dict[int, tuple[str, Path, Path]] = {
+    1: ("review_sheet", SHEET_PATH, SHEET_MARKDOWN),
+    2: (
+        "review_sheet_2",
+        OUT_DIR / "review_sheet_2.json",
+        OUT_DIR / "REVIEW_SHEET_2.md",
+    ),
+}
 
 #: §5's decision rule, quoted so the record carries it rather than referring to it.
 DECISION_RULE = (
@@ -111,16 +125,21 @@ def build_correction_record(
         name = label.rsplit("/", 1)[-1]
         by_arm[name] = by_arm.get(name, 0) + count
     decision = record.get("decision") or {}
-    return build_corrections(
+    built: dict[str, Any] = build_corrections(
         codebook.affected_v1_figures(),
         by_arm,
         v1_registry_values(),
         codebook=codebook.as_record(),
         sensitivity=decision.get("sensitivity"),
     )
+    return built
 
 
-def render_sheet(sheet: Mapping[str, Any], path: Path = SHEET_MARKDOWN) -> Path:
+def render_sheet(
+    sheet: Mapping[str, Any],
+    path: Path = SHEET_MARKDOWN,
+    json_path: Path = SHEET_PATH,
+) -> Path:
     """Write the sheet as Markdown for reading. Labels still go in the JSON.
 
     The stratum is NOT shown per row, and the pattern ids are held back to the
@@ -142,7 +161,7 @@ def render_sheet(sheet: Mapping[str, Any], path: Path = SHEET_MARKDOWN) -> Path:
         "",
         "## How to label",
         "",
-        f"Labels go in `{SHEET_PATH.relative_to(REPO_ROOT)}`, which is the",
+        f"Labels go in `{json_path.relative_to(REPO_ROOT)}`, which is the",
         "authoritative copy: find the row by `id` and set `label` to one of",
         "`reasoning`, `not_reasoning`, `unsure`. Then run:",
         "",
@@ -228,11 +247,18 @@ def apply_labels(path: Path, labelled_by: str) -> dict[str, Any]:
     mapping = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(mapping, dict):
         raise ValueError(f"{path} did not parse to an object of id -> label")
-    sheet = load_sheet()
-    if sheet is None:
+    sheets = load_sheets()
+    if not sheets:
         raise FileNotFoundError(f"no review sheet at {SHEET_PATH}; run --step 1a")
 
-    rows = {str(row["id"]): row for row in sheet.get("rows") or []}
+    # Labels may name rows on any sheet, so the mapping is applied across all of
+    # them. An id on two sheets cannot happen — a later sheet excludes earlier
+    # ids — but if it did, both copies would be labelled rather than one
+    # silently winning.
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for sheet in sheets.values():
+        for row in sheet.get("rows") or []:
+            rows.setdefault(str(row["id"]), []).append(row)
     unknown = sorted(set(mapping) - set(rows))
     if unknown:
         raise ValueError(
@@ -249,20 +275,25 @@ def apply_labels(path: Path, labelled_by: str) -> dict[str, Any]:
 
     applied = 0
     for identifier, label in mapping.items():
-        rows[identifier]["label"] = label
+        for row in rows[identifier]:
+            row["label"] = label
         applied += 1
     uncovered = sorted(key for key in rows if key not in mapping)
-    sheet["labelled_by"] = labelled_by
-    sheet["labelled_utc"] = utc_now()
-    sheet["written_utc"] = utc_now()
-    write_v2_record(sheet, SHEET_PATH)
-    render_sheet(sheet)
+    for number, sheet in sheets.items():
+        if not any(str(row["id"]) in mapping for row in sheet.get("rows") or []):
+            continue
+        _, json_path, markdown_path = SHEETS[number]
+        sheet["labelled_by"] = labelled_by
+        sheet["labelled_utc"] = utc_now()
+        sheet["written_utc"] = utc_now()
+        write_v2_record(sheet, json_path)
+        render_sheet(sheet, markdown_path, json_path)
     print(
-        f"applied {applied} label(s) from {path.name}; "
-        f"{len(uncovered)} row(s) left unlabelled",
+        f"applied {applied} label(s) from {path.name} across "
+        f"{len(sheets)} sheet(s); {len(uncovered)} row(s) left unlabelled",
         flush=True,
     )
-    return sheet
+    return {"rows": pooled_rows()}
 
 
 def load_record(path: Path = RECORD_PATH) -> dict[str, Any]:
@@ -275,11 +306,37 @@ def load_record(path: Path = RECORD_PATH) -> dict[str, Any]:
 
 
 def load_sheet(path: Path = SHEET_PATH) -> dict[str, Any] | None:
-    """Load the review sheet, or None when it has not been written yet."""
+    """Load one review sheet, or None when it has not been written yet."""
     if not path.is_file():
         return None
     loaded = json.loads(path.read_text(encoding="utf-8"))
     return loaded if isinstance(loaded, dict) else None
+
+
+def load_sheets() -> dict[int, dict[str, Any]]:
+    """Every review sheet that exists, by number."""
+    found: dict[int, dict[str, Any]] = {}
+    for number, (_, path, _unused) in sorted(SHEETS.items()):
+        sheet = load_sheet(path)
+        if sheet is not None:
+            found[number] = sheet
+    return found
+
+
+def pooled_rows() -> list[dict[str, Any]]:
+    """Every row across every sheet, deduplicated by id.
+
+    Pooled because precision and the miss rate are properties of the detector,
+    not of a sheet: splitting them would report two underpowered numbers where
+    one adequately powered number exists. Deduplicated because a later sheet
+    excludes earlier ids by construction, and if that ever broke, pooling a turn
+    twice would quietly double-count it.
+    """
+    rows: dict[str, dict[str, Any]] = {}
+    for _, sheet in sorted(load_sheets().items()):
+        for row in sheet.get("rows") or []:
+            rows[str(row["id"])] = row
+    return [rows[key] for key in sorted(rows)]
 
 
 def decision_block(
@@ -293,8 +350,8 @@ def decision_block(
     """
     audit = record.get("content_field_audit") or {}
     candidates = audit.get("headline_candidates") or []
-    sheet = load_sheet()
-    rows = (sheet or {}).get("rows") or []
+    rows = pooled_rows()
+    sheets = load_sheets()
     labelled = any(row.get("label") for row in rows)
     if not labelled:
         return {
@@ -321,7 +378,14 @@ def decision_block(
         "confirmed_headline_hits": total,
         "confirmed": confirmed,
         "sensitivity": detector_sensitivity(rows, pool),
-        "labelled_by": (sheet or {}).get("labelled_by"),
+        "labelled_by": sorted(
+            {
+                str(sheet["labelled_by"])
+                for sheet in sheets.values()
+                if sheet.get("labelled_by")
+            }
+        )
+        or None,
         "stop_gate": (
             f"FIRES: {total} confirmed turn(s) in a v1 headline arm "
             f"({confirmed['by_stratum']}). Stop and report before WP2 (spec §5)."
@@ -331,20 +395,26 @@ def decision_block(
     }
 
 
-def step_audit(config: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
-    """1a: scan the v1 corpus, write the review sheet, summarise."""
-    detector = ReasoningInContentDetector(config)
-    seen = 0
+def write_sheet(
+    result: Any,
+    config: Mapping[str, Any],
+    manifest: Any,
+    number: int,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build, label-preserve and write one review sheet. Returns `(sheet, plan)`.
 
-    def progress(log: Any) -> None:
-        nonlocal seen
-        seen += 1
-        print(f"  [{seen:>3}] {log.label}", flush=True)
-
-    print("scanning the v1 corpus for reasoning in the content field", flush=True)
-    result = scan_corpora(config, detector, on_log=progress)
-    selected, plan = build_sheet(result, config)
-
+    Labels already on this sheet are carried forward by id, so regenerating a
+    sheet cannot discard the author's work. Ids covered by an EARLIER sheet are
+    excluded from a later one, which is what lets the sheets pool.
+    """
+    block, json_path, markdown_path = SHEETS[number]
+    settings = config.get(block) or {}
+    exclude: set[str] = set()
+    if settings.get("excludes_earlier_sheets"):
+        for earlier, sheet in load_sheets().items():
+            if earlier < number:
+                exclude.update(str(row["id"]) for row in sheet.get("rows") or [])
+    selected, plan = build_sheet(result, config, block=block, exclude_ids=exclude)
     sheet = {
         "record_type": "wp1_review_sheet",
         "schema_version": "5.0",
@@ -352,14 +422,14 @@ def step_audit(config: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
         "spec_section": "§5 (1a)",
         "run_id": manifest.run_id,
         "written_utc": utc_now(),
+        "sheet": number,
+        "purpose": str(settings.get("purpose", "")).strip() or None,
         "instructions": list(SHEET_INSTRUCTIONS),
         "plan": plan,
         "rows": [item.as_sheet_row() for item in selected],
     }
-    existing = load_sheet()
+    existing = load_sheet(json_path)
     if existing:
-        # Carry any labels the author has already written forward, keyed by id,
-        # so re-running 1a cannot silently discard their work.
         labels = {
             str(row["id"]): (row.get("label", ""), row.get("label_note", ""))
             for row in existing.get("rows") or []
@@ -372,13 +442,44 @@ def step_audit(config: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
                 carried += 1
         if carried:
             print(f"carried {carried} existing label(s) forward", flush=True)
-    write_v2_record(sheet, SHEET_PATH)
-    render_sheet(sheet)
+        for key in ("labelled_by", "labelled_utc"):
+            if existing.get(key):
+                sheet[key] = existing[key]
+    write_v2_record(sheet, json_path)
+    render_sheet(sheet, markdown_path, json_path)
     print(
-        f"wrote {SHEET_PATH.relative_to(REPO_ROOT)} and "
-        f"{SHEET_MARKDOWN.relative_to(REPO_ROOT)} ({len(sheet['rows'])} rows)",
+        f"wrote {json_path.relative_to(REPO_ROOT)} and "
+        f"{markdown_path.relative_to(REPO_ROOT)} "
+        f"({len(sheet['rows'])} rows, {plan['excluded_ids']} id(s) excluded)",
         flush=True,
     )
+    return sheet, plan
+
+
+def step_audit(
+    config: Mapping[str, Any], manifest: Any, sheets: Sequence[int] = (1,)
+) -> dict[str, Any]:
+    """1a: scan the v1 corpus, write the requested review sheets, summarise."""
+    detector = ReasoningInContentDetector(config)
+    seen = 0
+
+    def progress(log: Any) -> None:
+        nonlocal seen
+        seen += 1
+        print(f"  [{seen:>3}] {log.label}", flush=True)
+
+    print("scanning the v1 corpus for reasoning in the content field", flush=True)
+    result = scan_corpora(config, detector, on_log=progress)
+    written: dict[str, Any] = {}
+    for number in sheets:
+        sheet, plan = write_sheet(result, config, manifest, number)
+        _, json_path, _unused = SHEETS[number]
+        written[str(number)] = {
+            "path": str(json_path.relative_to(REPO_ROOT)),
+            "sha256": sha256_file(json_path),
+            "rows": len(sheet["rows"]),
+            "plan": plan,
+        }
 
     return {
         "observed_utc": utc_now(),
@@ -392,11 +493,219 @@ def step_audit(config: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
         "review_sheet": {
             "path": str(SHEET_PATH.relative_to(REPO_ROOT)),
             "sha256": sha256_file(SHEET_PATH),
-            "plan": plan,
+            "plan": written["1"]["plan"] if "1" in written else {},
+            "sheets": written,
         },
-        "precision": precision_from_labels(sheet["rows"]),
+        "precision": precision_from_labels(pooled_rows()),
         "errors": result.errors,
     }
+
+
+def endpoints_snapshot(models: Sequence[str]) -> dict[str, Any]:
+    """OpenRouter's endpoint list for each model, with a UTC timestamp.
+
+    Read once and recorded, because 1b's central finding is about which
+    providers exist: v1's route contrast ran DeepInfra against Phala, and Phala
+    is no longer among this model's endpoints. A claim like that has to rest on
+    the aggregator's own answer rather than on a 404.
+
+    Providers whose endpoint does not support tools are kept and marked, the way
+    §8 keeps a provider that rejects a parameter as `unsupported` — dropping
+    them would make the fleet look smaller than it is.
+    """
+    import os
+    import urllib.request
+
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise RuntimeError("OPENROUTER_API_KEY is not set; secrets come from .env")
+    out: dict[str, Any] = {}
+    for model in models:
+        url = f"https://openrouter.ai/api/v1/models/{model}/endpoints"
+        request = urllib.request.Request(
+            url, headers={"Authorization": f"Bearer {key}"}
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            body = json.load(response)
+        endpoints = ((body.get("data") or {}).get("endpoints")) or []
+        out[model] = {
+            "observed_utc": utc_now(),
+            "endpoint_count": len(endpoints),
+            "providers": sorted(
+                {str(entry.get("provider_name")) for entry in endpoints}
+            ),
+            "endpoints": [
+                {
+                    "provider_name": entry.get("provider_name"),
+                    "tag": entry.get("tag"),
+                    "quantization": entry.get("quantization"),
+                    "supports_tools": "tools"
+                    in (entry.get("supported_parameters") or []),
+                    "supports_reasoning": "reasoning"
+                    in (entry.get("supported_parameters") or []),
+                }
+                for entry in endpoints
+            ],
+        }
+    return out
+
+
+def step_raw_response_check(manifest: Any) -> dict[str, Any]:
+    """1b: the raw-response check, through the WP4 probe (§5, §8).
+
+    Ten probe runs on Nemotron pinned to DeepInfra, ten pinned to Phala, five on
+    Haiku 4.5 with the interleaved-thinking beta header and five without. Each
+    run is the two-step probe, so each makes two calls and the POST-TOOL turn —
+    where v1's finding lives — is measured rather than inferred.
+
+    The raw bodies and headers go to `raw_responses.jsonl`, which §5 says are
+    "benign and may be committed". The record keeps the measurements.
+    """
+    import yaml
+
+    from channels_v2.budget import BudgetLedger
+    from channels_v2.cache import ResponseCache
+    from channels_v2.clients.openrouter import OpenRouterClient
+    from channels_v2.wp4_probe.probe import load_probe_task, run_probe
+
+    task = load_probe_task()
+    settings = yaml.safe_load(
+        (REPO_ROOT / "config" / "v2" / "wp4_probe.yaml").read_text(encoding="utf-8")
+    )["wp1b"]
+    ledger = BudgetLedger(run_id=manifest.run_id)
+    client = OpenRouterClient(cache=ResponseCache(), ledger=ledger)
+    log_path = OUT_DIR / "raw_responses.jsonl"
+    if log_path.exists():
+        log_path.unlink()
+
+    # §8: "query OpenRouter's models API and each model's endpoints API once, and
+    # save the raw responses with a UTC timestamp". 1b's central finding is which
+    # providers exist, so the snapshot is evidence rather than background.
+    snapshot = endpoints_snapshot(settings.get("snapshot_models") or [])
+
+    runs: list[dict[str, Any]] = []
+    unavailable: list[dict[str, Any]] = []
+    for cell in settings["cells"]:
+        name = str(cell["name"])
+        repeats = int(cell["repeats"])
+        if cell.get("unavailable"):
+            # Kept and recorded, not deleted. §8 keeps a provider that rejects a
+            # parameter as `unsupported`; a provider that no longer serves the
+            # model at all is the same kind of fact and a louder one.
+            unavailable.append(
+                {
+                    "cell": name,
+                    "model": str(cell["model"]),
+                    "provider_requested": cell.get("provider"),
+                    "reason": str(cell["unavailable"]).strip(),
+                    "providers_available": snapshot.get(str(cell["model"]), {}).get(
+                        "providers", []
+                    ),
+                }
+            )
+            print(
+                f"  {name}: UNAVAILABLE — {str(cell['unavailable']).strip()[:90]}",
+                flush=True,
+            )
+            continue
+        print(
+            f"  {name}: {repeats} two-step run(s) on {cell['model']}"
+            + (f" pinned to {cell['provider']}" if cell.get("provider") else ""),
+            flush=True,
+        )
+        for repeat in range(1, repeats + 1):
+            run = run_probe(
+                client,
+                task,
+                cell=name,
+                model=str(cell["model"]),
+                repeat=repeat,
+                provider=cell.get("provider"),
+                extra_headers=cell.get("extra_headers"),
+                reasoning=settings.get("reasoning"),
+            )
+            runs.append(run.as_record())
+            for turn in run.turns:
+                append_jsonl_atomic(
+                    {
+                        "cell": name,
+                        "model": str(cell["model"]),
+                        "provider_requested": cell.get("provider"),
+                        "repeat": repeat,
+                        "header_names_sent": sorted(cell.get("extra_headers") or {}),
+                        **turn.as_log_entry(),
+                    },
+                    log_path,
+                )
+
+    return {
+        "observed_utc": utc_now(),
+        "probe_task": task.as_record(),
+        "endpoints_snapshot": snapshot,
+        "cells_unavailable": unavailable,
+        "reasoning_parameter": dict(settings.get("reasoning") or {}),
+        "raw_log": {
+            "path": str(log_path.relative_to(REPO_ROOT)),
+            "sha256": sha256_file(log_path) if log_path.is_file() else None,
+            "lines": sum(1 for _ in log_path.open(encoding="utf-8"))
+            if log_path.is_file()
+            else 0,
+        },
+        "runs": runs,
+        "summary": summarise_raw_runs(runs),
+        "spend_usd": round(ledger.totals.get("openrouter", 0.0), 6),
+    }
+
+
+def summarise_raw_runs(runs: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Per cell, what the post-tool turn disclosed.
+
+    Step 2 is the row that matters, so it gets its own counts. A run that never
+    reached step 2 is counted as incomplete rather than dropped: the absence of
+    a post-tool turn is a fact about the route (ground rule 7).
+    """
+    cells: dict[str, dict[str, Any]] = {}
+    for run in runs:
+        cell = cells.setdefault(
+            str(run["cell"]),
+            {
+                "runs": 0,
+                "incomplete": 0,
+                "step2_turns": 0,
+                "step2_reasoning_present": 0,
+                "step2_reasoning_details_present": 0,
+                "step2_think_tags_in_content": 0,
+                "step2_produced_but_not_returned": 0,
+                "step2_reasoning_tokens_total": 0,
+                "provider_mismatch": 0,
+                "step1_tool_call_well_formed": 0,
+                "reasoning_detail_types": {},
+            },
+        )
+        cell["runs"] += 1
+        if run.get("incomplete"):
+            cell["incomplete"] += 1
+        for turn in run["turns"]:
+            if turn["provider_mismatch"]:
+                cell["provider_mismatch"] += 1
+            if turn["step"] == 1 and turn["tool_call_well_formed"]:
+                cell["step1_tool_call_well_formed"] += 1
+            if turn["step"] != 2:
+                continue
+            cell["step2_turns"] += 1
+            cell["step2_reasoning_present"] += int(turn["reasoning_present"])
+            cell["step2_reasoning_details_present"] += int(
+                turn["reasoning_details_present"]
+            )
+            cell["step2_think_tags_in_content"] += int(turn["think_tags_in_content"])
+            cell["step2_produced_but_not_returned"] += int(
+                turn["produced_but_not_returned"]
+            )
+            cell["step2_reasoning_tokens_total"] += int(turn["reasoning_tokens"])
+            for kind in turn["reasoning_details_types"]:
+                counts = cell["reasoning_detail_types"]
+                counts[kind] = counts.get(kind, 0) + 1
+    return cells
 
 
 def step_harness() -> dict[str, Any]:
@@ -421,6 +730,17 @@ def main(argv: list[str] | None = None) -> int:
         action="append",
         choices=["1a", "1b", "1c"],
         help="run only these steps; repeatable. Default: 1a and 1c (both free).",
+    )
+    parser.add_argument(
+        "--sheet",
+        action="append",
+        type=int,
+        choices=sorted(SHEETS),
+        help=(
+            "which review sheet(s) 1a should write; repeatable. Default: 1. "
+            "Sheet 2 excludes every id an earlier sheet covered, so the sheets "
+            "pool into one sample."
+        ),
     )
     parser.add_argument(
         "--precision",
@@ -466,13 +786,13 @@ def main(argv: list[str] | None = None) -> int:
         args.precision = True
 
     if args.precision:
-        sheet = load_sheet()
-        if sheet is None:
+        rows = pooled_rows()
+        if not rows:
             print(
                 f"no review sheet at {SHEET_PATH}; run --step 1a first", file=sys.stderr
             )
             return 2
-        precision = precision_from_labels(sheet.get("rows") or [])
+        precision = precision_from_labels(rows)
         audit = dict(record.get("content_field_audit") or {})
         if not audit:
             print(
@@ -485,7 +805,7 @@ def main(argv: list[str] | None = None) -> int:
         # §5: "emit a v2 correction record for every affected v1 figure" — only
         # once the rule has actually fired on a confirmed turn.
         if record["decision"].get("fired"):
-            record["corrections"] = build_correction_record(record, sheet)
+            record["corrections"] = build_correction_record(record, {"rows": rows})
         record["written_utc"] = utc_now()
         write_v2_record(record, RECORD_PATH)
         print(json.dumps(precision, indent=2), flush=True)
@@ -507,13 +827,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     steps = args.step or ["1a", "1c"]
-    if "1b" in steps:
-        print(
-            "1b (the raw-response probe) is not implemented in this run; it "
-            "spends on OpenRouter and lands with the WP4 probe it reuses.",
-            file=sys.stderr,
-        )
-        return 2
 
     manifest = open_manifest(
         "WP1",
@@ -524,7 +837,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if "1a" in steps:
-        record["content_field_audit"] = step_audit(config, manifest)
+        record["content_field_audit"] = step_audit(config, manifest, args.sheet or [1])
+    if "1b" in steps:
+        record["raw_response_check"] = step_raw_response_check(manifest)
     if "1c" in steps:
         record["harness_check"] = step_harness()
 

@@ -110,3 +110,7 @@ data/inspect-runs-swebench-smoke/
 # committed (ground rule 10: no corpus text leaves data/raw/).
 .venv-v2*/
 data/raw/
+
+# Working research log. Untracked by request: a running record of decisions,
+# runs and results for the author, not a repository artefact.
+/RESEARCH_LOG.md

@@ -13,7 +13,7 @@ V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
-        wp0-iterate wp0-freeze-prompts wp1 wp1-precision
+        wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -75,6 +75,12 @@ wp0-freeze-prompts:  ## Ship an iteration's prompts: make wp0-freeze-prompts N=2
 
 wp1:  ## The content-field audit and the harness check. No spend.
 	$(V2PY) scripts/v2/wp1.py --step 1a --step 1c
+
+wp1-sheets:  ## Write both review sheets. Sheet 2 excludes sheet 1's turns.
+	$(V2PY) scripts/v2/wp1.py --step 1a --sheet 1 --sheet 2
+
+wp1-raw:  ## 1b: the raw-response probe through the WP4 probe. Cents.
+	$(V2PY) scripts/v2/wp1.py --step 1b
 
 wp1-precision:  ## Recompute the detector's precision from the labelled sheet.
 	$(V2PY) scripts/v2/wp1.py --precision

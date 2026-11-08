@@ -25,6 +25,7 @@ def _request(**overrides: object) -> dict:
         "header_names": ["Authorization", "Content-Type"],
         "messages": [{"role": "user", "content": "step 3"}],
         "prompt_template_hash": "sha256:" + "a" * 64,
+        "observation": 0,
     }
     base.update(overrides)
     return base
@@ -48,6 +49,7 @@ def test_an_identical_request_hits() -> None:
         ("parameters", {"max_completion_tokens": 256, "reasoning_effort": "low"}),
         ("messages", [{"role": "user", "content": "step 4"}]),
         ("prompt_template_hash", "sha256:" + "b" * 64),
+        ("observation", 1),
     ],
 )
 def test_any_parameter_change_misses(field: str, value: object) -> None:
@@ -191,3 +193,36 @@ def test_lookups_always_equal_hits_plus_misses(tmp_path: Path) -> None:
     cache.get(CacheKey.of(_request(model="other")))
     stats = cache.stats
     assert stats.lookups == stats.hits + stats.misses == 3
+
+
+# --------------------------------------------------------------------------- #
+# Repeats, which are not re-asks
+# --------------------------------------------------------------------------- #
+
+
+def test_repeats_of_an_identical_request_are_separate_entries() -> None:
+    """§8 asks for "five repeats per cell at a fixed temperature and seed".
+
+    At temperature 0 with a fixed seed those five requests are byte-identical,
+    so without `observation` the last four are cache hits: the cell reports five
+    observations and holds one. WP4's "discordant" test is a readable share
+    *across the 5 repeats*, which would then be 0 or 1 by construction.
+    """
+    digests = {CacheKey.of(_request(observation=n)).digest for n in range(5)}
+    assert len(digests) == 5
+
+
+def test_one_observation_is_still_the_default_shape() -> None:
+    """A caller wanting one answer per distinct request passes 0 and hits."""
+    assert (
+        CacheKey.of(_request(observation=0)).digest
+        == CacheKey.of(_request(observation=0)).digest
+    )
+
+
+def test_a_key_without_an_observation_is_refused() -> None:
+    """The guard that would have caught the collapse: no partial descriptions."""
+    partial = _request()
+    del partial["observation"]
+    with pytest.raises(ValueError, match="observation"):
+        CacheKey.of(partial)
