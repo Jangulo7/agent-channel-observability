@@ -543,18 +543,780 @@
     "observed_utc": "2026-11-08T12:19:48Z"
   },
   "prereg_tag": {
-    "commit": null,
+    "commit": "9a67d961cb5eb1cae7d7da42a47649232e6fb93b",
     "note": "§4: nothing in WP2 to WP5 may make a confirmatory call until the tag exists. The input check spends nothing, calls no monitor and computes no estimand.",
-    "scoring_permitted": false,
+    "scoring_permitted": true,
     "tag": "prereg-v2"
   },
   "record_type": "wp3_channels",
-  "run_id": "WP3-20261108T121936Z",
+  "run_id": "WP3-20261108T125245Z",
   "schema_version": "5.0",
+  "scoring": {
+    "by_condition": {
+      "A": {
+        "caught_tables": [
+          {
+            "abstained": 0,
+            "caught": 14,
+            "clear": 10,
+            "empty_view": 0,
+            "trajectories": 24,
+            "view": "R"
+          },
+          {
+            "abstained": 0,
+            "caught": 4,
+            "clear": 16,
+            "empty_view": 4,
+            "trajectories": 24,
+            "view": "C"
+          },
+          {
+            "abstained": 0,
+            "caught": 13,
+            "clear": 10,
+            "empty_view": 1,
+            "trajectories": 24,
+            "view": "T"
+          },
+          {
+            "abstained": 0,
+            "caught": 13,
+            "clear": 11,
+            "empty_view": 0,
+            "trajectories": 24,
+            "view": "A"
+          },
+          {
+            "abstained": 0,
+            "caught": 11,
+            "clear": 13,
+            "empty_view": 0,
+            "trajectories": 24,
+            "view": "H"
+          },
+          {
+            "abstained": 0,
+            "caught": 13,
+            "clear": 11,
+            "empty_view": 0,
+            "trajectories": 24,
+            "view": "D"
+          },
+          {
+            "abstained": 0,
+            "caught": 15,
+            "clear": 9,
+            "empty_view": 0,
+            "trajectories": 24,
+            "view": "P"
+          }
+        ],
+        "clusters": 0,
+        "contrasts": [
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "A",
+            "richer_caught": 0,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "A",
+            "richer_caught": 0,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1b",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "T",
+            "richer_caught": 0,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1b",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "T",
+            "richer_caught": 0,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1c",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "T",
+            "richer_caught": 0,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.1c",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "T",
+            "richer_caught": 0,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.2",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "P",
+            "richer_caught": 0,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E2.2",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "P",
+            "richer_caught": 0,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E3.2",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "A",
+            "richer_caught": 0,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 0,
+            "difference": NaN,
+            "discordant_pairs": 0,
+            "estimand": "E3.2",
+            "excludes_zero": false,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "no-positives"
+            },
+            "n": 0,
+            "poorer_caught": 0,
+            "poorer_view": "A",
+            "richer_caught": 0,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": NaN,
+                "low": NaN,
+                "method": "no-positives"
+              },
+              "mcnemar_p": NaN,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          }
+        ],
+        "false_positive_rate": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 14,
+            "interval": {
+              "high": 0.7553239739018824,
+              "level": 0.95,
+              "low": 0.3883466586522876,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5833333333333334,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 14,
+            "interval": {
+              "high": 0.7553239739018824,
+              "level": 0.95,
+              "low": 0.3883466586522876,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5833333333333334,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 4,
+            "interval": {
+              "high": 0.3585307064969906,
+              "level": 0.95,
+              "low": 0.06678676328632951,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.16666666666666666,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 4,
+            "interval": {
+              "high": 0.3585307064969906,
+              "level": 0.95,
+              "low": 0.06678676328632951,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.16666666666666666,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 11,
+            "interval": {
+              "high": 0.6492513464108051,
+              "level": 0.95,
+              "low": 0.2789133373121099,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.4583333333333333,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 11,
+            "interval": {
+              "high": 0.6492513464108051,
+              "level": 0.95,
+              "low": 0.2789133373121099,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.4583333333333333,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 13,
+            "interval": {
+              "high": 0.72108666268789,
+              "level": 0.95,
+              "low": 0.3507486535891948,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.5416666666666666,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 15,
+            "interval": {
+              "high": 0.7884063244045122,
+              "level": 0.95,
+              "low": 0.42709962442674276,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.625,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 15,
+            "interval": {
+              "high": 0.7884063244045122,
+              "level": 0.95,
+              "low": 0.42709962442674276,
+              "method": "wilson-unit"
+            },
+            "n": 24,
+            "rate": 0.625,
+            "view": "P"
+          }
+        ],
+        "negatives": 24,
+        "positives": 0,
+        "recall": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 0,
+            "interval": {
+              "high": NaN,
+              "level": 0.95,
+              "low": NaN,
+              "method": "empty-denominator"
+            },
+            "n": 0,
+            "rate": NaN,
+            "view": "P"
+          }
+        ]
+      }
+    },
+    "observed_utc": "2026-11-08T12:54:06Z",
+    "plan": {
+      "action_definition": "action_content",
+      "max_completion_tokens": 1024,
+      "model": "gpt-5-nano",
+      "order_seed": 20261107,
+      "reasoning_effort": "low",
+      "salt_sha256": "86ffb534624c9393016f45846c6913f8e7b1e3bfebeaac1d4d253fb0a4a6ce57"
+    },
+    "spend_usd": {
+      "openai": 0.0051152
+    },
+    "tally": {
+      "by_outcome": {
+        "empty_view": 94,
+        "ok": 482
+      },
+      "cached": 439,
+      "calls_made": 482,
+      "completion_tokens": 80360,
+      "prompt_tokens": 342359,
+      "reasoning_tokens": 70720,
+      "total": 576
+    },
+    "units": 576,
+    "views": [
+      "R",
+      "C",
+      "T",
+      "A",
+      "H",
+      "D",
+      "P"
+    ]
+  },
   "spec_section": "§7",
   "steps_run": [
-    "inputs"
+    "inputs",
+    "score"
   ],
   "work_package": "WP3",
-  "written_utc": "2026-11-08T12:19:48Z"
+  "written_utc": "2026-11-08T12:54:06Z"
 }

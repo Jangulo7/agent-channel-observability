@@ -1336,4 +1336,33 @@ An entry is added when the decision is made, not when it is noticed later.
 
 ## Section B — departures from the pre-registration
 
-*Empty. Section B opens at the `prereg-v2` tag; nothing is pre-registered yet.*
+*Section B opens at the `prereg-v2` tag, cut 2026-11-08 at commit `9a67d961`,
+after OSF registration [u6brn](https://osf.io/u6brn) was filed and approved.*
+
+### B-1. The record schema gained the section that holds the scoring results.
+
+- **When:** 2026-11-08, after the tag and before any full scoring run.
+- **What changed.** `results/v2/record_schema_v5.json`, a frozen artefact,
+  gains a `scoring` property on `wp3_channels_record`: the per-view
+  caught-tables, each view's recall and false-positive rate under both
+  abstention bounds, the registered contrasts, the scoring plan, the outcome
+  tally and the spend. The branch sets `additionalProperties: false`, so
+  without this the scoring run would have made every monitor call, computed
+  every contrast, and then failed to write the record.
+- **How it was caught.** A 25-trajectory smoke run was launched before the full
+  one precisely to exercise the write path. Measured throughput was 0.7 calls
+  per second, which put the full run at about six and a half hours, so the
+  smoke run was stopped and the schema fixed first rather than discovering the
+  rejection at the end of it.
+- **Why it is a deviation and not a bug fix.** It is both. The tag freezes the
+  schema among the analysis artefacts, so any change to it after the tag
+  belongs here regardless of how mechanical it is. Recording it costs nothing;
+  deciding case by case which frozen edits are "too small to log" is how a
+  freeze stops meaning anything.
+- **What it does not change.** No estimand, no decision rule, no interval
+  method, no denominator. The schema describes what a record may contain; it
+  does not compute anything. The contrasts, their clustering and their bounds
+  are unchanged from the registered plan.
+- **Results seen:** no. No estimand had been computed when this was written:
+  the smoke run was stopped before its contrasts were recorded, and the full
+  run had not started.

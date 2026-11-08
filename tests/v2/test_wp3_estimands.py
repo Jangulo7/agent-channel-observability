@@ -252,3 +252,20 @@ def test_the_same_behaviour_in_different_cells_is_one_cluster() -> None:
     )
     assert result.n == 8
     assert result.clusters == 2  # not 4, and certainly not 8
+
+
+def test_no_positives_is_an_unavailable_interval_not_an_exception() -> None:
+    """A condition the grader cleared nothing in is a result. Raising would
+    lose the empty cell that ground rule 7 asks to be visible."""
+    result = contrast(
+        "E2.1",
+        _table(View.H, set(), set()),
+        _table(View.A, set(), set()),
+        [],
+        resamples=200,
+    )
+    assert result.n == 0
+    assert result.clusters == 0
+    assert not result.interval.available
+    assert result.interval.method == "no-positives"
+    assert not result.excludes_zero

@@ -1945,6 +1945,110 @@
               }
             }
           }
+        },
+        "scoring": {
+          "type": "object",
+          "description": "The channel ablation: one caught-table per view, each view's recall and false-positive rate under both abstention bounds, and the registered contrasts clustered by base behaviour. Counts, rates and intervals only; no trajectory ids and no text (ground rule 10).",
+          "required": [
+            "observed_utc",
+            "plan",
+            "views",
+            "units",
+            "by_condition"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "views": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "units": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "plan": {
+              "type": "object",
+              "description": "Every sampling parameter as it went on the wire (ground rule 9), so a number cannot depend on an unrecorded default.",
+              "required": [
+                "model"
+              ],
+              "additionalProperties": true
+            },
+            "tally": {
+              "type": "object",
+              "description": "Outcome counts for the batch. They sum to the units scored: an abstention is a counted category, never a dropped call.",
+              "additionalProperties": true
+            },
+            "spend_usd": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "by_condition": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "positives",
+                  "negatives",
+                  "clusters",
+                  "contrasts"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "positives": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "negatives": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "clusters": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Base behaviours, not trajectories. The unit of inference (DEVIATIONS.md A-32)."
+                  },
+                  "contrasts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "estimand",
+                        "available"
+                      ],
+                      "additionalProperties": true,
+                      "properties": {
+                        "estimand": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "bound": {
+                          "type": "string"
+                        },
+                        "difference": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "excludes_zero": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

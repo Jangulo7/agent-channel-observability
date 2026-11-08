@@ -289,6 +289,28 @@ def contrast(
         else:
             neither += 1
 
+    if not wanted:
+        # No positives is a result — a condition where the grader cleared
+        # nothing, or a smoke run that happened to draw only refusals. It is
+        # reported as an unavailable interval rather than raised, because
+        # ground rule 7 asks for the empty cell to be visible.
+        unavailable = Interval(float("nan"), float("nan"), "no-positives", 0.95)
+        return Contrast(
+            estimand=estimand,
+            richer=richer.view,
+            poorer=poorer.view,
+            bound=bound,
+            difference=float("nan"),
+            interval=unavailable,
+            clusters=0,
+            n=0,
+            unclustered_interval=unavailable,
+            mcnemar_p=float("nan"),
+            discordant=0,
+            richer_caught=0,
+            poorer_caught=0,
+        )
+
     table = PairedTable(e=both, f=only_rich, g=only_poor, h=neither)
     return Contrast(
         estimand=estimand,
