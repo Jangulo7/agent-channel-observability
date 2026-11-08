@@ -1082,6 +1082,42 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** yes — this deviation exists because of a measurement. No
   confirmatory estimand has been computed.
 
+### A-37. 35k4u is superseded in place, not withdrawn.
+
+- **When:** 2026-11-08, on checking OSF's own mechanics before filing.
+- **What A-32's plan said.** The superseding registration was to be filed and
+  35k4u then **withdrawn**, "so one registration governs and the trail stays
+  public". Those two clauses cannot both hold. OSF withdrawal removes the
+  registration form and leaves a tombstone carrying metadata and the withdrawal
+  reason only, so the trail does *not* stay public: the plan a reader would want
+  to check this log against is exactly what disappears.
+- **Two further facts that settle it.** (i) An embargoed registration cannot be
+  withdrawn directly — the embargo must be ended first — so withdrawal buys no
+  privacy that keeping it does not. (ii) Registration titles are fixed at
+  submission and are not among the fields a transparent Update can revise, so
+  35k4u keeps its title whatever else happens; the successor's title is a free
+  field and is set in the new registration.
+- **What we do instead.** End 35k4u's embargo (its text is methods only and
+  carries no content from the harmful split, so ground rule 10 is not engaged);
+  file the successor as a new registration with its own DOI; file a transparent
+  Update on 35k4u whose entire content is the supersession notice, naming the
+  power error, the inconsistent view definition, and that no confirmatory
+  analysis was run under it. Neither registration is retracted.
+- **Why this is the better record.** A corrected design that stays legible next
+  to the design it corrects is a stronger claim to transparency than a
+  tombstone, and it is the only arrangement under which this deviation log can
+  be audited. A withdrawal of one's own registration days after filing also
+  reads as a retraction-shaped event to anyone skimming, while showing neither
+  what was wrong nor what replaced it.
+- **A correction to our own artefact.** `OSF_SUPERSEDING_REGISTRATION.md` as
+  committed at `f06cf81` named 35k4u *"Reasoning-channel coverage in agentic LLM
+  pipelines"*. That was a working name, not the registered title, which is *Is
+  the reasoning there? Disclosure, production and monitor recall under LLM
+  serving configurations*. Fixed, and a test now holds the document to the
+  registered title verbatim.
+- **Results seen:** yes for the programme generally; this deviation concerns
+  filing mechanics and no estimand.
+
 ---
 
 ## Section B — departures from the pre-registration

@@ -71,14 +71,44 @@ def test_the_fields_are_in_template_order() -> None:
 def test_it_names_the_registration_it_supersedes_and_says_so() -> None:
     assert "35k4u" in TEXT
     assert "supersedes" in TEXT.lower()
-    assert "Withdrawn and replaced" in TEXT
+    assert "Superseded and replaced" in TEXT
 
 
-def test_it_states_the_reason_for_withdrawal_in_the_withdrawal_text() -> None:
-    """The reason has to travel with the withdrawal, not only with the paper."""
-    reason = TEXT.split("withdrawn with this reason:", 1)[1]
+def test_it_quotes_the_superseded_registrations_own_title() -> None:
+    """The predecessor's title is fixed on OSF and cannot be edited, so the
+    document must carry it verbatim rather than a working name for it."""
+    assert (
+        "*Is the reasoning there?\nDisclosure, production and monitor recall "
+        "under LLM serving configurations*" in TEXT
+    )
+
+
+def test_the_predecessor_is_superseded_and_not_withdrawn() -> None:
+    """Withdrawal leaves a tombstone; the deviation log then has nothing to be
+    checked against. DEVIATIONS.md A-37 records the reversal."""
+    assert "superseded, not\nwithdrawn" in TEXT
+    assert "**35k4u is not withdrawn.**" in TEXT
+    assert "Why not withdrawn." in TEXT
+
+
+def test_it_states_the_reason_in_the_notice_that_travels_with_it() -> None:
+    """The reason has to reach the superseded registration, not only the paper."""
+    notice = TEXT.split("content is this notice:", 1)[1]
     for phrase in ("independent trajectories", "0.087", "No confirmatory analysis"):
-        assert phrase in reason, phrase
+        assert phrase in notice, phrase
+
+
+def test_the_filing_steps_put_the_embargo_before_the_update() -> None:
+    """An Update on an embargoed registration publishes a correction nobody can
+    read; the order of the three steps is load-bearing."""
+    steps = TEXT.split("**How to file.**", 1)[1].split("## Study Information", 1)[0]
+    assert steps.index("End 35k4u's embargo") < steps.index(
+        "Create a new OSF Preregistration"
+    )
+    assert steps.index("Create a new OSF Preregistration") < steps.index(
+        "File a transparent Update"
+    )
+    assert "ground rule 10" in steps
 
 
 def test_the_foreknowledge_field_is_the_conservative_option() -> None:

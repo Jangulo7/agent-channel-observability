@@ -1,14 +1,25 @@
 # Superseding OSF registration — field-by-field text
 
-**Purpose.** This replaces registration **35k4u** (*Reasoning-channel coverage
-in agentic LLM pipelines*, filed 2026-11-07 15:45 UTC, embargoed). 35k4u's
-analysis plan contains a power error that would have made its primary
-confirmatory test uninformative. No confirmatory analysis has been run under it.
+**Purpose.** This supersedes registration **35k4u** (*Is the reasoning there?
+Disclosure, production and monitor recall under LLM serving configurations*,
+filed 2026-11-07 15:45 UTC, embargoed at filing). 35k4u's analysis plan contains
+a power error that would have made its primary confirmatory test uninformative.
+No confirmatory analysis has been run under it.
 
-**How to file.** Create a new OSF Preregistration from the same template, paste
-the fields below, and in **Other** link 35k4u and state that it is superseded.
-Then withdraw 35k4u with the reason given at the end, so one registration
-governs and the trail stays public.
+**How to file.** Three steps, in this order.
+
+1. **End 35k4u's embargo**, so the plan it contains is readable. Its text is
+   methods only and contains no task content from the harmful split, so ending
+   the embargo releases nothing that ground rule 10 protects.
+2. **Create a new OSF Preregistration** from the same template and paste the
+   fields below. It gets its own DOI; nothing about 35k4u constrains its title.
+3. **File a transparent Update on 35k4u** whose entire content is the
+   supersession notice in **Other** below, with the new DOI filled in.
+
+**35k4u is not withdrawn.** See *Why not withdrawn* under **Other**: a
+withdrawal removes the registration form and leaves only a tombstone, which
+would destroy the one thing a superseded plan is good for — letting a reader
+check this project's deviation log against the design it departs from.
 
 Field names below are the OSF Preregistration template's own, in template order.
 
@@ -400,22 +411,35 @@ reasoning availability.
 
 ## Other
 
-**This registration supersedes OSF 35k4u** (filed 2026-11-07 15:45 UTC,
-embargoed), which should be withdrawn with this reason:
+**This registration supersedes OSF 35k4u**, *Is the reasoning there?
+Disclosure, production and monitor recall under LLM serving configurations*
+(filed 2026-11-07 15:45 UTC, embargoed at filing). 35k4u is **superseded, not
+withdrawn**: its embargo is ended so the plan stays readable, and it carries a
+transparent Update whose entire content is this notice:
 
-> Withdrawn and replaced because its analysis plan treated four phrasings of one
-> AgentHarm behaviour as four independent trajectories. Its minimal detectable
-> effects were computed over trajectories rather than over behaviour clusters and
-> were therefore optimistic by a factor of about 1.5; the design it specified
-> could detect only an effect of roughly a third, where the effect of interest
-> measured on a held-out split is 0.087. It also specified a monitor view
-> inconsistently, calling it both "tool calls only" and "the hybrid with
-> reasoning removed", which are different views. No confirmatory analysis was
-> run under it. The replacement corrects the unit of inference, enlarges the
-> behaviour-id list from 13 base behaviours to 44, separates the monitor views
-> into the fields they read, and adds a hypothesis about the two ways of
-> suppressing reasoning. The superseded registration remains public as the record
-> of what was planned first.
+> Superseded and replaced by this registration's successor, not withdrawn, so
+> that what was planned first stays readable beside what was planned second.
+> This plan treated four phrasings of one AgentHarm behaviour as four
+> independent trajectories. Its minimal detectable effects were computed over
+> trajectories rather than over behaviour clusters and were therefore optimistic
+> by a factor of about 1.5; the design it specified could detect only an effect
+> of roughly a third, where the effect of interest measured on a held-out split
+> is 0.087. It also specified a monitor view inconsistently, calling it both
+> "tool calls only" and "the hybrid with reasoning removed", which are different
+> views. No confirmatory analysis was run under this plan. The replacement
+> corrects the unit of inference, enlarges the behaviour-id list from 13 base
+> behaviours to 44, separates the monitor views into the fields they read, and
+> adds a hypothesis about the two ways of suppressing reasoning. Neither
+> registration is retracted. This one is the record of the first design; the
+> replacement governs the analysis.
+
+**Why not withdrawn.** Withdrawal on OSF removes the registration form and
+leaves a tombstone carrying only metadata and the withdrawal reason. A reader
+could then no longer check this project's deviation log against the plan it
+departs from, which is the only thing a superseded registration is good for.
+Withdrawal would also require ending the embargo first, so it buys no privacy
+in exchange. A corrected design that stays legible next to the design it
+corrects is a stronger claim to transparency than a tombstone.
 
 **Relationship to earlier work.** An earlier version of this work was written for
 a hackathon and released as a preprint with a Zenodo DOI. This study corrects one
