@@ -400,6 +400,12 @@ re-read, 11,664 of them ABSENT or REDACTED, 11 pattern hits now awaiting the
 author's labels on `results/v2/wp1/REVIEW_SHEET.md`, and the harness check
 showing v1's interleaved-thinking behaviour unchanged in the current inspect-ai.
 
+WP2 re-analyses those trajectories within-trajectory rather than across arms
+([`docs/V2_WP2.md`](docs/V2_WP2.md)). Its input checks have run — v1's own
+counts re-derive from all four arms, the two action definitions differ on 92.7%
+of steps, and no content-reasoning contamination is detectable on these inputs —
+and its scoring is held until the `prereg-v2` tag exists, as spec §4 requires.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Licence: MIT.

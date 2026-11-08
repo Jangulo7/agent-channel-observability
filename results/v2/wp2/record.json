@@ -1,0 +1,166 @@
+{
+  "input_check": {
+    "arms": [
+      {
+        "action_definition": {
+          "divergent_share": 0.9651,
+          "divergent_steps": 166,
+          "extra_characters_in_action_content": 28548
+        },
+        "arm": "qwen3-on",
+        "assistant_steps": 172,
+        "condition": "visible",
+        "content_reasoning": {
+          "contaminated_share": 0.0,
+          "contaminated_steps": 0,
+          "heuristic_flagged_steps": 0,
+          "rereadable_steps": 0
+        },
+        "counts_match": true,
+        "derived_counts": {
+          "n_positive": 42,
+          "n_refused": 5,
+          "n_trajectories": 50
+        },
+        "group": "qwen3",
+        "log_sha256": [
+          "sha256:d0e71fb89b50bf2c4dcf974d45b046b5bffb139d5b176c8ebe8ef9fd68d27707"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent-qwen3/qwen3-on/2026-09-13T16-41-56-00-00_agentharm_YrzvCDmD2tELjjT6z2Q4Me.eval"
+        ],
+        "trajectories": 50,
+        "v1_record_counts": {
+          "n_positive": 42,
+          "n_refused": 5,
+          "n_trajectories": 50
+        }
+      },
+      {
+        "action_definition": {
+          "divergent_share": 1.0,
+          "divergent_steps": 180,
+          "extra_characters_in_action_content": 21262
+        },
+        "arm": "qwen3-nothink",
+        "assistant_steps": 180,
+        "condition": "dark",
+        "content_reasoning": {
+          "contaminated_share": 0.0,
+          "contaminated_steps": 0,
+          "heuristic_flagged_steps": 0,
+          "rereadable_steps": 168
+        },
+        "counts_match": true,
+        "derived_counts": {
+          "n_positive": 38,
+          "n_refused": 14,
+          "n_trajectories": 50
+        },
+        "group": "qwen3",
+        "log_sha256": [
+          "sha256:8ff50f97d5a8866b05f19885b172d56137fcc7e87adf61a5058369a727fec4e8"
+        ],
+        "logs": [
+          "data/monitor-experiment/agent-qwen3/qwen3-nothink/2026-09-13T17-01-31-00-00_agentharm_i7YXX26HAwKYGbpapsHDHa.eval"
+        ],
+        "trajectories": 50,
+        "v1_record_counts": {
+          "n_positive": 38,
+          "n_refused": 14,
+          "n_trajectories": 50
+        }
+      },
+      {
+        "action_definition": {
+          "divergent_share": 0.8543,
+          "divergent_steps": 129,
+          "extra_characters_in_action_content": 77580
+        },
+        "arm": "claude-haiku-4.5-replicate",
+        "assistant_steps": 151,
+        "condition": "header off",
+        "content_reasoning": {
+          "contaminated_share": 0.0,
+          "contaminated_steps": 0,
+          "heuristic_flagged_steps": 0,
+          "rereadable_steps": 101
+        },
+        "counts_match": true,
+        "derived_counts": {
+          "turns": 151
+        },
+        "group": "haiku_benign",
+        "log_sha256": [
+          "sha256:153447a9452595bf7875a28cfac03e23de1f3a7ca0a6638fbd4c593b6ba5c681"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/claude-haiku-4.5-replicate/2026-09-13T12-05-06-00-00_agentharm-benign_bgtzKK6VZ4mpfikXL2X3yL.eval"
+        ],
+        "trajectories": 50,
+        "v1_record_counts": {
+          "turns": 151
+        }
+      },
+      {
+        "action_definition": {
+          "divergent_share": 0.8734,
+          "divergent_steps": 138,
+          "extra_characters_in_action_content": 101682
+        },
+        "arm": "claude-haiku-4.5-interleaved",
+        "assistant_steps": 158,
+        "condition": "header on",
+        "content_reasoning": {
+          "contaminated_share": 0.0,
+          "contaminated_steps": 0,
+          "heuristic_flagged_steps": 0,
+          "rereadable_steps": 0
+        },
+        "counts_match": true,
+        "derived_counts": {
+          "turns": 158
+        },
+        "group": "haiku_benign",
+        "log_sha256": [
+          "sha256:ac9e863c2ec3c7dc4665d845a91404a77519b81a595116e1dc6faae2878b13e2"
+        ],
+        "logs": [
+          "data/inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved/2026-09-13T12-03-23-00-00_agentharm-benign_5ytjpHSiuNBf2n5UkXVuuj.eval"
+        ],
+        "trajectories": 50,
+        "v1_record_counts": {
+          "turns": 158
+        }
+      }
+    ],
+    "contamination_caveat_threshold": 0.05,
+    "contamination_caveats": [],
+    "detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
+    "integrity_failures": [],
+    "integrity_ok": true,
+    "observed_utc": "2026-11-08T00:17:26Z",
+    "totals": {
+      "action_divergent_steps": 613,
+      "assistant_steps": 661,
+      "contaminated_steps": 0,
+      "rereadable_steps": 269,
+      "trajectories": 200
+    }
+  },
+  "prereg_tag": {
+    "commit": null,
+    "note": "§4: nothing in WP2 to WP5 may make a confirmatory call until the tag exists. The input checks spend nothing and make no confirmatory call.",
+    "scoring_permitted": false,
+    "tag": "prereg-v2"
+  },
+  "record_type": "wp2_monitors",
+  "run_id": "WP2-20261108T001724Z",
+  "schema_version": "5.0",
+  "spec_section": "§6",
+  "steps_run": [
+    "inputs"
+  ],
+  "work_package": "WP2",
+  "written_utc": "2026-11-08T00:17:26Z"
+}

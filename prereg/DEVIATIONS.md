@@ -835,6 +835,33 @@ An entry is added when the decision is made, not when it is noticed later.
   USD 0.00 and reproduces every measurement with headers intact.
 - **Results seen:** 1b's first full run.
 
+### A-30. The v1 records carry no log hashes, so WP2 verifies counts instead.
+
+- **When:** 2026-11-08, WP2 input check.
+- **Spec text:** §6, Inputs: "Verify that each input log's SHA-256 matches the
+  v1 record before use."
+- **What the records actually hold.** `results/monitor_experiment_qwen3/`
+  `monitor_record.json` and `results/turn_boundary_followup.json` record counts
+  and configurations and **no file digests at all**. The only `source_hash` in
+  any v1 record is in `observability_record_reasoning.json`, and it is a
+  corpus-level hash of `inspect_logs_reasoning` — a different corpus from WP2's
+  inputs. There is nothing for an input log's SHA-256 to match.
+- **What we did instead, and why it is stronger.** v1's own per-arm counts are
+  **re-derived from the logs** and compared to the v1 record. A digest would
+  show the bytes had not changed; the counts show the file still says what v1
+  said it said, which is the property the check was for. All four arms agree
+  exactly: `qwen3-on` 50 trajectories, 42 positive, 5 refused; `qwen3-nothink`
+  50, 38, 14; `claude-haiku-4.5-replicate` 151 turns;
+  `claude-haiku-4.5-interleaved` 158 turns.
+- **And the gap is closed from here.** Every input log's SHA-256 is now recorded
+  in `results/v2/wp2/record.json`, so any later change is caught — the check v1
+  could not perform is available to v3.
+- **A guard against the check passing vacuously:** an arm for which the v1
+  record states no counts is an integrity FAILURE, not a pass. Absence is not
+  agreement, and a check that compares nothing to nothing while looking like a
+  check is worse than no check.
+- **Results seen:** no monitor call has been made. Counts only.
+
 ---
 
 ## Section B — departures from the pre-registration

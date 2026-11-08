@@ -13,7 +13,7 @@ V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
-        wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision
+        wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -84,6 +84,14 @@ wp1-raw:  ## 1b: the raw-response probe through the WP4 probe. Cents.
 
 wp1-precision:  ## Recompute the detector's precision from the labelled sheet.
 	$(V2PY) scripts/v2/wp1.py --precision
+
+# --- WP2: monitor re-analysis ----------------------------------------------- #
+#
+# The input checks are free and make no confirmatory call. Scoring refuses until
+# the prereg-v2 tag exists (spec §4).
+
+wp2-inputs:  ## WP2's input checks against the v1 records. No spend.
+	$(V2PY) scripts/v2/wp2.py --step inputs
 
 # --- Pre-registration ------------------------------------------------------- #
 

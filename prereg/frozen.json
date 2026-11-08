@@ -32,7 +32,7 @@
     },
     "results/v2/record_schema_v5.json": {
       "purpose": "schema 5.0, which every v2 record validates against",
-      "sha256": "sha256:8e9572e7f7b750df16b0f94d46816573cfaad966b39289f5cc9b885d61bec7a9"
+      "sha256": "sha256:f46cd4e4215bdd9c0b90f18fc5346a604199d38a2ae9e2e1eae0162ee6863e8b"
     },
     "src/channels_v2/monitors/prompts/A.txt": {
       "purpose": "monitor prompt, action/content view",
@@ -81,5 +81,5 @@
   },
   "wp1_detector_config_sha256": "sha256:147f07757d3f9a06e95f6b0209e6fceaddfaea86fdc26f83a7afd7f7433c20ea",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-08T00:12:46Z"
+  "written_utc": "2026-11-08T00:19:16Z"
 }

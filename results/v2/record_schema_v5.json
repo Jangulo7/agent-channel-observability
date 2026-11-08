@@ -8,6 +8,7 @@
     { "$ref": "#/$defs/prompt_development_record" },
     { "$ref": "#/$defs/wp1_audit_record" },
     { "$ref": "#/$defs/wp1_review_sheet" },
+    { "$ref": "#/$defs/wp2_monitors_record" },
     { "$ref": "#/$defs/manifest" }
   ],
   "$defs": {
@@ -522,6 +523,49 @@
             }
           }
         }
+      }
+    },
+    "wp2_monitors_record": {
+      "type": "object",
+      "description": "WP2 (spec section 6): monitor re-analysis on v1's existing trajectories, within-trajectory. Counts, rates, hashed ids and hashes only; no trajectory text (ground rule 10).",
+      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "steps_run", "prereg_tag"],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": { "const": "wp2_monitors" },
+        "schema_version": { "const": "5.0" },
+        "work_package": { "const": "WP2" },
+        "spec_section": { "type": "string" },
+        "run_id": { "type": "string", "minLength": 1 },
+        "written_utc": { "$ref": "#/$defs/utc" },
+        "steps_run": { "type": "array", "items": { "enum": ["inputs", "score"] } },
+        "prereg_tag": {
+          "type": "object",
+          "description": "Section 4: nothing in WP2 to WP5 may make a confirmatory call until the prereg-v2 tag exists. Read from git, because a file saying the tag exists is not the tag existing.",
+          "required": ["tag", "commit", "scoring_permitted"],
+          "additionalProperties": true,
+          "properties": {
+            "tag": { "type": "string", "minLength": 1 },
+            "commit": { "type": ["string", "null"] },
+            "scoring_permitted": { "type": "boolean" }
+          }
+        },
+        "input_check": {
+          "type": "object",
+          "description": "The three checks that must pass before any trajectory is scored: v1's own counts re-derived from the logs (the v1 records carry no log hashes, so there is nothing to match a digest against); how often the two action definitions disagree (A-15 promised this rather than assuming it); and how many turns carry reasoning in the visible text, which attenuates E2.1 because H-stripped is the action/content view and stripping reasoning BLOCKS does not strip reasoning from the message text.",
+          "required": ["arms", "integrity_ok", "totals"],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": { "$ref": "#/$defs/utc" },
+            "arms": { "type": "array", "items": { "type": "object" } },
+            "detector_patterns_sha256": { "$ref": "#/$defs/sha256" },
+            "contamination_caveat_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+            "integrity_failures": { "type": "array", "items": { "type": "string" } },
+            "integrity_ok": { "type": "boolean" },
+            "contamination_caveats": { "type": "array", "items": { "type": "object" } },
+            "totals": { "type": "object" }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
       }
     },
     "manifest": {

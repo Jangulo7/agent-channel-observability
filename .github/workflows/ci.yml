@@ -74,6 +74,13 @@ jobs:
       - name: The WP1 audit's invariants hold
         run: uv run pytest -m "not integration" tests/v2/test_wp1_audit.py -q
 
+      # WP2's inputs still re-derive v1's own counts, the action definitions
+      # still diverge enough to need A-15's sensitivity analysis, and the dark
+      # arms are still the ones with unreadable steps.
+      - name: WP2's input checks hold
+        run: uv run pytest -m "not integration" tests/v2/test_wp2_inputs.py
+          tests/v2/test_wp4_probe.py -q
+
       # The behaviour ids still derive from the v1 logs, and the minimal
       # detectable effects still reproduce from their seed.
       - name: Behaviour ids and minimal detectable effects re-derive
