@@ -1168,6 +1168,37 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** no estimand has been computed. The powered trajectories
   exist and no monitor has scored them.
 
+### A-39. The generation record was overwritten per invocation, not accumulated.
+
+- **When:** 2026-11-08, on reading `data/raw/wp3/generation.json` to build the
+  scorer's cell list.
+- **What happened.** `scripts/v2/wp3_generate.py` collected this invocation's
+  cells into a list and wrote that list as the whole record. The powered design
+  was generated in two calls — conditions A and C-soft first, then C and B — so
+  the second call's write left the record holding **7 cells where 16 exist on
+  disk**. The A and C-soft entries, with their log paths, log hashes, sample
+  counts and per-cell failure counts, were gone from the record.
+- **What was and was not lost.** Nothing irrecoverable: the 16 `.eval` logs are
+  on disk, and `ledger_backfill.json` holds every cell's spend keyed by log
+  path, so the budget record was intact throughout. What was lost is the
+  record *the paper cites* for half the design — which under ground rule 7 is
+  the kind of silent loss the rule exists to prevent, even though the
+  measurements survived.
+- **What we did.** The record now accumulates: `merge_cells` takes the union by
+  cell name, a fresh entry superseding an earlier one of the same name.
+  `--ledger-only` additionally rebuilds any cell missing from the record
+  straight from its log, and marks those entries `reconstructed_from_log: true`
+  so a reader can tell a cell recorded as it ran from one recovered afterwards.
+  Each cell also carries its own `model` and `reasoning_parser` now, because the
+  design spans two parser settings and one model name at the top of the record
+  cannot be right for all of them.
+- **A counted outcome this surfaced.** Six of the seven recorded cells show
+  `samples_failed` of 1 or 2, from `RuntimeError('Event loop is closed')` at the
+  end of a sample. These are counted in the record and stay in the denominator
+  per ground rule 7; `fail_on_error` is 0.2, so the cells are valid. The failure
+  rate is about 0.6 per cent and will be reported, not rounded away.
+- **Results seen:** no estimand has been computed.
+
 ---
 
 ## Section B — departures from the pre-registration

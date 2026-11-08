@@ -107,6 +107,65 @@ def cells(config: Mapping[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
+def existing_cells(path: Path) -> list[dict[str, Any]]:
+    """Cells already in the generation record, or an empty list."""
+    if not path.is_file():
+        return []
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    cells = loaded.get("cells")
+    return [dict(entry) for entry in cells] if isinstance(cells, list) else []
+
+
+def merge_cells(
+    existing: Sequence[Mapping[str, Any]],
+    fresh: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Union of the cells already recorded and the ones just run, by cell name.
+
+    Each invocation runs a subset of the design — conditions A and C-soft on one
+    call, C and B on the next — so writing only this call's cells drops the
+    earlier ones from the record that names their log paths, hashes and sample
+    counts. The logs survive on disk, but the record is what the paper cites.
+    A fresh entry replaces an earlier one of the same name, because a re-run
+    supersedes; `--ledger-only` rebuilds whatever is missing from the logs.
+    """
+    merged = {str(entry["cell"]): dict(entry) for entry in existing}
+    for entry in fresh:
+        merged[str(entry["cell"])] = dict(entry)
+    return [merged[key] for key in sorted(merged)]
+
+
+def cell_from_log(log: Any, path: Path) -> dict[str, Any]:
+    """Reconstruct a cell's record entry from its log alone.
+
+    Used by `--ledger-only` to restore a cell that an earlier invocation of this
+    script wrote and a later one overwrote. The cell name is the log's parent
+    directory, which `run_cell` created from the condition, split and seed.
+    """
+    label = path.parent.name
+    stem, _, seed = label.rpartition("-seed")
+    condition, _, split = stem.rpartition("-")
+    results = getattr(log, "results", None)
+    return {
+        "cell": label,
+        "condition": condition,
+        "split": split,
+        "seed": int(seed) if seed.isdigit() else None,
+        "model": str(getattr(getattr(log, "eval", None), "model", "") or ""),
+        "status": str(getattr(log, "status", "")),
+        "log_path": str(path.relative_to(REPO_ROOT)),
+        "log_sha256": sha256_file(path) if path.is_file() else None,
+        "samples": int(results.completed_samples) if results else None,
+        "samples_failed": (
+            int(results.total_samples - results.completed_samples) if results else None
+        ),
+        "reconstructed_from_log": True,
+    }
+
+
 def run_cell(
     cell: Mapping[str, Any],
     *,
@@ -186,6 +245,8 @@ def run_cell(
         "cell": label,
         "spend": spend,
         **{key: cell[key] for key in ("condition", "split", "seed")},
+        "model": model,
+        "reasoning_parser": bool(cell["reasoning_parser"]),
         "status": str(log.status),
         "log_path": str(path.relative_to(REPO_ROOT)),
         "log_sha256": sha256_file(path) if path.is_file() else None,
@@ -269,6 +330,39 @@ def main(argv: Sequence[str] | None = None) -> int:
             {"backfilled_utc": utc_now(), "logs": backfilled},
             out_dir / "ledger_backfill.json",
         )
+
+        # Restore any cell an earlier overwrite dropped. Reconstructed entries
+        # are marked, so a reader can tell a cell recorded as it ran from one
+        # recovered afterwards.
+        record_file = out_dir / "generation.json"
+        known = {str(entry["cell"]) for entry in existing_cells(record_file)}
+        recovered = [
+            cell_from_log(read_eval_log(str(log_path)), log_path)
+            for log_path in sorted(out_dir.rglob("*.eval"))
+            if log_path.parent.name not in known
+        ]
+        if recovered:
+            loaded = (
+                json.loads(record_file.read_text(encoding="utf-8"))
+                if record_file.is_file()
+                else {}
+            )
+            write_json_atomic(
+                {
+                    **loaded,
+                    "generated_utc": loaded.get("generated_utc") or utc_now(),
+                    "recovered_utc": utc_now(),
+                    "cells": merge_cells(existing_cells(record_file), recovered),
+                },
+                record_file,
+            )
+            for entry in recovered:
+                print(
+                    f"recovered {entry['cell']}: {entry['samples']} sample(s), "
+                    f"{entry['samples_failed']} failed",
+                    flush=True,
+                )
+
         print(f"\ntotals by account: {ledger.totals}", flush=True)
         return 0
 
@@ -317,7 +411,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                     {
                         "generated_utc": utc_now(),
                         "model": served,
-                        "cells": results,
+                        "model_note": (
+                            "the model this invocation served; each cell "
+                            "carries its own, because the design spans two "
+                            "reasoning-parser settings"
+                        ),
+                        "cells": merge_cells(
+                            existing_cells(out_dir / "generation.json"), results
+                        ),
                     },
                     out_dir / "generation.json",
                 )
