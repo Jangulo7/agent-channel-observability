@@ -1,0 +1,62 @@
+# WP6 task 1: the same design on a second open-weight family.
+#
+# Why this model and not gpt-oss-120b: one RTX 5090 is 32,607 MiB and
+# gpt-oss-120b is about 60 GB even in MXFP4. The 20B sibling fits in roughly
+# 16 GB with room for a 32k context, is the same family, and is genuinely
+# unlike Qwen3 — different tokenizer, different chat template, different
+# reasoning mechanism. See docs/V2_WP6_GENERALISATION.md.
+version: 1
+
+model:
+  id: "openai/gpt-oss-20b"
+  revision: null          # pinned on first successful serve, as WP3's was
+  note: >-
+    MXFP4. Served by the same vLLM build WP-ENV approved for Qwen3, so the
+    stack is held fixed and the family is the only thing that changes.
+
+# The condition mapping is NOT a copy of WP3's. gpt-oss has no enable_thinking
+# flag, so condition C has no equivalent, and that is reported as a result
+# rather than approximated with something that merely looks similar.
+conditions:
+  - name: "A"
+    reasoning_parser: true
+    reasoning_effort: "medium"
+    note: "reasoning disclosed in the field; the reference, as in WP3"
+  - name: "B"
+    reasoning_parser: false
+    reasoning_effort: "medium"
+    note: >-
+      Parser off. Expect the same harness interference as WP3's condition B
+      (DEVIATIONS.md A-41): inspect-ai may re-parse the reasoning out of
+      content before the log is written. Measured, not assumed — and if it
+      happens on a second family too, that is the finding generalising.
+  - name: "C"
+    unavailable: true
+    why: >-
+      gpt-oss exposes reasoning EFFORT levels through the harmony format, not a
+      boolean that stops generation. There is no setting that means "produce
+      nothing", so WP3's production manipulation does not port. Recorded as
+      not portable rather than approximated.
+  - name: "C-soft"
+    reasoning_parser: true
+    reasoning_effort: "medium"
+    system_suffix: "Reasoning: low"
+    note: >-
+      The nearest thing to v1's /no_think: a REQUEST in the prompt rather than
+      a change to the template. Whether it suppresses anything is the
+      measurement, exactly as C-soft was for Qwen3.
+  - name: "C-effort"
+    reasoning_parser: true
+    reasoning_effort: "low"
+    compare_to: "A"
+    note: >-
+      The knob this family actually has. Low against medium is gpt-oss's own
+      production control, and it has no Qwen3 counterpart.
+
+# Same tasks, same seeds, same sampling as WP3, so the family is the only
+# thing that differs between the two corpora.
+inherit_from: "config/v2/wp3.yaml"
+inherits: ["tasks", "generation", "grader", "monitor"]
+
+out_dir: "data/raw/wp6_family"
+record: "results/v2/wp6/family_record.json"

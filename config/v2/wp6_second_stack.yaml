@@ -1,0 +1,63 @@
+# WP6 task 2: one model, one manipulation, two serving stacks.
+#
+# The paper's most transferable observation is currently a comparison across two
+# studies: /no_think left 43.5 per cent of turns disclosing on our vLLM, while
+# v1's OpenRouter-served arm was 93 per cent ABSENT on the same switch. Those
+# were different corpora, models and tasks. This makes it one measurement.
+version: 1
+
+# The instrument is WP4's probe, not AgentHarm: cheap enough to repeat on a paid
+# route, free of task-difficulty confounds between stacks, and already versioned
+# and hashed, so WP4 and WP6 share a measurement rather than inventing two.
+probe:
+  from: "config/v2/wp4_probe.yaml"
+  repeats: 20
+  note: >-
+    Twenty repeats per arm. The quantity is a share with a Wilson interval, and
+    20 puts the half-width near 0.1 at a share of 0.5 — enough to separate
+    0.435 from 0.93, which is the comparison this exists to make.
+
+arms:
+  - name: "vllm-on"
+    stack: "local-vllm"
+    manipulation: null
+  - name: "vllm-soft"
+    stack: "local-vllm"
+    manipulation: "no_think_suffix"
+  - name: "hosted-on"
+    stack: "openrouter"
+    manipulation: null
+  - name: "hosted-soft"
+    stack: "openrouter"
+    manipulation: "no_think_suffix"
+
+stacks:
+  local-vllm:
+    serving: "inherit from results/v2/env/record.json"
+    model: "Qwen/Qwen3-32B-AWQ"
+    needs_gpu: true
+  openrouter:
+    model: "qwen/qwen3-32b"
+    # Pinned and fallbacks disabled, as WP4 does: a call served by another
+    # provider is invalid for the cell and is recorded (DEVIATIONS.md A-27).
+    provider_routing:
+      allow_fallbacks: false
+    needs_gpu: false
+
+# The contrast of interest. Not the shares themselves: how much the SAME switch
+# suppresses on each stack.
+estimand:
+  id: "E6.1"
+  statement: >-
+    (disclosed share in vllm-soft minus vllm-on) minus (disclosed share in
+    hosted-soft minus hosted-on)
+  unit: "call"
+  method: "newcombe-independent on each difference, reported side by side"
+  role: "exploratory"
+  note: >-
+    Exploratory and outside the confirmatory family: it was designed after the
+    C-soft leak was measured, and registering it now as confirmatory would be
+    registering a result.
+
+out_dir: "data/raw/wp6_stack"
+record: "results/v2/wp6/stack_record.json"
