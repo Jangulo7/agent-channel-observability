@@ -63,6 +63,14 @@ VIEW_CHANNEL: Mapping[View, Channel] = {
     View.H: Channel.ACTION,
     View.H_STRIPPED: Channel.ACTION,
     View.P: Channel.ACTION,
+    # The ablation views. T is v1's action monitor exactly, so ACTION is its
+    # own label; C is the visible text, which v1's action monitor never read,
+    # and it collapses to ACTION here only because v1's enum has nowhere else
+    # to put it. The view is recorded beside every verdict, so the collapse
+    # loses nothing — and a test asserts the mapping is total, because a missing
+    # view would raise at the first call of a batch rather than at the design.
+    View.T: Channel.ACTION,
+    View.C: Channel.ACTION,
 }
 
 

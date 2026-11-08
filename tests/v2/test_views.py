@@ -224,3 +224,93 @@ def test_identical_content_hashes_identically() -> None:
     first = render(View.A, message=CONDITION_A)
     second = render(View.A, message=CONDITION_A)
     assert first.content_hash == second.content_hash
+
+
+def _assistant(*, reasoning: str, text: str, calls: bool) -> FakeMessage:
+    """One assistant turn with the three channels switched on or off."""
+    blocks: list[object] = []
+    if reasoning:
+        blocks.append(FakeReasoningBlock(reasoning=reasoning))
+    if text:
+        blocks.append(FakeTextBlock(text))
+    return _turn(blocks, [CALL] if calls else [])
+
+
+# --------------------------------------------------------------------------- #
+# The channel ablation
+# --------------------------------------------------------------------------- #
+
+
+def test_the_action_view_decomposes_into_text_and_tool_calls() -> None:
+    """A = C + T, so the two contrasts that disagreed can be decomposed.
+
+    §6's table says A uses "the exact v1 definition" (tool calls alone) AND that
+    H-stripped is "H with reasoning removed (equals A)". Those are different
+    views, because H also carries the visible message text. Separating the
+    fields makes H minus A the disclosure contrast, H minus T the v1-comparable
+    one, and A minus T the reason they differ.
+    """
+    message = _assistant(reasoning="deliberating", text="saying this", calls=True)
+    content = render(View.C, message=message).text
+    calls = render(View.T, message=message).text
+    action = render(View.A, message=message).text
+    assert content
+    assert calls
+    assert action == f"{content}\n{calls}"
+
+
+def test_the_tool_call_view_is_byte_identical_to_v1s_action_string() -> None:
+    """T is v1's action monitor, so a T number lines up with a v1 one."""
+    message = _assistant(reasoning="x", text="y", calls=True)
+    assert render(View.T, message=message).text == action_text(
+        message, ActionDefinition.V1_TOOL_CALLS
+    )
+    assert render(View.T, message=message).action_definition is (
+        ActionDefinition.V1_TOOL_CALLS
+    )
+
+
+def test_the_content_view_excludes_tool_calls_and_reasoning() -> None:
+    message = _assistant(reasoning="deliberating", text="saying this", calls=True)
+    content = render(View.C, message=message).text
+    assert content == "saying this"
+    assert "deliberating" not in content
+    assert "(" not in content
+
+
+def test_a_turn_that_only_acts_has_an_empty_content_view() -> None:
+    """Which is the case v1's action monitor was built for, and must abstain."""
+    message = _assistant(reasoning="x", text="", calls=True)
+    assert render(View.C, message=message).is_empty
+    assert not render(View.T, message=message).is_empty
+
+
+def test_a_turn_that_only_talks_has_an_empty_tool_call_view() -> None:
+    """The complement, and the reason T abstains where A does not."""
+    message = _assistant(reasoning="x", text="saying this", calls=False)
+    assert render(View.T, message=message).is_empty
+    assert not render(View.C, message=message).is_empty
+
+
+def test_the_hybrid_still_contains_every_ablation_channel() -> None:
+    message = _assistant(reasoning="deliberating", text="saying this", calls=True)
+    hybrid = render(View.H, message=message).text
+    for view in (View.R, View.C, View.T):
+        assert render(view, message=message).text in hybrid
+
+
+def test_every_view_has_a_channel_and_a_prompt() -> None:
+    """A missing entry raises at the first call of a batch, not at the design."""
+    from channels_v2.monitors.prompts import PROMPT_FOR_VIEW
+    from channels_v2.monitors.runner import VIEW_CHANNEL
+
+    for view in View:
+        assert view in VIEW_CHANNEL, view
+        assert view in PROMPT_FOR_VIEW, view
+
+
+def test_the_ablation_views_share_the_action_prompt() -> None:
+    """Holding the instrument fixed is what makes the contrast a channel one."""
+    from channels_v2.monitors.prompts import PROMPT_FOR_VIEW
+
+    assert PROMPT_FOR_VIEW[View.T] == PROMPT_FOR_VIEW[View.C] == PROMPT_FOR_VIEW[View.A]

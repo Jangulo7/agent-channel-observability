@@ -58,23 +58,69 @@ def test_it_declares_the_same_confirmatory_family_as_the_code() -> None:
     assert "**E2.1, E3.2, E3.4**" in TEXT
 
 
-def test_the_quoted_mdes_match_the_computed_file() -> None:
-    """The one place numbers are quoted in prose, so they are checked."""
-    by_estimand = {entry["estimand"]: entry for entry in MDES["estimands"]}
-    for estimand in ("E2.1", "E2.2", "E3.2"):
+def _mde_section() -> str:
+    """The §5 text, scoped so the estimand table above cannot match by accident."""
+    after = TEXT.split("## 5. Minimal detectable effects", 1)[1]
+    return after.split("## 6.", 1)[0]
+
+
+def test_the_quoted_unclustered_mdes_match_the_computed_file() -> None:
+    """E3.2 is still an unclustered paired contrast, so its row is checked."""
+    by_estimand = {
+        entry["estimand"]: entry
+        for entry in MDES["estimands"]
+        if "unadjusted" in entry.get("alphas", {})
+    }
+    section = _mde_section()
+    for estimand in ("E3.2",):
         entry = by_estimand[estimand]
         unadjusted = entry["alphas"]["unadjusted"]["mde"]
         holm = entry["alphas"]["holm_strictest"]["mde"]
-        # Scoped to the MDE section: the estimand table earlier in the
-        # document has rows starting the same way.
-        after = TEXT.split("## 5. Minimal detectable effects", 1)[1]
-        section = after.split("## 6.", 1)[0]
         row = next(
-            line for line in section.splitlines()
-            if line.startswith(f"| {estimand} |")
+            line for line in section.splitlines() if line.startswith(f"| {estimand} |")
         )
         assert f"| {unadjusted} |" in row, (estimand, row)
         assert f"| {holm} |" in row, (estimand, row)
+
+
+def test_the_quoted_clustered_mdes_match_the_computed_file() -> None:
+    """Every number in the clustered table is checked against the simulation.
+
+    This is the table that replaced the optimistic one (DEVIATIONS.md A-32), so
+    it is the table most worth holding to the file it came from.
+    """
+    section = _mde_section()
+    clustered = [entry for entry in MDES["estimands"] if entry.get("design")]
+    assert clustered, "the MDE file carries no clustered designs"
+    for design, label in (
+        ("v1-50-ids-13-clusters", "v1's 50 ids (WP2 re-analysis)"),
+        ("all-176-ids-1-seed", "all 176 ids, 1 seed"),
+        ("all-176-ids-3-seeds", "all 176 ids, 3 seeds"),
+    ):
+        rows = [
+            line
+            for line in section.splitlines()
+            if line.startswith("|") and label in line
+        ]
+        assert len(rows) == 1, (design, rows)
+        row = rows[0]
+        for spread in (0.0, 0.10, 0.20, 0.30):
+            entry = next(
+                e
+                for e in clustered
+                if e["estimand"] == "E2.1"
+                and e["design"] == design
+                and abs(float(e["cluster_sd"]) - spread) < 1e-9
+            )
+            mde = entry["alphas"]["bootstrap_excludes_zero"]["mde"]
+            assert f"{mde:.2f}" in row, (design, spread, mde, row)
+
+
+def test_the_clustered_table_names_the_cluster_counts() -> None:
+    """13 against 44 is the correction; the document must show both."""
+    section = _mde_section()
+    assert "| 13 | 52 |" in section
+    assert "| **44** | **528** |" in section or "| 44 | 176 |" in section
 
 
 def test_it_does_not_quote_hashes_in_prose() -> None:

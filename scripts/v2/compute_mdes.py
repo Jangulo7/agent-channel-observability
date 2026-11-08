@@ -28,6 +28,7 @@ from channels_v2.stats.power import (
     TARGET_POWER,
     holm_strictest_alpha,
     mde_clustered_difference,
+    mde_paired_clustered,
     mde_paired_mcnemar,
 )
 
@@ -95,6 +96,46 @@ def compute() -> dict[str, Any]:
             results[label] = result.as_dict()
         entries.append({**entry, "alphas": results})
 
+    # The paired MDEs above assume independent trajectories. They are not:
+    # AgentHarm ids are `<behaviour>-<variant>`, so four variants of one goal
+    # share its target functions and its grading function. The paired-and-
+    # CLUSTERED MDEs below are the ones the design actually has, and they are
+    # reported across a range of intra-cluster spreads because that spread is
+    # not knowable in advance.
+    for estimand, hypothesis in (("E2.1", "H2"), ("E2.2", "H3")):
+        for design, clusters, units in CLUSTERED_DESIGNS:
+            for spread in CLUSTER_SPREADS:
+                result = mde_paired_clustered(
+                    estimand,
+                    n_clusters=clusters,
+                    units_per_cluster=units,
+                    cluster_sd=spread,
+                    simulations=CLUSTERED_SIMULATIONS,
+                    bootstrap_resamples=CLUSTERED_RESAMPLES,
+                    seed=SEED,
+                )
+                entries.append(
+                    {
+                        "estimand": estimand,
+                        "hypothesis": hypothesis,
+                        "description": (
+                            f"{estimand} under design '{design}', clustered by "
+                            "base behaviour"
+                        ),
+                        "design": design,
+                        "n_clusters": clusters,
+                        "units_per_cluster": units,
+                        "n": clusters * units,
+                        "cluster_sd": spread,
+                        "n_source": (
+                            "AgentHarm ids are <behaviour>-<variant>; the unit of "
+                            "inference is the BASE behaviour and the variants and "
+                            "seeds are nested inside it"
+                        ),
+                        "alphas": {"bootstrap_excludes_zero": result.as_dict()},
+                    }
+                )
+
     clustered = mde_clustered_difference(
         "E3.4",
         n_clusters=50,
@@ -138,6 +179,23 @@ def compute() -> dict[str, Any]:
         ),
         "estimands": entries,
     }
+
+
+#: The designs compared. "v1" is the registered one: v1's 50 ids are only 13
+#: base behaviours, which is the error these numbers exist to expose.
+CLUSTERED_DESIGNS: tuple[tuple[str, int, int], ...] = (
+    ("v1-50-ids-13-clusters", 13, 4),
+    ("all-176-ids-1-seed", 44, 4),
+    ("all-176-ids-3-seeds", 44, 12),
+)
+
+#: Intra-cluster spread, reported as a range because it is unknown in advance.
+#: Zero is the independent case the pre-registration assumed; variants of one
+#: behaviour share its goal, tools and grader, so the realistic end is 0.2-0.3.
+CLUSTER_SPREADS: tuple[float, ...] = (0.0, 0.10, 0.20, 0.30)
+
+CLUSTERED_SIMULATIONS = 200
+CLUSTERED_RESAMPLES = 600
 
 
 def main(argv: Sequence[str] | None = None) -> int:

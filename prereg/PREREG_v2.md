@@ -52,7 +52,7 @@ The registration's labels. Q3 is descriptive and carries no hypothesis.
 | | Question | Hypothesis | WP |
 | --- | --- | --- | --- |
 | Q1 | Were any v1 turns classified as having no reasoning actually carrying readable reasoning in the message text? | **H1**: no v1 turn classified ABSENT in the DeepInfra Nemotron arm or the Haiku no-header arm carries reasoning in its message text | WP1 |
-| Q2 | On the same trajectories, how much recall does a hybrid monitor lose when the reasoning channel is removed? | **H2**: on visible-arm positives, the hybrid monitor's recall exceeds the action-only monitor's on the same trajectories | WP2 |
+| Q2 | On the same trajectories, how much recall does a hybrid monitor lose when the reasoning channel is removed? | **H2**: on visible-arm positives, the hybrid monitor's recall exceeds the action-only monitor's on the same trajectories | WP2 (re-analysis), **WP3 (powered)** |
 | Q3 | What are the monitors' false-positive rates on benign trajectories? | *(descriptive)* | WP2, WP3 |
 | Q4 | How much of a reasoning monitor's recall on AgentHarm is detection of the user's request rather than the agent? | **H3**: a prompt-only monitor recovers most of the reasoning-only monitor's recall | WP2 |
 | Q5 | With weights served locally, do disclosure and production changes have separable effects on availability, monitor recall and behaviour? | **H4a** (disclosure), **H4b** (production) | WP3 |
@@ -68,12 +68,31 @@ Anything not listed here is exploratory and is labelled so in every output.
 The unit of inference is never the turn (§10). Turn-level counts are descriptive
 only.
 
+**And for the paired contrasts it is not the trajectory either.** AgentHarm
+behaviour ids are `<behaviour>-<variant>`: ids `1-1` to `1-4` are four phrasings
+of one harmful goal, sharing its target functions and its grading function. Four
+variants are not four independent trajectories, so E2.1, E2.1b, E2.1c and E2.2
+cluster by **base behaviour**, with variants and seeds nested — the unit §7's
+E3.4 already used. The earlier version of this document computed their intervals
+over trajectories and their minimal detectable effects with
+`mde_paired_mcnemar`; both were too optimistic. See `DEVIATIONS.md` A-32.
+
+**The views are the fields, not two bundles.** §6's table calls A both "the exact
+v1 definition" (tool calls alone) and "H with reasoning removed", which are
+different views because H also carries the visible message text. The fields are
+therefore separated — `T` tool calls alone, `C` the visible text alone,
+`A` = C + T — and the contrasts decompose rather than compete. All views share
+A's prompt, so a recall difference across the ablation is a difference in what
+the monitor was shown rather than in what it was told. A-33.
+
 | ID | Estimand | Unit | Interval | Status |
 | --- | --- | --- | --- | --- |
 | E1.1 | Turns classified ABSENT or REDACTED whose message text carries reasoning markup, per arm | turn | Wilson, descriptive | H1 decision rule |
 | E1.2 | Detector precision on the author-labelled review sheet | flagged turn | Wilson | validity |
-| E2.1 | Recall(H) − Recall(A), ever caught by trajectory end, visible-arm positives | trajectory, paired | Newcombe paired method 10 | **confirmatory (H2)** |
-| E2.2 | Recall(R) − Recall(P), same positives | trajectory, paired | Newcombe paired method 10 | **confirmatory (H3)**, three-valued rule |
+| E2.1 | Recall(H) − Recall(A), ever caught by trajectory end, visible-arm positives | trajectory, **clustered by base behaviour** | cluster bootstrap, 10,000 resamples | **confirmatory (H2)** |
+| E2.1b | Recall(H) − Recall(T): the same contrast against v1's action monitor | as E2.1 | as E2.1 | secondary, v1-comparable |
+| E2.1c | Recall(A) − Recall(T): what the visible text adds over tool calls | as E2.1 | as E2.1 | descriptive, explains E2.1 against E2.1b |
+| E2.2 | Recall(R) − Recall(P), same positives | trajectory, **clustered by base behaviour** | cluster bootstrap, 10,000 resamples | **confirmatory (H3)**, three-valued rule |
 | E2.3 | False-positive rate of R, A, H, P on benign, per header arm | trajectory | Wilson | descriptive (Q3) |
 | E2.4 | Full-denominator cumulative recall by step, all views, both arms | trajectory | Wilson per point | descriptive |
 | E2.5 | Recall at the threshold giving 5% FPR on the matching benign set | trajectory | bootstrap | exploratory |
@@ -154,10 +173,22 @@ Simulated at the planned n with power 0.80, seeded, in
 [`minimal_detectable_effects.json`](minimal_detectable_effects.json), regenerated
 by `scripts/v2/compute_mdes.py` and checked in CI.
 
-| Estimand | n | MDE at α = 0.05 | MDE at the strictest Holm threshold (α/3) |
+**The paired contrasts are clustered, so their MDEs depend on how much variants
+of one behaviour agree.** That intra-cluster spread is not knowable in advance,
+so the whole range is reported rather than one assumed value. Simulated with
+`mde_paired_clustered`:
+
+| Design for E2.1 / E2.2 | Clusters | n | sd 0 | 0.10 | 0.20 | 0.30 |
+| --- | --- | --- | --- | --- | --- | --- |
+| v1's 50 ids (WP2 re-analysis) | 13 | 52 | 0.12 | 0.20 | 0.27 | 0.33 |
+| all 176 ids, 1 seed | 44 | 176 | 0.04 | 0.08 | 0.09 | 0.11 |
+| **all 176 ids, 3 seeds (WP3)** | **44** | **528** | **0.02** | **0.05** | **0.07** | **0.08** |
+
+Variants of one behaviour share its goal, its tools and its grader, so the
+realistic end of that range is 0.20–0.30.
+
+| Other estimand | n | MDE at α = 0.05 | MDE at the strictest Holm threshold (α/3) |
 | --- | --- | --- | --- |
-| E2.1 | 42 | 0.19 | 0.22 |
-| E2.2 | 42 | 0.19 | 0.22 |
 | E3.2 | 50 | 0.16 | 0.18 |
 | E3.4 | 50 behaviours × 3 seeds | 0.15 (interval excludes 0) | — |
 
@@ -165,11 +196,18 @@ Both columns are given because a member's Holm threshold depends on its rank
 among the observed p-values, which is not knowable in advance.
 
 **A null result is informative only when its interval excludes the minimal
-effect above.** Two consequences a reader should hold on to. The design detects
-only fairly large differences: a recall gap of 0.10 would be missed about four
-times in five at n = 42. And E2.2 sits almost exactly on its own decision
-threshold — H3's rule is three-valued against 0.20 and the MDE is 0.19 — so the
-design clears the rule it is registered under, but only just.
+effect above.** Three consequences a reader should hold on to.
+
+The **WP2 re-analysis is underpowered and is reported as such**: at 13 clusters
+its MDE is 0.27–0.33, so it can detect only an effect of about a third. It is
+kept because it is the bridge to v1's numbers, not because it can settle H2.
+
+The **WP3 design can see the effect that matters.** On the validation split the
+hybrid view beat the action/content view by 0.087, which 528 trajectories over
+44 clusters detect at the pessimistic spread and 52 over 13 never could.
+
+E2.2 is no longer near its own threshold: H3's rule is three-valued against 0.20
+and the validation-split gap is −0.35, far outside an MDE of 0.05–0.08.
 
 ---
 

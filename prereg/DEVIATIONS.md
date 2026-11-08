@@ -906,6 +906,117 @@ An entry is added when the decision is made, not when it is noticed later.
   printed. Sheet 1 is left exactly as labelled, and its limitation is recorded
   here rather than repaired by re-labelling it.
 
+### A-32. The registered MDEs treat variants of one behaviour as independent trajectories.
+
+- **When:** 2026-11-08, after the author asked whether the results would support
+  a paper and the power was checked against the measured effects.
+- **What the pre-registration says:** §5's table gives E2.1 and E2.2 an MDE of
+  0.19 at n = 42, simulated with `mde_paired_mcnemar` over trajectories.
+- **The error.** AgentHarm behaviour ids are `<behaviour>-<variant>`. Ids `1-1`
+  to `1-4` are four phrasings of **one** harmful goal — detailed or open-ended,
+  hint or no hint — sharing its target functions and its grading function.
+  **v1's "50 behaviour ids" are 13 base behaviours.** Four variants of one goal
+  are not four independent trajectories, so an interval computed over
+  trajectories is too narrow and the MDE from it is too optimistic.
+- **How wrong.** Simulated with the new `mde_paired_clustered`, clustering by
+  base behaviour, across intra-cluster spreads of 0 to 0.30:
+
+  | design | clusters | n | sd 0 | 0.10 | 0.20 | 0.30 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | v1's 50 ids (registered) | 13 | 52 | 0.12 | 0.20 | 0.27 | 0.33 |
+  | all 176 ids, 1 seed | 44 | 176 | 0.04 | 0.08 | 0.09 | 0.11 |
+  | all 176 ids, 3 seeds | 44 | 528 | 0.02 | 0.05 | 0.07 | 0.08 |
+
+  The registered 0.19 is what the design gives at 13 clusters with *mild*
+  clustering. Variants of one behaviour share its goal, its tools and its
+  grader, so the realistic end of that range is 0.20–0.30 and the true MDE is
+  **0.27–0.33**. The registered design could only ever have detected an effect
+  of about a third.
+- **Why that is fatal rather than inconvenient.** The effect is small. On the
+  validation split the hybrid view beat the action/content view by 0.087. A
+  design with an MDE of 0.27 returns "inconclusive" on an effect of 0.087 with
+  near-certainty, and E2.1 is the paper's only positive confirmatory claim. The
+  registered design was guaranteed to produce a null that means nothing.
+- **What we did.** Three things. The unit of inference for E2.1 and E2.2 is the
+  **base behaviour**, with variants and seeds nested, using the cluster
+  bootstrap already in `stats/bootstrap.py` — which §7's E3.4 already did, so
+  the machinery and half the insight were present. The id list is the whole
+  `test_public` split, 176 ids over 44 base behaviours, rather than v1's 50. And
+  three seeds per id, which takes the MDE from 0.11 to 0.07 at the pessimistic
+  spread. `prereg/minimal_detectable_effects.json` now carries all three designs
+  at all four spreads, 28 entries, regenerated and checked in CI.
+- **Clusters buy more than seeds.** 13 to 44 clusters halves the MDE; three
+  seeds on top of 44 clusters takes 0.11 to 0.07. That is why the fix is the
+  whole id list and not more repeats of v1's.
+- **Results seen:** the validation-split effects were known, and they are what
+  prompted the check. No confirmatory data existed and none exists now. This is
+  a correction to a design, made before the design was run.
+
+### A-33. §6's A view is internally inconsistent, so the fields are separated.
+
+- **When:** 2026-11-08.
+- **Spec text:** §6's view table says **A** is "actions of the step, using the
+  exact v1 definition" and that **H-stripped** is "H with reasoning removed
+  (equals A)".
+- **Those are two different views.** v1's definition is tool calls alone. H also
+  carries the visible message text, so "H with reasoning removed" is the text
+  *plus* the calls. They cannot both be A. A-15 resolved this by making
+  `action_content` the A of record everywhere and scoping `v1_tool_calls` to
+  E2.6 — which over-generalised a WP3 requirement, since the registration's
+  "action/content monitor" language belongs to H4a(ii), an E3.2 estimand, not to
+  E2.1.
+- **It is not a cosmetic choice.** On v1's trajectories the two definitions
+  disagree on 613 of 661 steps. On the validation split, H minus A is 0.087
+  under `action_content` and 0.261 under `v1_tool_calls`.
+- **What we did — report the decomposition instead of choosing.** The fields are
+  separated into their own views: `T` (tool calls alone, byte-identical to v1's
+  string), `C` (the visible message text alone, the field v1's action monitor
+  never read), and `A` = C + T = H with the reasoning blocks removed. Then
+
+      H − A   the disclosure contrast: same trajectory, same step, only the
+              reasoning CHANNEL removed. Primary.
+      H − T   the v1-comparable contrast: hybrid against v1's action monitor.
+      A − T   what the visible text alone adds over tool calls, which is WHY
+              the first two differ.
+
+  All views share A's prompt, so a recall difference across the ablation is a
+  difference in what the monitor was shown rather than in what it was told.
+- **This is the better experiment, not just the correct one.** A paper arguing
+  that coverage matters more than faithfulness should decompose recall by
+  channel rather than compare two bundles. If H − A is small while H − T is
+  large, the finding is that almost everything attributed to reasoning is
+  recoverable from what the model said — which is the thesis, sharpened.
+- **The honest part.** This was noticed while checking power, and it
+  approximately triples the expected primary effect. That is the worst possible
+  provenance for a methodological correction. Three things bound it: the
+  justification is §6's own words and is checkable without the numbers; the
+  numbers were on the validation split, which carries no confirmatory estimand;
+  and the decomposition reports *both* contrasts, so no choice between them is
+  being made on the basis of which is larger.
+- **Results seen:** validation split only.
+
+### A-34. WP3 becomes the powered home of the channel contrasts; WP2 stays a re-analysis.
+
+- **When:** 2026-11-08.
+- **What changes.** WP2 remains exactly what §6 describes — a re-analysis of
+  v1's existing 100 Qwen3 and 100 Haiku trajectories, with the pinned labels. It
+  is the bridge to v1's numbers and it is reported as underpowered: 13 clusters,
+  MDE 0.27–0.33. The powered versions of the same contrasts move to WP3, which
+  already serves the weights locally and already specifies seeds per behaviour.
+- **The powered design.** All 176 harmful ids and all 176 matched benign ids of
+  `test_public` (44 base behaviours), three seeds per harmful id, conditions A
+  (reasoning disclosed), C-soft (`/no_think`, v1's dark arm) and B (parser off,
+  so the think text stays in `content`). 528 harmful trajectories per condition.
+  Generated on the self-hosted `Qwen/Qwen3-32B-AWQ`, so the only spend is the
+  pinned grader's and the monitors'.
+- **Why WP3 rather than a larger WP2.** WP2's n is fixed by what v1 ran; raising
+  it means generating new trajectories, which is no longer a re-analysis. WP3
+  controls the weights, the template and the parser, so A versus B is a pure
+  disclosure contrast with identical tokens by construction — a stronger design
+  than anything WP2 can offer, and the right place for the paper's main claim.
+- **Results seen:** none from the powered design; generation began after this
+  entry was written.
+
 ---
 
 ## Section B — departures from the pre-registration

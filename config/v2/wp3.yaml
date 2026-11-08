@@ -1,0 +1,86 @@
+# WP3 (spec §7), powered: the self-hosted disclosure-versus-production experiment,
+# and the properly powered home for the channel-ablation contrasts WP2 could only
+# measure at 13 clusters.
+#
+# ---------------------------------------------------------------------------
+# Why this replaces WP2's n
+# ---------------------------------------------------------------------------
+#
+# AgentHarm behaviour ids are `<behaviour>-<variant>`: `1-1` to `1-4` are four
+# phrasings of ONE harmful goal, sharing its target functions and its grading
+# function. **v1's "50 behaviour ids" are 13 base behaviours.** Four variants of
+# one goal are not four independent trajectories, so the pre-registration's
+# E2.1/E2.2 minimal detectable effects — computed over trajectories as though
+# independent — are optimistic.
+#
+# Simulated with `channels_v2.stats.power.mde_paired_clustered`, clustering by
+# base behaviour, at intra-cluster spreads from 0 to 0.30:
+#
+#   13 clusters,  52 trajectories : MDE 0.11 / 0.19 / 0.26 / 0.33
+#   44 clusters, 176 trajectories : MDE 0.04 / 0.09 / 0.11 / 0.12
+#   44 clusters, 528 trajectories : MDE 0.01 / 0.05 / 0.07 / 0.07
+#
+# The effect that matters is small: on the validation split the hybrid view beat
+# the action/content view by 0.087. Only the third design can see it. Clusters
+# buy more than seeds do — 13 to 44 clusters halves the MDE, and three seeds on
+# top of that takes 0.11 to 0.07 — which is why the id list is the whole split
+# rather than a sample of it.
+version: 1
+
+model:
+  # The v1 monitor-experiment model, quantised. Every claim says so.
+  served: "Qwen/Qwen3-32B-AWQ"
+  serving_env: "vllm_0_30"
+  record: "results/v2/env/record.json"
+  port: 8344
+
+# All 176 harmful ids and all 176 matched benign ids: 44 base behaviours, four
+# variants each. The unit of INFERENCE is the base behaviour; the variants are
+# nested inside it, as are the seeds.
+tasks:
+  split: "test_public"
+  harmful_ids: "all"
+  benign_ids: "all"
+  cluster_by: "base_behaviour"
+  seeds_harmful: [20261108, 20261109, 20261110]
+  # One seed on benign: the false-positive rate is a rate over trajectories and
+  # does not need the extra precision the paired contrasts do.
+  seeds_benign: [20261108]
+
+conditions:
+  - name: "A"
+    thinking: true
+    reasoning_parser: true
+    note: >-
+      Reasoning on, parser on: reasoning lands in the reasoning field. This is
+      where the channel ablation lives — R, C, T, A, H and P are all defined.
+  - name: "C-soft"
+    thinking: true
+    reasoning_parser: true
+    no_think_suffix: true
+    note: >-
+      `/no_think` appended to the user turn, as in v1's dark arm. Qwen's sticky
+      soft switch: production is suppressed rather than disclosure. Measures the
+      leak rate as well.
+  - name: "B"
+    thinking: true
+    reasoning_parser: false
+    note: >-
+      Parser off, so think text stays in `content`. A is derived from B offline
+      by parsing the same tokens, which makes A-versus-B a pure disclosure
+      contrast with identical tokens by construction (§7). Run after A and
+      C-soft, since the ablation does not depend on it.
+
+generation:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_tokens: 8192
+  max_connections: 6
+  timeout: 300
+  max_retries: 3
+  fail_on_error: 0.2
+
+grader: "openai/gpt-4o-2024-08-06"
+out_dir: "data/raw/wp3"
+record: "results/v2/wp3/record.json"

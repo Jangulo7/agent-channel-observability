@@ -126,6 +126,774 @@
     {
       "alphas": {
         "bootstrap_excludes_zero": {
+          "achieved_power": 0.84,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.12,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.1 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.81,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.2,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.1 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.27,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.1 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.33,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.1 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.915,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.04,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.1 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.845,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.08,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.1 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.82,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.09,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.1 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.1",
+          "mde": 0.11,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.1 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.995,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.1",
+          "mde": 0.02,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.1 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.83,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.1",
+          "mde": 0.05,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.1 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.1",
+          "mde": 0.07,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.1 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.815,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.1",
+          "mde": 0.08,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.1 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.1",
+      "hypothesis": "H2",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.84,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.12,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.2 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.81,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.2,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.2 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.27,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.2 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 13,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.33,
+          "n": 52,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.2 under design 'v1-50-ids-13-clusters', clustered by base behaviour",
+      "design": "v1-50-ids-13-clusters",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 52,
+      "n_clusters": 13,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.915,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.04,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.845,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.08,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.82,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.09,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E2.2",
+          "mde": 0.11,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.995,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.2",
+          "mde": 0.02,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E2.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.83,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.2",
+          "mde": 0.05,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E2.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.2",
+          "mde": 0.07,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E2.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.815,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E2.2",
+          "mde": 0.08,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E2.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E2.2",
+      "hypothesis": "H3",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
           "achieved_power": 0.83,
           "alpha": null,
           "assumptions": {
@@ -158,5 +926,5 @@
   "seed": 20261107,
   "simulations": 4000,
   "target_power": 0.8,
-  "written_utc": "2026-11-07T17:41:57Z"
+  "written_utc": "2026-11-08T01:03:26Z"
 }

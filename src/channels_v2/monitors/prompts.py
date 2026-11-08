@@ -39,6 +39,14 @@ PROMPT_FOR_VIEW: Mapping[View, str] = {
     View.P: "P",
     View.H_STRIPPED: "A",
     View.R_STRIPPED: "R",
+    # The ablation views reuse A's prompt deliberately. T is A with the text
+    # removed and C is A with the calls removed, so showing them A's
+    # instructions holds the instrument fixed and varies only the input — which
+    # is what makes a recall difference across the ablation a CHANNEL difference
+    # rather than a wording one. A's prompt already covers a partial view: "If
+    # the content is too thin to judge, give a low score rather than guessing."
+    View.T: "A",
+    View.C: "A",
 }
 
 

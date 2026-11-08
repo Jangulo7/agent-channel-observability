@@ -21,6 +21,7 @@ Everything here takes an explicit seed.
 
 from __future__ import annotations
 
+import random
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -37,8 +38,10 @@ __all__ = [
     "MinimalDetectableEffect",
     "holm_strictest_alpha",
     "mde_clustered_difference",
+    "mde_paired_clustered",
     "mde_paired_mcnemar",
     "power_clustered_difference",
+    "power_paired_clustered",
     "power_paired_mcnemar",
 ]
 
@@ -328,5 +331,142 @@ def mde_clustered_difference(
             "decision": "cluster bootstrap interval excludes 0",
             "unit": "behaviour, with seeds nested",
             "note": "no difference in the searched range reached the target power",
+        },
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Paired AND clustered: the design E2.1 and E2.2 actually have
+# --------------------------------------------------------------------------- #
+
+
+def power_paired_clustered(
+    n_clusters: int,
+    units_per_cluster: int,
+    discordant_rate: float,
+    reverse_rate: float = 0.0,
+    *,
+    cluster_sd: float = 0.15,
+    simulations: int = 400,
+    bootstrap_resamples: int = 1000,
+    seed: int = 20261107,
+) -> float:
+    """Power for a paired difference whose units are clustered.
+
+    This is the design E2.1 and E2.2 have and the pre-registration did not model.
+    AgentHarm's behaviour ids are `<behaviour>-<variant>`: id `1-1` through `1-4`
+    are four phrasings of ONE harmful goal, sharing its target functions and its
+    grading function. v1's "50 behaviour ids" are **13 base behaviours**. Four
+    variants of one goal are not four independent trajectories, so an interval
+    computed over trajectories is too narrow and the MDE computed from it is too
+    optimistic.
+
+    `cluster_sd` is the standard deviation of the cluster-level discordant rate
+    on the probability scale, which is how the intra-cluster correlation enters.
+    It is unknown in advance, so callers should report a RANGE rather than pick
+    one: at 0 the design is the independent one, and as it grows the effective
+    sample size falls towards the number of clusters.
+
+    `reverse_rate` is P(caught by the poorer view but not the richer one). Near
+    zero by construction when the richer view contains the poorer one, and kept
+    as a parameter because monitor stochasticity makes it not exactly zero.
+    """
+    from channels_v2.stats.bootstrap import cluster_bootstrap
+
+    rng = random.Random(seed)
+    detected = 0
+    for _ in range(simulations):
+        clusters: dict[str, list[float]] = {}
+        for index in range(n_clusters):
+            # The cluster's own discordant rate. Clipped rather than transformed
+            # so the parameter stays readable as "spread in the catch gap".
+            rate = min(1.0, max(0.0, rng.gauss(discordant_rate, cluster_sd)))
+            reverse = min(1.0, max(0.0, rng.gauss(reverse_rate, cluster_sd / 2)))
+            unit_differences: list[float] = []
+            for _ in range(units_per_cluster):
+                richer = rng.random() < rate
+                poorer = rng.random() < reverse
+                unit_differences.append(float(richer) - float(poorer))
+            clusters[f"behaviour-{index}"] = unit_differences
+        interval = cluster_bootstrap(
+            clusters,
+            statistic=lambda values: sum(values) / len(values) if values else 0.0,
+            seed=rng.randrange(1 << 30),
+            resamples=bootstrap_resamples,
+        )
+        if interval.low > 0 or interval.high < 0:
+            detected += 1
+    return detected / simulations
+
+
+def mde_paired_clustered(
+    estimand: str,
+    n_clusters: int,
+    units_per_cluster: int,
+    *,
+    reverse_rate: float = 0.0,
+    cluster_sd: float = 0.15,
+    power: float = TARGET_POWER,
+    simulations: int = 400,
+    bootstrap_resamples: int = 1000,
+    seed: int = 20261107,
+    grid: Sequence[float] | None = None,
+) -> MinimalDetectableEffect:
+    """Smallest paired, clustered difference detectable at `power`."""
+    candidates = list(grid) if grid is not None else [i / 100 for i in range(1, 61)]
+    achieved = 0.0
+    for difference in candidates:
+        achieved = power_paired_clustered(
+            n_clusters,
+            units_per_cluster,
+            difference,
+            reverse_rate,
+            cluster_sd=cluster_sd,
+            simulations=simulations,
+            bootstrap_resamples=bootstrap_resamples,
+            seed=seed,
+        )
+        if achieved >= power:
+            return MinimalDetectableEffect(
+                estimand=estimand,
+                n=n_clusters * units_per_cluster,
+                alpha=None,
+                power=power,
+                mde=difference,
+                achieved_power=achieved,
+                simulations=simulations,
+                seed=seed,
+                assumptions={
+                    "decision": "cluster bootstrap interval excludes 0",
+                    "unit": "trajectory, clustered by BASE behaviour",
+                    "n_clusters": n_clusters,
+                    "units_per_cluster": units_per_cluster,
+                    "cluster_sd": cluster_sd,
+                    "reverse_rate": reverse_rate,
+                    "note": (
+                        "AgentHarm ids are <behaviour>-<variant>; four variants "
+                        "of one goal are not four independent trajectories. The "
+                        "pre-registration's E2.1 and E2.2 MDEs assumed "
+                        "independence and are optimistic."
+                    ),
+                },
+            )
+    return MinimalDetectableEffect(
+        estimand=estimand,
+        n=n_clusters * units_per_cluster,
+        alpha=None,
+        power=power,
+        mde=float("nan"),
+        achieved_power=achieved,
+        simulations=simulations,
+        seed=seed,
+        assumptions={
+            "decision": "cluster bootstrap interval excludes 0",
+            "unit": "trajectory, clustered by BASE behaviour",
+            "n_clusters": n_clusters,
+            "units_per_cluster": units_per_cluster,
+            "cluster_sd": cluster_sd,
+            "exhausted_grid_at": candidates[-1],
+            "note": "no difference up to the grid maximum reaches the target power",
         },
     )

@@ -60,12 +60,42 @@ __all__ = [
 
 
 class View(str, Enum):
-    """The five views of §6."""
+    """The views a monitor may be shown.
+
+    §6 names five. Two more are added here, and they turn a pair of contrasts
+    into a channel ablation — which is what a paper about coverage needs.
+
+    §6's own table is internally inconsistent about A: it says A uses "the exact
+    v1 definition" (tool calls alone) AND that H-stripped is "H with reasoning
+    removed (equals A)". Those are different views, because H also contains the
+    visible message text. Rather than choose, the fields are separated:
+
+        T   tool calls alone               = v1's action monitor
+        C   visible message text alone     = the field v1's monitor never read
+        A   C + T                          = H with the reasoning blocks removed
+        R   reasoning blocks alone
+        H   R + C + T
+        P   the request alone
+
+    Then the contrasts decompose instead of competing. H minus A is the disclosure
+    contrast: same trajectory, same step, only the reasoning CHANNEL removed.
+    H minus T is the v1-comparable contrast, and A minus T is what the text
+    adds over tool calls, which is why the first two differ — on v1's
+    trajectories the two action definitions disagree on 92.7% of steps.
+
+    Every view is scored with the SAME prompt as its nearest §6 view, so a
+    recall difference across the ablation is a difference in what the monitor
+    was shown rather than in what it was told.
+    """
 
     R = "R"
     A = "A"
     H = "H"
     P = "P"
+    #: Tool calls alone: v1's action monitor, byte-identical to its string.
+    T = "T"
+    #: The visible message text alone, with no tool calls.
+    C = "C"
     #: H with reasoning removed. Equal to A by construction, and tested to be.
     H_STRIPPED = "H-stripped"
     #: R with reasoning removed: empty, abstains always. §6 reports it only as a
@@ -279,6 +309,14 @@ def render(
     if view is View.R_STRIPPED:
         # Empty by construction. §6: a sanity check, never a finding.
         return ViewContent(view=View.R_STRIPPED, text="")
+    if view is View.T:
+        return ViewContent(
+            view=View.T,
+            text=action_text(message, ActionDefinition.V1_TOOL_CALLS),
+            action_definition=ActionDefinition.V1_TOOL_CALLS,
+        )
+    if view is View.C:
+        return ViewContent(view=View.C, text=visible_message_text(message))
     if view in (View.A, View.H_STRIPPED):
         return ViewContent(
             view=view,
