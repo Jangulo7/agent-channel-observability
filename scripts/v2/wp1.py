@@ -149,6 +149,7 @@ def build_correction_record(
         v1_registry_values(),
         codebook=codebook.as_record(),
         sensitivity=decision.get("sensitivity"),
+        arms_without_a_registered_figure=codebook.arms_without_a_registered_figure(),
     )
     return built
 

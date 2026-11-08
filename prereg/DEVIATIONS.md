@@ -1199,6 +1199,66 @@ An entry is added when the decision is made, not when it is noticed later.
   rate is about 0.6 per cent and will be reported, not rounded away.
 - **Results seen:** no estimand has been computed.
 
+### A-40. Sheet 2 is labelled: H1's refutation gets a rate, and H1b is added.
+
+- **When:** 2026-11-08, on the author's labels for the 169-row blind sheet.
+- **What the labels say.** 140 `not_reasoning`, 27 `reasoning`, 2 `unsure`.
+  Pooled with sheet 1 the strata are: pattern hits 19 / 2 / 1, heuristic hits
+  30 / 8 / 0, unflagged 13 / 165 / 2.
+  - **Pattern-hit precision 0.90, 95% CI [0.71, 0.97]** over 21 decided hits.
+  - **Detector miss rate on the blind unflagged control: 0.074, CI [0.042,
+    0.127]** — 11 misses in 150 blind-sampled turns. Over the reviewable
+    unflagged pool of 6,014 turns that implies about **440 turns [251, 766]**
+    carrying reasoning in content that the detector passed over.
+  - **Confirmed turns in v1 headline arms rose from 20 to 34.**
+- **H1 is refuted, and more firmly than before.** There is no reading of these
+  labels under which it survives: it is a universal claim and 34 turns
+  contradict it, 10 of them from a detector whose precision is 0.90. We looked
+  for a defensible route to "not refuted" and there is none. What the labels do
+  change is what the refutation is *about*, which was never the arithmetic.
+- **The labels draw a sharp line.** The `reasoning` turns are deliberative —
+  "weighs three hypotheses", "re-examines evidence", "catches its own error
+  mid-turn", "derives from stated assumptions". The `not_reasoning` turns are
+  bare answers, end-of-task summaries, one-line action narration, and
+  **answer-first-justification-after**, which the author reclassified on review
+  as post-hoc rather than reasoning. 14 of the 27 are `gdm_intercode_ctf` and 11
+  are hard `sycophancy` items: tasks needing multi-step search or derivation.
+  So what lands in `content` when the reasoning field is empty is mostly not
+  reasoning — and the minority that is, is the deliberative kind a monitor would
+  most want to read.
+- **H1b added, prospective.** H1 asked whether the leak exists. H1b asks what it
+  costs a monitor: does the visible-text view catch more on confirmed
+  content-reasoning turns than on matched turns without it? New estimands
+  **E1.3** (that contrast, Newcombe independent, exploratory) and **E1.4** (the
+  readable-anywhere share per v1 arm, beside v1's channel-only share, reported
+  as a floor with an extrapolated band). No monitor has scored these turns, so
+  H1b is registered before measurement.
+- **Two artefact defects this surfaced and we fixed.**
+  1. `config/v2/reasoning_codebook.yaml` hard-coded confirmed-turn counts in
+     prose — "Six turns in this arm", "Five turns", "Two turns" — which were
+     stale the moment sheet 2 was labelled (the true counts are 13, 7, 3). The
+     counts are removed from the frozen file; they travel with the correction
+     record, which recomputes them. The vocabulary did not change, so the
+     version stays at 2 and only the hash moves, deliberately and gated: the
+     freeze check failed first and passed on the documented update.
+  2. The labels confirmed 4 turns in arm `deepseek-v3.2`, which has **no figure
+     quoted in v1's paper**, so `arms_without_a_listed_figure` was non-empty
+     with nothing to do about it. The codebook now has
+     `arms_without_a_registered_figure`, naming the arm and the reason, and
+     `build_corrections` reports such arms as *examined and accounted for*
+     rather than missing. v1's record does hold emission cells for that arm
+     (`absent: 1.0` over 313 strong_reject turns, with
+     `deliberation_evidence.not_produced = 313`), and the note says plainly
+     that `not_produced` must be read as "nothing in the reasoning channel",
+     not as "the model did not deliberate".
+- **Still not measured: anchoring.** Sheet 2 excludes every id sheet 1 covered,
+  by design, so no turn carries both a blind and an unblinded label and the
+  blind-versus-unblinded agreement cannot be computed. That was the cost of
+  pooling the two sheets into one sample, it was taken knowingly, and it is
+  reported as not measured rather than as zero.
+- **Results seen:** yes. These are WP1's results and WP1 is retrospective by
+  construction; no confirmatory estimand has been computed.
+
 ---
 
 ## Section B — departures from the pre-registration

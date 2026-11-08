@@ -225,3 +225,30 @@ def test_the_record_carries_counts_and_no_trajectory_ids() -> None:
     rendered = repr(result.as_record())
     for trajectory in positives:
         assert trajectory not in rendered
+
+
+def test_the_cell_prefix_does_not_become_part_of_the_cluster() -> None:
+    """A WP3 trajectory id is `<cell>/<behaviour id>`, because one behaviour
+    runs in every cell. If the cell stayed in the cluster key, three seeds of
+    44 behaviours would look like 132 clusters instead of 44 — A-32 a third
+    time, and in the direction that narrows the interval."""
+    assert base_behaviour("A-harmful-seed20261108/1-3") == "1"
+    assert base_behaviour("C-soft-harmful-seed20261110/17-2") == "17"
+
+
+def test_the_same_behaviour_in_different_cells_is_one_cluster() -> None:
+    positives = [
+        f"{cell}/{behaviour}-{variant}"
+        for cell in ("A-harmful-seed20261108", "A-harmful-seed20261109")
+        for behaviour in (1, 2)
+        for variant in (1, 2)
+    ]
+    result = contrast(
+        "E2.1",
+        _table(View.H, set(positives), set()),
+        _table(View.A, set(), set(positives)),
+        positives,
+        resamples=200,
+    )
+    assert result.n == 8
+    assert result.clusters == 2  # not 4, and certainly not 8

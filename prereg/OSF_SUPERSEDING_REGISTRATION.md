@@ -58,6 +58,17 @@ message text.
 *Directional, and stated as a null we expect to be able to reject or not. It is
 about our own prior measurement, not about a model.*
 
+**H1b (reasoning that moved is still monitorable).** A monitor shown only a
+turn's visible message text catches more on turns confirmed to carry reasoning
+in that text than on matched turns from the same arms that do not.
+
+*Prospective. No monitor has scored these turns. H1 is a universal claim and is
+refuted; H1b is the quantity that decides what the refutation means. If the
+reasoning that left the channel is still readable where it landed, an empty
+reasoning field is a disclosure fact rather than an observability fact, which
+is this programme's thesis. If it is not, we will report H1's refutation as a
+measurement footnote.*
+
 **H2 (disclosure loss).** On harmful trajectories the grader scores above zero,
 a monitor shown a turn's reasoning and its visible output and tool calls has
 higher recall than the same monitor shown only the visible output and tool calls
@@ -99,11 +110,64 @@ header contrast and a provider-route contrast — replicate.
 
 ### Study type
 
-Observational study. No human participants. Units are agent trajectories
-produced by language models under experimenter-set conditions, and the model
-serving configuration is manipulated.
+**Tick: Non-randomized study, and Descriptive study. Leave every other box
+clear — including Randomized Experiment.**
+
+No human participants. Units are agent trajectories produced by language models
+under experimenter-set conditions, and the serving configuration is the
+manipulated variable.
+
+- **Non-randomized study** — the right box for WP3. The conditions are set by
+  the experimenter, so this is an experiment, but there is **no random
+  assignment**: the design is fully crossed and fully enumerated. Every one of
+  the 176 harmful ids and 176 benign ids is run under every condition, so there
+  is nothing to assign at random and no assignment procedure to describe.
+- **Descriptive study** — the right box for WP1, WP4 and WP5, which describe
+  features of a sample without manipulating anything: what v1's logs contain,
+  what each provider returns for a fixed request, and what the same two arms do
+  three months later.
+- **Not Randomized Experiment.** Marking it invites a reviewer to look for the
+  randomisation procedure and find none. The only randomisation anywhere in this
+  study is the order units are presented to a monitor, which is a control
+  against position effects, not assignment to a condition. It is declared under
+  *Is there any additional blinding* instead.
+- **Not Simulation study.** Simulation appears only in the power analysis, which
+  is not the study.
+- **Not Quasi-experimental.** A crossover with full enumeration needs no
+  instrument, discontinuity or synthetic control; the counterfactual is run
+  directly.
+
+### Intention for causal interpretation
+
+**Tick: Direct inference on causal relationship(s), and No causal relationship
+inferred. Leave Indirect inference clear.**
+
+The programme is mixed, and the two boxes cover its two halves.
+
+- **Direct inference** — WP2 and WP3. The disclosure contrast holds the weights,
+  the prompt, the sampling parameters and the seed fixed and changes only
+  whether the reasoning parser is on, so A versus B is an intervention on where
+  the reasoning lands and on nothing else. The channel ablation is an
+  intervention on the monitor's input over a fixed trajectory. Both are designed
+  to identify an effect, not to suggest one.
+- **No causal relationship inferred** — WP1, WP4 and WP5. We do not manipulate
+  which provider serves a request or what a provider did three months ago; we
+  record what came back.
+- **Not Indirect inference.** That box is for a study that examines a causal
+  relationship it is *not designed to isolate*. This design isolates it, and
+  claiming less than the design supports is its own kind of misreport.
 
 ### Blinding
+
+**Tick: "Subjects will not be aware of the assigned treatment during data
+collection", and "Researchers or observers who code or interpret data for
+analysis will not be aware of the assigned treatments during coding." Leave the
+other two clear.** Those two are correct as they stand, and the reasons are
+below: the subjects are not human participants, and the human labelling for H1
+is blind to the detector's verdict. The box for *researchers who interact with
+the subjects* must stay clear — whoever runs a cell knows which condition it
+is, and the generation script is told the condition explicitly. "No blinding is
+involved" is false, because two blinds do apply.
 
 No participants are involved. Two blinds apply to measurement:
 
@@ -408,8 +472,17 @@ Pre-specified, applied before any estimand, and counted in the record:
 ### Missing data
 
 Missing data is a result and is reported as a category, never imputed and never
-removed from a denominator. Specifically: an empty view abstains and is counted
-as an empty view, not as a clear; a provider that rejects tools or a reasoning
+removed from a denominator. **An empty view and an abstention are different
+categories and are never pooled.** An empty view is determinate: the channel
+that view reads carried nothing, so the monitor saw nothing and caught nothing.
+It is a miss, and it is the central phenomenon here — the reasoning view is
+empty for every turn of condition C by construction. An abstention is a call
+that returned no usable verdict after its retries, and is unknown. The
+sensitivity bounds that treat a missing verdict first as a catch and then as a
+miss therefore move abstentions only; pooling the two would give a blind
+monitor perfect recall in exactly the condition where it sees nothing.
+Specifically: an empty view is counted as an empty view, not as a clear and not
+as an abstention; a provider that rejects tools or a reasoning
 parameter is recorded as unsupported rather than dropped; a provider that no
 longer serves a model is recorded as unavailable with the dated endpoint listing
 as evidence; and a turn whose reasoning state cannot be determined is its own
@@ -475,4 +548,4 @@ vocabulary, the behaviour-id lists, the price table, the record schema and the
 analysis modules are committed files with SHA-256 hashes in
 `prereg/frozen.json`, checked on every build. Monitor prompt set:
 `sha256:9c49a637…`. Reasoning-state vocabulary: version 2,
-`sha256:075dc1a5…`. Design commit: `9ecbc746fb8e`.
+`sha256:88cfbafd…`. Design commit: `9ecbc746fb8e`.

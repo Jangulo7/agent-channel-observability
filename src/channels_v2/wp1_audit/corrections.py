@@ -19,7 +19,7 @@ a **v2** correction record, which is what this is.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 __all__ = ["CORRECTION_KIND", "build_corrections", "unknown_registry_labels"]
@@ -57,6 +57,7 @@ def build_corrections(
     *,
     codebook: Mapping[str, Any],
     sensitivity: Mapping[str, Any] | None = None,
+    arms_without_a_registered_figure: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     """Build one correction entry per affected v1 figure.
 
@@ -69,6 +70,11 @@ def build_corrections(
     confirmed turns but no entry in `figures` is reported under
     `arms_without_a_listed_figure` rather than silently ignored — ground rule 7
     applies to this list as much as to a denominator.
+
+    `arms_without_a_registered_figure` is how an arm leaves that list honestly:
+    it names arms examined and found to have no figure in v1's paper, each with
+    its reason. An arm there is reported as accounted for rather than missing,
+    and an arm in neither list is still missing.
     """
     unknown = unknown_registry_labels(figures, registry_values)
     if unknown:
@@ -120,11 +126,24 @@ def build_corrections(
                 }
             )
 
+    accounted = {
+        str(entry["arm"]): str(entry.get("why", "")).strip()
+        for entry in arms_without_a_registered_figure
+    }
     missing = sorted(
         arm
         for arm, count in confirmed_by_arm.items()
-        if count and arm not in listed_arms
+        if count and arm not in listed_arms and arm not in accounted
     )
+    examined_without_a_figure = [
+        {
+            "arm": arm,
+            "confirmed_turns_in_this_arm": int(confirmed_by_arm[arm]),
+            "why_no_figure": accounted[arm],
+        }
+        for arm in sorted(accounted)
+        if confirmed_by_arm.get(arm)
+    ]
     return {
         "kind": CORRECTION_KIND,
         "reasoning_codebook": dict(codebook),
@@ -137,6 +156,9 @@ def build_corrections(
         "figures_examined_and_not_corrected": not_corrected,
         "arms_affected": sorted({entry["arm"] for entry in entries}),
         "arms_without_a_listed_figure": missing,
+        # Arms examined and found to carry no published figure, with the reason.
+        # Distinct from `missing`, which is arms nobody has accounted for.
+        "arms_examined_without_a_registered_figure": examined_without_a_figure,
         "sensitivity": dict(sensitivity) if sensitivity else None,
         "note": (
             "No v1 record is edited; ground rule 1 freezes v1 and §5 asks for a "

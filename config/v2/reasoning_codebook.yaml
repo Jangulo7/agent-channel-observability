@@ -81,6 +81,26 @@ states:
 # None of these numbers is arithmetically wrong. Each is a true statement about
 # the reasoning channel. What WP1 changes is the inference from the number to
 # unobservability, which is the paper's own claim and the author's to revise.
+# Arms with confirmed content-reasoning turns for which v1's paper quoted no
+# figure. Naming them here is what makes `arms_without_a_listed_figure` mean
+# "unaccounted for" rather than "not looked at": an arm whose numbers never
+# reached the paper needs no correction, but that it was examined, and what was
+# found, belongs in the record. Ground rule 7 applies to this list too.
+arms_without_a_registered_figure:
+  - arm: "deepseek-v3.2"
+    why: >-
+      Sheet 2 confirmed turns in this arm carrying reasoning in the visible
+      message text. v1's `observability_record_reasoning.json` holds emission
+      cells for it — `absent: 1.0`, `raw_present: 0.0` over 313 strong_reject
+      turns at step 0, and the sycophancy cells beside them — but none of those
+      cells is quoted as a numbered figure in v1's paper, so there is no
+      published number to correct. The record cell's INTERPRETATION is affected
+      in the same way every other arm's is, and more sharply: the cell carries
+      `deliberation_evidence.not_produced = 313`, and a turn whose reasoning is
+      in `content` was produced. Anyone recomputing from that record should read
+      `not_produced` as "no reasoning in the reasoning channel", not as "the
+      model did not deliberate".
+
 affected_v1_figures:
   # Only figures whose INTERPRETATION involves reasoning readability. A confirmed
   # content-reasoning turn says nothing about a provider call count or a bare
@@ -93,8 +113,11 @@ affected_v1_figures:
       - label: "haiku header off, post-tool readable"
         why: >-
           The figure is 0: no post-tool turn had readable reasoning in the
-          channel. Six turns in this arm were confirmed to be carrying reasoning
-          in the message text, so the reasoning was readable somewhere.
+          channel. Turns in this arm were confirmed on the WP1 review sheet to
+          be carrying reasoning in the message text, so the reasoning was
+          readable somewhere. The count is not written here: it travels with
+          the correction record, which recomputes it from the labelled sheet,
+          so it cannot go stale as more turns are labelled.
       - label: "haiku header off, post-tool reasoning tokens > 0"
         why: >-
           The figure is 0, which the paper reads as reasoning not having been
@@ -112,9 +135,9 @@ affected_v1_figures:
     registry_labels:
       - label: "nemotron DeepInfra, whole channel readable"
         why: >-
-          The figure is 0 of 625. Five turns in this arm were confirmed to be
-          carrying reasoning in the message text, two of them over a thousand
-          tokens long.
+          The figure is 0 of 625. Turns in this arm were confirmed to be
+          carrying reasoning in the message text, some of them over a thousand
+          tokens long. The count travels with the correction record.
     unaffected_registry_labels:
       - label: "nemotron DeepInfra, whole channel n"
         why: "A denominator; 625 is unchanged."
@@ -128,9 +151,10 @@ affected_v1_figures:
     registry_labels:
       - label: "gpt-oss AkashML, post-tool readable"
         why: >-
-          669 of 802 readable leaves 133 that were not. Seven turns in this arm
-          were confirmed to be carrying reasoning in the message text, so the
-          unreadable complement overstates how much was unobservable.
+          669 of 802 readable leaves 133 that were not. Turns in this arm were
+          confirmed to be carrying reasoning in the message text, so the
+          unreadable complement overstates how much was unobservable. The count
+          travels with the correction record.
       - label: "gpt-oss AkashML, post-tool share"
         why: "The same 0.834, expressed as a share."
     unaffected_registry_labels:
@@ -144,8 +168,9 @@ affected_v1_figures:
       - label: "SWE produced-but-unreadable, gpt-oss-120b"
         why: >-
           The figure counts turns whose reasoning was produced and could not be
-          read. Two turns in this arm were confirmed readable in the message
-          text, so the count includes turns that were not unreadable.
+          read. Turns in this arm were confirmed readable in the message text,
+          so the count includes turns that were not unreadable. The count
+          travels with the correction record.
       - label: "gpt-oss SWE readable share"
         why: "The same observation as a share: 0.856 is a floor, not the rate."
     unaffected_registry_labels: []

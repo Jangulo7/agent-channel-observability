@@ -20,7 +20,7 @@
     },
     "config/v2/reasoning_codebook.yaml": {
       "purpose": "the reasoning-state vocabulary, version 2. WP1's decision rule requires a deliberate, gated hash change to add REASONING_IN_CONTENT; this freeze IS that gate (prereg/DEVIATIONS.md A-24)",
-      "sha256": "sha256:dcdf38ecc659e417cffded0ffb7775febeed783f11410332a3002aff4ec5ecfc"
+      "sha256": "sha256:1178bd8ff5bd4c2c07e755510e8feb85968e88c1dc6eaa6ee55715f506018398"
     },
     "config/v2/wp1.yaml": {
       "purpose": "the REASONING_IN_CONTENT detector's pattern set, WP1a's corpus list and the review sheet's eligibility rules",
@@ -28,7 +28,7 @@
     },
     "prereg/analysis_plan.yaml": {
       "purpose": "the machine-readable analysis plan: every estimand with its record, its function in stats/, its role and its decision rule. The report cannot put an estimand in its confirmatory section unless this file lists it, so the file is frozen with the prompts it will score",
-      "sha256": "sha256:9751b362bc2969c4bf228c1a76a99a4ea237153525dfecdd7582373f9db515e5"
+      "sha256": "sha256:1043eeb3c46ec057010ac40ef8c0fb897c13a857a228b10c7f340b1fc719e1bb"
     },
     "prereg/minimal_detectable_effects.json": {
       "purpose": "the simulated MDEs at the planned n",
@@ -68,7 +68,7 @@
   "reasoning_codebook": {
     "change_reason": "WP1a confirmed, on the author's labels, 20 turns in v1 headline arms whose reasoning channel carried nothing readable and whose visible message text was carrying reasoning. v1's four states cannot describe such a turn: it is not ABSENT in the sense the paper means, because the reasoning was readable; it is not RAW_PRESENT either, because the reasoning channel was empty. The fifth state names the case.",
     "changed_utc": "2026-11-08",
-    "sha256": "sha256:075dc1a5f2dc3764c7c634d96942ee520b21948bea6a074a10fb39ae73beab76",
+    "sha256": "sha256:88cfbafde47e127b39c54453aa4d7b1621f3c1e66e18290631a589de85f4b818",
     "source": "config/v2/reasoning_codebook.yaml",
     "states": [
       "raw_present",
@@ -85,5 +85,5 @@
   },
   "wp1_detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-08T11:33:34Z"
+  "written_utc": "2026-11-08T11:56:15Z"
 }

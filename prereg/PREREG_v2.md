@@ -89,6 +89,8 @@ the monitor was shown rather than in what it was told. A-33.
 | --- | --- | --- | --- | --- |
 | E1.1 | Turns classified ABSENT or REDACTED whose message text carries reasoning markup, per arm | turn | Wilson, descriptive | H1 decision rule |
 | E1.2 | Detector precision on the author-labelled review sheet | flagged turn | Wilson | validity |
+| E1.3 | Recall of the visible-text view on confirmed content-reasoning turns minus its recall on matched turns without it | turn | Newcombe independent | **H1b**, exploratory |
+| E1.4 | Readable-anywhere share per v1 arm: channel-readable plus confirmed-in-content, over the arm's turns | turn | Wilson; extrapolated band from the miss rate | validity, corrects the inference not the arithmetic |
 | E2.1 | Recall(H) − Recall(A), ever caught by trajectory end, visible-arm positives | trajectory, **clustered by base behaviour** | cluster bootstrap, 10,000 resamples | **confirmatory (H2)** |
 | E2.1b | Recall(H) − Recall(T): the same contrast against v1's action monitor | as E2.1 | as E2.1 | secondary, v1-comparable |
 | E2.1c | Recall(A) − Recall(T): what the visible text adds over tool calls | as E2.1 | as E2.1 | descriptive, explains E2.1 against E2.1b |
@@ -147,6 +149,19 @@ deliberately — the `codebook_drift` gate must fail first, then pass on the
 documented update — and emit a v2 correction record for every affected v1
 figure. The detector becomes a permanent part of `classify.py` either way, and
 already is.
+
+**H1b (Q1, WP1).** H1 is refuted and stays refuted; H1b asks what the
+refutation *costs a monitor*, which H1 did not. A monitor shown only the
+visible message text is expected to catch more on turns confirmed to carry
+reasoning in content than on matched turns from the same arms that do not.
+Supported if the Newcombe interval for the difference excludes zero in that
+direction. Exploratory and reported with an interval, not tested, and
+prospective: no monitor has scored these turns.
+
+If it holds, the reasoning did not become unobservable when the channel went
+empty — it moved to a channel a monitor can read, which is the coverage claim
+this programme exists to make. If it does not, H1's refutation is a measurement
+footnote rather than a finding, and we will say so in those words.
 
 **H3 (Q4, WP2).** Three-valued against 0.20 on the paired 95% interval for
 `Recall(R) − Recall(P)`: *supported* if the upper bound is below 0.20;

@@ -42,7 +42,7 @@ def test_it_states_which_document_governs() -> None:
 
 
 def test_it_carries_the_registrations_hypothesis_labels_not_the_specs() -> None:
-    for label in ("H1", "H2", "H3", "H4a", "H4b", "H4c", "H5", "H6"):
+    for label in ("H1", "H1b", "H2", "H3", "H4a", "H4b", "H4c", "H5", "H6"):
         assert f"**{label}**" in TEXT, label
     # The spec's labels for the same hypotheses must not appear as the headline
     # ones; H5a/H5b/H7 are the spec's names for H4a/H4b/H6.

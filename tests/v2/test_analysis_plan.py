@@ -131,6 +131,7 @@ def test_every_hypothesis_in_the_registration_has_an_estimand() -> None:
     labels = {estimand.hypothesis for estimand in PLAN.estimands if estimand.hypothesis}
     for hypothesis in (
         "H1",
+        "H1b",
         "H2",
         "H3",
         "H4a-i",

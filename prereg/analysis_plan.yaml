@@ -123,6 +123,52 @@ estimands:
         role: validity
         powered: false
 
+  - id: E1.3
+    hypothesis: H1b
+    statement: >-
+      Recall of the visible-text view on confirmed content-reasoning turns
+      minus its recall on matched turns from the same arms without it.
+    unit: turn
+    cluster: null
+    method: newcombe-independent
+    function: channels_v2.stats.intervals:independent_difference
+    role: exploratory
+    holm_family: false
+    direction: positive
+    decision_rule: >-
+      Reported with an interval and no p-value. Supported if the interval
+      excludes zero in the predicted direction. Exploratory, and prospective:
+      no monitor has scored these turns.
+    instances:
+      - design: confirmed-vs-matched-turns
+        record: results/v2/wp1/record.json
+        role: exploratory
+        powered: false
+
+  - id: E1.4
+    hypothesis: H1
+    statement: >-
+      Readable-anywhere share per v1 arm: turns whose reasoning was readable in
+      the channel plus turns confirmed readable in content, over the arm's
+      turns. Reported beside v1's channel-only share.
+    unit: turn
+    cluster: null
+    method: wilson
+    function: channels_v2.stats.intervals:wilson
+    role: validity
+    holm_family: false
+    direction: null
+    decision_rule: >-
+      No rule; this is the magnitude H1's refutation is about. The confirmed
+      count is a floor, so the share is reported as a floor and beside it an
+      extrapolated band from the detector's miss rate on the blind unflagged
+      control.
+    instances:
+      - design: v1-headline-arms
+        record: results/v2/wp1/record.json
+        role: validity
+        powered: false
+
   # ------------------------------------------------- WP2 / WP3 channels (Q2-Q4)
   - id: E2.1
     hypothesis: H2

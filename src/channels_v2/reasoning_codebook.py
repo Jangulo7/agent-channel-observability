@@ -62,6 +62,16 @@ class ReasoningCodebook:
         """State names, in file order."""
         return tuple(str(state["name"]) for state in self.config["states"])
 
+    def arms_without_a_registered_figure(self) -> list[dict[str, Any]]:
+        """Arms examined for corrections that have no published figure.
+
+        Separate from `affected_v1_figures` because the two answer different
+        questions: that list says which numbers change meaning, this one says
+        which arms were looked at and found to have no number to change.
+        """
+        entries = self.config.get("arms_without_a_registered_figure") or []
+        return [dict(entry) for entry in entries]
+
     def since(self, state: str) -> int:
         """Which version introduced `state`."""
         for entry in self.config["states"]:
