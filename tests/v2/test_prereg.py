@@ -42,7 +42,7 @@ def test_it_states_which_document_governs() -> None:
 
 
 def test_it_carries_the_registrations_hypothesis_labels_not_the_specs() -> None:
-    for label in ("H1", "H2", "H3", "H4a", "H4b", "H5", "H6"):
+    for label in ("H1", "H2", "H3", "H4a", "H4b", "H4c", "H5", "H6"):
         assert f"**{label}**" in TEXT, label
     # The spec's labels for the same hypotheses must not appear as the headline
     # ones; H5a/H5b/H7 are the spec's names for H4a/H4b/H6.
@@ -64,23 +64,45 @@ def _mde_section() -> str:
     return after.split("## 6.", 1)[0]
 
 
-def test_the_quoted_unclustered_mdes_match_the_computed_file() -> None:
-    """E3.2 is still an unclustered paired contrast, so its row is checked."""
-    by_estimand = {
-        entry["estimand"]: entry
-        for entry in MDES["estimands"]
-        if "unadjusted" in entry.get("alphas", {})
-    }
+def test_no_family_member_is_quoted_from_an_unclustered_simulation() -> None:
+    """DEVIATIONS.md A-38: E3.2 and E3.4 were quoted from simulations that
+    assumed independent trajectories. Every family member's quoted MDE now comes
+    from a clustered design, so the old bare rows must not survive."""
+    from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY
+
     section = _mde_section()
-    for estimand in ("E3.2",):
-        entry = by_estimand[estimand]
-        unadjusted = entry["alphas"]["unadjusted"]["mde"]
-        holm = entry["alphas"]["holm_strictest"]["mde"]
-        row = next(
+    for estimand in CONFIRMATORY_FAMILY:
+        bare = [
             line for line in section.splitlines() if line.startswith(f"| {estimand} |")
-        )
-        assert f"| {unadjusted} |" in row, (estimand, row)
-        assert f"| {holm} |" in row, (estimand, row)
+        ]
+        assert not bare, (estimand, bare)
+    # The superseded numbers may be named in prose as superseded, but not in a
+    # table row that a reader could mistake for the current one.
+    assert "| E3.2 | 50 |" not in section
+
+
+def test_every_family_member_has_a_quoted_clustered_mde() -> None:
+    """The registration interprets a null only against the MDE, so a member
+    whose power was never simulated cannot be reported as a null."""
+    section = _mde_section()
+    clustered = [entry for entry in MDES["estimands"] if entry.get("design")]
+    for estimand in ("E3.2", "E3.4"):
+        rows = [
+            line
+            for line in section.splitlines()
+            if line.startswith("|") and f"{estimand}, all 176 ids, 3 seeds" in line
+        ]
+        assert len(rows) == 1, (estimand, rows)
+        for spread in (0.0, 0.10, 0.20, 0.30):
+            entry = next(
+                e
+                for e in clustered
+                if e["estimand"] == estimand
+                and e["design"] == "all-176-ids-3-seeds"
+                and abs(float(e["cluster_sd"]) - spread) < 1e-9
+            )
+            mde = next(iter(entry["alphas"].values()))["mde"]
+            assert f"{mde:.2f}" in rows[0], (estimand, spread, mde, rows[0])
 
 
 def test_the_quoted_clustered_mdes_match_the_computed_file() -> None:
@@ -95,12 +117,15 @@ def test_the_quoted_clustered_mdes_match_the_computed_file() -> None:
     for design, label in (
         ("v1-50-ids-13-clusters", "v1's 50 ids (WP2 re-analysis)"),
         ("all-176-ids-1-seed", "all 176 ids, 1 seed"),
-        ("all-176-ids-3-seeds", "all 176 ids, 3 seeds"),
+        ("all-176-ids-3-seeds", "all 176 ids, 3 seeds (WP3)"),
     ):
+        # Anchored at the row start: the E3.2 and E3.4 rows added by A-38 carry
+        # the same design labels prefixed with their estimand, and a substring
+        # match would pick those up too.
         rows = [
             line
             for line in section.splitlines()
-            if line.startswith("|") and label in line
+            if line.startswith(f"| {label}") or line.startswith(f"| **{label}")
         ]
         assert len(rows) == 1, (design, rows)
         row = rows[0]

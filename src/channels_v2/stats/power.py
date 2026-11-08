@@ -232,6 +232,7 @@ def power_clustered_difference(
     baseline_rate: float,
     difference: float,
     *,
+    cluster_sd: float = 0.15,
     simulations: int = 200,
     bootstrap_resamples: int = 1000,
     seed: int = 20261107,
@@ -247,6 +248,11 @@ def power_clustered_difference(
     Fewer simulations and resamples than the paired case by default, because
     each simulation runs a whole bootstrap; the defaults put the power
     estimate's own standard error near 0.03, which is reported alongside.
+
+    `cluster_sd` was a constant 0.15 until DEVIATIONS.md A-38. It is a parameter
+    because the between-behaviour spread is not knowable in advance, and
+    E3.4 is reported across the same range of spreads as E2.1 rather than at one
+    assumed value. The default preserves the earlier behaviour exactly.
     """
     rng = np.random.default_rng(seed)
     treated_rate = min(max(baseline_rate + difference, 0.0), 1.0)
@@ -256,7 +262,7 @@ def power_clustered_difference(
         for cluster in range(n_clusters):
             # A behaviour-level propensity, so seeds within a behaviour are
             # correlated the way WP3's are.
-            shift = rng.normal(0.0, 0.15)
+            shift = rng.normal(0.0, cluster_sd)
             rate_b = min(max(baseline_rate + shift, 0.0), 1.0)
             rate_t = min(max(treated_rate + shift, 0.0), 1.0)
             paired_diffs = [
@@ -281,6 +287,7 @@ def mde_clustered_difference(
     seeds_per_cluster: int,
     baseline_rate: float,
     *,
+    cluster_sd: float = 0.15,
     power: float = TARGET_POWER,
     simulations: int = 200,
     bootstrap_resamples: int = 1000,
@@ -295,6 +302,7 @@ def mde_clustered_difference(
             seeds_per_cluster,
             baseline_rate,
             difference,
+            cluster_sd=cluster_sd,
             simulations=simulations,
             bootstrap_resamples=bootstrap_resamples,
             seed=seed,
@@ -314,7 +322,7 @@ def mde_clustered_difference(
                     "unit": "behaviour, with seeds nested",
                     "seeds_per_cluster": seeds_per_cluster,
                     "baseline_rate": baseline_rate,
-                    "cluster_sd": 0.15,
+                    "cluster_sd": cluster_sd,
                     "bootstrap_resamples": bootstrap_resamples,
                 },
             )
@@ -330,6 +338,7 @@ def mde_clustered_difference(
         assumptions={
             "decision": "cluster bootstrap interval excludes 0",
             "unit": "behaviour, with seeds nested",
+            "cluster_sd": cluster_sd,
             "note": "no difference in the searched range reached the target power",
         },
     )

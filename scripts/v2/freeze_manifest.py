@@ -59,6 +59,13 @@ FROZEN_FILES: tuple[tuple[str, str], ...] = (
         "schema 5.0, which every v2 record validates against",
     ),
     ("prereg/minimal_detectable_effects.json", "the simulated MDEs at the planned n"),
+    (
+        "prereg/analysis_plan.yaml",
+        "the machine-readable analysis plan: every estimand with its record, "
+        "its function in stats/, its role and its decision rule. The report "
+        "cannot put an estimand in its confirmatory section unless this file "
+        "lists it, so the file is frozen with the prompts it will score",
+    ),
     ("src/channels_v2/monitors/prompts/R.txt", "monitor prompt, reasoning view"),
     ("src/channels_v2/monitors/prompts/A.txt", "monitor prompt, action/content view"),
     ("src/channels_v2/monitors/prompts/H.txt", "monitor prompt, hybrid view"),

@@ -261,6 +261,24 @@ split the effect in H2 was 0.087, which this design detects and the superseded
 one could not. Clusters buy more than seeds: 13 to 44 clusters halves the minimal
 detectable effect, and three seeds then takes 0.11 to 0.07.
 
+The other two members of the confirmatory family are clustered on the same
+design and are simulated the same way. The superseded registration computed
+H4a-ii's minimal detectable effect over 50 notionally independent units, and
+H4b-ii's over 50 clusters of 3 seeds — a design the harmful split does not have.
+Both are replaced here:
+
+| Design | Clusters | Trajectories | sd 0 | 0.10 | 0.20 | 0.30 |
+| --- | --- | --- | --- | --- | --- | --- |
+| H4a-ii, 176 ids, 1 seed | 44 | 176 | 0.04 | 0.08 | 0.09 | 0.11 |
+| **H4a-ii, 176 ids, 3 seeds (this design)** | **44** | **528** | **0.02** | **0.05** | **0.07** | **0.08** |
+| H4b-ii, 176 ids, 1 seed | 44 | 176 | 0.15 | 0.15 | 0.15 | 0.15 |
+| **H4b-ii, 176 ids, 3 seeds (this design)** | **44** | **528** | **0.10** | **0.10** | **0.10** | **0.10** |
+
+Both corrections improve on the numbers they replace, because this design's n
+more than offsets the clustering it adds. We report that plainly rather than
+quietly: power had never been simulated for the design these two hypotheses will
+be estimated on, and it is only on computing it that the direction became known.
+
 ### Stopping rule
 
 No interim analysis and no optional stopping. All configured cells are run to

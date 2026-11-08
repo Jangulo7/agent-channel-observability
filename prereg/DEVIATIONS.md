@@ -1118,6 +1118,56 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** yes for the programme generally; this deviation concerns
   filing mechanics and no estimand.
 
+### A-38. Two of the three confirmatory estimands still had unclustered power.
+
+- **When:** 2026-11-08, on writing `prereg/analysis_plan.yaml` and checking each
+  family member against the simulation file.
+- **What A-32 fixed and what it missed.** A-32 corrected the unit of inference
+  for **E2.1** and **E2.2**: AgentHarm ids are `<behaviour>-<variant>`, so four
+  variants of one goal are not four independent trajectories, and the minimal
+  detectable effects had to be simulated over base-behaviour clusters. The
+  correction was applied to those two estimands and **not** to the other two
+  members of the confirmatory family.
+  - **E3.2** (`Recall(A|B) − Recall(A|A)`, H4a-ii) had **no clustered
+    simulation at all**. Its registered MDE of 0.16 came from a paired McNemar
+    simulation over 50 notionally independent units. The powered design is 528
+    trajectories drawn from **44** base behaviours — exactly the structure A-32
+    was written about.
+  - **E3.4** (refusal rate in C minus B, H4b-ii) *was* clustered, but at
+    **50 clusters with 3 seeds each**, a design that does not exist: the
+    harmful `test_public` split has 44 base behaviours with 12 trajectories
+    nested in each (4 variants × 3 seeds). It was also simulated at a single
+    assumed between-behaviour SD of 0.15, where E2.1 is reported across a range
+    because that spread is not knowable in advance.
+- **How it surfaced.** `channels_v2.analysis_plan.check_plan` requires an entry
+  in `prereg/minimal_detectable_effects.json` for every Holm member's powered
+  design, because §10 interprets a null only against the MDE. The check failed
+  on `E3.2/all-176-ids-3-seeds` and `E3.4/all-176-ids-3-seeds` the first time it
+  ran. Two of three family members would have been reported against power that
+  was never computed for the design they will be estimated on.
+- **What we did.**
+  - `stats/power.py`: `cluster_sd` becomes a parameter of
+    `power_clustered_difference` and `mde_clustered_difference` instead of a
+    constant 0.15. The default preserves the earlier behaviour exactly, so no
+    existing number moves by accident.
+  - `scripts/v2/compute_mdes.py`: E3.2 joins the paired-and-clustered sweep,
+    over the two WP3 designs only — v1 never ran condition B, so simulating E3.2
+    on v1's design would be simulating a study nobody will run. E3.4 is
+    recomputed at 44 clusters × 12 nested units across the same four spreads as
+    E2.1, with the assumed baseline refusal rate named as `REFUSAL_BASELINE`
+    rather than inlined.
+  - `prereg/PREREG_v2.md` §5 and the registration's **Sample size rationale**
+    quote the recomputed numbers; a test asserts the quoted numbers equal the
+    computed file.
+- **Why this one matters more than its size suggests.** The family is three
+  estimands. Before this entry, one of them had power simulated on its design
+  and two did not. A paper reporting "the interval excluded zero" for E3.2 or
+  E3.4 would have had no defensible answer to "and what could this design have
+  detected?" — and if an interval had come back containing zero, we would have
+  had no basis for calling the result inconclusive rather than null.
+- **Results seen:** no estimand has been computed. The powered trajectories
+  exist and no monitor has scored them.
+
 ---
 
 ## Section B — departures from the pre-registration

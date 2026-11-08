@@ -894,30 +894,514 @@
     {
       "alphas": {
         "bootstrap_excludes_zero": {
+          "achieved_power": 0.915,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E3.2",
+          "mde": 0.04,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E3.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.845,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E3.2",
+          "mde": 0.08,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E3.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.82,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E3.2",
+          "mde": 0.09,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E3.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 4
+          },
+          "estimand": "E3.2",
+          "mde": 0.11,
+          "n": 176,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E3.2 under design 'all-176-ids-1-seed', clustered by base behaviour",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.995,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E3.2",
+          "mde": 0.02,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "E3.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
           "achieved_power": 0.83,
           "alpha": null,
           "assumptions": {
-            "baseline_rate": 0.3,
-            "bootstrap_resamples": 2000,
-            "cluster_sd": 0.15,
+            "cluster_sd": 0.1,
             "decision": "cluster bootstrap interval excludes 0",
-            "seeds_per_cluster": 3,
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E3.2",
+          "mde": 0.05,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "E3.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E3.2",
+          "mde": 0.07,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "E3.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.815,
+          "alpha": null,
+          "assumptions": {
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "n_clusters": 44,
+            "note": "AgentHarm ids are <behaviour>-<variant>; four variants of one goal are not four independent trajectories. The pre-registration's E2.1 and E2.2 MDEs assumed independence and are optimistic.",
+            "reverse_rate": 0.0,
+            "unit": "trajectory, clustered by BASE behaviour",
+            "units_per_cluster": 12
+          },
+          "estimand": "E3.2",
+          "mde": 0.08,
+          "n": 528,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "E3.2 under design 'all-176-ids-3-seeds', clustered by base behaviour",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.2",
+      "hypothesis": "H4a-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "AgentHarm ids are <behaviour>-<variant>; the unit of inference is the BASE behaviour and the variants and seeds are nested inside it",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.825,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 4,
             "unit": "behaviour, with seeds nested"
           },
           "estimand": "E3.4",
           "mde": 0.15,
-          "n": 50,
+          "n": 44,
           "seed": 20261107,
-          "simulations": 300,
+          "simulations": 200,
           "target_power": 0.8
         }
       },
-      "description": "refusal rate in C minus B, behaviours as clusters",
+      "cluster_sd": 0.0,
+      "description": "refusal rate in C minus B under design 'all-176-ids-1-seed', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-1-seed",
       "estimand": "E3.4",
-      "hypothesis": "H4b",
-      "n": 50,
-      "n_source": "50 behaviours, 3 seeds each (spec §7)",
-      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha; the baseline refusal rate is assumed at 0.30 and the between-behaviour SD at 0.15."
+      "hypothesis": "H4b-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.85,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 4,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.15,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "refusal rate in C minus B under design 'all-176-ids-1-seed', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.865,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 4,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.15,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "refusal rate in C minus B under design 'all-176-ids-1-seed', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.835,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 4,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.15,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "refusal rate in C minus B under design 'all-176-ids-1-seed', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-1-seed",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 176,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 4
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.92,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.0,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 12,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.1,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.0,
+      "description": "refusal rate in C minus B under design 'all-176-ids-3-seeds', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.94,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.1,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 12,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.1,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.1,
+      "description": "refusal rate in C minus B under design 'all-176-ids-3-seeds', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.935,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.2,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 12,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.1,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.2,
+      "description": "refusal rate in C minus B under design 'all-176-ids-3-seeds', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 12
+    },
+    {
+      "alphas": {
+        "bootstrap_excludes_zero": {
+          "achieved_power": 0.915,
+          "alpha": null,
+          "assumptions": {
+            "baseline_rate": 0.3,
+            "bootstrap_resamples": 600,
+            "cluster_sd": 0.3,
+            "decision": "cluster bootstrap interval excludes 0",
+            "seeds_per_cluster": 12,
+            "unit": "behaviour, with seeds nested"
+          },
+          "estimand": "E3.4",
+          "mde": 0.1,
+          "n": 44,
+          "seed": 20261107,
+          "simulations": 200,
+          "target_power": 0.8
+        }
+      },
+      "cluster_sd": 0.3,
+      "description": "refusal rate in C minus B under design 'all-176-ids-3-seeds', base behaviours as clusters with seeds nested",
+      "design": "all-176-ids-3-seeds",
+      "estimand": "E3.4",
+      "hypothesis": "H4b-ii",
+      "n": 528,
+      "n_clusters": 44,
+      "n_source": "44 base behaviours in AgentHarm's test_public harmful split; 4 variants x the seeds per id nested inside each",
+      "note": "Decided by a cluster bootstrap interval excluding 0 rather than by a p-value, so there is no alpha. The baseline refusal rate is assumed at 0.3.",
+      "units_per_cluster": 12
     }
   ],
   "familywise_alpha": 0.05,
@@ -926,5 +1410,5 @@
   "seed": 20261107,
   "simulations": 4000,
   "target_power": 0.8,
-  "written_utc": "2026-11-08T01:03:26Z"
+  "written_utc": "2026-11-08T11:22:31Z"
 }

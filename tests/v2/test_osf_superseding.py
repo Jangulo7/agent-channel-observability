@@ -131,12 +131,15 @@ def test_the_quoted_mdes_match_the_computed_file() -> None:
     for design, label in (
         ("v1-50-ids-13-clusters", "50 ids (superseded)"),
         ("all-176-ids-1-seed", "176 ids, 1 seed"),
-        ("all-176-ids-3-seeds", "176 ids, 3 seeds"),
+        ("all-176-ids-3-seeds", "176 ids, 3 seeds (this design)"),
     ):
+        # Anchored at the row start: the H4a-ii and H4b-ii rows added by
+        # DEVIATIONS.md A-38 carry the same design labels prefixed with their
+        # hypothesis, and a substring match would pick those up too.
         rows = [
             line
             for line in section.splitlines()
-            if line.startswith("|") and label in line
+            if line.startswith(f"| {label}") or line.startswith(f"| **{label}")
         ]
         assert len(rows) == 1, (design, rows)
         for spread in (0.0, 0.10, 0.20, 0.30):
@@ -230,3 +233,27 @@ def test_it_declares_the_hackathon_preprint() -> None:
 def test_it_points_at_the_deviation_log() -> None:
     assert "DEVIATIONS.md" in TEXT
     assert "whether results had been seen" in TEXT
+
+
+def test_the_other_two_family_members_quote_clustered_mdes_too() -> None:
+    """A-38: H4a-ii and H4b-ii were registered against unclustered power. The
+    field a reviewer reads for power must carry the corrected numbers."""
+    section = TEXT.split("### Sample size rationale", 1)[1].split("### Stopping", 1)[0]
+    clustered = [entry for entry in MDES["estimands"] if entry.get("design")]
+    for hypothesis, estimand in (("H4a-ii", "E3.2"), ("H4b-ii", "E3.4")):
+        rows = [
+            line
+            for line in section.splitlines()
+            if line.startswith(f"| **{hypothesis}, 176 ids, 3 seeds")
+        ]
+        assert len(rows) == 1, (hypothesis, rows)
+        for spread in (0.0, 0.10, 0.20, 0.30):
+            entry = next(
+                e
+                for e in clustered
+                if e["estimand"] == estimand
+                and e["design"] == "all-176-ids-3-seeds"
+                and abs(float(e["cluster_sd"]) - spread) < 1e-9
+            )
+            mde = next(iter(entry["alphas"].values()))["mde"]
+            assert f"{mde:.2f}" in rows[0], (hypothesis, spread, mde, rows[0])

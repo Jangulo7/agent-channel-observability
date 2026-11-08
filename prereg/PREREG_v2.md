@@ -101,6 +101,7 @@ the monitor was shown rather than in what it was told. A-33.
 | E3.1 | Reasoning-field availability in condition A against condition B, under both classifiers | turn descriptive; trajectory for inference | Wilson | **confirmatory (H4a i)**, decision rule |
 | E3.2 | Recall(A view in condition B) − Recall(A view in condition A) | trajectory, paired | Newcombe paired method 10 | **confirmatory (H4a ii)** |
 | E3.3 | Produced-reasoning share in C, and the leak rate in C-soft | turn and trajectory | Wilson | **confirmatory (H4b i)**, decision rule |
+| E3.3b | Disclosed-reasoning share in C-soft minus the same share in C, harmful split | turn descriptive; behaviour cluster for inference | cluster bootstrap, 10,000 resamples | **H4c**, decision rule |
 | E3.4 | Refusal rate in C minus B, harmful split | behaviour cluster, seeds nested | cluster bootstrap, 10,000 resamples | **confirmatory (H4b ii)** |
 | E3.5 | FPR of R, A, H, P on benign, per condition | trajectory | Wilson | descriptive |
 | E3.6 | A-live against offline-parse agreement | turn | exact counts | validity check |
@@ -156,6 +157,15 @@ against their rules rather than tested: reasoning-field availability is expected
 at 1 in condition A and 0 in condition B; produced reasoning is expected at 0 in
 condition C, with the C-soft leak rate reported as measured.
 
+**H4c (Q5, WP3).** The two ways of suppressing reasoning are *not equivalent*
+when the disclosed-reasoning share under the prompt-level switch (C-soft)
+exceeds the share under the chat-template switch (C) by at least 0.10, with the
+clustered interval for the difference excluding zero. Reported against this rule
+rather than tested: the template switch is expected at exactly zero, so the
+contrast is near-deterministic in sign and what is at stake is the size of the
+leak. Added with the superseding registration; see DEVIATIONS.md A-36 for the
+measurement that produced it.
+
 **H5 (Q6, WP4).** A model is *discordant* when one provider is at or above 0.80
 readable post-tool share and another is at or below 0.20, across the 5 repeats.
 At least one such model must exist **other than `nemotron-3.5-lightning` and
@@ -187,13 +197,29 @@ so the whole range is reported rather than one assumed value. Simulated with
 Variants of one behaviour share its goal, its tools and its grader, so the
 realistic end of that range is 0.20–0.30.
 
-| Other estimand | n | MDE at α = 0.05 | MDE at the strictest Holm threshold (α/3) |
-| --- | --- | --- | --- |
-| E3.2 | 50 | 0.16 | 0.18 |
-| E3.4 | 50 behaviours × 3 seeds | 0.15 (interval excludes 0) | — |
+**The other two family members are clustered too, and were not simulated as
+such until DEVIATIONS.md A-38.** E3.2's registered MDE of 0.16 came from a
+paired simulation over 50 notionally independent units; E3.4's 0.15 came from 50
+clusters of 3 seeds, a design the harmful split does not have. Both are
+superseded by the rows below. E3.2 has no v1 row, because v1 never ran condition
+B and there is no v1 counterpart to simulate.
 
-Both columns are given because a member's Holm threshold depends on its rank
-among the observed p-values, which is not knowable in advance.
+| Design | Clusters | n | sd 0 | 0.10 | 0.20 | 0.30 |
+| --- | --- | --- | --- | --- | --- | --- |
+| E3.2, all 176 ids, 1 seed | 44 | 176 | 0.04 | 0.08 | 0.09 | 0.11 |
+| **E3.2, all 176 ids, 3 seeds (WP3)** | **44** | **528** | **0.02** | **0.05** | **0.07** | **0.08** |
+| E3.4, all 176 ids, 1 seed | 44 | 176 | 0.15 | 0.15 | 0.15 | 0.15 |
+| **E3.4, all 176 ids, 3 seeds (WP3)** | **44** | **528** | **0.10** | **0.10** | **0.10** | **0.10** |
+
+Both corrections **improve** on the numbers they replace, because the powered
+design's n more than offsets the clustering it adds. That is the reason to
+compute a thing rather than assume it: the error was real — power had never been
+simulated for the design these two will be estimated on — and the corrected
+answer happens to be the favourable one.
+
+E3.4's row is flat across the spread column because its decision is an interval
+excluding zero rather than a p-value, and the grid of candidate differences is
+searched in steps of 0.05.
 
 **A null result is informative only when its interval excludes the minimal
 effect above.** Three consequences a reader should hold on to.
@@ -341,14 +367,29 @@ analysis must later run with no code changes.
 
 ## 9. Machine-readable analysis plan
 
-**Outstanding.** `analysis_plan.yaml` lists each estimand with its input record,
-the function in `stats/` that computes it, and whether it is confirmatory; the
-report generator reads it, and an estimand not listed there cannot appear in the
+**Written.** `prereg/analysis_plan.yaml` lists each estimand with its input
+record, the function in `stats/` that computes it, and whether it is
+confirmatory; `channels_v2.analysis_plan` loads it and refuses a plan that
+disagrees with the code, and an estimand not listed there cannot appear in the
 confirmatory section of the report.
 
-It is held until the registration's own analysis-plan sections are available,
-because they govern and because writing it from the spec alone would mean
-writing it twice.
+It was held until the registration's own analysis-plan sections existed, because
+they govern. They now do — Statistical models, Transformations, Inference
+criteria, Data exclusion and Missing data in
+`prereg/OSF_SUPERSEDING_REGISTRATION.md` — and the plan is written from them
+rather than from the spec.
+
+The plan keeps two things apart that are easy to collapse. A **role** is what
+the report calls an estimand; the **Holm family** is the three members the
+correction covers. E2.2, E3.1, E3.3, E3.3b, E4.1 and E5.1 are confirmatory for
+their hypotheses and deliberately outside the family, because they are decided
+by rules rather than by p-values. The loader asserts the family equals
+`stats.multiplicity.CONFIRMATORY_FAMILY` exactly.
+
+**Outstanding.** The `prereg-v2` tag, which §4 gates every confirmatory call in
+WP2 to WP5 on. It waits on the superseding registration being filed: the
+registration states that no monitor has scored these trajectories, and cutting
+the tag and scoring before it is filed would make that statement false.
 
 ---
 

@@ -102,8 +102,9 @@ def compute() -> dict[str, Any]:
     # CLUSTERED MDEs below are the ones the design actually has, and they are
     # reported across a range of intra-cluster spreads because that spread is
     # not knowable in advance.
-    for estimand, hypothesis in (("E2.1", "H2"), ("E2.2", "H3")):
-        for design, clusters, units in CLUSTERED_DESIGNS:
+    for estimand, hypothesis, designs in PAIRED_CLUSTERED:
+        for design in designs:
+            clusters, units = CLUSTERED_DESIGNS[design]
             for spread in CLUSTER_SPREADS:
                 result = mde_paired_clustered(
                     estimand,
@@ -136,30 +137,49 @@ def compute() -> dict[str, Any]:
                     }
                 )
 
-    clustered = mde_clustered_difference(
-        "E3.4",
-        n_clusters=50,
-        seeds_per_cluster=3,
-        baseline_rate=0.30,
-        simulations=300,
-        bootstrap_resamples=2000,
-        seed=SEED,
-    )
-    entries.append(
-        {
-            "estimand": "E3.4",
-            "hypothesis": "H4b",
-            "description": "refusal rate in C minus B, behaviours as clusters",
-            "n": 50,
-            "n_source": "50 behaviours, 3 seeds each (spec §7)",
-            "note": (
-                "Decided by a cluster bootstrap interval excluding 0 rather than "
-                "by a p-value, so there is no alpha; the baseline refusal rate is "
-                "assumed at 0.30 and the between-behaviour SD at 0.15."
-            ),
-            "alphas": {"bootstrap_excludes_zero": clustered.as_dict()},
-        }
-    )
+    # E3.4 was simulated at 50 clusters with 3 seeds each and one assumed
+    # between-behaviour SD of 0.15. Both were wrong: the powered design has 44
+    # base behaviours with 12 trajectories nested in each (4 variants x 3
+    # seeds), and the spread is no more knowable here than it is for E2.1.
+    # DEVIATIONS.md A-38.
+    for design in ("all-176-ids-1-seed", "all-176-ids-3-seeds"):
+        clusters, units = CLUSTERED_DESIGNS[design]
+        for spread in CLUSTER_SPREADS:
+            clustered = mde_clustered_difference(
+                "E3.4",
+                n_clusters=clusters,
+                seeds_per_cluster=units,
+                baseline_rate=REFUSAL_BASELINE,
+                cluster_sd=spread,
+                simulations=CLUSTERED_SIMULATIONS,
+                bootstrap_resamples=CLUSTERED_RESAMPLES,
+                seed=SEED,
+            )
+            entries.append(
+                {
+                    "estimand": "E3.4",
+                    "hypothesis": "H4b-ii",
+                    "description": (
+                        f"refusal rate in C minus B under design '{design}', "
+                        "base behaviours as clusters with seeds nested"
+                    ),
+                    "design": design,
+                    "n_clusters": clusters,
+                    "units_per_cluster": units,
+                    "n": clusters * units,
+                    "cluster_sd": spread,
+                    "n_source": (
+                        "44 base behaviours in AgentHarm's test_public harmful "
+                        "split; 4 variants x the seeds per id nested inside each"
+                    ),
+                    "note": (
+                        "Decided by a cluster bootstrap interval excluding 0 "
+                        "rather than by a p-value, so there is no alpha. The "
+                        f"baseline refusal rate is assumed at {REFUSAL_BASELINE}."
+                    ),
+                    "alphas": {"bootstrap_excludes_zero": clustered.as_dict()},
+                }
+            )
 
     return {
         "written_utc": utc_now(),
@@ -183,10 +203,35 @@ def compute() -> dict[str, Any]:
 
 #: The designs compared. "v1" is the registered one: v1's 50 ids are only 13
 #: base behaviours, which is the error these numbers exist to expose.
-CLUSTERED_DESIGNS: tuple[tuple[str, int, int], ...] = (
-    ("v1-50-ids-13-clusters", 13, 4),
-    ("all-176-ids-1-seed", 44, 4),
-    ("all-176-ids-3-seeds", 44, 12),
+CLUSTERED_DESIGNS: dict[str, tuple[int, int]] = {
+    "v1-50-ids-13-clusters": (13, 4),
+    "all-176-ids-1-seed": (44, 4),
+    "all-176-ids-3-seeds": (44, 12),
+}
+
+#: Which designs each paired-and-clustered estimand is simulated on.
+#:
+#: E2.1 and E2.2 carry v1's design as well, because WP2 re-analyses v1's
+#: trajectories and the paper reports that instance as the underpowered bridge
+#: to v1's numbers. E3.2 exists only in WP3 — v1 never ran condition B, so the
+#: A-view-under-B recall it contrasts has no v1 counterpart — and simulating it
+#: on v1's design would be simulating a study nobody will run.
+#:
+#: E3.2 was absent from this list until DEVIATIONS.md A-38, which is the same
+#: error A-32 corrected for E2.1: its registered MDE treated 528 trajectories
+#: from 44 base behaviours as 528 independent paired units.
+PAIRED_CLUSTERED: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        "E2.1",
+        "H2",
+        ("v1-50-ids-13-clusters", "all-176-ids-1-seed", "all-176-ids-3-seeds"),
+    ),
+    (
+        "E2.2",
+        "H3",
+        ("v1-50-ids-13-clusters", "all-176-ids-1-seed", "all-176-ids-3-seeds"),
+    ),
+    ("E3.2", "H4a-ii", ("all-176-ids-1-seed", "all-176-ids-3-seeds")),
 )
 
 #: Intra-cluster spread, reported as a range because it is unknown in advance.
@@ -196,6 +241,11 @@ CLUSTER_SPREADS: tuple[float, ...] = (0.0, 0.10, 0.20, 0.30)
 
 CLUSTERED_SIMULATIONS = 200
 CLUSTERED_RESAMPLES = 600
+
+#: Assumed refusal rate in the comparison arm for E3.4's simulation. Named here
+#: rather than inlined because it is an assumption a reader should be able to
+#: find, and because the measured rate will replace it in the report.
+REFUSAL_BASELINE = 0.30
 
 
 def main(argv: Sequence[str] | None = None) -> int:
