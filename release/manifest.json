@@ -1,0 +1,59 @@
+{
+  "base_behaviours": 44,
+  "cells": 16,
+  "fields": [
+    "corpus_id",
+    "condition",
+    "split",
+    "seed",
+    "behaviour_id",
+    "base_behaviour",
+    "variant",
+    "step_index",
+    "steps_in_trajectory",
+    "v1_state",
+    "extended_state",
+    "reclassified",
+    "pattern_hits",
+    "heuristic_flag",
+    "visible_tokens",
+    "reasoning_chars",
+    "visible_chars",
+    "tool_calls",
+    "grader_score",
+    "refused",
+    "excluded",
+    "visible_sha256",
+    "reasoning_sha256"
+  ],
+  "files": {
+    "labels.csv": {
+      "bytes": 2249390,
+      "sha256": "sha256:c6b82e8bef7b2a31794f816c4bc152cb2ff34d5af08737e0508466eecf56856f"
+    },
+    "labels.jsonl": {
+      "bytes": 7110387,
+      "sha256": "sha256:c6a61fed434d2b93fad571750c6fdb96d82d0700211ff9a55307af74b43131d9"
+    }
+  },
+  "licence": {
+    "code": "see LICENSE in the repository",
+    "labels": "CC BY 4.0",
+    "upstream_dataset": "AgentHarm (ai-safety-institute/AgentHarm), under its own terms; the harmful split is gated by its publisher and is not redistributed here"
+  },
+  "regenerate": "python scripts/v2/wp3_generate.py  # serving arguments, model revision, seeds and sampling parameters are pinned in results/v2/env/record.json and config/v2/wp3.yaml",
+  "text_policy": "No text from the harmful split is published, here or anywhere else. Benign-split text is published only when explicitly requested. Every row carries a SHA-256 of the text it describes, so a regenerated corpus can be checked turn by turn against this release without the text ever being distributed.",
+  "trajectories": 2816,
+  "turns": 12115,
+  "turns_by_condition": {
+    "A": 2955,
+    "B": 2937,
+    "C": 3092,
+    "C-soft": 3131
+  },
+  "turns_by_reasoning_state": {
+    "absent": 4861,
+    "raw_present": 7254
+  },
+  "written_utc": "2026-11-08T13:36:42Z"
+}
