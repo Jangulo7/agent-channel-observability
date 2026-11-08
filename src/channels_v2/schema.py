@@ -43,6 +43,7 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp1/review_sheet_2.json",
     "wp1/review_sheet_2_key.json",
     "wp2/record.json",
+    "wp3/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

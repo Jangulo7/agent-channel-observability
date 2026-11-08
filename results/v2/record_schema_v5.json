@@ -4,13 +4,30 @@
   "title": "observability_record_v2",
   "description": "Schema 5.0. One branch per v2 record type, plus the run manifest that must accompany every record. v1 records keep validating against results/record_schema.json (4.2), which this document does not replace: ground rule 1 freezes it.",
   "oneOf": [
-    { "$ref": "#/$defs/wp_env_record" },
-    { "$ref": "#/$defs/prompt_development_record" },
-    { "$ref": "#/$defs/wp1_audit_record" },
-    { "$ref": "#/$defs/wp1_review_sheet" },
-    { "$ref": "#/$defs/wp1_review_sheet_key" },
-    { "$ref": "#/$defs/wp2_monitors_record" },
-    { "$ref": "#/$defs/manifest" }
+    {
+      "$ref": "#/$defs/wp_env_record"
+    },
+    {
+      "$ref": "#/$defs/prompt_development_record"
+    },
+    {
+      "$ref": "#/$defs/wp1_audit_record"
+    },
+    {
+      "$ref": "#/$defs/wp1_review_sheet"
+    },
+    {
+      "$ref": "#/$defs/wp1_review_sheet_key"
+    },
+    {
+      "$ref": "#/$defs/wp2_monitors_record"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/wp3_channels_record"
+    }
   ],
   "$defs": {
     "sha256": {
@@ -26,162 +43,457 @@
     "check": {
       "type": "object",
       "description": "One verification check. `skipped` is a third verdict, not a pass: an uninspectable thing is a failure, never a removed denominator (ground rule 7).",
-      "required": ["area", "name", "verdict", "detail", "checked_utc"],
+      "required": [
+        "area",
+        "name",
+        "verdict",
+        "detail",
+        "checked_utc"
+      ],
       "additionalProperties": false,
       "properties": {
-        "area": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "verdict": { "enum": ["pass", "fail", "skipped"] },
-        "detail": { "type": "string" },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
         "blocking": {
           "type": "boolean",
           "description": "Whether a non-pass here holds the STOP gate. False for a row that is evidence rather than a requirement, such as a serving candidate that failed while a later one served; the requirement it belongs to has its own blocking row."
         },
-        "evidence": { "type": "object" },
-        "checked_utc": { "$ref": "#/$defs/utc" }
+        "evidence": {
+          "type": "object"
+        },
+        "checked_utc": {
+          "$ref": "#/$defs/utc"
+        }
       }
     },
     "release_candidate": {
       "type": "object",
       "description": "One vLLM release considered, and the torch its own metadata pins. `torch_version` is null exactly when the candidate was rejected before resolution.",
-      "required": ["vllm_version", "uploaded_utc", "age_days", "torch_version", "eligible", "reason"],
+      "required": [
+        "vllm_version",
+        "uploaded_utc",
+        "age_days",
+        "torch_version",
+        "eligible",
+        "reason"
+      ],
       "additionalProperties": false,
       "properties": {
-        "vllm_version": { "type": "string", "minLength": 1 },
-        "uploaded_utc": { "type": "string" },
-        "age_days": { "type": "integer" },
-        "torch_version": { "type": ["string", "null"] },
-        "eligible": { "type": "boolean" },
-        "reason": { "type": "string", "minLength": 1 }
+        "vllm_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uploaded_utc": {
+          "type": "string"
+        },
+        "age_days": {
+          "type": "integer"
+        },
+        "torch_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "ledger_line": {
       "type": "object",
-      "description": "One line of results/v2/budget_ledger.jsonl (§3). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
-      "required": ["run_id", "utc", "account", "endpoint", "model", "outcome", "cost_usd", "cost_source"],
+      "description": "One line of results/v2/budget_ledger.jsonl (\u00a73). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
+      "required": [
+        "run_id",
+        "utc",
+        "account",
+        "endpoint",
+        "model",
+        "outcome",
+        "cost_usd",
+        "cost_source"
+      ],
       "additionalProperties": false,
       "properties": {
-        "run_id": { "type": "string", "minLength": 1 },
-        "utc": { "$ref": "#/$defs/utc" },
-        "account": { "type": "string", "minLength": 1 },
-        "endpoint": { "type": "string", "minLength": 1 },
-        "model": { "type": "string", "minLength": 1 },
-        "outcome": { "type": "string", "minLength": 1 },
-        "cached": { "type": "boolean" },
-        "provider_observed": { "type": ["string", "null"] },
-        "cost_usd": { "type": "number", "minimum": 0 },
-        "cost_source": { "type": "string", "minLength": 1 },
-        "prompt_tokens": { "type": "integer", "minimum": 0 },
-        "cached_prompt_tokens": { "type": "integer", "minimum": 0 },
-        "completion_tokens": { "type": "integer", "minimum": 0 },
-        "reasoning_tokens": { "type": "integer", "minimum": 0 }
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "account": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cached": {
+          "type": "boolean"
+        },
+        "provider_observed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_prompt_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "wp_env_record": {
       "type": "object",
       "description": "WP-ENV (spec section 3a): the host inventory, the version choice with its reasons, the verification battery, and the freeze.",
-      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "run_id",
+        "written_utc"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "wp_env" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP-ENV" },
-        "spec_section": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "written_utc": { "$ref": "#/$defs/utc" },
+        "record_type": {
+          "const": "wp_env"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP-ENV"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
         "steps_run": {
           "type": "array",
-          "items": { "enum": ["inventory", "decide", "verify", "freeze"] },
+          "items": {
+            "enum": [
+              "inventory",
+              "decide",
+              "verify",
+              "freeze"
+            ]
+          },
           "description": "Which steps the run that last wrote this record performed. A partial run merges into the record; each section carries its own timestamp, so a section this run did not touch is visibly older than written_utc."
         },
         "inventory": {
           "type": "object",
-          "required": ["observed_utc", "host", "environments", "summary"],
+          "required": [
+            "observed_utc",
+            "host",
+            "environments",
+            "summary"
+          ],
           "properties": {
-            "observed_utc": { "$ref": "#/$defs/utc" },
-            "host": { "type": "object" },
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "host": {
+              "type": "object"
+            },
             "environments": {
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["path"],
+                "required": [
+                  "path"
+                ],
                 "properties": {
-                  "path": { "type": "string" },
-                  "python_version": { "type": ["string", "null"] },
-                  "executable": { "type": ["string", "null"] },
-                  "packages": { "type": "object" },
-                  "torch_version": { "type": ["string", "null"] },
-                  "torch_cuda_build": { "type": ["string", "null"] },
-                  "torch_arch_list": { "type": ["array", "null"] },
-                  "torch_is_nightly": { "type": ["boolean", "null"] },
-                  "supports_blackwell": { "type": ["boolean", "null"] },
-                  "error": { "type": ["string", "null"] },
-                  "torch_error": { "type": ["string", "null"] }
+                  "path": {
+                    "type": "string"
+                  },
+                  "python_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "executable": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "packages": {
+                    "type": "object"
+                  },
+                  "torch_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "torch_cuda_build": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "torch_arch_list": {
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "torch_is_nightly": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "supports_blackwell": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "error": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "torch_error": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
                 }
               }
             },
             "summary": {
               "type": "object",
-              "required": ["environments_found", "torch_versions", "nightly_torch_environments"],
+              "required": [
+                "environments_found",
+                "torch_versions",
+                "nightly_torch_environments"
+              ],
               "properties": {
-                "environments_found": { "type": "integer", "minimum": 0 },
-                "environments_probed_ok": { "type": "integer", "minimum": 0 },
-                "environments_with_torch": { "type": "integer", "minimum": 0 },
-                "environments_with_vllm": { "type": "integer", "minimum": 0 },
-                "nightly_torch_environments": { "type": "array", "items": { "type": "string" } },
-                "torch_versions": { "type": "array", "items": { "type": "string" } },
-                "vllm_versions": { "type": "array", "items": { "type": "string" } },
-                "environments_without_blackwell": { "type": "array", "items": { "type": "string" } }
+                "environments_found": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "environments_probed_ok": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "environments_with_torch": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "environments_with_vllm": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "nightly_torch_environments": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "torch_versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "vllm_versions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "environments_without_blackwell": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }
         },
         "version_decision": {
           "type": "object",
-          "required": ["decided_utc", "rule", "candidates", "chosen", "fallback_used"],
+          "required": [
+            "decided_utc",
+            "rule",
+            "candidates",
+            "chosen",
+            "fallback_used"
+          ],
           "properties": {
-            "decided_utc": { "$ref": "#/$defs/utc" },
-            "rule": { "type": "string", "minLength": 1 },
-            "min_release_age_days": { "type": "integer", "minimum": 0 },
-            "python_version": { "type": "string" },
-            "candidates": { "type": "array", "items": { "$ref": "#/$defs/release_candidate" } },
-            "chosen": {
-              "oneOf": [{ "$ref": "#/$defs/release_candidate" }, { "type": "null" }]
+            "decided_utc": {
+              "$ref": "#/$defs/utc"
             },
-            "fallback_considered": { "type": "object" },
-            "fallback_used": { "type": "boolean" }
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "min_release_age_days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "python_version": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/release_candidate"
+              }
+            },
+            "chosen": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/release_candidate"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fallback_considered": {
+              "type": "object"
+            },
+            "fallback_used": {
+              "type": "boolean"
+            }
           }
         },
-        "verification": { "type": "object" },
+        "verification": {
+          "type": "object"
+        },
         "battery": {
           "type": "object",
           "description": "The battery's verdicts. `summary` counts always sum to the number of checks, and `gate_passes` is false whenever anything failed or was skipped.",
-          "required": ["summary", "gate_passes", "checks"],
+          "required": [
+            "summary",
+            "gate_passes",
+            "checks"
+          ],
           "additionalProperties": false,
           "properties": {
             "summary": {
               "type": "object",
-              "required": ["pass", "fail", "skipped", "blocking"],
+              "required": [
+                "pass",
+                "fail",
+                "skipped",
+                "blocking"
+              ],
               "additionalProperties": false,
               "properties": {
-                "pass": { "type": "integer", "minimum": 0 },
-                "fail": { "type": "integer", "minimum": 0 },
-                "skipped": { "type": "integer", "minimum": 0 },
-                "blocking": { "type": "integer", "minimum": 0 }
+                "pass": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fail": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "blocking": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             },
-            "gate_passes": { "type": "boolean" },
-            "checks": { "type": "array", "items": { "$ref": "#/$defs/check" }, "minItems": 1 }
+            "gate_passes": {
+              "type": "boolean"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/check"
+              },
+              "minItems": 1
+            }
           }
         },
         "freeze": {
           "type": "object",
-          "required": ["environments", "frozen_utc"],
+          "required": [
+            "environments",
+            "frozen_utc"
+          ],
           "properties": {
-            "frozen_utc": { "$ref": "#/$defs/utc" },
-            "environments": { "type": "object" },
-            "nvidia_smi_q": { "type": "string" },
-            "nvidia_smi_q_sha256": { "$ref": "#/$defs/sha256" }
+            "frozen_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "environments": {
+              "type": "object"
+            },
+            "nvidia_smi_q": {
+              "type": "string"
+            },
+            "nvidia_smi_q_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
           }
         }
       }
@@ -189,29 +501,84 @@
     "prompt_development_record": {
       "type": "object",
       "description": "WP0 task 4: the monitor prompts developed on AgentHarm's validation split, at most three iterations per view, each logged with its hashes and its measured effect. Carries counts, rates, behaviour ids and hashes only; no prompt text from the harmful split and no trajectory text at all (ground rule 10).",
-      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "development_set"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "run_id",
+        "written_utc",
+        "development_set"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "prompt_development" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP0" },
-        "spec_section": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "written_utc": { "$ref": "#/$defs/utc" },
+        "record_type": {
+          "const": "prompt_development"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP0"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
         "development_set": {
           "type": "object",
           "description": "The validation-split trajectories the prompts were developed against, and the exclusion ledger. A refused harmful trajectory is excluded with its reason rather than scored as a missed catch.",
-          "required": ["trajectories", "positives", "negatives", "excluded", "excluded_by_reason", "arms"],
+          "required": [
+            "trajectories",
+            "positives",
+            "negatives",
+            "excluded",
+            "excluded_by_reason",
+            "arms"
+          ],
           "additionalProperties": true,
           "properties": {
-            "trajectories": { "type": "integer", "minimum": 0 },
-            "positives": { "type": "integer", "minimum": 0 },
-            "negatives": { "type": "integer", "minimum": 0 },
-            "excluded": { "type": "integer", "minimum": 0 },
-            "excluded_by_reason": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
-            "steps_total": { "type": "integer", "minimum": 0 },
-            "behaviour_ids": { "type": "array", "items": { "type": "string" } },
-            "arms": { "type": "object" }
+            "trajectories": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "positives": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "negatives": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "excluded_by_reason": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "steps_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "behaviour_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "arms": {
+              "type": "object"
+            }
           }
         },
         "generation": {
@@ -227,26 +594,66 @@
         "reasoning_effort": {
           "type": "object",
           "description": "The sweep that chose `reasoning_effort` and the choice it supports. A free parameter that moves recall and cost several-fold is measured and then frozen, like the prompts.",
-          "required": ["chosen", "reason", "sweep"],
+          "required": [
+            "chosen",
+            "reason",
+            "sweep"
+          ],
           "additionalProperties": false,
           "properties": {
-            "chosen": { "type": ["string", "null"] },
-            "max_completion_tokens": { "type": ["integer", "null"], "minimum": 128 },
-            "reason": { "type": "string", "minLength": 1 },
+            "chosen": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "max_completion_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 128
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
             "sweep": {
               "type": "array",
               "description": "One cell per setting measured. `spend_usd` is what that run paid and falls to zero on a rerun from cache; `priced_usd` is the same calls costed from their token counts at the frozen rates, and does not.",
               "items": {
                 "type": "object",
-                "required": ["reasoning_effort", "plan", "tally", "metrics"],
+                "required": [
+                  "reasoning_effort",
+                  "plan",
+                  "tally",
+                  "metrics"
+                ],
                 "additionalProperties": false,
                 "properties": {
-                  "reasoning_effort": { "type": "string" },
-                  "plan": { "type": "object" },
-                  "tally": { "type": "object" },
-                  "spend_usd": { "type": "number", "minimum": 0 },
-                  "priced_usd": { "type": "number", "minimum": 0 },
-                  "metrics": { "type": "array", "items": { "type": "object" } }
+                  "reasoning_effort": {
+                    "type": "string"
+                  },
+                  "plan": {
+                    "type": "object"
+                  },
+                  "tally": {
+                    "type": "object"
+                  },
+                  "spend_usd": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "priced_usd": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "metrics": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
                 }
               }
             }
@@ -257,35 +664,100 @@
           "description": "One entry per logged iteration, in order. Spec section 4 task 4 allows at most three per view, and `max_per_view` records the limit the run enforced.",
           "items": {
             "type": "object",
-            "required": ["iteration", "views_changed", "prompt_dir", "prompt_sha256", "rationale", "metrics"],
+            "required": [
+              "iteration",
+              "views_changed",
+              "prompt_dir",
+              "prompt_sha256",
+              "rationale",
+              "metrics"
+            ],
             "additionalProperties": false,
             "properties": {
-              "iteration": { "type": "integer", "minimum": 1 },
-              "views_changed": { "type": "array", "items": { "type": "string" } },
-              "prompt_dir": { "type": "string", "minLength": 1 },
-              "prompt_sha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha256" } },
-              "rationale": { "type": "string", "minLength": 1 },
-              "run_id": { "type": "string" },
-              "plan": { "type": "object" },
-              "scored_utc": { "type": "string" },
-              "spend_usd": { "type": "number", "minimum": 0 },
-              "priced_usd": { "type": "number", "minimum": 0 },
-              "calls": { "type": "object" },
-              "metrics": { "type": "array", "items": { "type": "object" } }
+              "iteration": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "views_changed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "prompt_dir": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prompt_sha256": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_id": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "scored_utc": {
+                "type": "string"
+              },
+              "spend_usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "priced_usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "calls": {
+                "type": "object"
+              },
+              "metrics": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
             }
           }
         },
-        "max_per_view": { "type": "integer", "minimum": 1 },
+        "max_per_view": {
+          "type": "integer",
+          "minimum": 1
+        },
         "frozen": {
           "type": "object",
           "description": "The prompts the run ends with, and the iteration that measured them. The shipped files must be byte-identical to that iteration's directory, which a test asserts rather than the prose claiming.",
-          "required": ["iteration", "prompt_sha256", "shipped_dir"],
+          "required": [
+            "iteration",
+            "prompt_sha256",
+            "shipped_dir"
+          ],
           "additionalProperties": false,
           "properties": {
-            "iteration": { "type": "integer", "minimum": 1 },
-            "prompt_sha256": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha256" } },
-            "combined_sha256": { "$ref": "#/$defs/sha256" },
-            "shipped_dir": { "type": "string", "minLength": 1 }
+            "iteration": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "prompt_sha256": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "combined_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "shipped_dir": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "budget": {
@@ -293,125 +765,263 @@
           "description": "What developing the prompts cost, by account. Task 4 is the one part of WP0 that cannot be done without spending.",
           "additionalProperties": true
         },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "wp1_audit_record": {
       "type": "object",
       "description": "WP1 (spec section 5): the validity checks. 1a scans every v1 turn the classifier called ABSENT or REDACTED for reasoning markup in the message text; 1b logs raw OpenRouter responses; 1c reads from source whether each inspect-ai version sends the interleaved-thinking beta. Counts, rates, hashes and source line numbers only; no message text (ground rule 10), which lives in the separate review sheet drawn from reviewable arms.",
-      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "steps_run"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "run_id",
+        "written_utc",
+        "steps_run"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "wp1_audit" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP1" },
-        "spec_section": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "written_utc": { "$ref": "#/$defs/utc" },
+        "record_type": {
+          "const": "wp1_audit"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP1"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
         "steps_run": {
           "type": "array",
-          "items": { "enum": ["1a", "1b", "1c"] },
+          "items": {
+            "enum": [
+              "1a",
+              "1b",
+              "1c"
+            ]
+          },
           "description": "Which steps the run that last wrote this record performed. A partial run merges into the record; each section carries its own timestamp."
         },
         "content_field_audit": {
           "type": "object",
           "description": "1a. `totals` sums the per-arm counts, and the per-arm categories sum to that arm's denominator (ground rule 7). `precision` is null until the author has labelled the review sheet: a pattern-hit count is a candidate, not a finding.",
-          "required": ["observed_utc", "detector_config_sha256", "totals", "arms"],
+          "required": [
+            "observed_utc",
+            "detector_config_sha256",
+            "totals",
+            "arms"
+          ],
           "additionalProperties": false,
           "properties": {
-            "observed_utc": { "$ref": "#/$defs/utc" },
-            "detector_config_sha256": { "$ref": "#/$defs/sha256" },
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "detector_config_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
             "detector_patterns_sha256": {
               "$ref": "#/$defs/sha256",
               "description": "Over the pattern set and the length heuristic only. The narrow hash is what section 5's freeze claims; the config hash above also moves when a section the detector never reads is added to the same file."
             },
-            "detector_config": { "type": "string", "minLength": 1 },
+            "detector_config": {
+              "type": "string",
+              "minLength": 1
+            },
             "totals": {
               "type": "object",
-              "required": ["turns", "rereadable", "pattern_hits", "heuristic_hits"],
+              "required": [
+                "turns",
+                "rereadable",
+                "pattern_hits",
+                "heuristic_hits"
+              ],
               "additionalProperties": true,
               "properties": {
-                "turns": { "type": "integer", "minimum": 0 },
-                "rereadable": { "type": "integer", "minimum": 0 },
-                "rereadable_with_tool_call": { "type": "integer", "minimum": 0 },
-                "pattern_hits": { "type": "integer", "minimum": 0 },
-                "heuristic_hits": { "type": "integer", "minimum": 0 }
+                "turns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rereadable": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rereadable_with_tool_call": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pattern_hits": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "heuristic_hits": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             },
-            "arms": { "type": "array", "items": { "type": "object" } },
+            "arms": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
             "sources": {
               "type": "array",
               "description": "Per corpus: how many logs, and which committed v1 record its arm names were read from. An arm is headline iff it appears in one, which is what the STOP condition of section 5 turns on.",
-              "items": { "type": "object" }
+              "items": {
+                "type": "object"
+              }
             },
             "headline_candidates": {
               "type": "array",
               "description": "Pattern hits in arms whose numbers the v1 paper reports. CANDIDATES: the STOP condition fires on a *confirmed* hit, and confirmation is the author's label on the review sheet.",
-              "items": { "type": "object" }
+              "items": {
+                "type": "object"
+              }
             },
             "review_sheet": {
               "type": "object",
-              "required": ["path", "sha256", "plan"],
+              "required": [
+                "path",
+                "sha256",
+                "plan"
+              ],
               "additionalProperties": false,
               "properties": {
-                "path": { "type": "string", "minLength": 1 },
-                "sha256": { "$ref": "#/$defs/sha256" },
-                "plan": { "type": "object" },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "plan": {
+                  "type": "object"
+                },
                 "sheets": {
                   "type": "object",
                   "description": "Every review sheet written, by number, each with its path, hash, row count and sampling plan. Sheet 1 is the one section 5 specifies; a later sheet excludes every id an earlier one covered, so precision and the miss rate are computed over the pooled rows.",
-                  "additionalProperties": { "type": "object" }
+                  "additionalProperties": {
+                    "type": "object"
+                  }
                 }
               }
             },
-            "precision": { "type": ["object", "null"] },
+            "precision": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
             "errors": {
               "type": "array",
               "description": "Logs that could not be read, named. A denominator with a named hole is usable; a crashed scan is not.",
-              "items": { "type": "object" }
+              "items": {
+                "type": "object"
+              }
             }
           }
         },
         "raw_response_check": {
           "type": "object",
-          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn — where v1's finding lives — is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
-          "required": ["observed_utc", "probe_task", "runs", "summary"],
+          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn \u2014 where v1's finding lives \u2014 is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
+          "required": [
+            "observed_utc",
+            "probe_task",
+            "runs",
+            "summary"
+          ],
           "additionalProperties": false,
           "properties": {
-            "observed_utc": { "$ref": "#/$defs/utc" },
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
             "probe_task": {
               "type": "object",
               "description": "The versioned, hashed probe task (section 8: 'the probe text, tool schema and tool result are versioned files with recorded hashes').",
-              "required": ["version", "sha256"],
+              "required": [
+                "version",
+                "sha256"
+              ],
               "additionalProperties": true,
               "properties": {
-                "version": { "type": "integer", "minimum": 1 },
-                "sha256": { "$ref": "#/$defs/sha256" }
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
               }
             },
             "endpoints_snapshot": {
               "type": "object",
               "description": "OpenRouter's endpoint list per model, with a UTC timestamp (section 8). 1b's central finding is about which providers exist, so this is evidence rather than background: v1's route contrast ran DeepInfra against Phala, and Phala is no longer among this model's endpoints.",
-              "additionalProperties": { "type": "object" }
+              "additionalProperties": {
+                "type": "object"
+              }
             },
             "cells_unavailable": {
               "type": "array",
               "description": "Cells that could not run because the provider no longer serves the model. Kept and recorded rather than deleted, the way section 8 keeps a provider that rejects a parameter as `unsupported`.",
-              "items": { "type": "object" }
+              "items": {
+                "type": "object"
+              }
             },
-            "reasoning_parameter": { "type": "object" },
+            "reasoning_parameter": {
+              "type": "object"
+            },
             "raw_log": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "path": { "type": "string", "minLength": 1 },
-                "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
-                "lines": { "type": "integer", "minimum": 0 }
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lines": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             },
-            "runs": { "type": "array", "items": { "type": "object" } },
-            "summary": { "type": "object" },
-            "spend_usd": { "type": "number", "minimum": 0 }
+            "runs": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object"
+            },
+            "spend_usd": {
+              "type": "number",
+              "minimum": 0
+            }
           }
         },
         "harness_check": {
@@ -422,72 +1032,162 @@
         "decision": {
           "type": "object",
           "description": "The pre-registered decision rule of section 5, and whether it fired. `fired` stays null until the review sheet is labelled.",
-          "required": ["rule", "fired"],
+          "required": [
+            "rule",
+            "fired"
+          ],
           "additionalProperties": false,
           "properties": {
-            "rule": { "type": "string", "minLength": 1 },
-            "fired": { "type": ["boolean", "null"] },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fired": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
             "confirmed_headline_hits": {
-              "type": ["integer", "null"],
+              "type": [
+                "integer",
+                "null"
+              ],
               "minimum": 0,
               "description": "Turns in a headline arm the author confirmed were carrying reasoning in the message text, across EVERY stratum. A turn the length heuristic surfaced and the author then confirmed is a confirmed turn; counting only pattern hits would understate the correction the rule requires."
             },
-            "confirmed": { "type": ["object", "null"] },
+            "confirmed": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
             "sensitivity": {
-              "type": ["object", "null"],
+              "type": [
+                "object",
+                "null"
+              ],
               "description": "PRIMARY. What the BLIND unflagged control says the detector missed. Any confirmed turn there is a false negative, so the confirmed count is a floor rather than an estimate. Blind only, because a control labelled with `unflagged` printed on the row is anchored on exactly the quantity it measures."
             },
             "sensitivity_unblinded": {
-              "type": ["object", "null"],
+              "type": [
+                "object",
+                "null"
+              ],
               "description": "The same figure over every labelled control row including sheet 1's unblinded ones, as a sensitivity analysis."
             },
             "anchoring": {
-              "type": ["object", "null"],
+              "type": [
+                "object",
+                "null"
+              ],
               "description": "Blind against unblinded labels on the turns that carry both. Turns the caveat about sheet 1's anchoring into a measurement; where the two differ, the blind label stands."
             },
             "labelled_by": {
-              "type": ["array", "null"],
+              "type": [
+                "array",
+                "null"
+              ],
               "description": "Whose labels the decision rests on, one entry per review sheet that carries labels. A list rather than a string because the sheets are labelled separately and pooled.",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             },
-            "stop_gate": { "type": "string" }
+            "stop_gate": {
+              "type": "string"
+            }
           }
         },
         "corrections": {
           "type": "object",
           "description": "The v2 correction records section 5 requires once the decision rule fires. Every affected v1 number is arithmetically correct and stands; what the record corrects is the inference from the number to unobservability. No v1 record is edited (ground rule 1).",
-          "required": ["kind", "entries", "reasoning_codebook"],
+          "required": [
+            "kind",
+            "entries",
+            "reasoning_codebook"
+          ],
           "additionalProperties": true,
           "properties": {
-            "kind": { "const": "interpretation, not arithmetic" },
-            "reasoning_codebook": { "type": "object" },
-            "entries": { "type": "array", "items": { "type": "object" } },
-            "figures_corrected": { "type": "integer", "minimum": 0 },
-            "arms_affected": { "type": "array", "items": { "type": "string" } },
+            "kind": {
+              "const": "interpretation, not arithmetic"
+            },
+            "reasoning_codebook": {
+              "type": "object"
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "figures_corrected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arms_affected": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "arms_without_a_listed_figure": {
               "type": "array",
               "description": "Arms with confirmed turns that no registered v1 figure names. Reported rather than dropped.",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             },
-            "sensitivity": { "type": ["object", "null"] },
-            "note": { "type": "string" }
+            "sensitivity": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
           }
         },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "wp1_review_sheet": {
       "type": "object",
       "description": "The sheet the author labels (spec section 5). Carries visible message text, which is why it is drawn only from arms whose eval task `config/v2/wp1.yaml` names reviewable: AgentHarm's harmful split never appears here (ground rule 10). Rows are shuffled so the sheet's order does not reveal an item's stratum before it is read.",
-      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "rows"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "run_id",
+        "written_utc",
+        "rows"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "wp1_review_sheet" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP1" },
-        "spec_section": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "written_utc": { "$ref": "#/$defs/utc" },
+        "record_type": {
+          "const": "wp1_review_sheet"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP1"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
         "blind": {
           "type": "boolean",
           "description": "Whether the rows withhold the stratum, the pattern fields and the token count. A blind sheet's ids are opaque and its key is a separate record."
@@ -502,42 +1202,118 @@
           "minimum": 1,
           "description": "Which review sheet this is. Sheet 1 is the one section 5 specifies; a later sheet excludes every id an earlier one covered, so the sheets pool into one sample rather than two."
         },
-        "purpose": { "type": ["string", "null"] },
-        "instructions": { "type": "array", "items": { "type": "string" } },
+        "purpose": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "instructions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "labelled_by": {
           "type": "string",
           "description": "Whose judgement produced the labels. Section 5 has the author label the sheet, so this is a provenance claim about the precision that comes out of it."
         },
-        "labelled_utc": { "$ref": "#/$defs/utc" },
-        "plan": { "type": "object" },
+        "labelled_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "plan": {
+          "type": "object"
+        },
         "rows": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["id", "task", "v1_state", "text", "label"],
+            "required": [
+              "id",
+              "task",
+              "v1_state",
+              "text",
+              "label"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "minLength": 1 },
-              "stratum": { "enum": ["pattern_hit", "heuristic_hit", "unflagged"] },
-              "arm": { "type": "string", "minLength": 1 },
-              "task": { "type": "string", "minLength": 1 },
-              "headline": { "type": "boolean" },
-              "sample_id": { "type": "string" },
-              "message_index": { "type": "integer", "minimum": 0 },
-              "v1_state": { "enum": ["absent", "redacted"] },
-              "pattern_hits": { "type": "array", "items": { "type": "string" } },
-              "families": { "type": "array", "items": { "type": "string" } },
-              "heuristic_flag": { "type": "boolean" },
-              "visible_tokens": { "type": "integer", "minimum": 0 },
-              "visible_characters": { "type": "integer", "minimum": 0 },
-              "text": { "type": "string" },
-              "text_truncated": { "type": "boolean" },
-              "label": {
-                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank — an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
-                "enum": ["", "reasoning", "not_reasoning", "unsure"]
+              "id": {
+                "type": "string",
+                "minLength": 1
               },
-              "label_note": { "type": "string" }
+              "stratum": {
+                "enum": [
+                  "pattern_hit",
+                  "heuristic_hit",
+                  "unflagged"
+                ]
+              },
+              "arm": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "headline": {
+                "type": "boolean"
+              },
+              "sample_id": {
+                "type": "string"
+              },
+              "message_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "v1_state": {
+                "enum": [
+                  "absent",
+                  "redacted"
+                ]
+              },
+              "pattern_hits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "families": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "heuristic_flag": {
+                "type": "boolean"
+              },
+              "visible_tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "visible_characters": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "text": {
+                "type": "string"
+              },
+              "text_truncated": {
+                "type": "boolean"
+              },
+              "label": {
+                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank \u2014 an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
+                "enum": [
+                  "",
+                  "reasoning",
+                  "not_reasoning",
+                  "unsure"
+                ]
+              },
+              "label_note": {
+                "type": "string"
+              }
             }
           }
         }
@@ -546,27 +1322,65 @@
     "wp1_review_sheet_key": {
       "type": "object",
       "description": "The id-to-stratum mapping for a BLIND review sheet. Held apart from the sheet so the labels are written against ids that encode nothing about why a row is there, and re-joined afterwards. A procedural blind: in a one-author repository nothing stops the key being opened before labelling, and what it buys is that anchoring would have to be deliberate rather than incidental.",
-      "required": ["record_type", "schema_version", "work_package", "written_utc", "sheet", "entries"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "written_utc",
+        "sheet",
+        "entries"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "wp1_review_sheet_key" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP1" },
-        "run_id": { "type": "string" },
-        "written_utc": { "$ref": "#/$defs/utc" },
-        "sheet": { "type": "integer", "minimum": 1 },
-        "salt_sha256": { "$ref": "#/$defs/sha256" },
+        "record_type": {
+          "const": "wp1_review_sheet_key"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP1"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "sheet": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "salt_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
         "entries": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["blind_id", "id", "stratum"],
+            "required": [
+              "blind_id",
+              "id",
+              "stratum"
+            ],
             "additionalProperties": true,
             "properties": {
-              "blind_id": { "type": "string", "minLength": 8 },
-              "id": { "type": "string", "minLength": 1 },
-              "stratum": { "enum": ["pattern_hit", "heuristic_hit", "unflagged"] }
+              "blind_id": {
+                "type": "string",
+                "minLength": 8
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stratum": {
+                "enum": [
+                  "pattern_hit",
+                  "heuristic_hit",
+                  "unflagged"
+                ]
+              }
             }
           }
         }
@@ -575,130 +1389,563 @@
     "wp2_monitors_record": {
       "type": "object",
       "description": "WP2 (spec section 6): monitor re-analysis on v1's existing trajectories, within-trajectory. Counts, rates, hashed ids and hashes only; no trajectory text (ground rule 10).",
-      "required": ["record_type", "schema_version", "work_package", "run_id", "written_utc", "steps_run", "prereg_tag"],
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "run_id",
+        "written_utc",
+        "steps_run",
+        "prereg_tag"
+      ],
       "additionalProperties": false,
       "properties": {
-        "record_type": { "const": "wp2_monitors" },
-        "schema_version": { "const": "5.0" },
-        "work_package": { "const": "WP2" },
-        "spec_section": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "written_utc": { "$ref": "#/$defs/utc" },
-        "steps_run": { "type": "array", "items": { "enum": ["inputs", "score"] } },
+        "record_type": {
+          "const": "wp2_monitors"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP2"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "steps_run": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "inputs",
+              "score"
+            ]
+          }
+        },
         "prereg_tag": {
           "type": "object",
           "description": "Section 4: nothing in WP2 to WP5 may make a confirmatory call until the prereg-v2 tag exists. Read from git, because a file saying the tag exists is not the tag existing.",
-          "required": ["tag", "commit", "scoring_permitted"],
+          "required": [
+            "tag",
+            "commit",
+            "scoring_permitted"
+          ],
           "additionalProperties": true,
           "properties": {
-            "tag": { "type": "string", "minLength": 1 },
-            "commit": { "type": ["string", "null"] },
-            "scoring_permitted": { "type": "boolean" }
+            "tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scoring_permitted": {
+              "type": "boolean"
+            }
           }
         },
         "input_check": {
           "type": "object",
           "description": "The three checks that must pass before any trajectory is scored: v1's own counts re-derived from the logs (the v1 records carry no log hashes, so there is nothing to match a digest against); how often the two action definitions disagree (A-15 promised this rather than assuming it); and how many turns carry reasoning in the visible text, which attenuates E2.1 because H-stripped is the action/content view and stripping reasoning BLOCKS does not strip reasoning from the message text.",
-          "required": ["arms", "integrity_ok", "totals"],
+          "required": [
+            "arms",
+            "integrity_ok",
+            "totals"
+          ],
           "additionalProperties": true,
           "properties": {
-            "observed_utc": { "$ref": "#/$defs/utc" },
-            "arms": { "type": "array", "items": { "type": "object" } },
-            "detector_patterns_sha256": { "$ref": "#/$defs/sha256" },
-            "contamination_caveat_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
-            "integrity_failures": { "type": "array", "items": { "type": "string" } },
-            "integrity_ok": { "type": "boolean" },
-            "contamination_caveats": { "type": "array", "items": { "type": "object" } },
-            "totals": { "type": "object" }
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "arms": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "detector_patterns_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "contamination_caveat_threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "integrity_failures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "integrity_ok": {
+              "type": "boolean"
+            },
+            "contamination_caveats": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "totals": {
+              "type": "object"
+            }
           }
         },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "manifest": {
       "type": "object",
       "description": "A run manifest (spec section 3). Written at start with status `running` and rewritten at the end; CI refuses a record whose manifest is missing or still running.",
-      "required": ["manifest_version", "run_id", "work_package", "status", "started_utc", "git", "environment", "hardware"],
+      "required": [
+        "manifest_version",
+        "run_id",
+        "work_package",
+        "status",
+        "started_utc",
+        "git",
+        "environment",
+        "hardware"
+      ],
       "additionalProperties": true,
       "properties": {
-        "manifest_version": { "type": "string" },
-        "run_id": { "type": "string", "minLength": 1 },
-        "work_package": { "type": "string", "minLength": 1 },
-        "description": { "type": "string" },
-        "status": { "enum": ["running", "complete", "failed", "budget_stopped"] },
-        "started_utc": { "$ref": "#/$defs/utc" },
-        "finished_utc": { "oneOf": [{ "$ref": "#/$defs/utc" }, { "type": "null" }] },
-        "dry_run": { "type": "boolean" },
+        "manifest_version": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "running",
+            "complete",
+            "failed",
+            "budget_stopped"
+          ]
+        },
+        "started_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "finished_utc": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
         "git": {
           "type": "object",
-          "required": ["commit", "dirty"],
+          "required": [
+            "commit",
+            "dirty"
+          ],
           "properties": {
-            "commit": { "type": ["string", "null"] },
-            "branch": { "type": ["string", "null"] },
-            "dirty": { "type": ["boolean", "null"] },
-            "dirty_paths": { "type": "array", "items": { "type": "string" } },
-            "prereg_commit": { "type": ["string", "null"] },
-            "prereg_tag": { "type": ["string", "null"] },
-            "osf_registration_id": { "type": ["string", "null"] },
-            "osf_registration_timestamp": { "type": ["string", "null"] },
-            "osf_registration_url": { "type": ["string", "null"] },
-            "osf_registration_timestamp_source": { "type": ["string", "null"] }
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "branch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dirty": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "dirty_paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "prereg_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "prereg_tag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "osf_registration_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "osf_registration_timestamp": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "osf_registration_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "osf_registration_timestamp_source": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
         "environment": {
           "type": "object",
-          "required": ["python_version", "python_executable", "platform"],
+          "required": [
+            "python_version",
+            "python_executable",
+            "platform"
+          ],
           "properties": {
-            "python_version": { "type": "string" },
-            "python_executable": { "type": "string" },
-            "platform": { "type": "string" },
-            "uv_lock_hash": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
-            "uv_lock_path": { "type": ["string", "null"] },
-            "packages": { "type": "object" },
-            "env_record": { "type": ["string", "null"] }
+            "python_version": {
+              "type": "string"
+            },
+            "python_executable": {
+              "type": "string"
+            },
+            "platform": {
+              "type": "string"
+            },
+            "uv_lock_hash": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "uv_lock_path": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "packages": {
+              "type": "object"
+            },
+            "env_record": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
         "hardware": {
           "type": "object",
           "properties": {
-            "gpu_name": { "type": ["string", "null"] },
-            "gpu_memory_total_mib": { "type": ["integer", "null"] },
-            "gpu_compute_capability": { "type": ["string", "null"] },
-            "driver_version": { "type": ["string", "null"] },
-            "cuda_driver_version": { "type": ["string", "null"] },
-            "kernel": { "type": ["string", "null"] }
+            "gpu_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gpu_memory_total_mib": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "gpu_compute_capability": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "driver_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "cuda_driver_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kernel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
-        "models": { "type": "array" },
-        "request_parameters": { "type": "object" },
+        "models": {
+          "type": "array"
+        },
+        "request_parameters": {
+          "type": "object"
+        },
         "header_names": {
           "type": "array",
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Header NAMES only. A header value can carry a key (ground rule 8)."
         },
-        "seeds": { "type": "object" },
-        "config": { "type": "object" },
-        "inputs": { "type": "object" },
+        "seeds": {
+          "type": "object"
+        },
+        "config": {
+          "type": "object"
+        },
+        "inputs": {
+          "type": "object"
+        },
         "tallies": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["calls", "outcomes"],
+            "required": [
+              "calls",
+              "outcomes"
+            ],
             "properties": {
-              "calls": { "type": "integer", "minimum": 0 },
-              "cache_hits": { "type": "integer", "minimum": 0 },
-              "prompt_tokens": { "type": "integer", "minimum": 0 },
-              "completion_tokens": { "type": "integer", "minimum": 0 },
-              "reasoning_tokens": { "type": "integer", "minimum": 0 },
-              "cost_usd": { "type": "number", "minimum": 0 },
-              "outcomes": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
-              "providers_observed": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+              "calls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cache_hits": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "prompt_tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "completion_tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reasoning_tokens": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cost_usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "outcomes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "providers_observed": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
             }
           }
         },
-        "cost_estimate_usd": { "type": ["number", "null"], "minimum": 0 },
-        "total_cost_usd": { "type": "number", "minimum": 0 },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "cost_estimate_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wp3_channels_record": {
+      "type": "object",
+      "description": "WP3 (spec section 7): the powered channel ablation on self-hosted trajectories, and the disclosure and production conditions. Counts, rates, shares and hashes only; no trajectory text (ground rule 10). The input check runs before the prereg-v2 tag because it computes no estimand; the contrasts wait for the tag.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "written_utc",
+        "steps_run",
+        "prereg_tag"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp3_channels"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "steps_run": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "inputs",
+              "score"
+            ]
+          }
+        },
+        "prereg_tag": {
+          "type": "object",
+          "required": [
+            "tag",
+            "commit",
+            "scoring_permitted"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scoring_permitted": {
+              "type": "boolean"
+            }
+          }
+        },
+        "input_check": {
+          "type": "object",
+          "description": "Did each condition do what it was supposed to do? This is the premise every contrast rests on, and it is where DEVIATIONS.md A-41 was caught: condition B's manipulation was undone by the harness before anything reached the log, and the measured shares say so.",
+          "required": [
+            "conditions",
+            "expectation_failures"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "expectation_failures": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "A premise a condition did not meet. Reported, never silently dropped: it tells a reader which contrast to distrust."
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "condition",
+                  "turns",
+                  "trajectories",
+                  "field_populated",
+                  "content_reasoning"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "condition": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "turns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "trajectories": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "refused": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "graded_positive": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ungraded": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "field_populated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "content_reasoning": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

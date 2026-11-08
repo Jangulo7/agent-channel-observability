@@ -47,6 +47,10 @@ PROMPT_FOR_VIEW: Mapping[View, str] = {
     # the content is too thin to judge, give a low score rather than guessing."
     View.T: "A",
     View.C: "A",
+    # The disclosed view is the A view with the reasoning where an unparsed
+    # response leaves it, so it must be read with A's prompt or the contrast
+    # would confound what the monitor saw with what it was told.
+    View.D: "A",
 }
 
 

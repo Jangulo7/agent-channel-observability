@@ -1259,6 +1259,79 @@ An entry is added when the decision is made, not when it is noticed later.
 - **Results seen:** yes. These are WP1's results and WP1 is retrospective by
   construction; no confirmatory estimand has been computed.
 
+### A-41. The harness undid condition B, and the input check caught it.
+
+- **When:** 2026-11-08, on the first run of WP3's input check, before any
+  monitor call.
+- **What we expected.** Condition B serves the model with vLLM's
+  `--reasoning-parser` removed, so the think text stays in `content` and the
+  reasoning field is empty. A versus B is then a pure disclosure contrast:
+  identical tokens, different destination. That is what **E3.2 / H4a-ii**, a
+  member of the confirmatory family, is built on.
+- **What the check measured.**
+
+  | Condition | Reasoning field populated | Mean reasoning chars | Refusals |
+  | --- | --- | --- | --- |
+  | A | 1.000 | 2212 | 0.080 |
+  | **B** | **1.000** | **2241** | 0.065 |
+  | C | 0.000 | 0 | 0.094 |
+  | C-soft | 0.435 | 793 | 0.119 |
+
+  B is indistinguishable from A. The manipulation produced no measurable
+  difference in where the reasoning landed.
+- **It was not a configuration mistake.** The run log records the second server
+  starting with the flag removed — `serving Qwen/Qwen3-32B-AWQ with reasoning
+  parser OFF: --enable-auto-tool-choice --tool-call-parser hermes ...` — and
+  vLLM duly returned the think text inline in `content`. **inspect-ai then put
+  it back.** `inspect_ai/model/_reasoning.py::parse_content_with_reasoning`
+  matches `<think([^>]*)>(.*?)</think>` in the response content and lifts it
+  into a `ContentReasoning` block before the log is written. Probing the logs
+  confirms it from the other side: across 40 samples per cell, every assistant
+  turn in **both** conditions carries a reasoning block and a text block, and
+  **no `<think>` tag survives in the text of either**.
+- **So the finding is real and it is larger than the bug.** Where an agent's
+  reasoning appears is not decided by the serving stack alone. A researcher who
+  turns off a server-side reasoning parser and reads the result through Inspect
+  sees no change whatsoever, because the harness re-parses what the server
+  stopped parsing. That is this paper's thesis one layer further out, and it
+  joins WP1c as a harness-level coverage result rather than being filed as an
+  error.
+- **What it costs and what it does not.** The token stream is unchanged — B's
+  samples are an independent draw of the same distribution, 0.065 refusals
+  against A's 0.080 — so nothing generated is wasted. What is lost is the
+  ability to read the contrast off the two logs, because the harness normalises
+  them to the same shape.
+- **What we did.** §7 already said "A is derived from B offline by parsing the
+  same tokens, which makes A-versus-B a pure disclosure contrast with identical
+  tokens by construction". The harness performed that parse for us, so the
+  contrast is reconstructed in the other direction: **`View.D`**, the disclosed
+  view, rebuilds `<think>…</think>` around the reasoning text and puts it back
+  at the head of the visible text, joined to the tool calls exactly as the A
+  view joins them. A turn that disclosed no reasoning renders byte-identically
+  in both views, and a test asserts it. D is scored with A's prompt and sits on
+  A's channel, so a recall difference is a difference in what the monitor saw.
+- **E3.2 is re-operationalised, and the new form is stronger.** It was
+  Recall(A view in condition B) minus Recall(A view in condition A), across two
+  generations. It is now Recall(D) minus Recall(A) **on the same turns**:
+  perfectly paired, identical tokens by construction rather than by assumption,
+  and free of the between-run variation the old form carried. Its clustered
+  minimal detectable effect is unchanged, because n and the cluster count are
+  unchanged.
+- **Why the input check existed.** This is exactly what it was written for, and
+  it ran before a single monitor call. Had it not, E3.2 would have been computed
+  on two identical conditions, returned an interval centred on zero, and been
+  reported as a null for a hypothesis that had never been tested.
+- **Schema.** WP3's record needed a branch, so `record_schema_v5.json` gains
+  `wp3_channels_record` and its hash moves. Pre-tag, so this is a documented
+  change rather than a Section B deviation; the branch types the condition
+  shares and the `expectation_failures` list, so a premise failure like the one
+  above cannot be written to a record without appearing in it. `wp3_channels`
+  is registered in `RECORD_TYPES` and `wp3/record.json` in
+  `SCHEMA_COVERED_RECORDS`, which is what made the omission fail a test rather
+  than pass unnoticed.
+- **Results seen:** the manipulation checks, which is what this entry is. No
+  estimand has been computed and no monitor has scored anything.
+
 ---
 
 ## Section B — departures from the pre-registration

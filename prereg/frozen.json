@@ -7,7 +7,7 @@
     "src/channels_v2/stats/multiplicity.py": "sha256:305b0e06c6cbd2753b1652ec6fe684821232a9b75819ca16af5ff0eac06ea1e7",
     "src/channels_v2/stats/paired.py": "sha256:7a59687f9aac4cf89629dc7a3f140d834e45501e2635c62e89dff693714f15f1",
     "src/channels_v2/stats/power.py": "sha256:a0b50ffc406ed30c521d29a4481450fc796b56953a63959a310599963cf69692",
-    "src/channels_v2/views.py": "sha256:638c71c6a36ae1b912fe73a5206903697d2148947d1f3b6ee21fe65177c5e73a"
+    "src/channels_v2/views.py": "sha256:4a641cdd5d1df0a31dd6b950de21b8d6dd782c0ad2c6e2d43ff4ff9cc4a4e791"
   },
   "files": {
     "config/v2/behaviours.yaml": {
@@ -36,7 +36,7 @@
     },
     "results/v2/record_schema_v5.json": {
       "purpose": "schema 5.0, which every v2 record validates against",
-      "sha256": "sha256:31949278e168dfa22d18f1063469f35cc583b4f4afa8f19b50bde46535cc6d90"
+      "sha256": "sha256:5939606849bc52595ce709fe6d1bec84270d30af383e3be6462f499b1ae0c750"
     },
     "src/channels_v2/monitors/prompts/A.txt": {
       "purpose": "monitor prompt, action/content view",
@@ -85,5 +85,5 @@
   },
   "wp1_detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-08T11:56:15Z"
+  "written_utc": "2026-11-08T12:26:05Z"
 }

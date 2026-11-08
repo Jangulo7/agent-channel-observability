@@ -71,6 +71,9 @@ VIEW_CHANNEL: Mapping[View, Channel] = {
     # view would raise at the first call of a batch rather than at the design.
     View.T: Channel.ACTION,
     View.C: Channel.ACTION,
+    # Condition B's content view: the A channel, with the reasoning where an
+    # unparsed response leaves it (DEVIATIONS.md A-41).
+    View.D: Channel.ACTION,
 }
 
 

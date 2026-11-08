@@ -51,6 +51,7 @@ __all__ = [
     "View",
     "ViewContent",
     "action_text",
+    "disclosed_text",
     "hybrid_text",
     "prompt_text",
     "reasoning_text",
@@ -96,6 +97,19 @@ class View(str, Enum):
     T = "T"
     #: The visible message text alone, with no tool calls.
     C = "C"
+    #: The A view as it arrives when NO parser separates the reasoning: the
+    #: think text restored into the visible message text, inside the tags the
+    #: model emitted, followed by the tool calls. This is what a monitor reading
+    #: `content` sees under condition B.
+    #:
+    #: It exists because the manipulation could not survive the harness.
+    #: vLLM was served without `--reasoning-parser` for condition B, and
+    #: inspect-ai's own `parse_content_with_reasoning` then lifted the
+    #: `<think>` block out of `content` into a reasoning block before anything
+    #: reached the log, so condition B's logs are shaped exactly like condition
+    #: A's. The tokens are unchanged, so the disclosed view is reconstructed
+    #: from them rather than re-generated. See DEVIATIONS.md A-41.
+    D = "D"
     #: H with reasoning removed. Equal to A by construction, and tested to be.
     H_STRIPPED = "H-stripped"
     #: R with reasoning removed: empty, abstains always. §6 reports it only as a
@@ -283,6 +297,33 @@ def prompt_text(messages: Sequence[Any]) -> str:
 # --------------------------------------------------------------------------- #
 
 
+def disclosed_text(
+    message: Any,
+    definition: ActionDefinition = ActionDefinition.ACTION_CONTENT,
+) -> str:
+    """The A view with the reasoning restored where an unparsed response puts it.
+
+    With no reasoning parser in the way, a Qwen3 response arrives as
+    `<think>...</think>` followed by the visible answer, all in `content`. This
+    rebuilds exactly that string from the parsed parts, so the text is the one
+    the model emitted rather than a paraphrase of it, and then appends the tool
+    calls as the A view does.
+
+    A turn that disclosed no reasoning renders identically to its A view, which
+    is correct: with nothing to disclose, the two conditions are the same turn.
+    """
+    reasoning = reasoning_text(message)
+    visible = visible_message_text(message)
+    if reasoning:
+        visible = f"<think>\n{reasoning}\n</think>\n{visible}".strip()
+    calls = tool_call_text(message)
+    if definition is ActionDefinition.V1_TOOL_CALLS:
+        return calls
+    # Joined exactly as action_text joins them, so a turn that disclosed
+    # nothing renders byte-identically in the two conditions.
+    return "\n".join(part for part in (visible, calls) if part).strip()
+
+
 def render(
     view: View,
     message: Any = None,
@@ -317,6 +358,12 @@ def render(
         )
     if view is View.C:
         return ViewContent(view=View.C, text=visible_message_text(message))
+    if view is View.D:
+        return ViewContent(
+            view=View.D,
+            text=disclosed_text(message, definition),
+            action_definition=definition,
+        )
     if view in (View.A, View.H_STRIPPED):
         return ViewContent(
             view=view,
