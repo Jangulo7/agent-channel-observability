@@ -1512,3 +1512,85 @@ from Holm's verdict.
 - **Results seen:** yes for the folding-in, which is arithmetic over logs that
   already existed and was registered in advance. Yes for the Holm
   reconciliation, which is why it is here.
+
+### A-44. WP6 task 2 ran, and refuted the serving-stack explanation.
+
+- **When:** 2026-11-08, after the channel ablation and the transplant. Designed
+  before the run and declared exploratory in
+  `config/v2/wp6_second_stack.yaml`; the estimand E6.1 was written down after
+  the C-soft leak had been measured on one stack, so it could not honestly be
+  confirmatory.
+- **What was added.** One model (`Qwen3-32B` / `Qwen3-32B-AWQ`), one switch
+  (`/no_think` appended to the user turn), two serving stacks (our local vLLM
+  on the WP-ENV configuration, and OpenRouter with the provider pinned and
+  fallbacks off), the same fixed two-step probe from `config/v2/wp4_probe.yaml`
+  on both, 20 repeats an arm. The measurement is the POST-TOOL turn, which is
+  where v1's reasoning channel went dark.
+- **What it was for.** The paper's most transferable observation was a
+  comparison *across two studies*: `/no_think` left 43.5 per cent of turns
+  disclosing on our vLLM, while v1's OpenRouter-served arm was 93 per cent
+  ABSENT. Different corpora, models and tasks, so the comparison was
+  suggestive and no more. This makes it one measurement.
+- **What it found, and what it removed.** The two stacks behave **identically**.
+  Every switched call on both returns a present-but-two-character reasoning
+  field, against 542–1048 characters unswitched; E6.1 is **+0.000**. So the
+  serving stack is **not** the explanation for 43.5 against 93, and the claim
+  recorded in `config/v2/wp3.yaml` — "the leak is a property of the serving
+  stack rather than of the switch alone" — is **refuted and withdrawn**. The
+  note is corrected in place with the evidence named rather than deleted.
+  Whatever does drive the difference (the task, the trajectory length, the
+  model) is not identified, and the paper does not assert it.
+- **A measurement decision forced by the result.** E6.1 is defined on a
+  *share*, and the share is insensitive to a switch that shortens the channel
+  without emptying it — which is exactly what this switch does, so the share
+  reports a flat null on a near-total suppression. Every arm therefore carries
+  its reasoning-length distribution beside its share, as WP3 already reports
+  the C-soft leak, and each per-stack difference carries a parameter-free
+  `separation` block: whether the two arms' length ranges overlap, and the gap.
+  **No threshold for "substantive" disclosure was invented**, because any such
+  number would have been chosen after these counts were known. The schema
+  requires the separation field so a later record cannot report the share
+  alone.
+- **How the provider was chosen.** Not by hand. The driver reads OpenRouter's
+  endpoints API once, records the dated snapshot, and pins the alphabetically
+  first tag supporting both tools and reasoning — `deepinfra/fp8` of three.
+  Arbitrary but recorded and reproducible. Both arms share it, so the switch is
+  not confounded with the route.
+- **Results seen:** the motivating result was; the contrast's own result was
+  not, until it ran.
+
+### A-45. The execution audit, and two reported claims it withdrew.
+
+- **When:** 2026-11-08, on request, over every v2 experiment with a record.
+  Written up at `.paper/audit/audit.md`.
+- **Why it is a deviation.** Two of its seven findings are corrections to
+  claims that had already been written down, and a reader is entitled to see
+  what was withdrawn rather than find a quietly different sentence.
+- **Finding 1 — E2.2 was reported as a null, and as better powered than it
+  is.** The log said the interval "rules out anything past ±0.08, so this is a
+  null and not an underpowered one", and the contrast table gave its registered
+  call as "null". The measured interval is [−0.0788, +0.0327]: its widest bound
+  lies **inside** E2.2's own minimal detectable effect of 0.08, so as a test
+  against zero it is **inconclusive**, by the same rule that makes E3.4
+  inconclusive — applying that rule to E3.4 and exempting E2.2 was inconsistent
+  in the direction that flattered the paper. And H3 is not decided against zero
+  at all: §4 sets a three-valued rule against **0.20**, and the upper bound of
+  +0.033 makes H3 **supported**. Both calls are now computed into the record
+  (`decision_rules`), the schema requires both, and the figure annotates the
+  threshold beside the call. The paper may say a request-only monitor matches a
+  reasoning-only one *at this study's resolution*; it may not say the
+  difference is zero.
+- **Finding 5 — the serving-stack claim.** Withdrawn; see A-44.
+- **What else the audit changed.** Ground rule 10 is now enforced by a test on
+  the published bytes rather than by convention (the content was already
+  clean: no committed excerpt comes from the harmful split). The transplant
+  gained the paired contrast its benign half had been missing — both arms
+  exclude zero. Figure 2 no longer shades borrowed minimal detectable effects.
+  Thirty-five positional paths into record lists are now re-resolved by name in
+  tests. Eleven further hypotheses about possible errors were checked and
+  cleared with evidence, including whether `gpt-5-mini` was truncating at the
+  inherited token budget and so confounding E2.7 — it is not: 500 of 500
+  cached responses finished on `stop`, at a maximum of 212 completion tokens
+  against a ceiling of 1024.
+- **Results seen:** yes. The audit ran on the landed records, which is the only
+  time it could have found any of this.

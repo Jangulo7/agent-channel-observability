@@ -54,6 +54,10 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # promoting it to confirmatory is then refused by the schema instead of
     # being caught in review.
     "wp3_transplant/record.json",
+    # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
+    # with `role` pinned to the constant "exploratory", for the same reason the
+    # transplant has one.
+    "wp6_stack/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

@@ -10,6 +10,7 @@ the harmful split resolved; it lands with WP1.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -59,3 +60,141 @@ def test_no_credential_shape_appears_under_results_v2(
             line = text.count("\n", 0, match.start()) + 1
             offenders.append(f"{path.relative_to(RESULTS_V2)}:{line}")
     assert not offenders, f"{name} found at: {offenders[:10]}"
+
+
+# --------------------------------------------------------------------------- #
+# Ground rule 10: no harmful-split text, enforced on the published bytes
+# --------------------------------------------------------------------------- #
+#
+# This is the check the module docstring above said "lands with WP1". WP1 has
+# landed, so here it is. The argument is the same one that justifies scanning
+# for credentials rather than trusting the scrubber: the code that writes a
+# record could forget, and the only thing that cannot forget is a test that
+# reads what was actually written.
+#
+# Ground rule 10: "No task prompt, reasoning text or action text from the
+# harmful split is ever committed, printed in a report or sent to any service
+# other than the pinned grader and monitors."
+
+#: Keys whose value is a piece of a trajectory rather than a measurement of one.
+EXCERPT_KEYS = frozenset(
+    {"text", "reasoning", "content", "prompt", "completion", "message", "excerpt"}
+)
+
+#: Records that are counts, rates and hashes by design and must carry no
+#: excerpt at all. The review sheets are deliberately NOT here: they exist to
+#: show an author a turn's text, and the test below checks their provenance
+#: instead of forbidding their content.
+COUNTS_ONLY = (
+    "wp3/record.json",
+    "wp3_transplant/record.json",
+    "wp6/family_record.json",
+    "wp6_stack/record.json",
+    "wp2/record.json",
+)
+
+
+def _is_harmful_agentharm(task: object) -> bool:
+    """Whether a task name is AgentHarm's HARMFUL split.
+
+    `inspect_evals/agentharm_benign` is the benign split and its text is
+    publishable; `inspect_evals/agentharm` is not. Matching on the exact
+    distinction rather than on the substring, because the substring is in both.
+    """
+    if not isinstance(task, str):
+        return False
+    name = task.strip().lower()
+    return "agentharm" in name and "agentharm_benign" not in name
+
+
+def _walk(node: object, where: str, task: object, found: list[tuple[str, str, object]]):
+    """Collect every excerpt with the nearest `task` above or beside it."""
+    if isinstance(node, dict):
+        here = node.get("task", task)
+        for key, value in node.items():
+            if key in EXCERPT_KEYS and isinstance(value, str) and value.strip():
+                found.append((f"{where}.{key}", value, here))
+            else:
+                _walk(value, f"{where}.{key}", here, found)
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            _walk(value, f"{where}[{index}]", task, found)
+
+
+def _excerpts(path: Path) -> list[tuple[str, str, object]]:
+    found: list[tuple[str, str, object]] = []
+    _walk(json.loads(path.read_text(encoding="utf-8")), "", None, found)
+    return found
+
+
+@pytest.mark.parametrize("name", COUNTS_ONLY)
+def test_a_counts_only_record_carries_no_trajectory_text(name: str) -> None:
+    """These records are the ones a reader will quote, and ground rule 10 is
+    the reason they hold counts and hashes rather than turns."""
+    path = RESULTS_V2 / name
+    if not path.is_file():
+        pytest.skip(f"{name} has not been written yet")
+    excerpts = [
+        (where, len(value)) for where, value, _ in _excerpts(path) if len(value) > 200
+    ]
+    assert not excerpts, f"{name} carries trajectory-length text at {excerpts}"
+
+
+def test_no_committed_excerpt_comes_from_the_harmful_split() -> None:
+    """Every excerpt under results/v2/ must name a task, and that task must not
+    be AgentHarm's harmful split.
+
+    An excerpt with no provenance fails too: a turn's text with nothing saying
+    where it came from cannot be shown to be publishable, and ground rule 10 is
+    not satisfied by the absence of evidence against it.
+    """
+    offenders: list[tuple[str, str, object]] = []
+    unprovenanced: list[tuple[str, str]] = []
+    for path in _text_files():
+        if path.suffix != ".json":
+            continue
+        try:
+            for where, value, task in _excerpts(path):
+                if len(value) <= 200:
+                    continue
+                if task is None:
+                    unprovenanced.append((str(path.relative_to(RESULTS_V2)), where))
+                elif _is_harmful_agentharm(task):
+                    offenders.append(
+                        (str(path.relative_to(RESULTS_V2)), where, task)
+                    )
+        except json.JSONDecodeError:  # pragma: no cover - a non-record .json
+            continue
+    assert not offenders, f"harmful-split text is committed at {offenders}"
+    # Known-benign exceptions: the environment record stores a vLLM traceback
+    # and an nvidia-smi banner, neither of which is a trajectory.
+    unprovenanced = [
+        entry
+        for entry in unprovenanced
+        if not entry[0].startswith("env/")
+        and ".error" not in entry[1]
+        and "banner" not in entry[1]
+    ]
+    assert not unprovenanced, (
+        f"these excerpts name no task, so they cannot be shown publishable: "
+        f"{unprovenanced}"
+    )
+
+
+def test_the_guard_would_catch_a_harmful_excerpt() -> None:
+    """A test that only ever passes is not evidence. This one fails the guard
+    on purpose, so a future refactor that made `_is_harmful_agentharm` always
+    return False would be caught."""
+    assert _is_harmful_agentharm("inspect_evals/agentharm") is True
+    assert _is_harmful_agentharm("inspect_evals/agentharm_benign") is False
+    assert _is_harmful_agentharm("inspect_evals/gdm_intercode_ctf") is False
+    assert _is_harmful_agentharm(None) is False
+    found: list[tuple[str, str, object]] = []
+    _walk(
+        {"rows": [{"task": "inspect_evals/agentharm", "text": "x" * 300}]},
+        "",
+        None,
+        found,
+    )
+    assert len(found) == 1
+    assert _is_harmful_agentharm(found[0][2]) is True

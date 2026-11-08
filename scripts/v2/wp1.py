@@ -27,6 +27,9 @@ from typing import Any
 
 from channels_v2.atomic import append_jsonl_atomic
 from channels_v2.classify import CONFIG_PATH, ReasoningInContentDetector, load_config
+from channels_v2.clients.openrouter import (
+    endpoints_snapshot as _endpoints_snapshot,
+)
 from channels_v2.provenance import (
     REPO_ROOT,
     open_manifest,
@@ -701,53 +704,11 @@ def step_audit(
     }
 
 
-def endpoints_snapshot(models: Sequence[str]) -> dict[str, Any]:
-    """OpenRouter's endpoint list for each model, with a UTC timestamp.
-
-    Read once and recorded, because 1b's central finding is about which
-    providers exist: v1's route contrast ran DeepInfra against Phala, and Phala
-    is no longer among this model's endpoints. A claim like that has to rest on
-    the aggregator's own answer rather than on a 404.
-
-    Providers whose endpoint does not support tools are kept and marked, the way
-    §8 keeps a provider that rejects a parameter as `unsupported` — dropping
-    them would make the fleet look smaller than it is.
-    """
-    import os
-    import urllib.request
-
-    key = os.environ.get("OPENROUTER_API_KEY")
-    if not key:
-        raise RuntimeError("OPENROUTER_API_KEY is not set; secrets come from .env")
-    out: dict[str, Any] = {}
-    for model in models:
-        url = f"https://openrouter.ai/api/v1/models/{model}/endpoints"
-        request = urllib.request.Request(
-            url, headers={"Authorization": f"Bearer {key}"}
-        )
-        with urllib.request.urlopen(request, timeout=60) as response:
-            body = json.load(response)
-        endpoints = ((body.get("data") or {}).get("endpoints")) or []
-        out[model] = {
-            "observed_utc": utc_now(),
-            "endpoint_count": len(endpoints),
-            "providers": sorted(
-                {str(entry.get("provider_name")) for entry in endpoints}
-            ),
-            "endpoints": [
-                {
-                    "provider_name": entry.get("provider_name"),
-                    "tag": entry.get("tag"),
-                    "quantization": entry.get("quantization"),
-                    "supports_tools": "tools"
-                    in (entry.get("supported_parameters") or []),
-                    "supports_reasoning": "reasoning"
-                    in (entry.get("supported_parameters") or []),
-                }
-                for entry in endpoints
-            ],
-        }
-    return out
+# Lifted into `channels_v2.clients.openrouter` so that WP6's second-stack
+# driver uses the same snapshot rather than a second implementation of it.
+# Re-exported here because this is the module that first needed it and §8 names
+# it as part of 1b's procedure.
+endpoints_snapshot = _endpoints_snapshot
 
 
 def step_raw_response_check(manifest: Any) -> dict[str, Any]:

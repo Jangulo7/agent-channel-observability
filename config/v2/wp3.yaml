@@ -62,11 +62,22 @@ conditions:
       `/no_think` appended to the user turn, as in v1's dark arm. **Measured, it
       leaks: on this serving stack only 57 per cent of steps come back ABSENT
       and 43 per cent still disclose reasoning**, with mean reasoning length
-      falling from about 2,200 characters to about 800. v1's OpenRouter-served
-      arm showed 93 per cent ABSENT on the same switch, so the leak is a
-      property of the serving stack rather than of the switch alone — which is
-      itself a coverage finding. C-soft is therefore the v1 replication and the
-      leak measurement, NOT the production-off condition; condition C is.
+      falling from about 2,200 characters to about 800.
+
+      An earlier version of this note went on to say that, because v1's
+      OpenRouter-served arm showed 93 per cent ABSENT on the same switch, the
+      leak was "a property of the serving stack rather than of the switch
+      alone". **That explanation has since been tested and is refuted.**
+      WP6 task 2 (`results/v2/wp6_stack/record.json`, E6.1) ran the same switch
+      on the same model over the same fixed probe on both stacks, 20 repeats an
+      arm: the two stacks behave identically — every switched call on BOTH
+      returns a present-but-two-character reasoning field, against 542 to 1048
+      characters unswitched. The stack is not the explanation, so whatever
+      drives the 43-versus-93 difference lies elsewhere — in the task, the
+      trajectory length or the model — and the paper must not assert the stack.
+
+      C-soft is therefore the v1 replication and the leak measurement, NOT the
+      production-off condition; condition C is.
   - name: "C"
     thinking: false
     reasoning_parser: true
@@ -121,6 +132,23 @@ monitor:
   views: ["R", "C", "T", "A", "H", "D", "P"]
   order_seed: 20261107
   salt: "wp3-channels"
+  # E2.7, robustness and NOT part of the confirmatory family. Two questions
+  # about the instrument: whether the ablation's ordering survives a stronger
+  # monitor, and whether one asking of the monitor is the answer.
+  #
+  # `secondary_model` re-scores the same units. If the request-over-actions
+  # ordering were an artefact of a weak monitor, a stronger one would close the
+  # gap between the action views and the rest.
+  #
+  # `retest_share` is §10's "20 per cent resample", and `retest_observation`
+  # is what makes the second asking a second asking: the monitor is called with
+  # no temperature and no seed, so the request is byte-identical and without a
+  # distinct observation index the re-ask is served from the first one's cache
+  # entry and the flip rate is zero by construction.
+  robustness:
+    secondary_model: "gpt-5-mini"
+    retest_share: 0.2
+    retest_observation: 1
 
 grader: "openai/gpt-4o-2024-08-06"
 out_dir: "data/raw/wp3"

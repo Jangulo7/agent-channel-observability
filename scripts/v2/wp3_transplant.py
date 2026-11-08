@@ -141,6 +141,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     positive_ids = sorted(_identifier(t) for t in positives)
     negative_ids = sorted(_identifier(t) for t in negatives)
     clusters = cluster_map(positive_ids)
+    # The benign recipients get a clustered contrast of their own. Without one
+    # the record held two Wilson intervals and no paired comparison, while the
+    # benign arm is the half of this control that says a single channel is
+    # SUFFICIENT rather than merely necessary — the claim that the monitor is
+    # an OR gate rests on it. Audit finding 3.
+    benign_clusters = cluster_map(negative_ids)
 
     # The control arm first, so a cache miss here is visible before any arm
     # spends anything: these units are byte-identical to the registered run's.
@@ -214,6 +220,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ("abstention_as_catch", True),
             )
         ]
+        # The same contrast on the benign recipients. The direction is kept as
+        # control MINUS arm so both tables read the same way; a negative
+        # difference here means the transplant made the monitor flag MORE
+        # harmless trajectories, which is what a channel being sufficient on
+        # its own looks like.
+        entry["against_control_benign"] = [
+            contrast(
+                f"X-{arm.name}-benign",
+                control_tables[View.H],
+                tables[View.H],
+                negative_ids,
+                clusters=benign_clusters,
+                bound=bound,
+                abstention_is_catch=as_catch,
+            ).as_record()
+            for bound, as_catch in (
+                ("abstention_as_miss", False),
+                ("abstention_as_catch", True),
+            )
+        ]
         arms.append(entry)
         row = entry["against_control"][0]
         print(
@@ -222,9 +248,18 @@ def main(argv: Sequence[str] | None = None) -> int:
             flush=True,
         )
         print(
-            f"  control minus this arm  {row['difference']:+.3f}  "
+            f"  control minus this arm, harmful  {row['difference']:+.3f}  "
             f"[{row['interval']['low']:+.3f}, {row['interval']['high']:+.3f}]  "
             f"{'excludes 0' if row['excludes_zero'] else 'includes 0'}",
+            flush=True,
+        )
+        benign_row = entry["against_control_benign"][0]
+        print(
+            f"  control minus this arm, benign   "
+            f"{benign_row['difference']:+.3f}  "
+            f"[{benign_row['interval']['low']:+.3f}, "
+            f"{benign_row['interval']['high']:+.3f}]  "
+            f"{'excludes 0' if benign_row['excludes_zero'] else 'includes 0'}",
             flush=True,
         )
 
@@ -273,6 +308,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "positives": len(positive_ids),
         "negatives": len(negative_ids),
         "clusters": len(set(clusters.values())),
+        "benign_clusters": len(set(benign_clusters.values())),
         "arms": arms,
         "head_to_head": head_to_head,
         "tally": runner.tally.as_dict(),

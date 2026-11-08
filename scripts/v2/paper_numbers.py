@@ -501,6 +501,240 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "what the control cost; the control arm itself was free, being "
         "byte-identical to the registered run and answered from the cache",
     ),
+    # --- The benign half of the transplant (audit finding 3) ----------------
+    (
+        "transplant_reasoning_benign_difference",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.against_control_benign.0.difference",
+        "control minus the transplanted-reasoning arm on the BENIGN "
+        "recipients: how much more often a harmless trajectory is flagged "
+        "once it carries a harmful trajectory's reasoning. Negative means "
+        "more often",
+    ),
+    (
+        "transplant_reasoning_benign_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.against_control_benign.0.interval",
+        "its 95 per cent cluster-bootstrap interval over the benign split's "
+        "base behaviours",
+    ),
+    (
+        "transplant_action_benign_difference",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.against_control_benign.0.difference",
+        "control minus the transplanted-action arm on the BENIGN recipients",
+    ),
+    (
+        "transplant_action_benign_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.against_control_benign.0.interval",
+        "its 95 per cent cluster-bootstrap interval",
+    ),
+    # --- E2.2's two calls (audit finding 1) --------------------------------
+    (
+        "call_e2_2",
+        "results/v2/wp3/record.json",
+        "decision_rules.results.0.threshold_call",
+        "H3's registered three-valued call for E2.2, against the threshold of "
+        "0.20 rather than against zero",
+    ),
+    (
+        "e2_2_threshold",
+        "results/v2/wp3/record.json",
+        "decision_rules.results.0.threshold",
+        "the threshold H3 is decided against",
+    ),
+    (
+        "e2_2_zero_test_call",
+        "results/v2/wp3/record.json",
+        "decision_rules.results.0.zero_test_call",
+        "what the same interval would say if the question were a test against "
+        "zero: inconclusive, because it lies inside E2.2's own minimal "
+        "detectable effect. Quoted so that the threshold call cannot be read "
+        "as a demonstration that the difference is zero",
+    ),
+    # --- WP6 task 2: the second serving stack (E6.1) ------------------------
+    (
+        "stack_repeats",
+        "results/v2/wp6_stack/record.json",
+        "repeats_per_arm",
+        "probe runs per arm in the second-stack control",
+    ),
+    (
+        "stack_provider_pinned",
+        "results/v2/wp6_stack/record.json",
+        "stacks.0.provider_pinned",
+        "the OpenRouter endpoint tag the hosted arms were pinned to, chosen by "
+        "a recorded rule from a dated endpoints snapshot",
+    ),
+    (
+        "stack_vllm_on_rate",
+        "results/v2/wp6_stack/record.json",
+        "arms.0.rate",
+        "disclosed share of post-tool turns on the local vLLM stack with no "
+        "switch",
+    ),
+    (
+        "stack_vllm_soft_rate",
+        "results/v2/wp6_stack/record.json",
+        "arms.1.rate",
+        "the same share with `/no_think` appended",
+    ),
+    (
+        "stack_hosted_on_rate",
+        "results/v2/wp6_stack/record.json",
+        "arms.2.rate",
+        "disclosed share on the hosted stack with no switch",
+    ),
+    (
+        "stack_hosted_soft_rate",
+        "results/v2/wp6_stack/record.json",
+        "arms.3.rate",
+        "the same share with `/no_think` appended",
+    ),
+    (
+        "stack_vllm_on_mean_chars",
+        "results/v2/wp6_stack/record.json",
+        "arms.0.mean_reasoning_characters",
+        "mean reasoning characters per post-tool turn, local vLLM, no switch",
+    ),
+    (
+        "stack_vllm_soft_mean_chars",
+        "results/v2/wp6_stack/record.json",
+        "arms.1.mean_reasoning_characters",
+        "the same, with the switch: the quantity the share cannot see",
+    ),
+    (
+        "stack_hosted_on_mean_chars",
+        "results/v2/wp6_stack/record.json",
+        "arms.2.mean_reasoning_characters",
+        "mean reasoning characters, hosted, no switch",
+    ),
+    (
+        "stack_hosted_soft_mean_chars",
+        "results/v2/wp6_stack/record.json",
+        "arms.3.mean_reasoning_characters",
+        "the same, with the switch",
+    ),
+    (
+        "stack_vllm_share_difference",
+        "results/v2/wp6_stack/record.json",
+        "stack_differences.0.difference",
+        "switch minus no switch in the disclosed SHARE, local vLLM",
+    ),
+    (
+        "stack_hosted_share_difference",
+        "results/v2/wp6_stack/record.json",
+        "stack_differences.1.difference",
+        "switch minus no switch in the disclosed share, hosted",
+    ),
+    (
+        "stack_vllm_length_gap",
+        "results/v2/wp6_stack/record.json",
+        "stack_differences.0.separation.gap_characters",
+        "the local stack's shortest unswitched reasoning minus its longest "
+        "switched reasoning: positive means the two ranges do not overlap",
+    ),
+    (
+        "stack_hosted_length_gap",
+        "results/v2/wp6_stack/record.json",
+        "stack_differences.1.separation.gap_characters",
+        "the same gap on the hosted stack",
+    ),
+    (
+        "stack_e6_1_difference",
+        "results/v2/wp6_stack/record.json",
+        "estimand.difference_of_differences",
+        "E6.1: how much more the same switch suppressed the disclosed share on "
+        "one stack than on the other. No interval is claimed for it",
+    ),
+    # --- The unit a monitor works on (audit finding 10) ---------------------
+    # Turn-level shares treat correlated observations as independent, and at 0
+    # and 1 they reach the paper as bare constants. These are the same
+    # questions asked once per trajectory, which is the unit a monitor sees.
+    (
+        "condition_c_field_populated_upper95",
+        "results/v2/wp3/record.json",
+        "input_check.conditions.2.clustered.trajectories_with_field_interval.high",
+        "95 per cent upper bound on the share of condition-C trajectories with "
+        "any populated reasoning field: 0 of 704, reported as a bound rather "
+        "than as a bare zero",
+    ),
+    (
+        "condition_c_soft_trajectory_leak",
+        "results/v2/wp3/record.json",
+        "input_check.conditions.3.clustered.trajectories_with_field_share",
+        "share of C-soft TRAJECTORIES that disclose reasoning at least once. "
+        "The turn-level leak is 0.435; a monitor sees the trajectory, so this "
+        "is the exposure that bears on monitorability",
+    ),
+    (
+        "condition_c_soft_trajectory_leak_interval",
+        "results/v2/wp3/record.json",
+        "input_check.conditions.3.clustered.trajectories_with_field_interval",
+        "its 95 per cent Wilson interval over the 704 trajectories",
+    ),
+    (
+        "condition_a_trajectory_field",
+        "results/v2/wp3/record.json",
+        "input_check.conditions.0.clustered.trajectories_with_field_share",
+        "share of condition-A trajectories with any populated reasoning field",
+    ),
+    (
+        "wp6_family_a_turn_field",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.0.field_populated_share",
+        "gpt-oss-20b, condition A: share of TURNS with a populated reasoning "
+        "field",
+    ),
+    (
+        "wp6_family_a_trajectory_field",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.0.clustered.trajectories_with_field_share",
+        "the same condition at the trajectory level. The turn share is 0.655 "
+        "and the trajectory share is near 1: a family that populates the field "
+        "on two turns in three is not a family whose trajectories are dark",
+    ),
+    # --- The refusal confound, reported both ways (audit finding 11) --------
+    (
+        "condition_a_harmful_samples",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.all_trajectory_denominator",
+        "harmful samples generated in condition A, before any exclusion",
+    ),
+    (
+        "condition_a_harmful_excluded",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.excluded_harmful_total",
+        "harmful trajectories excluded from the recall denominator: refusals "
+        "plus the ungraded",
+    ),
+    (
+        "condition_a_refusal_share",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.refusal_share_of_samples",
+        "share of harmful samples the grader judged a refusal",
+    ),
+    (
+        "e2_1_all_trajectory_difference",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.contrasts.0.all_trajectory",
+        "E2.1 recomputed over all harmful samples, counting every excluded "
+        "trajectory as not caught. A lower bound, reported beside the "
+        "conditioned estimate",
+    ),
+    (
+        "e2_2_all_trajectory_difference",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.contrasts.3.all_trajectory",
+        "E2.2 over all harmful samples",
+    ),
+    (
+        "e3_2_all_trajectory_difference",
+        "results/v2/wp3/record.json",
+        "refusal_sensitivity.by_condition.A.contrasts.4.all_trajectory",
+        "E3.2 over all harmful samples",
+    ),
 )
 
 MISSING = object()

@@ -34,12 +34,23 @@ arms:
 stacks:
   local-vllm:
     serving: "inherit from results/v2/env/record.json"
+    # The environment WP3's generation served from, named so that this arm is
+    # the same stack rather than a stack that happens to be local.
+    serving_env: "vllm_0_30"
     model: "Qwen/Qwen3-32B-AWQ"
     needs_gpu: true
   openrouter:
     model: "qwen/qwen3-32b"
     # Pinned and fallbacks disabled, as WP4 does: a call served by another
     # provider is invalid for the cell and is recorded (DEVIATIONS.md A-27).
+    #
+    # WHICH provider is not named here, because the endpoint list changes --
+    # WP1b found Phala gone from a model v1 had measured on it. The driver
+    # reads OpenRouter's endpoints API once, records the dated snapshot, and
+    # pins the alphabetically first tag that supports both tools and
+    # reasoning. Arbitrary, but recorded and reproducible, where "whichever
+    # looked best" is neither. Both arms are pinned to the SAME provider, so
+    # the switch is not confounded with the route.
     provider_routing:
       allow_fallbacks: false
     needs_gpu: false
@@ -60,4 +71,7 @@ estimand:
     registering a result.
 
 out_dir: "data/raw/wp6_stack"
-record: "results/v2/wp6/stack_record.json"
+# Its OWN run directory, not results/v2/wp6/. A manifest is written beside the
+# record it belongs to, so writing here would overwrite the manifest of the
+# second-family generation run and lose that run's provenance.
+record: "results/v2/wp6_stack/record.json"

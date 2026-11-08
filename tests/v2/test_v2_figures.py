@@ -76,13 +76,39 @@ def test_the_views_cover_the_whole_ablation_and_end_on_the_baseline() -> None:
     assert MODULE.VIEWS[-1][1].startswith("P ")
 
 
-def test_every_contrast_row_names_an_estimand_with_a_known_mde() -> None:
+def test_a_row_shades_its_own_mde_or_none_at_all() -> None:
+    """A borrowed band presents a neighbouring estimand's power as this one's.
+    E2.1b, E2.1c and E3.3b have no simulated MDE, so they get no band."""
     from channels_v2.wp3_channels.calls import most_conservative_mdes
 
-    wanted = {mde_key for _, _, mde_key, _ in MODULE.CONTRASTS}
-    mdes = most_conservative_mdes(tuple(wanted))
-    for key in wanted:
+    named = {key for _, _, key, _ in MODULE.CONTRASTS if key is not None}
+    mdes = most_conservative_mdes(tuple(named))
+    for key in named:
         assert mdes[key] is not None, key
+    # And every row that names no MDE must genuinely have none to name.
+    unnamed = {
+        prefix.upper().replace("_", ".")
+        for prefix, _, key, _ in MODULE.CONTRASTS
+        if key is None
+    }
+    for key in unnamed:
+        assert most_conservative_mdes((key,))[key] is None, key
+
+
+def test_e2_2_shades_its_own_mde_and_not_a_neighbours() -> None:
+    """The row this was got wrong on: E2.2 has its own simulated MDE, and an
+    earlier version of the figure shaded it with E2.1's."""
+    rows = {prefix: key for prefix, _, key, _ in MODULE.CONTRASTS}
+    assert rows["e2_2"] == "E2.2"
+
+
+def test_the_caption_does_not_claim_e2_2_rules_out_its_own_mde() -> None:
+    """E2.2's interval lies INSIDE its 0.08 MDE. An earlier caption said it
+    "excludes everything past 0.08", which is the opposite of the truth, and
+    applied the MDE rule to E3.4 while exempting E2.2."""
+    source = SCRIPT.read_text(encoding="utf-8")
+    assert "excludes everything past 0.08" not in source
+    assert "decided against a threshold of 0.20" in source
 
 
 def test_the_registered_calls_are_quoted_not_retyped() -> None:

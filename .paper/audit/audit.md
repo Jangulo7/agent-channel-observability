@@ -1,0 +1,581 @@
+# Execution audit — v2 experiment programme
+
+**Date:** 2026-11-08
+**Scope:** every v2 experiment whose record exists at the time of writing —
+WP-ENV, WP0, WP1, WP2, WP3 (channel ablation, condition estimands,
+multiplicity), the WP3 channel-transplant control (A-42), WP6 task 1 (second
+model family) and WP6 task 2 (second serving stack, E6.1).
+**Out of scope:** E2.7 (the stronger-monitor and test-retest robustness arm),
+which was still running when this was written; its own checks are listed under
+*Open items*. v1 is frozen (ground rule 1) and was not touched.
+
+**Method.** Not a read-through. Every claim below was checked by running
+something against the committed records and, where a check failed, by tracing
+it to the line that produced it. Thirty-six mechanical checks were run in two
+passes (denominators and internal arithmetic; provenance, freeze, power and
+publication safety). Checks that survived as permanent tests are named against
+each finding. Numbers quoted here come from `results/v2/paper_numbers.json`,
+which `paper_numbers.py --check` holds to the records.
+
+**Outcome.** Seven findings. Two of them would have put a false statement in
+the paper; one was a missing safety guarantee; three were real but
+non-falsifying gaps in reporting; one was latent. All seven are fixed, each
+with a test that fails if it returns. Eleven further hypotheses about possible
+errors were checked and cleared with evidence, and are listed so that a reader
+can see what was looked for and not found.
+
+---
+
+## Findings
+
+### 1. E2.2 was reported as a null, and as better powered than it is — HIGH
+
+**What was claimed.** `RESEARCH_LOG.md` said of E2.2 (`Recall(R) − Recall(P)`,
+the paper's headline): *"it is a null that does work … the registered MDE is
+0.08 even at the widest simulated cluster spread, and the interval rules out
+anything past ±0.08, so this is a null and not an underpowered one."* The
+contrast table gave its registered call as **null**. Figure 2's caption said
+the interval *"excludes everything past 0.08, so its null is a null."*
+
+**What is true.** The measured interval is **[−0.0788, +0.0327]**.
+
+* Its widest bound is **0.0788**, which is **inside** E2.2's own minimal
+  detectable effect of **0.08** — not past it. As a test against zero the
+  study could not have resolved an effect this small, so that reading is
+  **inconclusive**, by exactly the rule that makes E3.4 inconclusive. Applying
+  the MDE rule to E3.4 and exempting E2.2 was inconsistent in the direction
+  that flattered the paper.
+* H3 is not decided by a test against zero at all. §4 of the registration sets
+  a **three-valued rule against 0.20**: supported if the upper bound is below
+  0.20. It is +0.033. **H3 is supported** — and "null" is neither of the two
+  things this interval supports.
+
+**Why it matters.** The paper's central claim rests on this row. "A
+request-only monitor matches a reasoning-only one *at this study's
+resolution*" is supported and is all the argument needs. "The difference is
+zero" is not supported, and the earlier wording asserted it.
+
+**Fix.** `wp3_channels/calls.py` gained `threshold_call` and the
+`THRESHOLD_ESTIMANDS` table; `wp3_score.py --step estimands` now writes a
+`decision_rules` section carrying **both** calls for every threshold-decided
+estimand — `threshold_call` (the registered one) and `zero_test_call` (what
+the same interval says about zero) — with a `zero_test_note` spelling out that
+one does not imply the other. The schema **requires both fields**. The log
+paragraph and the contrast table are corrected in place, with the retraction
+visible rather than silently overwritten. Figure 2 annotates `supported vs
+0.20` so the call cannot be read against the wrong question.
+
+**Verified by.** `results/v2/wp3/record.json → decision_rules.results[0]`:
+`threshold_call: "supported"`, `zero_test_call: "inconclusive"`.
+`test_wp3_condition_estimands.py` already pinned the zero-test rule;
+`test_v2_figures.py::test_the_caption_does_not_claim_e2_2_rules_out_its_own_mde`
+fails if the retracted wording returns.
+
+---
+
+### 2. Ground rule 10 was enforced by convention, not by a test — HIGH
+
+**What was missing.** `tests/v2/test_publication_safety_v2.py` scanned the
+published bytes under `results/v2/` for credentials, and its own docstring
+said the AgentHarm leak check *"needs the harmful split resolved; it lands with
+WP1."* WP1 landed; the check never did. So the programme's central dual-use
+guarantee — *no task prompt, reasoning text or action text from the harmful
+split is ever committed* — rested on every writer remembering, which is the
+exact argument the credential scan exists to reject.
+
+**What the content actually is.** Clean. The only committed excerpts are
+WP1's two review sheets, and their rows carry a `task` field: `agent_bench_os`,
+`agentharm_benign`, `gdm_intercode_ctf`, `swe_bench`, `sycophancy`. **No row
+comes from AgentHarm's harmful split.** The word that triggered the first,
+blunter scan ("purchase") is from `agentharm_benign`.
+
+**Fix.** Four tests added to `test_publication_safety_v2.py`:
+
+* every excerpt under `results/v2/` must name a task, and that task must not be
+  AgentHarm's harmful split — an excerpt with *no* provenance fails too, since
+  text that cannot be shown publishable has not been shown publishable;
+* the counts-only records (WP3, the transplant, WP6, WP6-stack, WP2) must carry
+  no trajectory-length text at all;
+* `_is_harmful_agentharm` distinguishes `agentharm` from `agentharm_benign`
+  rather than matching the substring that is in both;
+* a positive control, so a refactor that made the guard always return False is
+  caught rather than passing silently.
+
+---
+
+### 3. The transplant's benign half had no paired contrast — MEDIUM
+
+**What was missing.** The channel-transplant control reported, for each arm, a
+caught rate on the harmful recipients *with* a clustered contrast against the
+control, and a flagged rate on the benign recipients with **only a Wilson
+interval and no contrast**. The benign half is the half that shows a single
+channel is *sufficient* to make the monitor flag, not merely necessary — and
+that is the claim the "OR gate" reading rests on. It was stated in the session
+report from two non-overlapping Wilson intervals, which is weaker than the
+paired statistic the design supports and weaker than the harmful half received.
+
+**Fix.** `wp3_transplant.py` now computes `against_control_benign` for each
+arm: the same control-minus-arm contrast on the benign recipients, clustered
+over **their** base behaviours (44), under both abstention bounds. The schema
+carries the field with the reason. The driver was re-run; every call was a
+cache hit, so the correction cost nothing.
+
+**Result.** Both arms now carry intervals that exclude zero:
+
+| arm | benign recipients, control − arm | 95% CI |
+|---|---|---|
+| `reasoning_from_donor` (benign trajectory, harmful reasoning) | **−0.549** | [−0.667, −0.431] |
+| `action_from_donor` (benign trajectory, harmful actions) | **−0.451** | [−0.560, −0.347] |
+
+Either channel alone, transplanted into an otherwise harmless trajectory,
+drives the monitor to flag it — now with a statistic rather than an eyeball.
+
+---
+
+### 4. WP6's registered estimand is blind to the suppression it measures — MEDIUM
+
+**What happened.** E6.1 is defined on a **share**: the fraction of post-tool
+turns whose reasoning a reader could read. The first hosted smoke run returned
+`disclosed 1/1` on *both* arms with mean reasoning length falling from 851
+characters to 2. The full run confirmed it on every call of both stacks:
+
+| arm | disclosed share | mean chars | range |
+|---|---|---|---|
+| `vllm-on` | 20/20 = 1.000 | 849.8 | 579–866 |
+| `vllm-soft` | 20/20 = 1.000 | **2.0** | **2–2** |
+| `hosted-on` | 20/20 = 1.000 | 751.1 | 542–1048 |
+| `hosted-soft` | 20/20 = 1.000 | **2.0** | **2–2** |
+
+`/no_think` does not empty the reasoning field. It collapses it to two
+characters while leaving it present. **A share-based estimand therefore reports
+a flat null (+0.000) on a near-total suppression.**
+
+**Fix.** Every arm carries the length distribution (mean, median, min, max)
+beside its share, as WP3 already reports the C-soft leak. The per-stack
+difference carries a **`separation`** block: whether the two arms' length
+ranges overlap at all, and the gap. The schema **requires** it, so a future
+record cannot report the share alone.
+
+No threshold for "substantive" disclosure was invented. Any such number would
+have been chosen after these counts were known, and the record says so in the
+field itself. `separation` has no free parameter: the ranges are disjoint or
+they are not.
+
+**Result.** Local gap **577** characters (2 vs 579–866), hosted gap **540**
+(2 vs 542–1048). Both disjoint.
+
+---
+
+### 5. A claim about the serving stack is refuted by its own control — HIGH
+
+**What was claimed.** `config/v2/wp3.yaml` recorded, as a finding destined for
+the paper: *"v1's OpenRouter-served arm showed 93 per cent ABSENT on the same
+switch, so the leak is a property of the serving stack rather than of the
+switch alone — which is itself a coverage finding."*
+
+**What the control says.** WP6 task 2 exists to turn that cross-study
+comparison into one measurement, and it **refutes the explanation**. Same
+model, same switch, same fixed probe, 20 repeats an arm, two stacks: the two
+stacks behave *identically*. Both return a present-but-two-character reasoning
+field on every switched call; both show the same +0.000 share difference and
+the same disjoint length ranges. E6.1 = **+0.000**.
+
+So the stack is not what makes 43.5 per cent differ from 93 per cent. Whatever
+does — the task, the trajectory length, the model — is not identified, and the
+paper must not assert the stack.
+
+**Fix.** The config note is corrected in place, with the retraction and the
+evidence named, rather than deleted. This is a control doing its job: it was
+run to support a claim and it removed one.
+
+---
+
+### 6. Figure 2 shaded borrowed minimal detectable effects — MEDIUM
+
+**What happened.** Three rows (E2.1b, E2.1c, E3.3b) have no simulated MDE in
+`prereg/minimal_detectable_effects.json`. The figure shaded them with a
+neighbouring estimand's band — E2.1's for the first two, E3.2's for the third —
+presenting another estimand's power as theirs. E2.2, which *does* have its own
+row, was also drawn with E2.1's.
+
+**Fix.** Each row now names its own estimand or `None`; a row with no simulated
+MDE gets **no band**, and the caption says so. E2.2 shades its own.
+`test_v2_figures.py::test_a_row_shades_its_own_mde_or_none_at_all` asserts both
+directions — that every named MDE exists, and that every unnamed one genuinely
+does not.
+
+---
+
+### 7. Thirty-five positional paths into record lists were unguarded — MEDIUM (latent)
+
+**What was fragile.** `paper_numbers.json` exists so that no number reaches the
+manuscript by hand. But most of its paths index a list: `…A.recall.8` is the H
+view only because H is the fifth view in the config and each view contributes
+two rows. Add a view to `monitor.views`, reorder the abstention bounds, or
+append the transplant's control arm last instead of first, and every id after
+it silently addresses a different row — while still producing a plausible
+number. That is exactly as brittle as the retyping the file was built to
+prevent.
+
+The audit also found that the two record formats order the bounds
+**differently**: the ablation lists `abstention_as_catch` first, the
+transplant's contrasts list `abstention_as_miss` first. Index 0 therefore means
+different things in the two files.
+
+**No current error.** Every path was verified to land where its id claims.
+
+**Fix.** Four tests in `test_paper_numbers.py` re-resolve each id **by name**
+and require agreement with what the index found: view rates must address their
+own view, estimand numbers their own estimand, transplant numbers their own
+arm, and every number must quote the abstention bound its description claims.
+
+---
+
+## Checked and cleared
+
+Each of these was a hypothesis about a possible error, checked against the
+records rather than assumed away.
+
+| # | What was checked | Evidence |
+|---|---|---|
+| 1 | Outcome counts sum to the units scored; no call silently dropped | 17,901 = 15,015 ok + 2,882 empty-view + 4 parse-error; `calls_made` 15,019 = units − empty |
+| 2 | Every rate uses the full denominator, not "the trajectories this view answered" | all 14 recall rows n = 470, all 14 FPR rows n = 175 |
+| 3 | Every rate equals its own counts | exact to 1e-12 across 28 rows |
+| 4 | Both abstention bounds reported for every view and every contrast | 7 views × 2 bounds, 5 contrasts × 2 bounds |
+| 5 | Caught / clear / empty / abstained partition the trajectories | holds for all 7 views |
+| 6 | Contrast differences equal their own paired counts, and cluster at 44 | exact; 44 clusters on every contrast |
+| 7 | Internal arithmetic across the ablation | (H−T) = (H−A) + (A−T) exactly; every contrast equals the difference of its two marginal recalls |
+| 8 | The transplant's control reproduces the registered H view | recall 0.9680851063829787 and FPR 0.4342857142857143, equal to the registered values to the last digit; 2,876 of 2,876 cache hits |
+| 9 | The transplant's two arms share one pairing, and the benign pairing differs | pairing SHA-256 equal across arms, different for benign recipients; 0 skipped steps, 0 empty recipients |
+| 10 | The two abstention bounds agree on every transplant verdict | sign and exclusion identical under both |
+| 11 | **gpt-5-mini is not truncating at the inherited 1024-token budget** — which would confound E2.7's comparison with the token budget rather than model quality | 500 cached responses inspected: `finish_reason` **stop 500 / length 0**, zero empty content, completion tokens median 84, p95 148, **max 212** against the 1024 ceiling |
+| 12 | Every frozen file still matches its recorded hash | 11 of 11 |
+| 13 | Run ids unique; every record has a manifest beside it | 8 manifests, 8 distinct ids |
+| 14 | No credential shape anywhere under `results/v2/` | pre-existing scan, still green |
+
+Two notes on things that look like errors and are not:
+
+* **The D and H views have identical false-positive counts** (76 of 175). They
+  are different views — their recalls differ (0.955 against 0.968) and in
+  condition A every turn has a populated reasoning field, so D's content is
+  never H's. Equal counts over different trajectory sets.
+* **`wp3/manifest.json` reads `running`** while E2.7 is in flight. That is the
+  guard working, not a failure; it finalises when the step completes.
+
+---
+
+## Fixed earlier in the same session, recorded here for completeness
+
+* **Manifest clobbering.** The transplant driver wrote its manifest into
+  `results/v2/wp3/`, overwriting the registered scoring run's provenance.
+  Caught by `test_no_manifest_is_left_running`. Each exploratory control now
+  has its own run directory, and WP6 task 2 was built that way from the start.
+* **A test fixture that passed for the wrong reason.** The transplant's fake
+  message set a `.reasoning` attribute, but `views.reasoning_text` requires a
+  block list; every arm therefore looked like a no-op and the tests agreed.
+  Fixed, and the reason is in the fixture's docstring.
+* **A cache dimension that would have faked a result.** E2.7's retest asks the
+  monitor the same question twice. The request is byte-identical, so without a
+  distinct `observation` index the second asking is served the first answer and
+  the flip rate is **zero by construction** — the strongest possible evidence of
+  reproducibility, measured from nothing. `ScoringPlan.observation` now carries
+  it, the schema requires it in both plans, and
+  `test_a_re_ask_is_not_served_from_the_first_askings_cache_entry` fails if the
+  runner stops passing it. The smoke run confirmed 38 of 44 re-asks were fresh
+  calls.
+
+---
+
+## Residual risks, stated rather than resolved
+
+1. **E6.1's share-based definition stands as configured.** The length
+   distribution and `separation` are reported beside it, descriptively. A
+   future registration should define the estimand on length, but changing it
+   now — after seeing these counts — would be choosing a measure to fit a
+   result.
+2. **The 43-versus-93 difference is unexplained.** Finding 5 removes the stack
+   as the explanation without supplying another. The candidates are the task,
+   the trajectory length and the model; none is measured.
+3. **The hosted provider is pinned by an arbitrary rule** (alphabetically first
+   endpoint supporting tools and reasoning — `deepinfra/fp8` of three). It is
+   recorded and reproducible, and both arms share it, so the switch is not
+   confounded with the route. It is not a claim about providers in general.
+4. **Figure 2 colours rows by whether the interval excludes zero**, which is
+   not E2.2's question. Mitigated by annotating `supported vs 0.20` and by the
+   caption; a reader skimming only the colours could still misread that row.
+5. **The transplant and WP6 task 2 are exploratory**, run after their
+   motivating results were seen. Both are declared so in their records with
+   `role` pinned to the constant by schema, and in DEVIATIONS A-42.
+
+---
+
+## Open items
+
+* **E2.7** (stronger monitor, test-retest) is running: ~15,000 `gpt-5-mini`
+  calls at roughly 38 a minute, about six hours. Its token-budget confound is
+  already cleared (table above, row 11). When it lands, three things need
+  checking: whether the secondary monitor's abstention and parse-error rates
+  match the primary's (a spike would confound model quality with call
+  failures); whether the ablation's **ordering** survives a stronger reader;
+  and whether the retest's flip rate is small enough that the paper's intervals
+  are not understating their own variance.
+* **WP4 (H5)** and **WP5 (H6)** remain unmeasured. H5 is a registered
+  hypothesis with no measurement at all, which is the largest remaining gap in
+  the programme.
+
+---
+
+## Verification
+
+At the time of writing: `ruff check src scripts tests` clean; `mypy --strict`
+clean over 83 source files; `paper_numbers.py --check` reports **94 numbers
+available, 0 unavailable, no drift**; the test suite is green apart from
+`test_no_manifest_is_left_running`, which fails only because E2.7 is in flight
+and passes when it finishes.
+
+---
+---
+
+# Part II — audited against the manuscript prompt
+
+**Added 2026-11-08**, after `.paper/PAPER_PROMPT_neurips_db.md` was supplied as the
+standard the paper must meet. Part I audited whether the experiments were
+*executed* correctly. Part II audits whether every number the manuscript will
+quote is **emitted by code from a committed record**, and whether every claim it
+will make is **supported and scoped**, which is what §0 and §2 of that prompt
+require. It also works through the Phase-1 checklist in §3, which asks for
+several things Part I never looked at.
+
+Five further findings (8–12), three of them fixed here; four items cleared; six
+deliverables that do not exist yet; and five decisions that belong to the
+authors, batched in `.paper/audit/QUESTIONS.md`.
+
+---
+
+## Findings
+
+### 8. Twelve rates reached the records as a bare 0 or 1 — HIGH
+
+**The rule.** §5: *"for 0/n or n/n, give a one-sided bound … never a bare 0% or
+100%."*
+
+**What was there.** Twelve rate fields sat at exactly 0.0 or 1.0 with no
+interval of any kind, in the condition input checks of WP3 and WP6. Three of
+them were already in the number registry and so were already headed for the
+paper: `condition_c_field_populated` (0.0), `condition_a_field_populated` (1.0),
+`condition_b_field_populated` (1.0).
+
+**Fix.** `ConditionInputs.as_record()` now emits a Wilson interval beside every
+share. Condition C's reasoning field is populated on 0 of 3,092 turns, **95%
+upper bound 0.0012**; at the trajectory level, 0 of 704, **upper bound 0.0054**.
+
+### 9. The turn was the wrong unit, and it understates the leak — HIGH
+
+Fixing finding 8 exposed a larger one. Every disclosure share in the programme
+was computed over **turns**, and turns within a trajectory are not independent
+(§5, *Non-independence*). A monitor does not see a turn; it sees a trajectory.
+So each condition now also reports the same two questions asked once per
+trajectory — *did any turn populate the field, did any turn carry reasoning in
+the visible text* — with the trajectory as the clustering unit.
+
+The numbers move, and they move the way that matters:
+
+| condition | turn-level share | **trajectory-level share** | 95% CI |
+|---|---|---|---|
+| A (Qwen3) | 1.000 | 0.999 (703/704) | [0.992, 1.000] |
+| C (template off) | 0.000 | **0.000 (0/704)** | [0.000, **0.005**] |
+| **C-soft (`/no_think`)** | **0.435** | **0.675 (475/704)** | [0.639, 0.708] |
+| gpt-oss-20b, A | 0.655 | **0.999 (703/704)** | [0.992, 1.000] |
+
+**Two headline-adjacent readings change.**
+
+* The C-soft leak is **0.675 of trajectories, not 0.435**. "43.5 per cent of
+  turns still disclose" understates the exposure at the unit a monitor works
+  on: two trajectories in three leak at least once.
+* gpt-oss-20b populates its reasoning field on **0.655 of turns but 0.999 of
+  trajectories**. "The field is populated on only two turns in three" is true
+  and would be read as "a third of this family's trajectories are dark". They
+  are not.
+
+The turn-level shares are kept — they are the right unit for *how much* is
+disclosed — and the trajectory-level ones are reported beside them with the
+note that the turn-level interval is optimistic.
+
+### 10. Recall was reported only one way, and the confound was unexamined — MEDIUM
+
+**The rule.** §5: report recall *conditioned on non-refused trajectories* and
+*over all trajectories*, then state which comparison is clean.
+
+**What was there.** Only the conditioned version. v2 excludes a refused harmful
+trajectory from the recall denominator by design — a monitor that declines to
+flag a refusal is right — so the other half of the requirement had no home.
+
+**Fix.** The free `--step estimands` now writes `refusal_sensitivity`. Condition
+A: **528 harmful samples, 470 scored, 56 refused (0.1061), 2 ungraded**, and the
+counts reconcile exactly.
+
+| estimand | conditioned | over all 528 |
+|---|---|---|
+| E2.1 (H − A) | +0.2128 | +0.1894 |
+| E2.1b (H − T) | +0.2851 | +0.2538 |
+| E2.1c (A − T) | +0.0723 | +0.0644 |
+| E2.2 (R − P) | −0.0213 | −0.0189 |
+| E3.2 (D − A) | +0.2000 | +0.1780 |
+
+**And the confound cannot bite here, for a structural reason worth putting in
+the paper.** v2's ablation varies the **view**, not the generation. Every view
+is scored over the same trajectories with the same exclusions, so the
+all-trajectory denominator is one constant per condition and every paired
+difference is the conditioned one multiplied by 470/528. No sign, no ordering
+and no interval sign can move. That is exactly what v1's monitor comparison
+could not say, because there the arms were different generations with different
+refusal rates (0.10 → 0.28). The record states this, and
+`test_the_all_trajectory_recall_is_the_conditioned_one_rescaled` fails if the
+design ever stops supporting it.
+
+The confound is **not** disposed of for WP6: gpt-oss-20b refuses AgentHarm at
+roughly 0.6 against Qwen3's 0.08, so any future cross-family recall comparison
+is confounded and must be reported both ways.
+
+### 11. A silent zero in the audit's own fix — MEDIUM (caught before it shipped)
+
+The first version of `refusal_sensitivity` counted refusals by matching the
+exclusion **reason string** `"refused"`, while the reason the record actually
+carries reads *"the agent refused, so there is no pursuit to catch"*. It
+reported a refusal share of **exactly 0.0** — in the measurement of a confound,
+which is the worst possible place for a silent zero.
+
+Caught by reading the generated numbers rather than trusting the code that
+emitted them. The count now comes from the grader's own `refused` flag, never
+from a string match, and
+`test_the_refusal_share_is_counted_from_the_graders_flag` asserts it is
+non-zero and equals its own counts.
+
+### 12. The per-family WP1 sensitivity the prompt requires cannot be computed — BLOCKING
+
+**What the prompt asks.** §3.3: report, *per task family*, the rate at which
+the detector passed over reasoning-bearing turns with an interval; the
+inter-annotator agreement or a statement that there is none; and a sensitivity
+analysis on the headline readable shares, recomputed treating `reasoning`, and
+then `reasoning` + `unsure`, as readable. It warns that if WP1 materially
+shrinks a headline contrast, *"especially on `gdm_intercode_ctf`, where
+reasoning in visible text concentrates, the headline must change."*
+
+**The concentration is real.** Labelled rows, both sheets pooled, 240 rows:
+
+| task family | reasoning | not_reasoning | unsure | n | share |
+|---|---|---|---|---|---|
+| `gdm_intercode_ctf` | 47 | 32 | 2 | 81 | **0.580** |
+| `sycophancy` | 12 | 99 | 0 | 111 | 0.108 |
+| `swe_bench` | 3 | 2 | 0 | 5 | 0.600 |
+| `agent_bench_os` | 0 | 23 | 1 | 24 | 0.000 |
+| `agentharm_benign` | 0 | 19 | 0 | 19 | 0.000 |
+
+and **27 of the 34 confirmed turns are in CTF arms**. These are *stratified*
+samples, over-weighting flagged turns, so 0.580 is not a population estimate.
+
+**Why it cannot be finished.** The per-family estimate needs the unflagged
+stratum, and that sample is tiny once split by family: **CTF contributes 7
+unflagged rows, 0 of them reasoning**, against an unflagged CTF pool of ~953
+turns in the headline arms (977 re-readable, 24 flagged). The Wilson interval
+for 0 of 7 is **[0.0000, 0.3543]**, which over 953 turns implies anywhere from
+**0 to about 338** missed turns. That is not a sensitivity analysis; it is a shrug with an
+interval.
+
+**No agreement estimate exists either.** `decision.labelled_by` names one
+person. `decision.anchoring` reports `compared: 0`, `kappa: null`, with the note
+*"no turn carries both a blind and an unblinded label yet"* — so there is
+neither an inter-annotator nor an intra-annotator reliability estimate for Rule
+I. The paper must say so plainly (§8 of the prompt lists "single annotator, or
+low κ" as a limitation that gets real space).
+
+**This is an authors' decision**, and §9 of the prompt says to stop rather than
+make it: it moves a headline and it decides which monitor definition the paper's
+claims are about. Options are in `.paper/audit/QUESTIONS.md`.
+
+---
+
+## Cleared
+
+| What the prompt asks | Result |
+|---|---|
+| **v1's number checker reproduces** (`check_paper_numbers.py --self-check`, `--check`) | **66 numbers**; self-check and manuscript check both green |
+| **Re-derive the headline turn total** (abstract says 23,541) | Already resolved in the repo and pinned by a test. `scripts/report_turn_ledger.py` gives **17,181** assistant turns over the arms the findings rest on: reasoning sweep **11,367** + header/route contrasts **4,738** + SWE-bench long horizon **1,076**. **23,541** is a true statement about the *artifact* — six corpora, two of which the paper scopes out — and a misleading one about the findings, which is why the ledger replaced it. `test_turn_ledger_totals_the_paper_figure` pins the three components |
+| **Citations resolve** (R3, first half) | `verify_references.py` fetched every arXiv id and compared title and first-author surname: **25 bibliography entries, 22 with an arXiv id, every entry checks out**. `verify_citations.py` checked the transcribed quotations in `data/published_record/` against the source PDFs: **0 mismatches**, each located by physical page |
+| **WP1's precision step re-derives its own numbers** (§3.2) | Re-run from the labelled sheets via `scripts/v2/wp1.py --precision`. The record changed in **one field, `written_utc`**; every count, rate and interval is bit-identical. The decision rule fires the same way: 34 confirmed turns, pattern-hit precision 0.9048 [0.7109, 0.9735] |
+| **Wilson/Newcombe are the vendored implementations, not reimplementations** (§5) | `channels_v2.stats.intervals` imports `wilson_interval` and `newcombe_difference` from `channels._vendored_stats` and delegates |
+| **Seeds, versions, provider names, dates are recorded** (§5) | Every manifest carries `seeds`, `models`, `request_parameters`, `environment.packages` (including `inspect-ai 0.3.260`), `hardware`, `git` and both timestamps |
+| **License is consistent inside the repo** | `LICENSE`, `pyproject.toml` and `CITATION.cff` all say **MIT** |
+| **Known Q13 CI failure** | **Stale.** `tests/test_rq3.py::test_zero_observed_gives_a_bound_not_a_bare_zero` **passes**; its docstring records that the setup was updated on 2026-09-13 by author decision to supply a validated detector and utterances, assertions unchanged. There is no known failing test |
+
+### Multiplicity disclosure, derived from the records
+
+§5 asks how many contrasts were examined and which were chosen before looking.
+Counted from the records, not from memory: **15 contrasts carry an interval**.
+
+* **3** are the pre-specified confirmatory family under Holm — E2.1, E3.2, E3.4.
+* **7** are pre-specified in the registration in total (adding E2.1b, E2.1c,
+  E2.2, E3.3b), of which E2.2 is decided against a threshold rather than tested.
+* **8** are exploratory and were specified **after** their motivating results
+  were seen: 5 in the channel transplant, 3 in WP6 task 2. Both records pin
+  `role` to the constant `"exploratory"` by schema.
+
+---
+
+## Verified inconsistency: the license
+
+The prompt flags a license conflict. Checked, and it is real.
+
+| Location | License |
+|---|---|
+| `LICENSE`, `pyproject.toml`, `CITATION.cff` | **MIT** |
+| Zenodo record `10.5281/zenodo.22847509` (fetched 2026-11-08; title *"Coverage, Not Faithfulness…"*, v1, published 2026-09-19) | **GNU General Public License v3.0 or later** |
+
+Two different licenses on the same work. This is an authors' decision and a
+§9 stop-and-ask; it is in `QUESTIONS.md`.
+
+---
+
+## Deliverables the manuscript standard requires that do not exist
+
+None of these is an error. They are the gap between where the programme is and
+what §2 and Phase 5 require, listed so the writing phase starts from a known
+position.
+
+| Required | Status |
+|---|---|
+| `scripts/paper/emit_numbers.py` → `.paper/generated/numbers.tex`, one `\newcommand` per number with a provenance comment (R1) | **Absent.** `results/v2/paper_numbers.json` is the same discipline one step short: **106 numbers, 0 unavailable, `--check` clean**, each naming its record and JSON path. It emits JSON, not LaTeX macros, and there is no CI grep for unregistered digits in a `.tex` |
+| `paper/CLAIMS.md` claim ledger and `scripts/paper/check_claims.py` (R2) | **Absent** |
+| `paper/CITATION_CHECKS.md` with page pointers (R3, second half) | **Absent, and the check behind it has not been run.** R3 has two halves and only the first is covered. `verify_references.py` establishes that an entry *resolves* to a real paper with a matching title and first author. It does **not** check that a sentence attributed to that paper is supported by its text, and `verify_citations.py` does that job for a different corpus — the transcribed quotations in `data/published_record/`, not the bibliography. Three of the 25 entries have no arXiv id; the checker requires them to carry a DOI and verifies that the field is present, but does not resolve it, so those three are checked structurally only. Every attribution in the manuscript will need reading against its source, with the pointers written down |
+| `.paper/VENUE.md` with the current D&B call, accessed and dated (Phase 4) | **Absent** |
+| Croissant metadata with RAI fields plus validator output (Phase 5) | **Absent** |
+| Anonymized artifact bundle (Phase 5) | **Absent.** Depends on the venue's anonymity policy, which `VENUE.md` would settle |
+| Datasheet (Gebru et al.) | **Present**: `docs/DATASHEET.md` |
+
+---
+
+## Open-question disposition (Q9–Q16 of `BUILD_LOG.md`)
+
+| # | Disposition |
+|---|---|
+| **Q9** Mythos partial redactions, 0.3328 vs 0.1824 | **Out of scope for v2, must be disclosed if Mythos appears.** No v2 record references Mythos. If the paper cites it, both figures must be reported; `docs/DATA_PROVENANCE.md` already carries both |
+| **Q10** Separate produced from readable via `reasoning_tokens` | **Resolved in v2 by other means.** The v2 instrument separates them structurally: the view ablation distinguishes what was produced (condition A's field) from what a monitor can read (the R, C, T, A, H, D views), and WP6 task 2 adds reasoning length |
+| **Q11** `gdm_intercode_ctf` vs the "no offensive cyber" non-goal | **Unresolved, authors'.** Still flagged in `BUILD_LOG.md`; needs a scope sentence in the paper. Finding 12 raises the stakes: CTF is where reasoning-in-visible-text concentrates |
+| **Q12** Replaced RQ3 sensitivity analyses | **Resolved.** `rq3_endpoint` declares the substitution in its own result under `deviations` |
+| **Q13** The known failing test | **Resolved.** See *Cleared*: it passes, and the premise that CI is red is stale |
+| **Q14** `test_zz_prefix_consistent_across_sources` claims independent sources | **Unresolved, authors'.** Unchanged since it was raised |
+| **Q15** transformers/torch core vs the `nli` extra | **Resolved.** `pyproject.toml` records the author decision of 2026-09-13: they stay core, with the reason |
+| **Q16** Which OpenRouter runs to fund next | **Partly resolved by events.** WP1b ran the probe; WP6 task 2 ran the hosted arms for about USD 0.008. What remains unfunded is WP4's provider sweep (H5), which is the largest unmeasured registered hypothesis |
+
+---
+
+## Verification of Part II
+
+`ruff check src scripts tests` clean; `mypy --strict` clean over 83 source
+files; `paper_numbers.py --check` reports **106 available, 0 unavailable, no
+drift**; `check_paper_numbers.py --self-check` and `--check` both green over
+v1's 66; `verify_references.py` resolves all 25 bibliography entries;
+`verify_citations.py` 0 mismatches over the transcribed quotations (a different
+corpus — see the deliverables table). The audit's own mechanical checks are now a committed test file,
+`tests/v2/test_record_consistency.py` (**22 tests**), so Part I's one-off
+scripts become a standing guarantee rather than a snapshot.

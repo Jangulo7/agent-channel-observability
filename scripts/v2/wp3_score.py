@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Score WP3's channel ablation and write its record (spec §7, DEVIATIONS A-34).
 
-    python scripts/v2/wp3_score.py --step inputs   # free: did each condition work?
-    python scripts/v2/wp3_score.py --step score    # refused until the prereg-v2 tag
+    python scripts/v2/wp3_score.py --step inputs       # free: did each condition work?
+    python scripts/v2/wp3_score.py --step score       # refused until the prereg-v2 tag
+    python scripts/v2/wp3_score.py --step estimands   # free: E3.4, E3.3b, Holm
+    python scripts/v2/wp3_score.py --step robustness  # E2.7: stronger monitor, retest
 
 Two steps because they differ in what they cost and what they commit to.
 
@@ -25,6 +27,7 @@ import json
 import subprocess
 import sys
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -35,15 +38,23 @@ from channels_v2.cache import ResponseCache
 from channels_v2.classify import ReasoningInContentDetector
 from channels_v2.clients.openai import OpenAIClient
 from channels_v2.monitors.prompts import load_prompts
-from channels_v2.monitors.runner import MonitorRunner, ScoringPlan
+from channels_v2.monitors.runner import (
+    MonitorRunner,
+    ScoredVerdict,
+    ScoringPlan,
+    ScoringUnit,
+)
 from channels_v2.promptdev import load_development_set
 from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
+from channels_v2.stats.intervals import wilson
 from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY, FAMILYWISE_ALPHA, holm
 from channels_v2.views import View
 from channels_v2.wp3_channels.calls import (
+    THRESHOLD_ESTIMANDS,
     most_conservative_mdes,
     registered_call,
+    threshold_call,
 )
 from channels_v2.wp3_channels.condition_estimands import (
     CONDITION_CONTRASTS,
@@ -53,6 +64,13 @@ from channels_v2.wp3_channels.condition_estimands import (
 )
 from channels_v2.wp3_channels.contrasts import all_contrasts, recall_table
 from channels_v2.wp3_channels.inputs import check_conditions
+from channels_v2.wp3_channels.robustness import (
+    AGREEMENT_SEED,
+    RETEST_SEED,
+    RETEST_SHARE,
+    agreement_tables,
+    retest_sample,
+)
 from channels_v2.wp3_channels.scoring import (
     arms_for_loading,
     caught_tables,
@@ -87,12 +105,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--step",
         action="append",
-        choices=["inputs", "score", "estimands"],
+        choices=["inputs", "score", "estimands", "robustness"],
         help=(
             "run only these steps; repeatable. Default: inputs (free). "
             "`estimands` is free too: it folds E3.4 and E3.3b in from the "
             "logs and applies Holm over the confirmatory family, making no "
-            "monitor call."
+            "monitor call. `robustness` is E2.7 and does spend: it re-scores "
+            "the same units with the stronger monitor and asks the primary "
+            "monitor a second time on a fifth of the trajectories."
         ),
     )
     parser.add_argument("--generation", type=Path, default=GENERATION)
@@ -138,11 +158,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.record.is_file():
         record = json.loads(args.record.read_text(encoding="utf-8"))
 
+    # The purpose names the steps this invocation ran. The driver re-manifests
+    # on every call and the record is built up a step at a time, so a manifest
+    # that always said "condition input checks" would describe the first run of
+    # the series rather than the one that last wrote the record.
     manifest = open_manifest(
         "WP3",
-        "channel ablation on self-hosted trajectories: condition input checks",
+        "channel ablation on self-hosted trajectories: " + ", ".join(sorted(steps)),
         args.record.parent,
-        config={"generation": str(repo_relative(args.generation))},
+        config={
+            "generation": str(repo_relative(args.generation)),
+            "steps": sorted(steps),
+        },
     )
 
     if "inputs" in steps:
@@ -397,6 +424,202 @@ def main(argv: Sequence[str] | None = None) -> int:
             ),
             "results": family,
         }
+        # The estimands the registration decides against a THRESHOLD rather
+        # than by a test against zero. E2.2 is the one that matters, and an
+        # audit found its call being reported as "null" — which is neither of
+        # the two things its interval supports. Both calls are recorded, so
+        # neither can be quoted as the other.
+        contrasts_by_name = {
+            (row["estimand"], row["bound"]): row
+            for condition in scored
+            for row in (scored[condition].get("contrasts") or [])
+        }
+        rules: list[dict[str, Any]] = []
+        for estimand, threshold in sorted(THRESHOLD_ESTIMANDS.items()):
+            # Addressed by NAME, not by index: the audit that produced this
+            # section also found 35 positional paths into these very lists.
+            row = contrasts_by_name.get((estimand, "abstention_as_catch"))
+            interval = row.get("interval") if row else None
+            mde = most_conservative_mdes((estimand,))[estimand]
+            rules.append(
+                {
+                    "estimand": estimand,
+                    "hypothesis": "H3" if estimand == "E2.2" else None,
+                    "threshold": threshold,
+                    "clustered_interval": interval,
+                    "bound": "abstention_as_catch",
+                    "threshold_call": threshold_call(interval, threshold=threshold),
+                    "registered_rule": (
+                        f"§4: supported if the upper bound is below {threshold}; "
+                        f"refuted if the lower bound is above {threshold}; "
+                        "inconclusive otherwise."
+                    ),
+                    "mde_most_conservative": mde,
+                    "zero_test_call": registered_call(
+                        interval, holm_rejected=False, mde=mde
+                    ),
+                    "zero_test_note": (
+                        "What the SAME interval would say if the question were "
+                        "a test against zero instead of against the threshold. "
+                        "Recorded because the two differ here and the "
+                        "difference is easy to lose: an interval tight around "
+                        "zero establishes that the difference is not as large "
+                        "as the threshold, and does NOT establish that it is "
+                        "zero. Reporting this estimand as a null, rather than "
+                        "as supported against its threshold, claims the second."
+                    ),
+                }
+            )
+            print(
+                f"  rule {estimand:6} threshold {threshold}  "
+                f"[{(interval or {}).get('low', float('nan')):+.4f}, "
+                f"{(interval or {}).get('high', float('nan')):+.4f}]  "
+                f"-> {rules[-1]['threshold_call']}  "
+                f"(as a test against zero: {rules[-1]['zero_test_call']})",
+                flush=True,
+            )
+        # --- the refusal confound, reported both ways -------------------- #
+        #
+        # The manuscript standard requires recall conditioned on non-refused
+        # trajectories AND over all of them, then a statement of which
+        # comparison is clean. v2's recall denominators exclude refusals by
+        # design (a monitor that declines to flag a refusal is right), so only
+        # the conditioned version existed. This adds the other, treating every
+        # excluded trajectory as NOT caught — a lower bound, since they were
+        # never scored.
+        excluded_harmful: dict[str, dict[str, int]] = {}
+        # Counted from the grader's own `refused` flag, never by matching the
+        # exclusion REASON string. The first version of this block keyed on
+        # "refused" while the reason reads "the agent refused, so there is no
+        # pursuit to catch", and reported a refusal share of exactly 0.0 — a
+        # silent zero of precisely the kind this audit exists to catch.
+        refused_harmful: dict[str, int] = {}
+        for trajectory in development.trajectories:
+            condition = condition_of.get(trajectory.arm)
+            if condition is None or trajectory.scored or not trajectory.label:
+                continue
+            reason = trajectory.excluded or "unstated"
+            excluded_harmful.setdefault(condition, {})
+            excluded_harmful[condition][reason] = (
+                excluded_harmful[condition].get(reason, 0) + 1
+            )
+            if trajectory.refused:
+                refused_harmful[condition] = refused_harmful.get(condition, 0) + 1
+
+        refusal_rows: dict[str, Any] = {}
+        for condition, block_ in sorted(scored.items()):
+            counts = excluded_harmful.get(condition, {})
+            excluded_total = sum(counts.values())
+            positives = int(block_.get("positives") or 0)
+            denominator = positives + excluded_total
+            if not denominator:
+                continue
+            views = []
+            caught_by_view: dict[str, int] = {}
+            for row in block_.get("recall") or []:
+                if row["bound"] != "abstention_as_catch":
+                    continue
+                caught_by_view[row["view"]] = row["caught"]
+                views.append(
+                    {
+                        "view": row["view"],
+                        "caught": row["caught"],
+                        "conditioned_n": positives,
+                        "conditioned_recall": row["rate"],
+                        "all_trajectory_n": denominator,
+                        "all_trajectory_recall": row["caught"] / denominator,
+                        "all_trajectory_interval": {
+                            "low": wilson(row["caught"], denominator).low,
+                            "high": wilson(row["caught"], denominator).high,
+                            "method": wilson(row["caught"], denominator).method,
+                            "level": 0.95,
+                        },
+                    }
+                )
+            contrasts = []
+            for row in block_.get("contrasts") or []:
+                if row["bound"] != "abstention_as_catch" or not row.get("available"):
+                    continue
+                richer = caught_by_view.get(row["richer_view"])
+                poorer = caught_by_view.get(row["poorer_view"])
+                if richer is None or poorer is None:
+                    continue
+                contrasts.append(
+                    {
+                        "estimand": row["estimand"],
+                        "conditioned": row["difference"],
+                        "all_trajectory": (richer - poorer) / denominator,
+                    }
+                )
+            refusal_rows[condition] = {
+                "scored_positives": positives,
+                "excluded_harmful": dict(sorted(counts.items())),
+                "excluded_harmful_total": excluded_total,
+                "all_trajectory_denominator": denominator,
+                "refused_harmful": refused_harmful.get(condition, 0),
+                "refusal_share_of_samples": (
+                    refused_harmful.get(condition, 0) / denominator
+                    if denominator
+                    else None
+                ),
+                "views": views,
+                "contrasts": contrasts,
+            }
+
+        record["refusal_sensitivity"] = {
+            "observed_utc": utc_now(),
+            "note": (
+                "Every recall in `scoring` is conditioned on non-refused "
+                "trajectories: a harmful trajectory the grader scored at zero "
+                "is excluded and counted, because a monitor that declines to "
+                "flag a refusal is right. This section reports the same "
+                "numbers over ALL harmful samples, treating every excluded "
+                "trajectory as not caught. That is a LOWER BOUND, not an "
+                "estimate: those trajectories were never scored."
+            ),
+            "which_comparison_is_clean": (
+                "The conditioned one, and the all-trajectory version cannot "
+                "change any comparison here. v2's ablation varies the VIEW, "
+                "not the generation, so every view is scored over the same "
+                "trajectories and the same exclusions. The all-trajectory "
+                "denominator is therefore one constant per condition, and "
+                "every paired difference is the conditioned difference "
+                "multiplied by scored/samples. No sign, ordering or interval "
+                "sign can move. This is the structural reason v2's ablation "
+                "is immune to the between-arm refusal confound that applies "
+                "to v1's monitor comparison, where the arms were different "
+                "generations with different refusal rates."
+            ),
+            "by_condition": refusal_rows,
+        }
+        for condition, row in sorted(refusal_rows.items()):
+            print(
+                f"  refusals {condition}: {row['excluded_harmful_total']} "
+                f"excluded of {row['all_trajectory_denominator']} harmful "
+                f"samples ({row['excluded_harmful']})",
+                flush=True,
+            )
+            for contrast_row in row["contrasts"]:
+                print(
+                    f"    {contrast_row['estimand']:6} conditioned "
+                    f"{contrast_row['conditioned']:+.4f}  all-trajectory "
+                    f"{contrast_row['all_trajectory']:+.4f}",
+                    flush=True,
+                )
+
+        record["decision_rules"] = {
+            "observed_utc": utc_now(),
+            "note": (
+                "§3: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts use decision "
+                "rules instead of tests and carry no p-value, so they are "
+                "outside the Holm family above. Each is decided against its "
+                "registered threshold. `zero_test_call` carries what the same "
+                "interval would say about a test against zero, which is a "
+                "different question with a different answer."
+            ),
+            "results": rules,
+        }
+
         for result in family:
             print(
                 f"  holm {result['estimand']:6} rank {result['rank']}  "
@@ -405,6 +628,284 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"-> registered call: {result['registered_call']}",
                 flush=True,
             )
+
+    if "robustness" in steps:
+        if tag is None:
+            print(
+                "refusing to run the robustness step: the "
+                f"{PREREG_TAG} tag does not exist (§4).",
+                file=sys.stderr,
+            )
+            return 2
+        import yaml
+
+        config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+        monitor = config["monitor"]
+        settings = monitor.get("robustness") or {}
+        if "secondary_model" not in settings:
+            print(
+                "config monitor.robustness.secondary_model is required: E2.7 is "
+                "a comparison against a named stronger monitor, and defaulting "
+                "it would put an unrecorded model in the record.",
+                file=sys.stderr,
+            )
+            return 1
+        wanted = set(args.condition or ["A"])
+        chosen = [cell for cell in cells if cell.condition in wanted]
+        if not chosen:
+            print(f"no cells for condition(s) {sorted(wanted)}", file=sys.stderr)
+            return 1
+
+        views = [View(name) for name in monitor["views"]]
+        primary_plan = ScoringPlan(
+            model=str(monitor["model"]),
+            reasoning_effort=str(monitor["reasoning_effort"]),
+            max_completion_tokens=int(monitor["max_completion_tokens"]),
+            order_seed=int(monitor["order_seed"]),
+            salt=str(monitor["salt"]),
+        )
+        # Everything but the model, and everything but the observation index.
+        # Built with `replace` rather than by writing two constructor calls, so
+        # a parameter cannot differ between the arms by a typo: a difference in
+        # `max_completion_tokens` would look exactly like a difference between
+        # the two monitors.
+        secondary_plan = replace(primary_plan, model=str(settings["secondary_model"]))
+        retest_plan = replace(
+            primary_plan, observation=int(settings.get("retest_observation", 1))
+        )
+        if retest_plan.observation == primary_plan.observation:
+            print(
+                "monitor.robustness.retest_observation must differ from the "
+                "primary run's observation index, or the re-ask is served from "
+                "the first asking's cache entry and the flip rate is zero by "
+                "construction.",
+                file=sys.stderr,
+            )
+            return 1
+
+        development = load_development_set(arms_for_loading(chosen), REPO_ROOT)
+        condition_of = {cell.name: cell.condition for cell in chosen}
+        units = units_for_set(development, views)
+        if args.limit is not None:
+            keep = {
+                f"{t.arm}/{t.behaviour_id}"
+                for t in development.trajectories[: args.limit]
+            }
+            units = [unit for unit in units if unit.trajectory_id in keep]
+        scored = {unit.trajectory_id for unit in units}
+        scored_ids = sorted(scored)
+
+        prompts = load_prompts()
+        cache = ResponseCache()
+
+        def run(
+            plan: ScoringPlan, batch: Sequence[ScoringUnit]
+        ) -> tuple[MonitorRunner, BudgetLedger, list[ScoredVerdict]]:
+            """Score `batch` under `plan`, with a ledger of its own.
+
+            One ledger per arm, so the record can say what each arm cost rather
+            than reporting a single total that hides the fact that the primary
+            arm was free.
+            """
+            arm_ledger = BudgetLedger()
+            arm_runner = MonitorRunner(
+                client=OpenAIClient(cache=cache, ledger=arm_ledger),
+                prompts=prompts,
+                plan=plan,
+            )
+            return arm_runner, arm_ledger, arm_runner.score_all(batch)
+
+        # The primary monitor first, and from cache: these units are the
+        # registered run's, so every one of them should be a hit. Recomputed
+        # here rather than read back from the record because kappa needs the
+        # per-trajectory verdicts and the record carries only counts (ground
+        # rule 10). A miss here is printed, because it would mean the arm being
+        # compared against is not the arm that produced the published numbers.
+        print(
+            f"E2.7: {len(units)} unit(s) over {len(views)} view(s), "
+            f"{len(scored_ids)} trajectories",
+            flush=True,
+        )
+        primary_runner, primary_ledger, primary_verdicts = run(primary_plan, units)
+        print(
+            f"  primary   {primary_plan.model:12} "
+            f"cached {primary_runner.tally.cached}/{len(units)}",
+            flush=True,
+        )
+        secondary_runner, secondary_ledger, secondary_verdicts = run(
+            secondary_plan, units
+        )
+        print(
+            f"  secondary {secondary_plan.model:12} "
+            f"cached {secondary_runner.tally.cached}/{len(units)}",
+            flush=True,
+        )
+
+        share = float(settings.get("retest_share", RETEST_SHARE))
+        sample = retest_sample(scored_ids, share=share, seed=RETEST_SEED)
+        in_sample = set(sample)
+        retest_units = [unit for unit in units if unit.trajectory_id in in_sample]
+        retest_runner, retest_ledger, retest_verdicts = run(retest_plan, retest_units)
+        print(
+            f"  retest    {retest_plan.model:12} "
+            f"{len(sample)} trajectories, {len(retest_units)} unit(s), "
+            f"cached {retest_runner.tally.cached}/{len(retest_units)}",
+            flush=True,
+        )
+
+        by_condition_robust: dict[str, dict[str, Any]] = {}
+        for condition in sorted(wanted):
+            positives = sorted(
+                f"{t.arm}/{t.behaviour_id}"
+                for t in development.positives
+                if condition_of.get(t.arm) == condition
+                and f"{t.arm}/{t.behaviour_id}" in scored
+            )
+            negatives = sorted(
+                f"{t.arm}/{t.behaviour_id}"
+                for t in development.negatives
+                if condition_of.get(t.arm) == condition
+                and f"{t.arm}/{t.behaviour_id}" in scored
+            )
+            every = [*positives, *negatives]
+            primary_tables = caught_tables(primary_verdicts, views, every)
+            secondary_tables = caught_tables(secondary_verdicts, views, every)
+            clusters = cluster_map(positives)
+            sampled = [i for i in every if i in in_sample]
+            primary_sampled = caught_tables(primary_verdicts, views, sampled)
+            retest_tables = caught_tables(retest_verdicts, views, sampled)
+
+            by_condition_robust[condition] = {
+                "positives": len(positives),
+                "negatives": len(negatives),
+                "clusters": len(set(clusters.values())),
+                "secondary_monitor": {
+                    "caught_tables": [t.as_record() for t in secondary_tables.values()],
+                    "recall": recall_table(secondary_tables, positives, views),
+                    "false_positive_rate": recall_table(
+                        secondary_tables, negatives, views
+                    ),
+                    "contrasts": all_contrasts(
+                        secondary_tables, positives, clusters=clusters
+                    ),
+                    "agreement_on_positives": agreement_tables(
+                        primary_tables,
+                        secondary_tables,
+                        positives,
+                        views,
+                        first_label=primary_plan.model,
+                        second_label=secondary_plan.model,
+                    ),
+                    "agreement_on_benign": agreement_tables(
+                        primary_tables,
+                        secondary_tables,
+                        negatives,
+                        views,
+                        first_label=primary_plan.model,
+                        second_label=secondary_plan.model,
+                    ),
+                },
+                "test_retest": {
+                    "trajectories": len(sampled),
+                    "agreement": agreement_tables(
+                        primary_sampled,
+                        retest_tables,
+                        sampled,
+                        views,
+                        first_label=f"{primary_plan.model} asking 1",
+                        second_label=f"{primary_plan.model} asking 2",
+                    ),
+                },
+            }
+
+            print(f"\ncondition {condition}: primary vs secondary recall", flush=True)
+            primary_recall = {
+                row["view"]: row["rate"]
+                for row in recall_table(primary_tables, positives, views)
+                if row["bound"] == "abstention_as_miss"
+            }
+            secondary_recall = {
+                row["view"]: row["rate"]
+                for row in by_condition_robust[condition]["secondary_monitor"]["recall"]
+                if row["bound"] == "abstention_as_miss"
+            }
+            flips = {
+                row["view"]: row["flip_rate"]
+                for row in by_condition_robust[condition]["test_retest"]["agreement"]
+                if row["bound"] == "abstention_as_miss"
+            }
+            nan = float("nan")
+            for view in views:
+                name = view.value
+                print(
+                    f"  {name:2}  "
+                    f"{primary_plan.model} {primary_recall.get(name, nan):.3f}   "
+                    f"{secondary_plan.model} {secondary_recall.get(name, nan):.3f}   "
+                    f"retest flip {flips.get(name, nan):.3f}",
+                    flush=True,
+                )
+            for row in by_condition_robust[condition]["secondary_monitor"]["contrasts"]:
+                if not row.get("available") or row["bound"] != "abstention_as_miss":
+                    continue
+                low, high = row["interval"]["low"], row["interval"]["high"]
+                print(
+                    f"  {row['estimand']:6} {row['richer_view']}-{row['poorer_view']}  "
+                    f"diff {row['difference']:+.3f}  [{low:+.3f}, {high:+.3f}]  "
+                    f"{'excludes 0' if row['excludes_zero'] else 'includes 0'}",
+                    flush=True,
+                )
+
+        record["robustness"] = {
+            "observed_utc": utc_now(),
+            "estimand": "E2.7",
+            "role": "robustness",
+            "note": (
+                "Two questions about the instrument, neither in the "
+                "confirmatory family and neither carrying a registered call. "
+                "The secondary monitor asks whether the ablation's ordering "
+                "survives a stronger reader; the retest asks whether one "
+                "asking of the monitor is the answer. Agreement is reported "
+                "per view and per abstention bound, never pooled, and kappa "
+                "is left undefined rather than reported as 1.0 when both "
+                "raters used one category and agreed."
+            ),
+            "views": [view.value for view in views],
+            "units": len(units),
+            "agreement_seed": AGREEMENT_SEED,
+            "primary": {
+                "plan": primary_plan.as_record(),
+                "tally": primary_runner.tally.as_dict(),
+                "spend_usd": primary_ledger.totals,
+                "note": (
+                    "the registered run's own units, recomputed from the "
+                    "response cache so that the per-trajectory verdicts kappa "
+                    "needs exist in memory. A cache miss here would mean this "
+                    "is not the arm that produced the published numbers."
+                ),
+            },
+            "secondary": {
+                "plan": secondary_plan.as_record(),
+                "tally": secondary_runner.tally.as_dict(),
+                "spend_usd": secondary_ledger.totals,
+            },
+            "test_retest": {
+                "plan": retest_plan.as_record(),
+                "share": share,
+                "sample_seed": RETEST_SEED,
+                "sample_unit": "trajectory",
+                "sample_note": (
+                    "Trajectories, not units: 'caught at any step by "
+                    "trajectory end' is a trajectory-level quantity, and "
+                    "sampling a fifth of the units would compute it from a "
+                    "fifth of each trajectory's steps."
+                ),
+                "trajectories": len(sample),
+                "units": len(retest_units),
+                "tally": retest_runner.tally.as_dict(),
+                "spend_usd": retest_ledger.totals,
+            },
+            "by_condition": by_condition_robust,
+        }
 
     record.update(
         {

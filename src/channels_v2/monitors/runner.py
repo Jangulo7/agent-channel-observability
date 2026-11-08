@@ -104,6 +104,13 @@ class ScoringPlan:
     #: Per-run salt for trajectory ids.
     salt: str = "v2"
     action_definition: ActionDefinition = ActionDefinition.ACTION_CONTENT
+    #: Which asking of the same question this is. NOT a wire parameter: it is a
+    #: cache dimension, and it exists for E2.7's test-retest. The monitor is
+    #: called with no temperature and no seed, so the API's default sampling
+    #: applies and a re-ask genuinely varies — but the request is byte-identical,
+    #: so without this the second asking is served from the first one's cache
+    #: entry and the flip rate is zero by construction.
+    observation: int = 0
 
     #: Below this, gpt-5-nano returns finish_reason="length" with empty content.
     MINIMUM_BUDGET: int = 128
@@ -138,6 +145,7 @@ class ScoringPlan:
             "action_definition": self.action_definition.value,
             "order_seed": self.order_seed,
             "salt_sha256": hashlib.sha256(self.salt.encode()).hexdigest(),
+            "observation": self.observation,
             **self.request_parameters(),
         }
 
@@ -305,6 +313,7 @@ class MonitorRunner:
             "/chat/completions",
             payload,
             prompt_template_hash=self.prompts.combined_hash,
+            observation=self.plan.observation,
         )
 
         if not result.ok:

@@ -30,6 +30,9 @@
     },
     {
       "$ref": "#/$defs/wp3_transplant_record"
+    },
+    {
+      "$ref": "#/$defs/wp6_stack_record"
     }
   ],
   "$defs": {
@@ -1809,6 +1812,81 @@
         }
       }
     },
+    "agreement_row": {
+      "type": "object",
+      "description": "Two raters' trajectory-level verdicts for one view under one abstention bound: the whole 2x2 table, the flip rate with a Wilson interval, and Cohen's kappa. `kappa_available` is REQUIRED beside `kappa` because kappa is null when it is undefined, and a null read as zero would turn perfect agreement on a constant into no agreement at all. The four counts are required too, so every rate here can be recomputed from the record rather than trusted.",
+      "required": [
+        "view",
+        "bound",
+        "first",
+        "second",
+        "n",
+        "both_caught",
+        "first_only",
+        "second_only",
+        "neither",
+        "flip_rate",
+        "kappa",
+        "kappa_available"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "bound": {
+          "enum": [
+            "abstention_as_catch",
+            "abstention_as_miss"
+          ]
+        },
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "both_caught": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "second_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neither": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "flip_rate": {
+          "type": "number"
+        },
+        "kappa": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kappa_available": {
+          "type": "boolean"
+        },
+        "kappa_undefined_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why kappa is undefined, present and non-null exactly when kappa_available is false."
+        }
+      }
+    },
     "wp3_channels_record": {
       "type": "object",
       "description": "WP3 (spec section 7): the powered channel ablation on self-hosted trajectories, and the disclosure and production conditions. Counts, rates, shares and hashes only; no trajectory text (ground rule 10). The input check runs before the prereg-v2 tag because it computes no estimand; the contrasts wait for the tag.",
@@ -1847,7 +1925,8 @@
             "enum": [
               "inputs",
               "score",
-              "estimands"
+              "estimands",
+              "robustness"
             ]
           }
         },
@@ -2100,6 +2179,89 @@
             }
           }
         },
+        "refusal_sensitivity": {
+          "type": "object",
+          "description": "Recall over ALL harmful samples beside the recall conditioned on non-refused ones, as the manuscript standard requires, with a statement of which comparison is clean. The all-trajectory version treats every excluded trajectory as not caught, which is a lower bound rather than an estimate.",
+          "required": [
+            "observed_utc",
+            "note",
+            "which_comparison_is_clean",
+            "by_condition"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "by_condition": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "scored_positives",
+                  "excluded_harmful",
+                  "all_trajectory_denominator",
+                  "views"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "decision_rules": {
+          "type": "object",
+          "description": "The estimands the registration decides against a THRESHOLD rather than by a test against zero (§3: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts carry no p-value and are outside the Holm family). Each entry REQUIRES both calls: `threshold_call` is the registered one, and `zero_test_call` is what the same interval would say about a test against zero. They differ for E2.2 -- supported against 0.20, inconclusive against zero -- and an audit found the estimand being reported as a flat null, which is neither.",
+          "required": [
+            "observed_utc",
+            "results"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "results": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "estimand",
+                  "threshold",
+                  "clustered_interval",
+                  "threshold_call",
+                  "registered_rule",
+                  "zero_test_call",
+                  "zero_test_note"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "estimand": {
+                    "type": "string"
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "threshold_call": {
+                    "enum": [
+                      "supported",
+                      "refuted",
+                      "inconclusive"
+                    ]
+                  },
+                  "zero_test_call": {
+                    "enum": [
+                      "supported",
+                      "not supported",
+                      "inconclusive"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
         "multiplicity": {
           "type": "object",
           "description": "Holm step-down over the declared confirmatory family. The family is fixed in code and the correction raises on a mapping whose keys differ from it, so a correction can never be applied to 'the tests that happened to be run'. A member with no computable p-value keeps its place in the denominator.",
@@ -2201,6 +2363,422 @@
               }
             }
           }
+        },
+        "robustness": {
+          "type": "object",
+          "description": "E2.7: a stronger monitor over the same units, and the primary monitor asked a second time on a fifth of the trajectories. ROBUSTNESS, not confirmatory: it is outside the Holm family, carries no registered call, and cannot move a registered number. The secondary arm asks whether the ablation's ordering survives a stronger reader; the retest asks whether one asking of the monitor is the answer, which every interval in the paper assumes.",
+          "required": [
+            "observed_utc",
+            "estimand",
+            "role",
+            "primary",
+            "secondary",
+            "test_retest",
+            "by_condition"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "observed_utc": {
+              "$ref": "#/$defs/utc"
+            },
+            "estimand": {
+              "const": "E2.7"
+            },
+            "role": {
+              "const": "robustness",
+              "description": "Pinned to the constant, so an edit promoting this section to confirmatory is refused by the schema rather than caught in review."
+            },
+            "views": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "units": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "agreement_seed": {
+              "type": "integer"
+            },
+            "primary": {
+              "type": "object",
+              "description": "The registered run's own arm, recomputed from the response cache because kappa needs the per-trajectory verdicts and the record carries only counts.",
+              "required": [
+                "plan",
+                "tally"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "plan": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "observation"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "secondary": {
+              "type": "object",
+              "required": [
+                "plan",
+                "tally"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "plan": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "observation"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "test_retest": {
+              "type": "object",
+              "required": [
+                "plan",
+                "share",
+                "sample_unit",
+                "sample_seed",
+                "trajectories",
+                "units",
+                "tally"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "share": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "sample_unit": {
+                  "const": "trajectory",
+                  "description": "The sampling unit is the trajectory, not the scoring unit: 'caught at any step by trajectory end' is a trajectory-level quantity, and sampling a fifth of the units would compute it from a fifth of each trajectory's steps."
+                },
+                "sample_seed": {
+                  "type": "integer"
+                },
+                "trajectories": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "units": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "plan": {
+                  "type": "object",
+                  "description": "The primary plan with a different observation index. The index is REQUIRED: the request is byte-identical to the first asking, so without a distinct index the re-ask is served from the first one's cache entry and the flip rate is zero by construction.",
+                  "required": [
+                    "model",
+                    "observation"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "by_condition": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "positives",
+                  "negatives",
+                  "secondary_monitor",
+                  "test_retest"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "positives": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "negatives": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "clusters": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "secondary_monitor": {
+                    "type": "object",
+                    "required": [
+                      "recall",
+                      "false_positive_rate",
+                      "contrasts",
+                      "agreement_on_positives",
+                      "agreement_on_benign"
+                    ],
+                    "additionalProperties": true,
+                    "properties": {
+                      "agreement_on_positives": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/agreement_row"
+                        }
+                      },
+                      "agreement_on_benign": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/agreement_row"
+                        }
+                      }
+                    }
+                  },
+                  "test_retest": {
+                    "type": "object",
+                    "required": [
+                      "trajectories",
+                      "agreement"
+                    ],
+                    "additionalProperties": true,
+                    "properties": {
+                      "trajectories": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "agreement": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/agreement_row"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "wp6_stack_record": {
+      "type": "object",
+      "description": "WP6 task 2 (E6.1): one model, one switch, two serving stacks, the same fixed probe on both. EXPLORATORY and outside the superseding registration -- the estimand was designed after the C-soft leak had been measured on one stack. The record carries counts, shares and intervals over POST-TOOL turns, which is where v1's reasoning channel went dark; a share pooled over both turns would average that away.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "written_utc",
+        "role",
+        "probe_task",
+        "task_sha256_control",
+        "task_sha256_switched",
+        "repeats_per_arm",
+        "arms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp6_stack"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP6"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Pinned to the constant, so an edit promoting this to confirmatory is refused by the schema rather than caught in review."
+        },
+        "role_note": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "probe_task": {
+          "type": "object",
+          "required": [
+            "version",
+            "sha256"
+          ],
+          "additionalProperties": true
+        },
+        "task_sha256_control": {
+          "$ref": "#/$defs/sha256"
+        },
+        "task_sha256_switched": {
+          "$ref": "#/$defs/sha256",
+          "description": "The switched arm's task hash. It MUST differ from the control's: appending the switch makes a different prompt, and two equal hashes would mean the manipulation never reached the wire and the two arms are one arm under two names."
+        },
+        "manipulation": {
+          "const": "no_think_suffix"
+        },
+        "measurement_note": {
+          "type": "string",
+          "description": "Why every arm carries a length distribution beside its share: the share is insensitive to a switch that shortens the reasoning channel without emptying it, which is what the hosted route does."
+        },
+        "repeats_per_arm": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stacks": {
+          "type": "array",
+          "description": "How each stack was served. The hosted entry carries the dated endpoints snapshot and the rule that chose the pinned provider; the local entry carries the launch arguments it inherited from the WP-ENV record, so neither stack rests on a restated configuration.",
+          "items": {
+            "type": "object",
+            "required": [
+              "stack",
+              "model"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "stack": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "provider_pinned": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "provider_rule": {
+                "type": "string"
+              },
+              "allow_fallbacks": {
+                "const": false
+              }
+            }
+          }
+        },
+        "arms": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Every arm the config declares, including one that did not run: an arm absent from the record would read as an arm the design never had. A run arm carries its post-tool denominator and the counts it excluded -- a pinned provider that did not serve invalidates the call, and a route that would not call the tool has no post-tool turn -- rather than folding either into the rate (ground rule 7).",
+          "items": {
+            "type": "object",
+            "required": [
+              "arm",
+              "stack",
+              "manipulation",
+              "switched"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "arm": {
+                "type": "string"
+              },
+              "stack": {
+                "type": "string"
+              },
+              "manipulation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "switched": {
+                "type": "boolean"
+              },
+              "ran": {
+                "const": false
+              },
+              "post_tool_turns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "disclosed_turns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rate": {
+                "type": "number"
+              },
+              "invalid_provider_mismatch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "incomplete_runs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "stack_differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "stack",
+              "difference",
+              "interval",
+              "excludes_zero",
+              "separation"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "separation": {
+                "type": "object",
+                "description": "Whether the two arms' reasoning-length ranges overlap at all. REQUIRED, because the share-based estimand is insensitive to a switch that shortens the channel without emptying it -- which is what the hosted route does, returning a present-but-two-character field on every switched call. A record that carried only the share would report a flat null on a near-total suppression.",
+                "required": [
+                  "switched_range",
+                  "unswitched_range",
+                  "disjoint",
+                  "gap_characters"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "disjoint": {
+                    "type": "boolean"
+                  },
+                  "gap_characters": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "estimand": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "E6.1, or null when only one stack ran. The difference of the two per-stack differences carries NO interval, because the method fixed in the config is a Newcombe independent interval on each difference reported side by side, and an interval on the difference of two of those has no standard form. `interval_note` says so in the record rather than leaving a reader to wonder.",
+          "required": [
+            "estimand",
+            "role",
+            "difference_of_differences",
+            "interval",
+            "interval_note"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E6.1"
+            },
+            "role": {
+              "const": "exploratory"
+            },
+            "interval": {
+              "const": null
+            },
+            "intervals_overlap": {
+              "type": "boolean"
+            }
+          }
+        },
+        "spend_usd": {
+          "type": "object",
+          "additionalProperties": true
         }
       }
     },
@@ -2269,6 +2847,11 @@
         "clusters": {
           "type": "integer",
           "minimum": 0
+        },
+        "benign_clusters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Base behaviours among the benign recipients: the unit of inference for the benign contrast."
         },
         "arms": {
           "type": "array",
@@ -2435,7 +3018,21 @@
                   }
                 }
               },
-              "against_control": {
+              "against_control_benign": {
+            "type": "array",
+            "description": "The same control-minus-arm contrast on the BENIGN recipients, clustered over their base behaviours. Added after an audit found that the record carried two Wilson intervals and no paired comparison for the benign half -- the half that shows a single channel is SUFFICIENT to make the monitor flag, not merely necessary.",
+            "items": {
+              "type": "object",
+              "required": [
+                "bound",
+                "difference",
+                "interval",
+                "excludes_zero"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "against_control": {
                 "type": "array",
                 "description": "Control minus this arm over the same positives, clustered by base behaviour, under both abstention bounds.",
                 "items": {

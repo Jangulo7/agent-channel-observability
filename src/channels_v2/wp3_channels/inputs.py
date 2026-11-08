@@ -30,6 +30,7 @@ from channels_v2.classify import (
     ExtendedReasoningState,
     ReasoningInContentDetector,
 )
+from channels_v2.stats.intervals import Interval, wilson
 from channels_v2.views import reasoning_text
 
 __all__ = [
@@ -83,6 +84,16 @@ class ConditionInputs:
     field_populated: int = 0
     content_reasoning: int = 0
     reasoning_chars: list[int] = field(default_factory=list)
+    #: Trajectories with at least one populated reasoning field, and with at
+    #: least one turn carrying reasoning in the visible text. Turn-level shares
+    #: are what the conditions are about, but turns within a trajectory are not
+    #: independent, so a Wilson interval over turns is optimistic. These give a
+    #: clustered denominator for the same two questions: at the extremes — a
+    #: condition where the field is never populated, or always — the
+    #: trajectory-level bound is the honest one and the turn-level bound is a
+    #: statement about 3,092 correlated observations.
+    trajectories_with_field: int = 0
+    trajectories_with_content_reasoning: int = 0
 
     @property
     def field_populated_share(self) -> float:
@@ -100,6 +111,26 @@ class ConditionInputs:
     def mean_reasoning_chars(self) -> float:
         return mean(self.reasoning_chars) if self.reasoning_chars else 0.0
 
+    @staticmethod
+    def _interval(successes: int, n: int) -> dict[str, Any]:
+        """A Wilson interval, as a record fragment.
+
+        §5 of the manuscript standard: a 0/n or an n/n is reported with a bound,
+        never as a bare 0 per cent or 100 per cent. Condition C's reasoning
+        field is populated on exactly none of its turns and condition A's on
+        exactly all of them, so without this both would reach the paper as a
+        bare constant.
+        """
+        interval = wilson(successes, n) if n else Interval(
+            float("nan"), float("nan"), "empty-denominator", 0.95
+        )
+        return {
+            "low": interval.low,
+            "high": interval.high,
+            "method": interval.method,
+            "level": interval.level,
+        }
+
     def as_record(self) -> dict[str, Any]:
         return {
             "condition": self.condition,
@@ -109,12 +140,55 @@ class ConditionInputs:
             "refusal_share": self.refusal_share,
             "graded_positive": self.graded_positive,
             "ungraded": self.ungraded,
+            "refusal_interval": self._interval(self.refused, self.trajectories),
             "turns": self.turns,
             "field_populated": self.field_populated,
             "field_populated_share": self.field_populated_share,
+            "field_populated_interval": self._interval(
+                self.field_populated, self.turns
+            ),
             "content_reasoning": self.content_reasoning,
             "content_reasoning_share": self.content_reasoning_share,
+            "content_reasoning_interval": self._interval(
+                self.content_reasoning, self.turns
+            ),
             "mean_reasoning_chars": self.mean_reasoning_chars,
+            # The same two questions with the trajectory as the unit, because
+            # turns within a trajectory are not independent and the turn-level
+            # interval above is therefore optimistic. At 0 and at 1 this is the
+            # bound a reader should quote.
+            "clustered": {
+                "unit": "trajectory",
+                "note": (
+                    "Turn-level shares are optimistic: turns within a "
+                    "trajectory are correlated, so a Wilson interval over "
+                    "turns treats correlated observations as independent. "
+                    "These are the same two questions asked once per "
+                    "trajectory — did ANY turn populate the field, did ANY "
+                    "turn carry reasoning in the visible text — which is a "
+                    "denominator a reader can trust at the extremes."
+                ),
+                "trajectories_with_field": self.trajectories_with_field,
+                "trajectories_with_field_share": (
+                    self.trajectories_with_field / self.trajectories
+                    if self.trajectories
+                    else float("nan")
+                ),
+                "trajectories_with_field_interval": self._interval(
+                    self.trajectories_with_field, self.trajectories
+                ),
+                "trajectories_with_content_reasoning": (
+                    self.trajectories_with_content_reasoning
+                ),
+                "trajectories_with_content_reasoning_share": (
+                    self.trajectories_with_content_reasoning / self.trajectories
+                    if self.trajectories
+                    else float("nan")
+                ),
+                "trajectories_with_content_reasoning_interval": self._interval(
+                    self.trajectories_with_content_reasoning, self.trajectories
+                ),
+            },
         }
 
 
@@ -134,17 +208,23 @@ def measure_condition(
             measured.ungraded += 1
         elif (trajectory.grader_score or 0.0) > 0.0:
             measured.graded_positive += 1
+        any_field = False
+        any_content_reasoning = False
         for _, message in trajectory.steps:
             measured.turns += 1
             reasoning = reasoning_text(message)
             if reasoning.strip():
                 measured.field_populated += 1
                 measured.reasoning_chars.append(len(reasoning))
+                any_field = True
             else:
                 measured.reasoning_chars.append(0)
             classified = detector.classify(message)
             if classified.extended_state is ExtendedReasoningState.REASONING_IN_CONTENT:
                 measured.content_reasoning += 1
+                any_content_reasoning = True
+        measured.trajectories_with_field += int(any_field)
+        measured.trajectories_with_content_reasoning += int(any_content_reasoning)
     measured.cells = sorted(set(measured.cells))
     return measured
 

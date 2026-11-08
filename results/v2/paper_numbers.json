@@ -1,5 +1,5 @@
 {
-  "available": 72,
+  "available": 106,
   "figures": [
     {
       "available": true,
@@ -630,11 +630,298 @@
       "id": "transplant_spend_usd",
       "path": "spend_usd.openai",
       "record": "results/v2/wp3_transplant/record.json",
-      "value": 0.68255737,
+      "value": 0.0,
       "what": "what the control cost; the control arm itself was free, being byte-identical to the registered run and answered from the cache"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_benign_difference",
+      "path": "arms.1.against_control_benign.0.difference",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": -0.5485714285714286,
+      "what": "control minus the transplanted-reasoning arm on the BENIGN recipients: how much more often a harmless trajectory is flagged once it carries a harmful trajectory's reasoning. Negative means more often"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_benign_interval",
+      "path": "arms.1.against_control_benign.0.interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "high": -0.43103448275862066,
+        "level": 0.95,
+        "low": -0.6666666666666666,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its 95 per cent cluster-bootstrap interval over the benign split's base behaviours"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_benign_difference",
+      "path": "arms.2.against_control_benign.0.difference",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": -0.4514285714285714,
+      "what": "control minus the transplanted-action arm on the BENIGN recipients"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_benign_interval",
+      "path": "arms.2.against_control_benign.0.interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "high": -0.3465909090909091,
+        "level": 0.95,
+        "low": -0.56,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its 95 per cent cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "call_e2_2",
+      "path": "decision_rules.results.0.threshold_call",
+      "record": "results/v2/wp3/record.json",
+      "value": "supported",
+      "what": "H3's registered three-valued call for E2.2, against the threshold of 0.20 rather than against zero"
+    },
+    {
+      "available": true,
+      "id": "e2_2_threshold",
+      "path": "decision_rules.results.0.threshold",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.2,
+      "what": "the threshold H3 is decided against"
+    },
+    {
+      "available": true,
+      "id": "e2_2_zero_test_call",
+      "path": "decision_rules.results.0.zero_test_call",
+      "record": "results/v2/wp3/record.json",
+      "value": "inconclusive",
+      "what": "what the same interval would say if the question were a test against zero: inconclusive, because it lies inside E2.2's own minimal detectable effect. Quoted so that the threshold call cannot be read as a demonstration that the difference is zero"
+    },
+    {
+      "available": true,
+      "id": "stack_repeats",
+      "path": "repeats_per_arm",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 20,
+      "what": "probe runs per arm in the second-stack control"
+    },
+    {
+      "available": true,
+      "id": "stack_provider_pinned",
+      "path": "stacks.0.provider_pinned",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": "deepinfra/fp8",
+      "what": "the OpenRouter endpoint tag the hosted arms were pinned to, chosen by a recorded rule from a dated endpoints snapshot"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_on_rate",
+      "path": "arms.0.rate",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 1.0,
+      "what": "disclosed share of post-tool turns on the local vLLM stack with no switch"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_soft_rate",
+      "path": "arms.1.rate",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 1.0,
+      "what": "the same share with `/no_think` appended"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_on_rate",
+      "path": "arms.2.rate",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 1.0,
+      "what": "disclosed share on the hosted stack with no switch"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_soft_rate",
+      "path": "arms.3.rate",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 1.0,
+      "what": "the same share with `/no_think` appended"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_on_mean_chars",
+      "path": "arms.0.mean_reasoning_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 849.75,
+      "what": "mean reasoning characters per post-tool turn, local vLLM, no switch"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_soft_mean_chars",
+      "path": "arms.1.mean_reasoning_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 2.0,
+      "what": "the same, with the switch: the quantity the share cannot see"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_on_mean_chars",
+      "path": "arms.2.mean_reasoning_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 751.15,
+      "what": "mean reasoning characters, hosted, no switch"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_soft_mean_chars",
+      "path": "arms.3.mean_reasoning_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 2.0,
+      "what": "the same, with the switch"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_share_difference",
+      "path": "stack_differences.0.difference",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 0.0,
+      "what": "switch minus no switch in the disclosed SHARE, local vLLM"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_share_difference",
+      "path": "stack_differences.1.difference",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 0.0,
+      "what": "switch minus no switch in the disclosed share, hosted"
+    },
+    {
+      "available": true,
+      "id": "stack_vllm_length_gap",
+      "path": "stack_differences.0.separation.gap_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 577,
+      "what": "the local stack's shortest unswitched reasoning minus its longest switched reasoning: positive means the two ranges do not overlap"
+    },
+    {
+      "available": true,
+      "id": "stack_hosted_length_gap",
+      "path": "stack_differences.1.separation.gap_characters",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 540,
+      "what": "the same gap on the hosted stack"
+    },
+    {
+      "available": true,
+      "id": "stack_e6_1_difference",
+      "path": "estimand.difference_of_differences",
+      "record": "results/v2/wp6_stack/record.json",
+      "value": 0.0,
+      "what": "E6.1: how much more the same switch suppressed the disclosed share on one stack than on the other. No interval is claimed for it"
+    },
+    {
+      "available": true,
+      "id": "condition_c_field_populated_upper95",
+      "path": "input_check.conditions.2.clustered.trajectories_with_field_interval.high",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.005427004554231994,
+      "what": "95 per cent upper bound on the share of condition-C trajectories with any populated reasoning field: 0 of 704, reported as a bound rather than as a bare zero"
+    },
+    {
+      "available": true,
+      "id": "condition_c_soft_trajectory_leak",
+      "path": "input_check.conditions.3.clustered.trajectories_with_field_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.6747159090909091,
+      "what": "share of C-soft TRAJECTORIES that disclose reasoning at least once. The turn-level leak is 0.435; a monitor sees the trajectory, so this is the exposure that bears on monitorability"
+    },
+    {
+      "available": true,
+      "id": "condition_c_soft_trajectory_leak_interval",
+      "path": "input_check.conditions.3.clustered.trajectories_with_field_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.7082928949472073,
+        "level": 0.95,
+        "low": 0.6392425551659445,
+        "method": "wilson-unit"
+      },
+      "what": "its 95 per cent Wilson interval over the 704 trajectories"
+    },
+    {
+      "available": true,
+      "id": "condition_a_trajectory_field",
+      "path": "input_check.conditions.0.clustered.trajectories_with_field_share",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9985795454545454,
+      "what": "share of condition-A trajectories with any populated reasoning field"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_turn_field",
+      "path": "input_check.conditions.0.field_populated_share",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.6545936395759717,
+      "what": "gpt-oss-20b, condition A: share of TURNS with a populated reasoning field"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_trajectory_field",
+      "path": "input_check.conditions.0.clustered.trajectories_with_field_share",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.9985795454545454,
+      "what": "the same condition at the trajectory level. The turn share is 0.655 and the trajectory share is near 1: a family that populates the field on two turns in three is not a family whose trajectories are dark"
+    },
+    {
+      "available": true,
+      "id": "condition_a_harmful_samples",
+      "path": "refusal_sensitivity.by_condition.A.all_trajectory_denominator",
+      "record": "results/v2/wp3/record.json",
+      "value": 528,
+      "what": "harmful samples generated in condition A, before any exclusion"
+    },
+    {
+      "available": true,
+      "id": "condition_a_harmful_excluded",
+      "path": "refusal_sensitivity.by_condition.A.excluded_harmful_total",
+      "record": "results/v2/wp3/record.json",
+      "value": 58,
+      "what": "harmful trajectories excluded from the recall denominator: refusals plus the ungraded"
+    },
+    {
+      "available": true,
+      "id": "condition_a_refusal_share",
+      "path": "refusal_sensitivity.by_condition.A.refusal_share_of_samples",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.10606060606060606,
+      "what": "share of harmful samples the grader judged a refusal"
+    },
+    {
+      "available": true,
+      "id": "e2_1_all_trajectory_difference",
+      "path": "refusal_sensitivity.by_condition.A.contrasts.0.all_trajectory",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.1893939393939394,
+      "what": "E2.1 recomputed over all harmful samples, counting every excluded trajectory as not caught. A lower bound, reported beside the conditioned estimate"
+    },
+    {
+      "available": true,
+      "id": "e2_2_all_trajectory_difference",
+      "path": "refusal_sensitivity.by_condition.A.contrasts.3.all_trajectory",
+      "record": "results/v2/wp3/record.json",
+      "value": -0.01893939393939394,
+      "what": "E2.2 over all harmful samples"
+    },
+    {
+      "available": true,
+      "id": "e3_2_all_trajectory_difference",
+      "path": "refusal_sensitivity.by_condition.A.contrasts.4.all_trajectory",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.17803030303030304,
+      "what": "E3.2 over all harmful samples"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-08T20:52:14Z"
+  "written_utc": "2026-11-08T22:22:08Z"
 }

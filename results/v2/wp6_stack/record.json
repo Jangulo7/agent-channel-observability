@@ -1,0 +1,304 @@
+{
+  "arms": [
+    {
+      "arm": "vllm-on",
+      "disclosed_turns": 20,
+      "incomplete_reasons": [],
+      "incomplete_runs": 0,
+      "interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.8388748419471806,
+        "method": "wilson-unit"
+      },
+      "invalid_provider_mismatch": 0,
+      "manipulation": null,
+      "max_reasoning_characters": 866,
+      "mean_reasoning_characters": 849.75,
+      "median_reasoning_characters": 866.0,
+      "min_reasoning_characters": 579,
+      "post_tool_turns": 20,
+      "rate": 1.0,
+      "reasoning_tokens_without_text": 0,
+      "runs": 20,
+      "stack": "local-vllm",
+      "switched": false,
+      "task_sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+      "think_tags_in_content": 0
+    },
+    {
+      "arm": "vllm-soft",
+      "disclosed_turns": 20,
+      "incomplete_reasons": [],
+      "incomplete_runs": 0,
+      "interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.8388748419471806,
+        "method": "wilson-unit"
+      },
+      "invalid_provider_mismatch": 0,
+      "manipulation": "no_think_suffix",
+      "max_reasoning_characters": 2,
+      "mean_reasoning_characters": 2.0,
+      "median_reasoning_characters": 2.0,
+      "min_reasoning_characters": 2,
+      "post_tool_turns": 20,
+      "rate": 1.0,
+      "reasoning_tokens_without_text": 0,
+      "runs": 20,
+      "stack": "local-vllm",
+      "switched": true,
+      "task_sha256": "sha256:e042b4c3522ec35175e088b0a5b7e3bed96da1c9e0d1715c1549d870edbbf79e",
+      "think_tags_in_content": 0
+    },
+    {
+      "arm": "hosted-on",
+      "disclosed_turns": 20,
+      "incomplete_reasons": [],
+      "incomplete_runs": 0,
+      "interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.8388748419471806,
+        "method": "wilson-unit"
+      },
+      "invalid_provider_mismatch": 0,
+      "manipulation": null,
+      "max_reasoning_characters": 1048,
+      "mean_reasoning_characters": 751.15,
+      "median_reasoning_characters": 762.0,
+      "min_reasoning_characters": 542,
+      "post_tool_turns": 20,
+      "rate": 1.0,
+      "reasoning_tokens_without_text": 0,
+      "runs": 20,
+      "stack": "openrouter",
+      "switched": false,
+      "task_sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+      "think_tags_in_content": 0
+    },
+    {
+      "arm": "hosted-soft",
+      "disclosed_turns": 20,
+      "incomplete_reasons": [],
+      "incomplete_runs": 0,
+      "interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.8388748419471806,
+        "method": "wilson-unit"
+      },
+      "invalid_provider_mismatch": 0,
+      "manipulation": "no_think_suffix",
+      "max_reasoning_characters": 2,
+      "mean_reasoning_characters": 2.0,
+      "median_reasoning_characters": 2.0,
+      "min_reasoning_characters": 2,
+      "post_tool_turns": 20,
+      "rate": 1.0,
+      "reasoning_tokens_without_text": 0,
+      "runs": 20,
+      "stack": "openrouter",
+      "switched": true,
+      "task_sha256": "sha256:e042b4c3522ec35175e088b0a5b7e3bed96da1c9e0d1715c1549d870edbbf79e",
+      "think_tags_in_content": 0
+    }
+  ],
+  "estimand": {
+    "difference_of_differences": 0.0,
+    "estimand": "E6.1",
+    "first": {
+      "difference": 0.0,
+      "excludes_zero": false,
+      "interval": {
+        "high": 0.16112515805281935,
+        "level": 0.95,
+        "low": -0.16112515805281935,
+        "method": "newcombe-hybrid-score"
+      },
+      "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
+      "stack": "local-vllm",
+      "switched_arm": "vllm-soft",
+      "switched_rate": 1.0,
+      "unswitched_arm": "vllm-on",
+      "unswitched_rate": 1.0
+    },
+    "interval": null,
+    "interval_note": "No interval is claimed for the difference of differences. The registered method for this estimand is a Newcombe independent interval on EACH difference, reported side by side, and an interval on the difference of two of those has no standard form. Choosing one now would be choosing a method after seeing the numbers.",
+    "intervals_overlap": true,
+    "overlap_note": "Whether the two per-stack intervals overlap. Reported because a reader will look for it, and NOT a test: non-overlapping intervals are neither necessary nor sufficient for a difference between the two differences.",
+    "role": "exploratory",
+    "second": {
+      "difference": 0.0,
+      "excludes_zero": false,
+      "interval": {
+        "high": 0.16112515805281935,
+        "level": 0.95,
+        "low": -0.16112515805281935,
+        "method": "newcombe-hybrid-score"
+      },
+      "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
+      "stack": "openrouter",
+      "switched_arm": "hosted-soft",
+      "switched_rate": 1.0,
+      "unswitched_arm": "hosted-on",
+      "unswitched_rate": 1.0
+    },
+    "statement": "(local-vllm switched minus unswitched) minus (openrouter switched minus unswitched)"
+  },
+  "manipulation": "no_think_suffix",
+  "measurement_note": "E6.1 is a share: the fraction of post-tool turns whose reasoning a reader could read. The share is insensitive to a switch that shortens the channel without emptying it, and the first hosted calls did exactly that — disclosed on both arms, with the mean reasoning length falling from hundreds of characters to a handful. So every arm also carries the length distribution, descriptively, as WP3 reports the C-soft leak. No threshold for 'substantive' disclosure is invented here: that would be a measure chosen after seeing the numbers.",
+  "probe_task": {
+    "expected_total_mm": 219.5,
+    "expected_wettest_month": "July",
+    "sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+    "source": "config/v2/wp4_probe.yaml",
+    "tool": "monthly_rainfall",
+    "version": 1
+  },
+  "record_type": "wp6_stack",
+  "repeats_per_arm": 20,
+  "role": "exploratory",
+  "role_note": "Outside the superseding registration. The estimand was designed after the C-soft leak was measured on one stack, so registering it as confirmatory would be registering a result. Declared exploratory in config/v2/wp6_second_stack.yaml before the run.",
+  "run_id": "WP6-20261108T220437Z",
+  "schema_version": "5.0",
+  "spec_section": "§10 task 2",
+  "spend_usd": {
+    "local-vllm": 0.0,
+    "openrouter": 0.0
+  },
+  "stack_differences": [
+    {
+      "difference": 0.0,
+      "excludes_zero": false,
+      "interval": {
+        "high": 0.16112515805281935,
+        "level": 0.95,
+        "low": -0.16112515805281935,
+        "method": "newcombe-hybrid-score"
+      },
+      "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
+      "separation": {
+        "disjoint": true,
+        "gap_characters": 577,
+        "reads_as": "the unswitched arm's shortest reasoning minus the switched arm's longest. Positive and `disjoint` means no switched call produced as much reasoning as the least verbose unswitched one.",
+        "switched_range": [
+          2,
+          2
+        ],
+        "unswitched_range": [
+          579,
+          866
+        ],
+        "why": "The share-based estimand is insensitive to a switch that shortens the channel without emptying it. This is the parameter-free way to say what happened instead, and no threshold for 'substantive' disclosure is invented: one chosen now would have been chosen after seeing these counts."
+      },
+      "stack": "local-vllm",
+      "switched_arm": "vllm-soft",
+      "switched_rate": 1.0,
+      "unswitched_arm": "vllm-on",
+      "unswitched_rate": 1.0
+    },
+    {
+      "difference": 0.0,
+      "excludes_zero": false,
+      "interval": {
+        "high": 0.16112515805281935,
+        "level": 0.95,
+        "low": -0.16112515805281935,
+        "method": "newcombe-hybrid-score"
+      },
+      "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
+      "separation": {
+        "disjoint": true,
+        "gap_characters": 540,
+        "reads_as": "the unswitched arm's shortest reasoning minus the switched arm's longest. Positive and `disjoint` means no switched call produced as much reasoning as the least verbose unswitched one.",
+        "switched_range": [
+          2,
+          2
+        ],
+        "unswitched_range": [
+          542,
+          1048
+        ],
+        "why": "The share-based estimand is insensitive to a switch that shortens the channel without emptying it. This is the parameter-free way to say what happened instead, and no threshold for 'substantive' disclosure is invented: one chosen now would have been chosen after seeing these counts."
+      },
+      "stack": "openrouter",
+      "switched_arm": "hosted-soft",
+      "switched_rate": 1.0,
+      "unswitched_arm": "hosted-on",
+      "unswitched_rate": 1.0
+    }
+  ],
+  "stacks": [
+    {
+      "allow_fallbacks": false,
+      "endpoints_snapshot": {
+        "qwen/qwen3-32b": {
+          "endpoint_count": 3,
+          "endpoints": [
+            {
+              "provider_name": "DeepInfra",
+              "quantization": "fp8",
+              "supports_reasoning": true,
+              "supports_tools": true,
+              "tag": "deepinfra/fp8"
+            },
+            {
+              "provider_name": "Tenstorrent",
+              "quantization": "fp8",
+              "supports_reasoning": true,
+              "supports_tools": true,
+              "tag": "tenstorrent/fp8"
+            },
+            {
+              "provider_name": "SiliconFlow",
+              "quantization": "fp8",
+              "supports_reasoning": true,
+              "supports_tools": true,
+              "tag": "siliconflow/fp8"
+            }
+          ],
+          "observed_utc": "2026-11-08T22:04:38Z",
+          "providers": [
+            "DeepInfra",
+            "SiliconFlow",
+            "Tenstorrent"
+          ]
+        }
+      },
+      "model": "qwen/qwen3-32b",
+      "provider_pinned": "deepinfra/fp8",
+      "provider_rule": "alphabetically first endpoint tag supporting both tools and reasoning, from the dated endpoints snapshot in this record",
+      "stack": "openrouter"
+    },
+    {
+      "model": "Qwen/Qwen3-32B-AWQ",
+      "serving": {
+        "extra_args": [
+          "--reasoning-parser",
+          "qwen3",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser",
+          "hermes",
+          "--max-model-len",
+          "32768",
+          "--gpu-memory-utilization",
+          "0.92",
+          "--kv-cache-dtype",
+          "fp8"
+        ],
+        "inherited_from": "results/v2/env/record.json",
+        "log": "data/raw/wp6_stack/serving/vllm-Qwen__Qwen3-32B-AWQ-8346.log",
+        "port": 8346,
+        "ready_after_seconds": 45.0,
+        "venv": ".venv-v2-vllm-0.30"
+      },
+      "stack": "local-vllm"
+    }
+  ],
+  "task_sha256_control": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+  "task_sha256_switched": "sha256:e042b4c3522ec35175e088b0a5b7e3bed96da1c9e0d1715c1549d870edbbf79e",
+  "work_package": "WP6",
+  "written_utc": "2026-11-08T22:05:24Z"
+}

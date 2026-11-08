@@ -112,3 +112,164 @@ def test_the_corpus_has_no_content_reasoning_turns_and_says_so_as_zero() -> None
     )
     assert entry["available"], "a zero count must be reported, not omitted"
     assert entry["value"] == 0
+
+
+# --------------------------------------------------------------------------- #
+# Positional paths
+# --------------------------------------------------------------------------- #
+#
+# Most paths here index a list: `scoring.by_condition.A.recall.8` is the H
+# view's recall because H is the fifth view in the config and each view
+# contributes two rows, one per abstention bound. That index is as brittle as a
+# retyped number — add a view to `monitor.views`, or reorder the bounds, and
+# every id after it silently points at a different row while still producing a
+# plausible number. The record's rows are self-describing, so each id is
+# re-resolved here BY NAME and made to agree with what the index found.
+
+#: Transplant arms, at the positions `paper_numbers.py` addresses them.
+TRANSPLANT_ARMS = {0: "control", 1: "reasoning_from_donor", 2: "action_from_donor"}
+
+
+def _record(name: str) -> dict:
+    path = REPO_ROOT / name
+    if not path.is_file():
+        pytest.skip(f"{name} has not been written yet")
+    loaded = json.loads(path.read_text(encoding="utf-8"))
+    assert isinstance(loaded, dict)
+    return loaded
+
+
+def _element_path(path: str) -> str:
+    """`a.b.3.rate` -> `a.b.3`: the addressed element, not the leaf field."""
+    parts = path.split(".")
+    return ".".join(parts[:-1]) if not parts[-1].isdigit() else path
+
+
+def _element(record: dict, path: str) -> object:
+    node: object = record
+    for part in path.split("."):
+        if isinstance(node, list):
+            node = node[int(part)]
+        elif isinstance(node, dict):
+            node = node[part]
+        else:
+            raise KeyError(path)
+    return node
+
+
+def _estimand_of(identifier: str) -> str | None:
+    """`e3_3b_difference` and `call_e3_4` -> `E3.3B` / `E3.4`. None otherwise."""
+    stem = identifier
+    for suffix in ("_difference", "_interval"):
+        if stem.endswith(suffix):
+            stem = stem[: -len(suffix)]
+            break
+    else:
+        if stem.startswith("call_"):
+            stem = stem[len("call_") :]
+        else:
+            return None
+    parts = stem.split("_")
+    if len(parts) != 2 or not parts[0].startswith("e") or not parts[0][1:].isdigit():
+        return None
+    return f"E{parts[0][1:]}.{parts[1]}".upper()
+
+
+def _addressed(identifier: str, record_name: str, path: str) -> object | None:
+    try:
+        return _element(_record(record_name), _element_path(path))
+    except (KeyError, IndexError, ValueError, TypeError):
+        return None
+
+
+def test_every_view_rate_lands_on_the_view_its_id_names() -> None:
+    """`recall_h` must address a row whose `view` is `H`."""
+    checked = 0
+    for identifier, record_name, path, _ in FIGURES:
+        prefix = next(
+            (p for p in ("recall_", "fpr_") if identifier.startswith(p)), None
+        )
+        if prefix is None:
+            continue
+        element = _addressed(identifier, record_name, path)
+        if not isinstance(element, dict) or "view" not in element:
+            continue
+        wanted = identifier[len(prefix) :].upper()
+        assert element["view"] == wanted, (
+            f"{identifier} addresses view {element['view']!r}, not {wanted!r}: "
+            "the list it indexes has changed order or length"
+        )
+        checked += 1
+    assert checked >= 14, f"only {checked} view rates were checked"
+
+
+def test_every_estimand_number_lands_on_the_estimand_its_id_names() -> None:
+    checked = 0
+    for identifier, record_name, path, _ in FIGURES:
+        wanted = _estimand_of(identifier)
+        if wanted is None:
+            continue
+        element = _addressed(identifier, record_name, path)
+        if not isinstance(element, dict) or "estimand" not in element:
+            continue
+        assert str(element["estimand"]).upper() == wanted, (
+            f"{identifier} addresses estimand {element['estimand']!r}, not "
+            f"{wanted!r}"
+        )
+        checked += 1
+    assert checked >= 8, f"only {checked} estimand numbers were checked"
+
+
+def test_every_transplant_number_lands_on_the_arm_its_id_names() -> None:
+    """`arms.1` must be `reasoning_from_donor`. The arms are appended in run
+    order, so a driver that ran the control last would silently relabel every
+    transplant figure while every number stayed plausible."""
+    record = _record("results/v2/wp3_transplant/record.json")
+    for index, name in TRANSPLANT_ARMS.items():
+        assert record["arms"][index]["arm"] == name, (
+            f"arms.{index} is {record['arms'][index]['arm']!r}, not {name!r}"
+        )
+    checked = 0
+    for identifier, record_name, path, _ in FIGURES:
+        if "transplant" not in identifier or not path.startswith("arms."):
+            continue
+        arm = _record(record_name)["arms"][int(path.split(".")[1])]["arm"]
+        if "reasoning" in identifier:
+            assert arm == "reasoning_from_donor", f"{identifier} -> {arm}"
+        elif "action" in identifier:
+            assert arm == "action_from_donor", f"{identifier} -> {arm}"
+        elif "control" in identifier:
+            assert arm == "control", f"{identifier} -> {arm}"
+        checked += 1
+    assert checked >= 6, f"only {checked} transplant numbers were checked"
+
+
+def test_each_number_quotes_the_abstention_bound_its_description_claims() -> None:
+    """The two record formats order the bounds differently: the ablation's
+    rates and contrasts list `abstention_as_catch` first, while the
+    transplant's CONTRASTS list `abstention_as_miss` first. Index 0 therefore
+    means different things in the two files, which is exactly the sort of thing
+    that is true until someone touches a driver."""
+    seen: dict[str, int] = {}
+    for identifier, record_name, path, _ in FIGURES:
+        element = _addressed(identifier, record_name, path)
+        if not isinstance(element, dict) or "bound" not in element:
+            continue
+        # The transplant's CONTRASTS list abstention_as_miss first; its RATES
+        # list abstention_as_catch first, as the ablation's do. The id has to
+        # say which it is, and this predicate is what makes a new entry that
+        # gets it wrong fail rather than quietly quote the other bound — which
+        # is what it did when the benign contrasts were added.
+        is_transplant_contrast = "transplant" in identifier and any(
+            marker in identifier
+            for marker in ("_cost_", "head_to_head", "_benign_")
+        )
+        wanted = "abstention_as_miss" if is_transplant_contrast else (
+            "abstention_as_catch"
+        )
+        assert element["bound"] == wanted, (
+            f"{identifier} quotes {element['bound']}, not {wanted}"
+        )
+        seen[wanted] = seen.get(wanted, 0) + 1
+    assert seen.get("abstention_as_catch", 0) >= 14, seen
+    assert seen.get("abstention_as_miss", 0) >= 4, seen

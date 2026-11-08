@@ -26,6 +26,22 @@ detectable effect shaded.** E3.4's interval touches zero and lies entirely
 inside its MDE, so it is inconclusive rather than null, and that is only
 visible if the MDE is on the figure. Each row is annotated with the registered
 call, taken from the record rather than from the author's memory of it.
+
+Two things the band is careful about, both of them corrections to an earlier
+version of this figure.
+
+**A row with no simulated MDE of its own gets no band.** E2.1b, E2.1c and
+E3.3b are not in the powered design's simulation, and shading them with a
+neighbouring estimand's MDE would present a borrowed number as theirs.
+
+**E2.2 is decided against a threshold, not against zero.** Its registered rule
+is three-valued against 0.20 (§4), and its upper bound of +0.033 is far below
+that, so H3 is *supported*. The same interval lies entirely inside E2.2's own
+MDE of 0.08, so as a test against zero it would be *inconclusive* — exactly
+like E3.4. Both are true of one interval and they answer different questions.
+The caption says so, because an earlier version of it claimed the interval
+ruled out everything past its own MDE, which is the opposite of the truth and
+applied the MDE rule to E3.4 while exempting E2.2.
 """
 
 from __future__ import annotations
@@ -206,20 +222,36 @@ def figure_one(numbers: dict[str, Any]) -> Path:
 # Fig 2: the contrasts
 # --------------------------------------------------------------------------- #
 
-#: `(number id prefix, label, estimand id for the MDE, call id or None)`.
-CONTRASTS: tuple[tuple[str, str, str, str | None], ...] = (
-    ("e2_1b", "E2.1b   H - T", "E2.1", None),
+#: `(number id prefix, label, its OWN estimand id for the MDE or None, call id
+#: or None)`. `None` for the MDE means this contrast has no simulated minimal
+#: detectable effect, so no band is drawn for it rather than a neighbour's
+#: being borrowed.
+CONTRASTS: tuple[tuple[str, str, str | None, str | None], ...] = (
+    ("e2_1b", "E2.1b   H - T", None, None),
     ("e2_1", "E2.1    H - A", "E2.1", "call_e2_1"),
     ("e3_2", "E3.2    D - A", "E3.2", "call_e3_2"),
-    ("e2_1c", "E2.1c   A - T", "E2.1", None),
-    ("e3_3b", "E3.3b   C-soft - C", "E3.2", None),
+    ("e2_1c", "E2.1c   A - T", None, None),
+    ("e3_3b", "E3.3b   C-soft - C", None, None),
     ("e3_4", "E3.4    refusal C - B", "E3.4", "call_e3_4"),
-    ("e2_2", "E2.2    R - P", "E2.1", None),
+    ("e2_2", "E2.2    R - P", "E2.2", "call_e2_2"),
+)
+
+#: Calls that are made against a THRESHOLD rather than against zero, and the id
+#: holding that threshold. The marker colour on this figure encodes whether the
+#: interval excludes ZERO, which is not the question for these rows — E2.2 is
+#: drawn in the includes-zero colour and annotated "supported", and without the
+#: threshold beside it that reads like a contradiction.
+THRESHOLD_CALLS: dict[str, str] = {"call_e2_2": "e2_2_threshold"}
+
+#: The estimands whose MDE this figure shades. Exactly the ids CONTRASTS names,
+#: derived rather than restated so the two cannot drift apart.
+MDE_ESTIMANDS: tuple[str, ...] = tuple(
+    sorted({key for _, _, key, _ in CONTRASTS if key is not None})
 )
 
 
 def figure_two(numbers: dict[str, Any]) -> Path:
-    mdes = most_conservative_mdes(("E2.1", "E3.2", "E3.4"))
+    mdes = most_conservative_mdes(MDE_ESTIMANDS)
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH_IN, 3.2))
 
     for index, (prefix, _label, mde_key, call_key) in enumerate(CONTRASTS):
@@ -233,8 +265,11 @@ def figure_two(numbers: dict[str, Any]) -> Path:
         annotation = f"{difference:+.3f}  [{low:+.3f}, {high:+.3f}]"
         if call_key is not None:
             annotation += f"   {need(numbers, call_key)}"
+            threshold_id = THRESHOLD_CALLS.get(call_key)
+            if threshold_id is not None:
+                annotation += f" vs {float(need(numbers, threshold_id)):.2f}"
         ax.text(high + 0.02, index, annotation, va="center", fontsize=7)
-        mde = mdes.get(mde_key)
+        mde = mdes.get(mde_key) if mde_key is not None else None
         if mde is not None:
             ax.plot(
                 [-mde, mde],
@@ -275,11 +310,16 @@ def figure_two(numbers: dict[str, Any]) -> Path:
     )
     fig.text(
         0.0,
-        -0.20,
+        -0.23,
         "E3.4's interval touches zero AND lies inside its minimal detectable "
         "effect, so the registered call is inconclusive, not a null — although "
-        "its unclustered exact test is significant and survives Holm. E2.2's "
-        "interval excludes everything past 0.08, so its null is a null.",
+        "its unclustered exact test is significant and survives Holm. E2.2 is "
+        "decided against a threshold of 0.20 rather than against zero (§4): "
+        "its upper bound is +0.033, so H3 is supported. That same interval "
+        "lies inside E2.2's own 0.08 minimal detectable effect, so as a test "
+        "against zero it would be inconclusive too — the two calls answer "
+        "different questions. Rows with no shaded band have no simulated "
+        "minimal detectable effect of their own, and none is borrowed.",
         fontsize=7,
         color="#444444",
         wrap=True,
