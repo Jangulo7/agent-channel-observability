@@ -293,3 +293,32 @@ def test_each_number_quotes_the_abstention_bound_its_description_claims() -> Non
         seen[wanted] = seen.get(wanted, 0) + 1
     assert seen.get("abstention_as_catch", 0) >= 14, seen
     assert seen.get("abstention_as_miss", 0) >= 4, seen
+
+
+def test_every_e1_4_arm_number_lands_on_the_arm_its_id_names() -> None:
+    """`nemotron_deepinfra_floor` indexes a position in a list of 30 arms
+    ordered by name. A new corpus, a renamed arm or a changed headline flag
+    would move it while every number stayed plausible."""
+    wanted = {
+        "nemotron_deepinfra_channel_share": "nemotron-3.5-pin-deepinfra",
+        "nemotron_deepinfra_floor": "nemotron-3.5-pin-deepinfra",
+        "nemotron_deepinfra_band": "nemotron-3.5-pin-deepinfra",
+    }
+    record = _record("results/v2/wp1/record.json")
+    if "readable_anywhere" not in record:
+        pytest.skip("E1.4 has not been computed")
+    checked = 0
+    for identifier, record_name, path, _ in FIGURES:
+        if identifier not in wanted:
+            continue
+        assert record_name == "results/v2/wp1/record.json", identifier
+        # Drop the leaf so the path addresses the arm row itself.
+        arm_path = path.rsplit(".", 1)[0]
+        row = _element(record, _element_path(arm_path))
+        assert isinstance(row, dict), identifier
+        assert wanted[identifier] in str(row["arm"]), (
+            f"{identifier} addresses arm {row['arm']!r}, which is not "
+            f"{wanted[identifier]!r}: the arm list has changed order or length"
+        )
+        checked += 1
+    assert checked == len(wanted), f"only {checked} E1.4 arm numbers were checked"

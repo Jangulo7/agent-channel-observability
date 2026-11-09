@@ -715,6 +715,10 @@ true, already in the record, and a one-paragraph change.
 
 ## What is still outstanding
 
+> **The first two of these closed on 2026-11-09, later the same day. See Part
+> IV.** The text below is left as written, so what was outstanding can be read
+> against what happened.
+
 * **H6 (WP5) has no decision and no measurement.** It was not one of the five
   questions. It is now the only registered hypothesis with no result, and a
   reviewer who reads the registration will find it. The v1 arms are the arms;
@@ -739,3 +743,164 @@ drift** — 106 at the end of Part II, 138 with E2.7 registered, 157 with WP4.
 Two consecutive WP4 runs produced identical cells, verdicts, E4.1, E4.3 and H5,
 the second at zero spend, and the record says in `reproducibility` what a
 re-run does and does not reproduce.
+
+---
+
+# Part IV — H6 measured, and the Q-A column built
+
+Written 2026-11-09, after the author answered Part III's two open questions by
+asking for both. One of the two turned out to be a registered estimand that had
+never been computed at all, which is why this is a part of the audit rather
+than a line in the log.
+
+## 16. E1.4 was registered and never computed — HIGH
+
+**What the registration says.** E1.4: *"Readable-anywhere share per v1 arm:
+turns whose reasoning was readable in the channel plus turns confirmed readable
+in content, over the arm's turns. Reported beside v1's channel-only share."*
+Role: validity. Record: `results/v2/wp1/record.json`.
+
+**What was there.** Nothing. No `readable_anywhere` key in the record, no
+function in `src/`, no mention in the driver. It was found by looking for the
+sensitivity column the Q-A decision promises, not by looking for a missing
+estimand — which is the uncomfortable part: the analysis plan lists it, the
+loader checks that every listed estimand names a function, and it still went
+unmeasured because `function:` for a validity estimand is allowed to be the
+Wilson helper rather than a bespoke one.
+
+**What it says.** Over the 30 v1 headline arms and 17,642 turns, the
+channel-only share is **0.6139** and the readable-anywhere floor is **0.6159**.
+The aggregate is unexciting; the dark arms are not.
+
+| arm | channel-only | floor | extrapolated band |
+|---|---|---|---|
+| `claude-haiku-4.5-replicate` | 0.155 | 0.193 | [0.228, 0.298] |
+| `nemotron-3.5-pin-deepinfra` | 0.000 | **0.011** | [0.053, 0.138] |
+| `deepseek-v3.2` | 0.000 | 0.003 | [0.020, 0.054] |
+| `gpt-oss-120b` (swebench) | 0.856 | 0.862 | [0.868, 0.880] |
+
+Three properties of the construction decide what it may be used for, and each
+is a required field rather than a sentence in a docstring. The floor counts
+only turns an author read and confirmed, so it is a measurement; the band
+applies the **pooled** miss rate's interval to the arm's unflagged turns, so it
+is an extrapolation from a control of about thirty rows. The rate is pooled
+because Q-B established the sample cannot support a per-family one, and
+`pooled_miss_rate` records which rate was used so a reader need not assume. An
+arm with no reviewable cell gets no band, because the control never sampled it;
+a zero there would read as "nothing was missed".
+
+### 16b. The second labeling, which was the part actually asked for
+
+The manuscript standard asks for the headline shares recomputed treating
+`reasoning`, and then `reasoning` + `unsure`, as readable. Only the first
+existed.
+
+| labeling | missed / decided | miss rate | interval | implied in pool |
+|---|---|---|---|---|
+| `reasoning` (blind, primary) | 11 / 149 | 0.0738 | [0.0417, 0.1274] | 444 [251, 766] |
+| `reasoning_or_unsure` (blind) | 12 / 150 | **0.0800** | [0.0464, 0.1346] | 481 [279, 810] |
+| `reasoning` (unblinded) | 13 / 178 | 0.0730 | [0.0432, 0.1209] | 439 [260, 727] |
+| `reasoning_or_unsure` (unblinded) | 15 / 180 | **0.0833** | [0.0511, 0.1329] | 501 [308, 799] |
+
+The variant can only raise the rate, which a test asserts over four label
+mixes, and every block now carries a `labeling` field so the two cannot be
+quoted as one another. The floors in E1.4 are identical under both labelings —
+they count confirmed turns, which no labeling rule changes — so what moves
+between the two blocks is the band, and that is visible because both are
+recorded side by side.
+
+### 16c. A bug of the auditor's own, caught by arithmetic — MEDIUM
+
+The audit emits one row per **(arm, task) cell**; the author's confirmations are
+recorded per **arm**. The first version of E1.4 joined them directly, giving
+every cell of an arm that arm's whole confirmed count: `deepseek-v3.2`'s four
+confirmed turns counted three times, and the total came out **42** against the
+record's 34. Caught by printing the per-arm contributions and multiplying them
+back out, not by the schema, which had no reason to object.
+
+Fixed by grouping cells to arms first — which is also the unit the
+registration names — and a test now pins E1.4's confirmed total to the decision
+block's `confirmed_headline_hits` on the real record.
+
+### 16d. Re-running WP1 silently dropped a review sheet — MEDIUM
+
+`--sheet` defaults to `[1]`, so `python scripts/v2/wp1.py --step 1a` rebuilt
+sheet 1 and the record stopped listing sheet 2 at all. **No labelled row was
+lost** — 71 rows, all 71 labels carried forward, identical ids, verified
+against the committed file — but a reader of the new record would not have
+known a second sheet existed. Caught by diffing the record before and after
+rather than by reading the run's output, which said nothing about it. Re-run
+with `--sheet 1 --sheet 2`, after which the diff is purely additive.
+
+## 17. WP5: both of v1's contrasts fail, in opposite directions
+
+H6, registered and prospective: *both contrasts replicate*, where a contrast
+replicates when the dark arm's post-tool readable share is at most 0.05 and the
+bright arm's is at least 0.95. 20 repeats per arm on the fixed two-step probe,
+through v1's own path — same aggregator, same model ids, header on the request,
+provider pinned with fallbacks disabled.
+
+| arm | v1 (2026-09-13) | now (2026-11-08/09) |
+|---|---|---|
+| haiku, header **on** | 1.000 (667 / 667) | **0.000** [0.000, 0.161] |
+| haiku, header off | 0.000 (0 / 661) | 0.000 |
+| nemotron via **DeepInfra** | 0.000 (0 / 559) | **1.000** [0.839, 1.000] |
+| nemotron via Phala | 1.000 (355 / 355) | provider no longer serves it |
+
+**H6: not supported.** The header contrast *does not replicate* — the bright
+arm went dark. The route contrast is *inconclusive*: its bright arm cannot be
+reached, and its dark arm has gone bright. Every other provider serving the
+model today returns a reasoning channel on 20 of 20 post-tool turns, reported
+under a separate `route-today` label because they are not v1's pair and cannot
+replicate or refute v1's contrast.
+
+**The "both arms dark" trap, ruled out rather than assumed.** Two arms reading
+0.000 is also exactly what a cache collision looks like: if the beta header
+were not part of the request, header-on and header-off would be the same
+request and would be served one stored answer twice. Checked — four distinct
+upstream generation ids, and `anthropic-beta` in the sent header names for one
+arm only. The header was on the wire and the arms are distinct requests.
+
+**What changed is production, not transmission.** E5.2: both haiku arms now
+show a produced-reasoning share of **0.000** — the provider bills no reasoning
+tokens at all on the post-tool turn. v1's header-on arm billed them on 667 of
+667. So this is not a channel being stripped in transit; nothing is being
+produced. Whether OpenRouter stopped forwarding the beta header or the model
+stopped acting on it is **not distinguishable from here**, and the record says
+so instead of attributing it.
+
+**H6 is a claim about time, so the measurement date is in the record.** Every
+arm was served from the content-addressed cache on the run that wrote the file,
+so `spend_usd` is zero and the run date says nothing. `measurement_window`
+carries the first and last uncached OpenRouter calls to these models from the
+append-only ledger: **2026-11-08T00:02:18Z to 2026-11-09T22:30:48Z**, against
+v1's 2026-09-13. Eight weeks, as the hypothesis assumed.
+
+### 18. The spend field read as the cost of the work, again — LOW
+
+Finding 15 fixed this for WP4 and the same trap reappeared in WP5: the record's
+`spend_usd` is what the final run spent, which the cache made zero, under a
+registered figure meant to be the cost of the work. Fixed properly this time —
+`total_for_work_package` moved into `channels_v2.budget`, so both drivers share
+one helper rather than each carrying its own. WP4 cost **USD 0.0525** over nine
+runs; WP5 cost **USD 0.0764** over four.
+
+## What this leaves
+
+* **Every registered hypothesis now has a result.** H1 refuted, H2 supported,
+  H3 supported against its threshold, H4a-i refuted, H4a-ii supported, H4b-i
+  holding, H4b-ii inconclusive, H4c supported, H5 supported, H6 not supported.
+* **The Zenodo licence correction is still a manual step** on the author's
+  account, and the manuscript should say nothing about the artifact's licence
+  until it is done. Instructions are in the untracked `ZENODO_TODO.md`.
+* **The six absent manuscript deliverables** in the Part II table are
+  unchanged, and are writing-phase work rather than experiment work.
+
+## Verification of Part IV
+
+`ruff check src scripts tests` clean; `mypy --strict` clean over 86 source
+files; `paper_numbers.py --check` reports **184 available, 0 unavailable, no
+drift** — 157 at the end of Part III, 168 with E1.4 and the second labeling,
+184 with WP5. The WP1 re-run's diff against the previous record is purely
+additive apart from run metadata, and E1.4's totals reconcile to the audit's
+own per-cell rows computed independently.

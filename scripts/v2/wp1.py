@@ -45,6 +45,7 @@ from channels_v2.wp1_audit.audit import (
     confirmed_turns,
     detector_sensitivity,
     precision_from_labels,
+    readable_anywhere,
     scan_corpora,
 )
 from channels_v2.wp1_audit.corrections import build_corrections
@@ -539,6 +540,16 @@ def decision_block(
         # turns that carry both labels.
         "sensitivity": detector_sensitivity(rows, pool, blind_only=True),
         "sensitivity_unblinded": detector_sensitivity(rows, pool),
+        # The second labeling the manuscript standard asks for: `unsure`
+        # counted as readable, in both numerator and denominator. It can only
+        # raise the miss rate, so it is the conservative direction, and it is
+        # reported beside the primary rule rather than replacing it.
+        "sensitivity_unsure_as_readable": detector_sensitivity(
+            rows, pool, blind_only=True, unsure_as_reasoning=True
+        ),
+        "sensitivity_unblinded_unsure_as_readable": detector_sensitivity(
+            rows, pool, unsure_as_reasoning=True
+        ),
         "anchoring": anchoring_agreement(
             [row for row in rows if row.get("blind")],
             unblinded_sheet_rows(),
@@ -883,6 +894,46 @@ def step_harness() -> dict[str, Any]:
     }
 
 
+def readable_anywhere_block(record: Mapping[str, Any]) -> dict[str, Any] | None:
+    """E1.4 under both labelings, or None before the sheet is labelled.
+
+    Its own section rather than a field of `decision`, because it is a
+    registered estimand with a unit of its own: the decision block is about
+    whether H1's stop gate fires, and this is about the magnitude the
+    refutation is about.
+
+    Both labelings are computed from the same confirmed turns and differ only
+    in the miss rate the band extrapolates with, so the floors are identical
+    across the two and only the bands move. That is worth seeing, which is why
+    they sit side by side rather than one replacing the other.
+    """
+    audit = record.get("content_field_audit") or {}
+    decision = record.get("decision") or {}
+    confirmed = decision.get("confirmed") or {}
+    by_arm = confirmed.get("by_arm")
+    if not audit.get("arms") or not by_arm:
+        return None
+    labelings = {
+        "reasoning": decision.get("sensitivity") or {},
+        "reasoning_or_unsure": decision.get("sensitivity_unsure_as_readable") or {},
+    }
+    return {
+        "observed_utc": utc_now(),
+        "note": (
+            "E1.4, the registered readable-anywhere share, under both of the "
+            "labelings the manuscript standard asks for. The floors are the "
+            "same under both — they count author-confirmed turns, which no "
+            "labeling rule changes — so what moves between the two blocks is "
+            "the extrapolated band."
+        ),
+        "by_labeling": [
+            readable_anywhere(audit["arms"], by_arm, sensitivity)
+            for sensitivity in labelings.values()
+            if sensitivity
+        ],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the requested steps, merge them into the record, report the gate."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1018,6 +1069,7 @@ def main(argv: list[str] | None = None) -> int:
     record["decision"] = decision_block(
         record, (record.get("content_field_audit") or {}).get("precision")
     )
+    record["readable_anywhere"] = readable_anywhere_block(record)
     write_v2_record(record, RECORD_PATH)
     manifest.finalise("complete")
 

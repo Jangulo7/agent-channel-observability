@@ -197,6 +197,12 @@ class CellRates:
     `readable_share_given_post_tool` is reported beside it and never replaces
     it.
 
+    `produced_reasoning` counts post-tool turns the provider BILLED reasoning
+    tokens for, whatever it returned. Readable without produced is a parsing
+    question; produced without readable is withholding, which is v1's case and
+    what `produced_but_not_returned` counts. Both are needed to tell the two
+    apart, and WP5's E5.2 is the produced share.
+
     **`repeats_failed_call` exists because of a measured near-miss.** Cerebras
     rejects this probe's post-tool payload with HTTP 400 — the assistant
     message carries a `refusal` property it does not support. The turn is still
@@ -217,6 +223,7 @@ class CellRates:
     with_post_tool_turn: int
     readable_channel: int
     readable_channel_or_text: int
+    produced_reasoning: int
     produced_but_not_returned: int
 
     @property
@@ -260,6 +267,7 @@ class CellRates:
             "with_post_tool_turn": self.with_post_tool_turn,
             "readable_channel": self.readable_channel,
             "readable_channel_or_text": self.readable_channel_or_text,
+            "produced_reasoning": self.produced_reasoning,
             "produced_but_not_returned": self.produced_but_not_returned,
             "readable_share": self.readable_share,
             "readable_share_or_text": self.readable_share_or_text,
@@ -295,7 +303,7 @@ def cell_rates(
     through — `call_ok` on the turn is what carries it.
     """
     attempted = invalid = failed = valid = reached = 0
-    channel = channel_or_text = produced = 0
+    channel = channel_or_text = produced = withheld = 0
     for run in runs:
         attempted += 1
         turn = _post_tool(run)
@@ -319,8 +327,10 @@ def cell_rates(
             channel += 1
         if has_channel or bool(turn.get("think_tags_in_content")):
             channel_or_text += 1
-        if turn.get("produced_but_not_returned"):
+        if int(turn.get("reasoning_tokens") or 0) > 0:
             produced += 1
+        if turn.get("produced_but_not_returned"):
+            withheld += 1
     return CellRates(
         model=model,
         provider=provider,
@@ -331,7 +341,8 @@ def cell_rates(
         with_post_tool_turn=reached,
         readable_channel=channel,
         readable_channel_or_text=channel_or_text,
-        produced_but_not_returned=produced,
+        produced_reasoning=produced,
+        produced_but_not_returned=withheld,
     )
 
 

@@ -29,32 +29,26 @@
     "uv_lock_hash": "sha256:676351d9ee9fd50904c5d85afa4afd5a555281baeffdbfbcdc8e951d729ef194",
     "uv_lock_path": "uv.lock"
   },
-  "finished_utc": "2026-11-08T00:37:44Z",
+  "finished_utc": "2026-11-09T22:16:46Z",
   "git": {
     "branch": "v2/wp-env",
-    "commit": "2c0c1cb964396141c998e29d5c2e078bbb87b2ea",
+    "commit": "93d0340e0c1322c3b107a593caa7808faa51a790",
     "dirty": true,
     "dirty_paths": [
-      "onfig/v2/wp1.yaml",
-      "results/v2/budget_ledger.jsonl",
+      ".paper/PAPER_PROMPT_neurips_db.md",
+      "gitignore",
       "results/v2/record_schema_v5.json",
-      "results/v2/wp1/REVIEW_SHEET.md",
-      "results/v2/wp1/REVIEW_SHEET_2.md",
       "results/v2/wp1/manifest.json",
       "results/v2/wp1/record.json",
       "results/v2/wp1/review_sheet.json",
-      "results/v2/wp1/review_sheet_2.json",
-      "results/v2/wp1/review_sheet_2_key.json",
       "scripts/v2/wp1.py",
-      "src/channels_v2/records.py",
-      "src/channels_v2/schema.py",
       "src/channels_v2/wp1_audit/audit.py"
     ],
     "osf_registration_id": "35k4u",
     "osf_registration_timestamp": "2026-11-07T15:45:00Z",
     "osf_registration_timestamp_source": "derived from the web display (UTC+1 host); API 401 while embargoed",
     "osf_registration_url": "https://osf.io/35k4u/",
-    "prereg_commit": null,
+    "prereg_commit": "9a67d961cb5eb1cae7d7da42a47649232e6fb93b",
     "prereg_tag": "prereg-v2"
   },
   "hardware": {
@@ -71,11 +65,11 @@
   "models": [],
   "notes": [],
   "request_parameters": {},
-  "run_id": "WP1-20261108T003720Z",
+  "run_id": "WP1-20261109T221621Z",
   "seeds": {
     "review_sheet": 20261107
   },
-  "started_utc": "2026-11-08T00:37:20Z",
+  "started_utc": "2026-11-09T22:16:21Z",
   "status": "complete",
   "tallies": {},
   "total_cost_usd": 0,

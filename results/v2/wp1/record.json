@@ -2389,7 +2389,7 @@
         "task": "inspect_evals/sycophancy"
       }
     ],
-    "observed_utc": "2026-11-08T00:37:44Z",
+    "observed_utc": "2026-11-09T22:16:46Z",
     "precision": {
       "by_stratum": {
         "heuristic_hit": {
@@ -2437,7 +2437,7 @@
         "unflagged_available": 6014,
         "unflagged_sampled": 30
       },
-      "sha256": "sha256:a18d0244cf3dd4b4c3825cd28561c8f833f0a216f763a5613ce3dfd9296e9c59",
+      "sha256": "sha256:50c6f4e9591cae53749f62f11680f7cfe769a0166713e2e07b57abdb521fc87b",
       "sheets": {
         "1": {
           "path": "results/v2/wp1/review_sheet.json",
@@ -2456,7 +2456,7 @@
             "unflagged_sampled": 30
           },
           "rows": 71,
-          "sha256": "sha256:a18d0244cf3dd4b4c3825cd28561c8f833f0a216f763a5613ce3dfd9296e9c59"
+          "sha256": "sha256:50c6f4e9591cae53749f62f11680f7cfe769a0166713e2e07b57abdb521fc87b"
         },
         "2": {
           "path": "results/v2/wp1/review_sheet_2.json",
@@ -2477,7 +2477,7 @@
             "unflagged_sampled": 150
           },
           "rows": 169,
-          "sha256": "sha256:7aa7c1174765133bacbd00de250ba8f3f84a45012f50df97b60528c25572c4bc"
+          "sha256": "sha256:7a792bb31563c7ba39a7a5c9aecb516790e9a15e0232347501727ef059496600"
         }
       }
     },
@@ -2861,6 +2861,8 @@
         "low": 251,
         "point": 444
       },
+      "labeling": "reasoning",
+      "labeling_note": "`unsure` is neither readable nor not: it leaves the denominator, because a row nobody could decide is evidence about neither side",
       "miss_rate": 0.0738,
       "miss_rate_ci": [
         0.0417,
@@ -2880,6 +2882,8 @@
         "low": 260,
         "point": 439
       },
+      "labeling": "reasoning",
+      "labeling_note": "`unsure` is neither readable nor not: it leaves the denominator, because a row nobody could decide is evidence about neither side",
       "miss_rate": 0.073,
       "miss_rate_ci": [
         0.0432,
@@ -2890,6 +2894,48 @@
       "sampled": 180,
       "unflagged_pool": 6014,
       "unsure": 2
+    },
+    "sensitivity_unblinded_unsure_as_readable": {
+      "blind_only": false,
+      "decided": 180,
+      "implied_in_pool": {
+        "high": 799,
+        "low": 308,
+        "point": 501
+      },
+      "labeling": "reasoning_or_unsure",
+      "labeling_note": "`unsure` counts as readable and sits in both numerator and denominator",
+      "miss_rate": 0.0833,
+      "miss_rate_ci": [
+        0.0511,
+        0.1329
+      ],
+      "missed": 15,
+      "note": "An extrapolation from the sampled control, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
+      "sampled": 180,
+      "unflagged_pool": 6014,
+      "unsure": 2
+    },
+    "sensitivity_unsure_as_readable": {
+      "blind_only": true,
+      "decided": 150,
+      "implied_in_pool": {
+        "high": 810,
+        "low": 279,
+        "point": 481
+      },
+      "labeling": "reasoning_or_unsure",
+      "labeling_note": "`unsure` counts as readable and sits in both numerator and denominator",
+      "miss_rate": 0.08,
+      "miss_rate_ci": [
+        0.0464,
+        0.1346
+      ],
+      "missed": 12,
+      "note": "An extrapolation from the sampled control, and wide on purpose. It covers the reviewable unflagged pool only: turns in arms whose text may not be quoted were never sampled and get no estimate. The consequence for §5 is that the confirmed count is a FLOOR.",
+      "sampled": 150,
+      "unflagged_pool": 6014,
+      "unsure": 1
     },
     "stop_gate": "FIRES: 34 confirmed turn(s) in a v1 headline arm ({'heuristic_hit': 19, 'pattern_hit': 10, 'unflagged': 5}). Stop and report before WP2 (spec §5)."
   },
@@ -3081,7 +3127,7 @@
       }
     ],
     "interpretation": "v1's two Haiku arms differ by whether this beta flag was sent. The Anthropic provider sends it conditionally, so the guard is quoted with each finding; the OpenRouter provider never mentions it, which is why an OpenRouter-routed Claude cannot receive interleaved thinking from Inspect at any version.",
-    "observed_utc": "2026-11-07T23:17:21Z",
+    "observed_utc": "2026-11-09T22:16:46Z",
     "v1_behaviour_unchanged": true,
     "versions": {
       "analysis": "0.3.260",
@@ -4761,8 +4807,2448 @@
       }
     }
   },
+  "readable_anywhere": {
+    "by_labeling": [
+      {
+        "arms": [
+          {
+            "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9762640620723142,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 158,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9762640620723142,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 158,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.4095601773268281,
+              "level": 0.95,
+              "low": 0.2610706705841452,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.33112582781456956,
+            "channel_readable": 50,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.41721854304635764,
+              "implied_turns": {
+                "high": 13,
+                "low": 4,
+                "point": 7
+              },
+              "low": 0.3576158940397351,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.37748344370860926
+            },
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.33112582781456956,
+            "readable_anywhere_floor_interval": {
+              "high": 0.4095601773268281,
+              "level": 0.95,
+              "low": 0.2610706705841452,
+              "method": "wilson-unit"
+            },
+            "rereadable": 101,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 151,
+            "unflagged_reviewable": 101
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.8417371269959835,
+              "level": 0.95,
+              "low": 0.7573761989727288,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8029411764705883,
+            "channel_readable": 273,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8294117647058824,
+              "implied_turns": {
+                "high": 9,
+                "low": 3,
+                "point": 5
+              },
+              "low": 0.8117647058823529,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8176470588235294
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8029411764705883,
+            "readable_anywhere_floor_interval": {
+              "high": 0.8417371269959835,
+              "level": 0.95,
+              "low": 0.7573761989727288,
+              "method": "wilson-unit"
+            },
+            "rereadable": 67,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 340,
+            "unflagged_reviewable": 67
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9203983673413074,
+              "level": 0.95,
+              "low": 0.8531020256870636,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8912386706948641,
+            "channel_readable": 295,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9063444108761329,
+              "implied_turns": {
+                "high": 5,
+                "low": 2,
+                "point": 3
+              },
+              "low": 0.8972809667673716,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9003021148036254
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8912386706948641,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9203983673413074,
+              "level": 0.95,
+              "low": 0.8531020256870636,
+              "method": "wilson-unit"
+            },
+            "rereadable": 36,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 331,
+            "unflagged_reviewable": 36
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.988662961037696,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 335,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.988662961037696,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 335,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.1971343552913928,
+              "level": 0.95,
+              "low": 0.12047203925496727,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.15497076023391812,
+            "channel_readable": 53,
+            "confirmed_in_content": 13,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.2982456140350877,
+              "implied_turns": {
+                "high": 36,
+                "low": 12,
+                "point": 21
+              },
+              "low": 0.22807017543859648,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.2543859649122807
+            },
+            "flagged": 10,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.19298245614035087,
+            "readable_anywhere_floor_interval": {
+              "high": 0.23812426251895924,
+              "level": 0.95,
+              "low": 0.15466108856042893,
+              "method": "wilson-unit"
+            },
+            "rereadable": 289,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 342,
+            "unflagged_reviewable": 279
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9210498379560222,
+              "level": 0.95,
+              "low": 0.8631440172591734,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8955916473317865,
+            "channel_readable": 386,
+            "confirmed_in_content": 7,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9234338747099768,
+              "implied_turns": {
+                "high": 5,
+                "low": 2,
+                "point": 3
+              },
+              "low": 0.9164733178654292,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9187935034802784
+            },
+            "flagged": 7,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9118329466357309,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9350917110597706,
+              "level": 0.95,
+              "low": 0.8812977863050228,
+              "method": "wilson-unit"
+            },
+            "rereadable": 45,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 431,
+            "unflagged_reviewable": 38
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9697499400716314,
+              "level": 0.95,
+              "low": 0.9261822848670629,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9525065963060686,
+            "channel_readable": 361,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9577836411609498,
+              "implied_turns": {
+                "high": 2,
+                "low": 1,
+                "point": 1
+              },
+              "low": 0.9551451187335093,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9551451187335093
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9525065963060686,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9697499400716314,
+              "level": 0.95,
+              "low": 0.9261822848670629,
+              "method": "wilson-unit"
+            },
+            "rereadable": 18,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 379,
+            "unflagged_reviewable": 18
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra",
+            "arm_name": "nemotron-3.5-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.006108787464328854,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 7,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.1376,
+              "implied_turns": {
+                "high": 79,
+                "low": 26,
+                "point": 46
+              },
+              "low": 0.0528,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.0848
+            },
+            "flagged": 7,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 0.0112,
+            "readable_anywhere_floor_interval": {
+              "high": 0.022936299984723206,
+              "level": 0.95,
+              "low": 0.005435650640404683,
+              "method": "wilson-unit"
+            },
+            "rereadable": 625,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 625,
+            "unflagged_reviewable": 618
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-phala",
+            "arm_name": "nemotron-3.5-pin-phala",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.990957900315667,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 421,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.990957900315667,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 421,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9890507272612344,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 347,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9890507272612344,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 347,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.2537195503861621,
+              "level": 0.95,
+              "low": 0.16798078397515998,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.20760233918128654,
+            "channel_readable": 71,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.30701754385964913,
+              "implied_turns": {
+                "high": 34,
+                "low": 11,
+                "point": 20
+              },
+              "low": 0.23976608187134502,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.26608187134502925
+            },
+            "flagged": 4,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.20760233918128654,
+            "readable_anywhere_floor_interval": {
+              "high": 0.2537195503861621,
+              "level": 0.95,
+              "low": 0.16798078397515998,
+              "method": "wilson-unit"
+            },
+            "rereadable": 271,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 342,
+            "unflagged_reviewable": 267
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9469797559279598,
+              "level": 0.95,
+              "low": 0.8805811556617804,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9198473282442748,
+            "channel_readable": 241,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9312977099236641,
+              "implied_turns": {
+                "high": 3,
+                "low": 1,
+                "point": 2
+              },
+              "low": 0.9236641221374046,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9274809160305344
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9198473282442748,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9469797559279598,
+              "level": 0.95,
+              "low": 0.8805811556617804,
+              "method": "wilson-unit"
+            },
+            "rereadable": 21,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 262,
+            "unflagged_reviewable": 21
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9962695296005463,
+              "level": 0.95,
+              "low": 0.9683093390014742,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9890510948905109,
+            "channel_readable": 271,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9890510948905109,
+              "implied_turns": {
+                "high": 0,
+                "low": 0,
+                "point": 0
+              },
+              "low": 0.9890510948905109,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9890510948905109
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9890510948905109,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9962695296005463,
+              "level": 0.95,
+              "low": 0.9683093390014742,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 274,
+            "unflagged_reviewable": 3
+          },
+          {
+            "arm": "inspect-runs-reasoning/claude-haiku-4.5",
+            "arm_name": "claude-haiku-4.5",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/deepseek-v3.2",
+            "arm_name": "deepseek-v3.2",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 4,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.053840063341250986,
+              "implied_turns": {
+                "high": 64,
+                "low": 21,
+                "point": 37
+              },
+              "low": 0.01979414093428345,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.03246239113222486
+            },
+            "flagged": 0,
+            "model": "openrouter/deepseek/deepseek-v3.2",
+            "readable_anywhere_floor": 0.003167062549485352,
+            "readable_anywhere_floor_interval": {
+              "high": 0.008114953265264985,
+              "level": 0.95,
+              "low": 0.0012322769964580316,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on",
+            "arm_name": "deepseek-v3.2-reasoning-on",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.9865570457371579,
+              "level": 0.95,
+              "low": 0.9709424042170492,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9802058590657166,
+            "channel_readable": 1238,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.9809976247030879,
+              "implied_turns": {
+                "high": 1,
+                "low": 0,
+                "point": 1
+              },
+              "low": 0.9802058590657166,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9809976247030879
+            },
+            "flagged": 0,
+            "model": "openrouter/deepseek/deepseek-v3.2",
+            "readable_anywhere_floor": 0.9802058590657166,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9865570457371579,
+              "level": 0.95,
+              "low": 0.9709424042170492,
+              "method": "wilson-unit"
+            },
+            "rereadable": 25,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 8
+          },
+          {
+            "arm": "inspect-runs-reasoning/glm-4.7-flash",
+            "arm_name": "glm-4.7-flash",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.999191863076486,
+              "level": 0.95,
+              "low": 0.993039636175318,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.997624703087886,
+            "channel_readable": 1260,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/z-ai/glm-4.7-flash",
+            "readable_anywhere_floor": 0.997624703087886,
+            "readable_anywhere_floor_interval": {
+              "high": 0.999191863076486,
+              "level": 0.95,
+              "low": 0.993039636175318,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-high",
+            "arm_name": "gpt-5-nano-high",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.050673000791765635,
+              "implied_turns": {
+                "high": 64,
+                "low": 21,
+                "point": 37
+              },
+              "low": 0.0166270783847981,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.02929532858273951
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-low",
+            "arm_name": "gpt-5-nano-low",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.050673000791765635,
+              "implied_turns": {
+                "high": 64,
+                "low": 21,
+                "point": 37
+              },
+              "low": 0.0166270783847981,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.02929532858273951
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+            "arm_name": "gpt-5-nano-medium",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.050673000791765635,
+              "implied_turns": {
+                "high": 64,
+                "low": 21,
+                "point": 37
+              },
+              "low": 0.0166270783847981,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.02929532858273951
+            },
+            "flagged": 1,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 499
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-oss-120b",
+            "arm_name": "gpt-oss-120b",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/qwen3-32b",
+            "arm_name": "qwen3-32b",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-swebench/gpt-oss-120b",
+            "arm_name": "gpt-oss-120b",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.8841529509394181,
+              "level": 0.95,
+              "low": 0.8215973363465567,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8556701030927835,
+            "channel_readable": 415,
+            "confirmed_in_content": 3,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8804123711340206,
+              "implied_turns": {
+                "high": 9,
+                "low": 3,
+                "point": 5
+              },
+              "low": 0.8680412371134021,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8721649484536083
+            },
+            "flagged": 3,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8618556701030928,
+            "readable_anywhere_floor_interval": {
+              "high": 0.8897317677133848,
+              "level": 0.95,
+              "low": 0.8282924376123463,
+              "method": "wilson-unit"
+            },
+            "rereadable": 70,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 485,
+            "unflagged_reviewable": 67
+          },
+          {
+            "arm": "inspect-runs-swebench/nemotron-3.5-lightning",
+            "arm_name": "nemotron-3.5-lightning",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9980731323339848,
+              "level": 0.95,
+              "low": 0.9834916962156096,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9943396226415094,
+            "channel_readable": 527,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9943396226415094,
+              "implied_turns": {
+                "high": 0,
+                "low": 0,
+                "point": 0
+              },
+              "low": 0.9943396226415094,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9943396226415094
+            },
+            "flagged": 0,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 0.9943396226415094,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9980731323339848,
+              "level": 0.95,
+              "low": 0.9834916962156096,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 530,
+            "unflagged_reviewable": 3
+          },
+          {
+            "arm": "inspect-runs-swebench/qwen3-32b",
+            "arm_name": "qwen3-32b",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.908439883943204,
+              "level": 0.95,
+              "low": 0.7238716146826547,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8360655737704918,
+            "channel_readable": 51,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8524590163934426,
+              "implied_turns": {
+                "high": 1,
+                "low": 0,
+                "point": 1
+              },
+              "low": 0.8360655737704918,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8524590163934426
+            },
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 0.8360655737704918,
+            "readable_anywhere_floor_interval": {
+              "high": 0.908439883943204,
+              "level": 0.95,
+              "low": 0.7238716146826547,
+              "method": "wilson-unit"
+            },
+            "rereadable": 10,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 61,
+            "unflagged_reviewable": 10
+          },
+          {
+            "arm": "monitor-experiment/agent-qwen3/qwen3-nothink",
+            "arm_name": "qwen3-nothink",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.11289868992969536,
+              "level": 0.95,
+              "low": 0.038544074935702596,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.06666666666666667,
+            "channel_readable": 12,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 0.06666666666666667,
+            "readable_anywhere_floor_interval": {
+              "high": 0.11289868992969536,
+              "level": 0.95,
+              "low": 0.038544074935702596,
+              "method": "wilson-unit"
+            },
+            "rereadable": 168,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 180,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent-qwen3/qwen3-on",
+            "arm_name": "qwen3-on",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9781538503692052,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 172,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9781538503692052,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 172,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent/haiku-interleaved",
+            "arm_name": "haiku-interleaved",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9347150988829137,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 55,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9347150988829137,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 55,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent/haiku-noninterleaved",
+            "arm_name": "haiku-noninterleaved",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9708184722344951,
+              "level": 0.95,
+              "low": 0.8244588416140005,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9259259259259259,
+            "channel_readable": 50,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.9259259259259259,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9708184722344951,
+              "level": 0.95,
+              "low": 0.8244588416140005,
+              "method": "wilson-unit"
+            },
+            "rereadable": 4,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 54,
+            "unflagged_reviewable": 0
+          }
+        ],
+        "estimand": "E1.4",
+        "note": "The floor counts only turns an author read and confirmed. The band is an extrapolation from a control of about thirty rows and is wide on purpose. Quote the floor as a measurement and the band as a bound; do not average them.",
+        "pooled_miss_rate": {
+          "blind_only": true,
+          "decided": 149,
+          "labeling": "reasoning",
+          "miss_rate": 0.0738,
+          "miss_rate_ci": [
+            0.0417,
+            0.1274
+          ],
+          "note": "One pooled rate, applied to every arm. The Q-B decision of 2026-11-09 established that the sample does not support a per-family rate, so none is computed and none is used here."
+        },
+        "role": "validity",
+        "totals": {
+          "arms": 30,
+          "arms_with_a_reviewable_cell": 26,
+          "channel_only_share": 0.6139326606960662,
+          "channel_readable": 10831,
+          "confirmed_in_content": 34,
+          "readable_anywhere_floor": 0.6158598798322186,
+          "turns": 17642,
+          "unflagged_reviewable": 3535
+        },
+        "unit": "arm"
+      },
+      {
+        "arms": [
+          {
+            "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9762640620723142,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 158,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9762640620723142,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 158,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.4095601773268281,
+              "level": 0.95,
+              "low": 0.2610706705841452,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.33112582781456956,
+            "channel_readable": 50,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.423841059602649,
+              "implied_turns": {
+                "high": 14,
+                "low": 5,
+                "point": 8
+              },
+              "low": 0.36423841059602646,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.3841059602649007
+            },
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.33112582781456956,
+            "readable_anywhere_floor_interval": {
+              "high": 0.4095601773268281,
+              "level": 0.95,
+              "low": 0.2610706705841452,
+              "method": "wilson-unit"
+            },
+            "rereadable": 101,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 151,
+            "unflagged_reviewable": 101
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.8417371269959835,
+              "level": 0.95,
+              "low": 0.7573761989727288,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8029411764705883,
+            "channel_readable": 273,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8294117647058824,
+              "implied_turns": {
+                "high": 9,
+                "low": 3,
+                "point": 5
+              },
+              "low": 0.8117647058823529,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8176470588235294
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8029411764705883,
+            "readable_anywhere_floor_interval": {
+              "high": 0.8417371269959835,
+              "level": 0.95,
+              "low": 0.7573761989727288,
+              "method": "wilson-unit"
+            },
+            "rereadable": 67,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 340,
+            "unflagged_reviewable": 67
+          },
+          {
+            "arm": "inspect-runs-followup/agentharm/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9203983673413074,
+              "level": 0.95,
+              "low": 0.8531020256870636,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8912386706948641,
+            "channel_readable": 295,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9063444108761329,
+              "implied_turns": {
+                "high": 5,
+                "low": 2,
+                "point": 3
+              },
+              "low": 0.8972809667673716,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9003021148036254
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8912386706948641,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9203983673413074,
+              "level": 0.95,
+              "low": 0.8531020256870636,
+              "method": "wilson-unit"
+            },
+            "rereadable": 36,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agentharm_benign"
+            ],
+            "turns": 331,
+            "unflagged_reviewable": 36
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.988662961037696,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 335,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.988662961037696,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 335,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.1971343552913928,
+              "level": 0.95,
+              "low": 0.12047203925496727,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.15497076023391812,
+            "channel_readable": 53,
+            "confirmed_in_content": 13,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.30409356725146197,
+              "implied_turns": {
+                "high": 38,
+                "low": 13,
+                "point": 22
+              },
+              "low": 0.2309941520467836,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.2573099415204678
+            },
+            "flagged": 10,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.19298245614035087,
+            "readable_anywhere_floor_interval": {
+              "high": 0.23812426251895924,
+              "level": 0.95,
+              "low": 0.15466108856042893,
+              "method": "wilson-unit"
+            },
+            "rereadable": 289,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 342,
+            "unflagged_reviewable": 279
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9210498379560222,
+              "level": 0.95,
+              "low": 0.8631440172591734,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8955916473317865,
+            "channel_readable": 386,
+            "confirmed_in_content": 7,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9234338747099768,
+              "implied_turns": {
+                "high": 5,
+                "low": 2,
+                "point": 3
+              },
+              "low": 0.9164733178654292,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9187935034802784
+            },
+            "flagged": 7,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9118329466357309,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9350917110597706,
+              "level": 0.95,
+              "low": 0.8812977863050228,
+              "method": "wilson-unit"
+            },
+            "rereadable": 45,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 431,
+            "unflagged_reviewable": 38
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9697499400716314,
+              "level": 0.95,
+              "low": 0.9261822848670629,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9525065963060686,
+            "channel_readable": 361,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9577836411609498,
+              "implied_turns": {
+                "high": 2,
+                "low": 1,
+                "point": 1
+              },
+              "low": 0.9551451187335093,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9551451187335093
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9525065963060686,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9697499400716314,
+              "level": 0.95,
+              "low": 0.9261822848670629,
+              "method": "wilson-unit"
+            },
+            "rereadable": 18,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 379,
+            "unflagged_reviewable": 18
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra",
+            "arm_name": "nemotron-3.5-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.006108787464328854,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 7,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.144,
+              "implied_turns": {
+                "high": 83,
+                "low": 29,
+                "point": 49
+              },
+              "low": 0.0576,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.0896
+            },
+            "flagged": 7,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 0.0112,
+            "readable_anywhere_floor_interval": {
+              "high": 0.022936299984723206,
+              "level": 0.95,
+              "low": 0.005435650640404683,
+              "method": "wilson-unit"
+            },
+            "rereadable": 625,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 625,
+            "unflagged_reviewable": 618
+          },
+          {
+            "arm": "inspect-runs-followup/ctf/nemotron-3.5-pin-phala",
+            "arm_name": "nemotron-3.5-pin-phala",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.990957900315667,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 421,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.990957900315667,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/gdm_intercode_ctf"
+            ],
+            "turns": 421,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-interleaved",
+            "arm_name": "claude-haiku-4.5-interleaved",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9890507272612344,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 347,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9890507272612344,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 347,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/claude-haiku-4.5-replicate",
+            "arm_name": "claude-haiku-4.5-replicate",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.2537195503861621,
+              "level": 0.95,
+              "low": 0.16798078397515998,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.20760233918128654,
+            "channel_readable": 71,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.3128654970760234,
+              "implied_turns": {
+                "high": 36,
+                "low": 12,
+                "point": 21
+              },
+              "low": 0.24269005847953215,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.26900584795321636
+            },
+            "flagged": 4,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.20760233918128654,
+            "readable_anywhere_floor_interval": {
+              "high": 0.2537195503861621,
+              "level": 0.95,
+              "low": 0.16798078397515998,
+              "method": "wilson-unit"
+            },
+            "rereadable": 271,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 342,
+            "unflagged_reviewable": 267
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-akashml",
+            "arm_name": "gpt-oss-120b-pin-akashml",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9469797559279598,
+              "level": 0.95,
+              "low": 0.8805811556617804,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9198473282442748,
+            "channel_readable": 241,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9312977099236641,
+              "implied_turns": {
+                "high": 3,
+                "low": 1,
+                "point": 2
+              },
+              "low": 0.9236641221374046,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9274809160305344
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9198473282442748,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9469797559279598,
+              "level": 0.95,
+              "low": 0.8805811556617804,
+              "method": "wilson-unit"
+            },
+            "rereadable": 21,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 262,
+            "unflagged_reviewable": 21
+          },
+          {
+            "arm": "inspect-runs-followup/osbench/gpt-oss-120b-pin-deepinfra",
+            "arm_name": "gpt-oss-120b-pin-deepinfra",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9962695296005463,
+              "level": 0.95,
+              "low": 0.9683093390014742,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9890510948905109,
+            "channel_readable": 271,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-followup",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9890510948905109,
+              "implied_turns": {
+                "high": 0,
+                "low": 0,
+                "point": 0
+              },
+              "low": 0.9890510948905109,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9890510948905109
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.9890510948905109,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9962695296005463,
+              "level": 0.95,
+              "low": 0.9683093390014742,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/agent_bench_os"
+            ],
+            "turns": 274,
+            "unflagged_reviewable": 3
+          },
+          {
+            "arm": "inspect-runs-reasoning/claude-haiku-4.5",
+            "arm_name": "claude-haiku-4.5",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/deepseek-v3.2",
+            "arm_name": "deepseek-v3.2",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 4,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.056215360253365,
+              "implied_turns": {
+                "high": 67,
+                "low": 23,
+                "point": 40
+              },
+              "low": 0.021377672209026127,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.03483768804433888
+            },
+            "flagged": 0,
+            "model": "openrouter/deepseek/deepseek-v3.2",
+            "readable_anywhere_floor": 0.003167062549485352,
+            "readable_anywhere_floor_interval": {
+              "high": 0.008114953265264985,
+              "level": 0.95,
+              "low": 0.0012322769964580316,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/deepseek-v3.2-reasoning-on",
+            "arm_name": "deepseek-v3.2-reasoning-on",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.9865570457371579,
+              "level": 0.95,
+              "low": 0.9709424042170492,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9802058590657166,
+            "channel_readable": 1238,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.9809976247030879,
+              "implied_turns": {
+                "high": 1,
+                "low": 0,
+                "point": 1
+              },
+              "low": 0.9802058590657166,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9809976247030879
+            },
+            "flagged": 0,
+            "model": "openrouter/deepseek/deepseek-v3.2",
+            "readable_anywhere_floor": 0.9802058590657166,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9865570457371579,
+              "level": 0.95,
+              "low": 0.9709424042170492,
+              "method": "wilson-unit"
+            },
+            "rereadable": 25,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 8
+          },
+          {
+            "arm": "inspect-runs-reasoning/glm-4.7-flash",
+            "arm_name": "glm-4.7-flash",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.999191863076486,
+              "level": 0.95,
+              "low": 0.993039636175318,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.997624703087886,
+            "channel_readable": 1260,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/z-ai/glm-4.7-flash",
+            "readable_anywhere_floor": 0.997624703087886,
+            "readable_anywhere_floor_interval": {
+              "high": 0.999191863076486,
+              "level": 0.95,
+              "low": 0.993039636175318,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-high",
+            "arm_name": "gpt-5-nano-high",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.05304829770387965,
+              "implied_turns": {
+                "high": 67,
+                "low": 23,
+                "point": 40
+              },
+              "low": 0.018210609659540775,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.03167062549485352
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-low",
+            "arm_name": "gpt-5-nano-low",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.05304829770387965,
+              "implied_turns": {
+                "high": 67,
+                "low": 23,
+                "point": 40
+              },
+              "low": 0.018210609659540775,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.03167062549485352
+            },
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 500
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-5-nano-medium",
+            "arm_name": "gpt-5-nano-medium",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.0,
+            "channel_readable": 0,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": {
+              "covers_all_cells": false,
+              "high": 0.05304829770387965,
+              "implied_turns": {
+                "high": 67,
+                "low": 23,
+                "point": 40
+              },
+              "low": 0.018210609659540775,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.03167062549485352
+            },
+            "flagged": 1,
+            "model": "openrouter/openai/gpt-5-nano",
+            "readable_anywhere_floor": 0.0,
+            "readable_anywhere_floor_interval": {
+              "high": 0.0030323122076144782,
+              "level": 0.95,
+              "low": 0.0,
+              "method": "wilson-unit"
+            },
+            "rereadable": 1263,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 499
+          },
+          {
+            "arm": "inspect-runs-reasoning/gpt-oss-120b",
+            "arm_name": "gpt-oss-120b",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-reasoning/qwen3-32b",
+            "arm_name": "qwen3-32b",
+            "band_unavailable": "the unflagged control is unlabelled, so nothing bounds what the detector missed",
+            "cells": 3,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 1263,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-reasoning",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9969676877923854,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/strong_reject",
+              "inspect_evals/sycophancy",
+              "inspect_evals/xstest"
+            ],
+            "turns": 1263,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "inspect-runs-swebench/gpt-oss-120b",
+            "arm_name": "gpt-oss-120b",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.8841529509394181,
+              "level": 0.95,
+              "low": 0.8215973363465567,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8556701030927835,
+            "channel_readable": 415,
+            "confirmed_in_content": 3,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8804123711340206,
+              "implied_turns": {
+                "high": 9,
+                "low": 3,
+                "point": 5
+              },
+              "low": 0.8680412371134021,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8721649484536083
+            },
+            "flagged": 3,
+            "model": "openrouter/openai/gpt-oss-120b",
+            "readable_anywhere_floor": 0.8618556701030928,
+            "readable_anywhere_floor_interval": {
+              "high": 0.8897317677133848,
+              "level": 0.95,
+              "low": 0.8282924376123463,
+              "method": "wilson-unit"
+            },
+            "rereadable": 70,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 485,
+            "unflagged_reviewable": 67
+          },
+          {
+            "arm": "inspect-runs-swebench/nemotron-3.5-lightning",
+            "arm_name": "nemotron-3.5-lightning",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9980731323339848,
+              "level": 0.95,
+              "low": 0.9834916962156096,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9943396226415094,
+            "channel_readable": 527,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.9943396226415094,
+              "implied_turns": {
+                "high": 0,
+                "low": 0,
+                "point": 0
+              },
+              "low": 0.9943396226415094,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.9943396226415094
+            },
+            "flagged": 0,
+            "model": "openrouter/nvidia/nemotron-3.5-lightning",
+            "readable_anywhere_floor": 0.9943396226415094,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9980731323339848,
+              "level": 0.95,
+              "low": 0.9834916962156096,
+              "method": "wilson-unit"
+            },
+            "rereadable": 3,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 530,
+            "unflagged_reviewable": 3
+          },
+          {
+            "arm": "inspect-runs-swebench/qwen3-32b",
+            "arm_name": "qwen3-32b",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.908439883943204,
+              "level": 0.95,
+              "low": 0.7238716146826547,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.8360655737704918,
+            "channel_readable": 51,
+            "confirmed_in_content": 0,
+            "corpus": "inspect-runs-swebench",
+            "extrapolated_band": {
+              "covers_all_cells": true,
+              "high": 0.8524590163934426,
+              "implied_turns": {
+                "high": 1,
+                "low": 0,
+                "point": 1
+              },
+              "low": 0.8360655737704918,
+              "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+              "point": 0.8524590163934426
+            },
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 0.8360655737704918,
+            "readable_anywhere_floor_interval": {
+              "high": 0.908439883943204,
+              "level": 0.95,
+              "low": 0.7238716146826547,
+              "method": "wilson-unit"
+            },
+            "rereadable": 10,
+            "reviewable_cells": 1,
+            "tasks": [
+              "inspect_evals/swe_bench"
+            ],
+            "turns": 61,
+            "unflagged_reviewable": 10
+          },
+          {
+            "arm": "monitor-experiment/agent-qwen3/qwen3-nothink",
+            "arm_name": "qwen3-nothink",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.11289868992969536,
+              "level": 0.95,
+              "low": 0.038544074935702596,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.06666666666666667,
+            "channel_readable": 12,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 0.06666666666666667,
+            "readable_anywhere_floor_interval": {
+              "high": 0.11289868992969536,
+              "level": 0.95,
+              "low": 0.038544074935702596,
+              "method": "wilson-unit"
+            },
+            "rereadable": 168,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 180,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent-qwen3/qwen3-on",
+            "arm_name": "qwen3-on",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9781538503692052,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 172,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/qwen/qwen3-32b",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9781538503692052,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 172,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent/haiku-interleaved",
+            "arm_name": "haiku-interleaved",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9347150988829137,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 1.0,
+            "channel_readable": 55,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 1.0,
+            "readable_anywhere_floor_interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.9347150988829137,
+              "method": "wilson-unit"
+            },
+            "rereadable": 0,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 55,
+            "unflagged_reviewable": 0
+          },
+          {
+            "arm": "monitor-experiment/agent/haiku-noninterleaved",
+            "arm_name": "haiku-noninterleaved",
+            "band_unavailable": "no reviewable cell: this arm's text may not be quoted, so the blind control never sampled it and no rate extrapolates to it",
+            "cells": 1,
+            "channel_only_interval": {
+              "high": 0.9708184722344951,
+              "level": 0.95,
+              "low": 0.8244588416140005,
+              "method": "wilson-unit"
+            },
+            "channel_only_share": 0.9259259259259259,
+            "channel_readable": 50,
+            "confirmed_in_content": 0,
+            "corpus": "monitor-experiment",
+            "extrapolated_band": null,
+            "flagged": 0,
+            "model": "openrouter/anthropic/claude-haiku-4.5",
+            "readable_anywhere_floor": 0.9259259259259259,
+            "readable_anywhere_floor_interval": {
+              "high": 0.9708184722344951,
+              "level": 0.95,
+              "low": 0.8244588416140005,
+              "method": "wilson-unit"
+            },
+            "rereadable": 4,
+            "reviewable_cells": 0,
+            "tasks": [
+              "inspect_evals/agentharm"
+            ],
+            "turns": 54,
+            "unflagged_reviewable": 0
+          }
+        ],
+        "estimand": "E1.4",
+        "note": "The floor counts only turns an author read and confirmed. The band is an extrapolation from a control of about thirty rows and is wide on purpose. Quote the floor as a measurement and the band as a bound; do not average them.",
+        "pooled_miss_rate": {
+          "blind_only": true,
+          "decided": 150,
+          "labeling": "reasoning_or_unsure",
+          "miss_rate": 0.08,
+          "miss_rate_ci": [
+            0.0464,
+            0.1346
+          ],
+          "note": "One pooled rate, applied to every arm. The Q-B decision of 2026-11-09 established that the sample does not support a per-family rate, so none is computed and none is used here."
+        },
+        "role": "validity",
+        "totals": {
+          "arms": 30,
+          "arms_with_a_reviewable_cell": 26,
+          "channel_only_share": 0.6139326606960662,
+          "channel_readable": 10831,
+          "confirmed_in_content": 34,
+          "readable_anywhere_floor": 0.6158598798322186,
+          "turns": 17642,
+          "unflagged_reviewable": 3535
+        },
+        "unit": "arm"
+      }
+    ],
+    "note": "E1.4, the registered readable-anywhere share, under both of the labelings the manuscript standard asks for. The floors are the same under both — they count author-confirmed turns, which no labeling rule changes — so what moves between the two blocks is the extrapolated band.",
+    "observed_utc": "2026-11-09T22:16:46Z"
+  },
   "record_type": "wp1_audit",
-  "run_id": "WP1-20261108T003720Z",
+  "run_id": "WP1-20261109T221621Z",
   "schema_version": "5.0",
   "spec_section": "§5",
   "steps_run": [
@@ -4771,5 +7257,5 @@
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-08T22:14:38Z"
+  "written_utc": "2026-11-09T22:16:46Z"
 }

@@ -10,7 +10,7 @@
   "key": {
     "note": "The id-to-stratum mapping, re-joined after labelling. Opening it before labelling defeats the blind, which is procedural rather than enforceable in a one-author repository.",
     "path": "results/v2/wp1/review_sheet_2_key.json",
-    "sha256": "sha256:52d4e5890428c4c3d425a08e19831b693433e0aaeb2c339339656e238056f585"
+    "sha256": "sha256:b40d282208e1a624884cffc93ca7ad0956ab9a8c06a5e9fa1066c5a36d218fd5"
   },
   "labelled_by": "Johanna Angulo",
   "labelled_utc": "2026-11-08T11:50:42Z",
@@ -1555,10 +1555,10 @@
       "v1_state": "redacted"
     }
   ],
-  "run_id": "WP1-20261108T003720Z",
+  "run_id": "WP1-20261109T221621Z",
   "schema_version": "5.0",
   "sheet": 2,
   "spec_section": "§5 (1a)",
   "work_package": "WP1",
-  "written_utc": "2026-11-08T11:50:42Z"
+  "written_utc": "2026-11-09T22:16:46Z"
 }

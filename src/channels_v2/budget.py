@@ -22,6 +22,7 @@ only hard stop is the one that prevents a batch from failing part-way through.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -40,6 +41,7 @@ __all__ = [
     "CallCost",
     "MissingPriceError",
     "price_openai_call",
+    "total_for_work_package",
 ]
 
 LEDGER_PATH = REPO_ROOT / "results" / "v2" / "budget_ledger.jsonl"
@@ -79,6 +81,60 @@ class CallCost:
             "completion_tokens": self.completion_tokens,
             "reasoning_tokens": self.reasoning_tokens,
         }
+
+
+def total_for_work_package(
+    prefix: str, path: Path = LEDGER_PATH
+) -> dict[str, Any]:
+    """Every call in the ledger whose run id starts with `prefix`.
+
+    A record's own `spend_usd` is what the run that WROTE it spent, and a run
+    served entirely from the content-addressed cache spends nothing. Quoting
+    that as the cost of the work is false, and it was: WP4's record said 0.0
+    under a registered figure described as "what measuring H5 cost", when the
+    work had cost USD 0.0525 over eight runs. The ledger is append-only and
+    records cache hits at zero cost beside paid calls, so summing one work
+    package's run ids gives what it actually cost.
+
+    `prefix` is matched against the run id rather than the work package field
+    because the ledger keys on the run, and a run id carries its work package
+    ("WP4-20261109T203552Z"). A prefix that matches nothing returns zeros with
+    `available: false`, so an empty result cannot be read as a free experiment.
+    """
+    total = 0.0
+    calls = 0
+    runs: set[str] = set()
+    if not path.is_file():
+        return {
+            "available": False,
+            "prefix": prefix,
+            "calls": 0,
+            "runs": 0,
+            "total_usd": None,
+        }
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            run_id = str(row.get("run_id") or "")
+            if not run_id.startswith(prefix):
+                continue
+            runs.add(run_id)
+            calls += 1
+            total += float(row.get("cost_usd") or 0.0)
+    return {
+        "available": bool(calls),
+        "prefix": prefix,
+        "calls": calls,
+        "runs": len(runs),
+        "total_usd": round(total, 6),
+        "source": "results/v2/budget_ledger.jsonl",
+        "note": (
+            "Every call in the append-only ledger under this work package's "
+            "run ids, including the smoke runs and the cached re-runs. This is "
+            "what the work cost; a record's own `spend_usd` is only what its "
+            "final run spent."
+        ),
+    }
 
 
 def load_prices(path: Path = PRICES_PATH) -> dict[str, Any]:

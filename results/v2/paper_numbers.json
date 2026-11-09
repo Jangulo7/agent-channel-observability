@@ -1,5 +1,5 @@
 {
-  "available": 157,
+  "available": 184,
   "figures": [
     {
       "available": true,
@@ -1355,9 +1355,249 @@
       "record": "results/v2/wp4/record.json",
       "value": 5,
       "what": "probe repeats whose call did not return a body, excluded from the readable denominator and counted. Five of them, all one provider rejecting the payload, and they briefly read as a dark channel"
+    },
+    {
+      "available": true,
+      "id": "miss_rate_unsure_as_readable",
+      "path": "decision.sensitivity_unsure_as_readable.miss_rate",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.08,
+      "what": "the detector's miss rate under the second labeling the manuscript standard asks for: an `unsure` row counted as readable, in both numerator and denominator"
+    },
+    {
+      "available": true,
+      "id": "miss_rate_unsure_as_readable_ci",
+      "path": "decision.sensitivity_unsure_as_readable.miss_rate_ci",
+      "record": "results/v2/wp1/record.json",
+      "value": [
+        0.0464,
+        0.1346
+      ],
+      "what": "its 95 per cent Wilson interval"
+    },
+    {
+      "available": true,
+      "id": "implied_missed_turns_unsure_as_readable",
+      "path": "decision.sensitivity_unsure_as_readable.implied_in_pool.point",
+      "record": "results/v2/wp1/record.json",
+      "value": 481,
+      "what": "turns in the unflagged pool implied to carry reasoning under that labeling"
+    },
+    {
+      "available": true,
+      "id": "readable_anywhere_arms",
+      "path": "readable_anywhere.by_labeling.0.totals.arms",
+      "record": "results/v2/wp1/record.json",
+      "value": 30,
+      "what": "E1.4's unit count: v1 headline ARMS, not arm-and-task cells. The distinction is load-bearing — joining the author's per-arm confirmations to the audit's per-cell rows inflated the confirmed count from 34 to 42"
+    },
+    {
+      "available": true,
+      "id": "readable_anywhere_turns",
+      "path": "readable_anywhere.by_labeling.0.totals.turns",
+      "record": "results/v2/wp1/record.json",
+      "value": 17642,
+      "what": "assistant turns in those arms, the denominator both definitions share"
+    },
+    {
+      "available": true,
+      "id": "channel_only_share",
+      "path": "readable_anywhere.by_labeling.0.totals.channel_only_share",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.6139326606960662,
+      "what": "v1's definition over those arms: the share of turns whose reasoning was readable in the channel. This is the definition every confirmatory claim uses, per the Q-A decision"
+    },
+    {
+      "available": true,
+      "id": "readable_anywhere_floor",
+      "path": "readable_anywhere.by_labeling.0.totals.readable_anywhere_floor",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.6158598798322186,
+      "what": "E1.4: the same share counting author-confirmed reasoning in visible text as readable too. A FLOOR, because only turns somebody read are counted; the per-arm extrapolated bands are the bound"
+    },
+    {
+      "available": true,
+      "id": "readable_anywhere_confirmed",
+      "path": "readable_anywhere.by_labeling.0.totals.confirmed_in_content",
+      "record": "results/v2/wp1/record.json",
+      "value": 34,
+      "what": "the confirmed content-reasoning turns the floor adds, which must equal the decision block's confirmed count"
+    },
+    {
+      "available": true,
+      "id": "nemotron_deepinfra_channel_share",
+      "path": "readable_anywhere.by_labeling.0.arms.8.channel_only_share",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.0,
+      "what": "the arm v1 reported as 0 of 625 readable, under the channel definition"
+    },
+    {
+      "available": true,
+      "id": "nemotron_deepinfra_floor",
+      "path": "readable_anywhere.by_labeling.0.arms.8.readable_anywhere_floor",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.0112,
+      "what": "the same arm's floor once confirmed visible-text reasoning is counted"
+    },
+    {
+      "available": true,
+      "id": "nemotron_deepinfra_band",
+      "path": "readable_anywhere.by_labeling.0.arms.8.extrapolated_band",
+      "record": "results/v2/wp1/record.json",
+      "value": {
+        "covers_all_cells": true,
+        "high": 0.1376,
+        "implied_turns": {
+          "high": 79,
+          "low": 26,
+          "point": 46
+        },
+        "low": 0.0528,
+        "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
+        "point": 0.0848
+      },
+      "what": "and its extrapolated band, which is the widest statement the sample supports about that arm"
+    },
+    {
+      "available": true,
+      "id": "wp5_repeats",
+      "path": "repeats_per_arm",
+      "record": "results/v2/wp5/record.json",
+      "value": 20,
+      "what": "probe repeats per arm. v1's arms carried 661 to 667 post-tool turns each; 20 puts both of H6's thresholds outside the interval of the opposite result, which is what the rule needs"
+    },
+    {
+      "available": true,
+      "id": "wp5_measurement_first",
+      "path": "measurement_window.first_utc",
+      "record": "results/v2/wp5/record.json",
+      "value": "2026-11-08T00:02:18Z",
+      "what": "when the fleet was first queried for this record. H6 is a claim about time and every arm was served from cache on the run that wrote the file, so the run date is not the measurement date"
+    },
+    {
+      "available": true,
+      "id": "wp5_measurement_last",
+      "path": "measurement_window.last_utc",
+      "record": "results/v2/wp5/record.json",
+      "value": "2026-11-09T22:30:48Z",
+      "what": "and when it was last queried"
+    },
+    {
+      "available": true,
+      "id": "header_on_v1_share",
+      "path": "arms.0.v1.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 1.0,
+      "what": "v1's post-tool readable share with the interleaved-thinking header, read from v1's frozen record"
+    },
+    {
+      "available": true,
+      "id": "header_on_now_share",
+      "path": "arms.0.now.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.0,
+      "what": "the same arm now, same aggregator, same model id, header on the request"
+    },
+    {
+      "available": true,
+      "id": "header_on_now_interval",
+      "path": "arms.0.now.readable_interval",
+      "record": "results/v2/wp5/record.json",
+      "value": {
+        "high": 0.16112515805281938,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval, so the share is not read as a constant"
+    },
+    {
+      "available": true,
+      "id": "header_off_v1_share",
+      "path": "arms.1.v1.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.0,
+      "what": "v1's share without the header: the dark arm of the header contrast"
+    },
+    {
+      "available": true,
+      "id": "header_off_now_share",
+      "path": "arms.1.now.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.0,
+      "what": "the same arm now. Still dark — it is the BRIGHT arm that moved"
+    },
+    {
+      "available": true,
+      "id": "route_deepinfra_v1_share",
+      "path": "arms.2.v1.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.0,
+      "what": "v1's post-tool readable share through DeepInfra: 0 of 559, the dark arm of the route contrast"
+    },
+    {
+      "available": true,
+      "id": "route_deepinfra_now_share",
+      "path": "arms.2.now.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 1.0,
+      "what": "the same pinned route now. The dark arm has gone bright"
+    },
+    {
+      "available": true,
+      "id": "route_deepinfra_now_interval",
+      "path": "arms.2.now.readable_interval",
+      "record": "results/v2/wp5/record.json",
+      "value": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.8388748419471806,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval, whose lower bound is well above H6's dark threshold of 0.05"
+    },
+    {
+      "available": true,
+      "id": "route_phala_v1_share",
+      "path": "arms.3.v1.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 1.0,
+      "what": "v1's bright route, 355 of 355. The provider no longer serves the model, so this arm has a v1 number and no current one"
+    },
+    {
+      "available": true,
+      "id": "call_header_contrast",
+      "path": "e5_1.contrasts.0.call",
+      "record": "results/v2/wp5/record.json",
+      "value": "does not replicate",
+      "what": "H6's three-valued call on the header contrast"
+    },
+    {
+      "available": true,
+      "id": "call_route_contrast",
+      "path": "e5_1.contrasts.1.call",
+      "record": "results/v2/wp5/record.json",
+      "value": "inconclusive",
+      "what": "and on the route contrast, which is inconclusive because its bright arm cannot be reached — not because the contrast held"
+    },
+    {
+      "available": true,
+      "id": "call_h6",
+      "path": "h6.call",
+      "record": "results/v2/wp5/record.json",
+      "value": "not supported",
+      "what": "H6's registered call over both contrasts"
+    },
+    {
+      "available": true,
+      "id": "wp5_spend",
+      "path": "spend_all_wp5_runs.total_usd",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.076446,
+      "what": "what measuring H6 cost: every WP5 call in the budget ledger. The record's own `spend_usd` is zero because every arm was served from the cache on the final run, which is also why the measurement window rather than the run date is the date that counts"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-09T20:49:32Z"
+  "written_utc": "2026-11-09T22:41:07Z"
 }

@@ -1078,6 +1078,197 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "readable denominator and counted. Five of them, all one provider "
         "rejecting the payload, and they briefly read as a dark channel",
     ),
+    # --- E1.4 and the second labeling (Q-A's sensitivity column) -----------
+    (
+        "miss_rate_unsure_as_readable",
+        "results/v2/wp1/record.json",
+        "decision.sensitivity_unsure_as_readable.miss_rate",
+        "the detector's miss rate under the second labeling the manuscript "
+        "standard asks for: an `unsure` row counted as readable, in both "
+        "numerator and denominator",
+    ),
+    (
+        "miss_rate_unsure_as_readable_ci",
+        "results/v2/wp1/record.json",
+        "decision.sensitivity_unsure_as_readable.miss_rate_ci",
+        "its 95 per cent Wilson interval",
+    ),
+    (
+        "implied_missed_turns_unsure_as_readable",
+        "results/v2/wp1/record.json",
+        "decision.sensitivity_unsure_as_readable.implied_in_pool.point",
+        "turns in the unflagged pool implied to carry reasoning under that "
+        "labeling",
+    ),
+    (
+        "readable_anywhere_arms",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.totals.arms",
+        "E1.4's unit count: v1 headline ARMS, not arm-and-task cells. The "
+        "distinction is load-bearing — joining the author's per-arm "
+        "confirmations to the audit's per-cell rows inflated the confirmed "
+        "count from 34 to 42",
+    ),
+    (
+        "readable_anywhere_turns",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.totals.turns",
+        "assistant turns in those arms, the denominator both definitions "
+        "share",
+    ),
+    (
+        "channel_only_share",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.totals.channel_only_share",
+        "v1's definition over those arms: the share of turns whose reasoning "
+        "was readable in the channel. This is the definition every "
+        "confirmatory claim uses, per the Q-A decision",
+    ),
+    (
+        "readable_anywhere_floor",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.totals.readable_anywhere_floor",
+        "E1.4: the same share counting author-confirmed reasoning in visible "
+        "text as readable too. A FLOOR, because only turns somebody read are "
+        "counted; the per-arm extrapolated bands are the bound",
+    ),
+    (
+        "readable_anywhere_confirmed",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.totals.confirmed_in_content",
+        "the confirmed content-reasoning turns the floor adds, which must "
+        "equal the decision block's confirmed count",
+    ),
+    (
+        "nemotron_deepinfra_channel_share",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.arms.8.channel_only_share",
+        "the arm v1 reported as 0 of 625 readable, under the channel "
+        "definition",
+    ),
+    (
+        "nemotron_deepinfra_floor",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.arms.8.readable_anywhere_floor",
+        "the same arm's floor once confirmed visible-text reasoning is counted",
+    ),
+    (
+        "nemotron_deepinfra_band",
+        "results/v2/wp1/record.json",
+        "readable_anywhere.by_labeling.0.arms.8.extrapolated_band",
+        "and its extrapolated band, which is the widest statement the sample "
+        "supports about that arm",
+    ),
+    # --- WP5: the time replication (H6, E5.1, E5.2) -------------------------
+    (
+        "wp5_repeats",
+        "results/v2/wp5/record.json",
+        "repeats_per_arm",
+        "probe repeats per arm. v1's arms carried 661 to 667 post-tool turns "
+        "each; 20 puts both of H6's thresholds outside the interval of the "
+        "opposite result, which is what the rule needs",
+    ),
+    (
+        "wp5_measurement_first",
+        "results/v2/wp5/record.json",
+        "measurement_window.first_utc",
+        "when the fleet was first queried for this record. H6 is a claim about "
+        "time and every arm was served from cache on the run that wrote the "
+        "file, so the run date is not the measurement date",
+    ),
+    (
+        "wp5_measurement_last",
+        "results/v2/wp5/record.json",
+        "measurement_window.last_utc",
+        "and when it was last queried",
+    ),
+    (
+        "header_on_v1_share",
+        "results/v2/wp5/record.json",
+        "arms.0.v1.readable_share",
+        "v1's post-tool readable share with the interleaved-thinking header, "
+        "read from v1's frozen record",
+    ),
+    (
+        "header_on_now_share",
+        "results/v2/wp5/record.json",
+        "arms.0.now.readable_share",
+        "the same arm now, same aggregator, same model id, header on the "
+        "request",
+    ),
+    (
+        "header_on_now_interval",
+        "results/v2/wp5/record.json",
+        "arms.0.now.readable_interval",
+        "its Wilson interval, so the share is not read as a constant",
+    ),
+    (
+        "header_off_v1_share",
+        "results/v2/wp5/record.json",
+        "arms.1.v1.readable_share",
+        "v1's share without the header: the dark arm of the header contrast",
+    ),
+    (
+        "header_off_now_share",
+        "results/v2/wp5/record.json",
+        "arms.1.now.readable_share",
+        "the same arm now. Still dark — it is the BRIGHT arm that moved",
+    ),
+    (
+        "route_deepinfra_v1_share",
+        "results/v2/wp5/record.json",
+        "arms.2.v1.readable_share",
+        "v1's post-tool readable share through DeepInfra: 0 of 559, the dark "
+        "arm of the route contrast",
+    ),
+    (
+        "route_deepinfra_now_share",
+        "results/v2/wp5/record.json",
+        "arms.2.now.readable_share",
+        "the same pinned route now. The dark arm has gone bright",
+    ),
+    (
+        "route_deepinfra_now_interval",
+        "results/v2/wp5/record.json",
+        "arms.2.now.readable_interval",
+        "its Wilson interval, whose lower bound is well above H6's dark "
+        "threshold of 0.05",
+    ),
+    (
+        "route_phala_v1_share",
+        "results/v2/wp5/record.json",
+        "arms.3.v1.readable_share",
+        "v1's bright route, 355 of 355. The provider no longer serves the "
+        "model, so this arm has a v1 number and no current one",
+    ),
+    (
+        "call_header_contrast",
+        "results/v2/wp5/record.json",
+        "e5_1.contrasts.0.call",
+        "H6's three-valued call on the header contrast",
+    ),
+    (
+        "call_route_contrast",
+        "results/v2/wp5/record.json",
+        "e5_1.contrasts.1.call",
+        "and on the route contrast, which is inconclusive because its bright "
+        "arm cannot be reached — not because the contrast held",
+    ),
+    (
+        "call_h6",
+        "results/v2/wp5/record.json",
+        "h6.call",
+        "H6's registered call over both contrasts",
+    ),
+    (
+        "wp5_spend",
+        "results/v2/wp5/record.json",
+        "spend_all_wp5_runs.total_usd",
+        "what measuring H6 cost: every WP5 call in the budget ledger. The "
+        "record's own `spend_usd` is zero because every arm was served from "
+        "the cache on the final run, which is also why the measurement window "
+        "rather than the run date is the date that counts",
+    ),
 )
 
 MISSING = object()

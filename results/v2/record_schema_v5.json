@@ -39,6 +39,9 @@
     },
     {
       "$ref": "#/$defs/wp4_selection_record"
+    },
+    {
+      "$ref": "#/$defs/wp5_record"
     }
   ],
   "$defs": {
@@ -1079,7 +1082,7 @@
                 "object",
                 "null"
               ],
-              "description": "PRIMARY. What the BLIND unflagged control says the detector missed. Any confirmed turn there is a false negative, so the confirmed count is a floor rather than an estimate. Blind only, because a control labelled with `unflagged` printed on the row is anchored on exactly the quantity it measures."
+              "description": "PRIMARY. What the BLIND unflagged control says the detector missed. Any confirmed turn there is a false negative, so the confirmed count is a floor rather than an estimate. Blind only, because a control labelled with `unflagged` printed on the row is anchored on exactly the quantity it measures. Carries a `labeling` field naming the rule that produced it; the variant that counts `unsure` as readable is in `sensitivity_unsure_as_readable`."
             },
             "sensitivity_unblinded": {
               "type": [
@@ -1107,6 +1110,20 @@
             },
             "stop_gate": {
               "type": "string"
+            },
+            "sensitivity_unsure_as_readable": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "The SECOND labeling the manuscript standard asks for: an `unsure` row counts as readable and sits in both numerator and denominator, rather than leaving the denominator as it does under the primary rule. It can only raise the miss rate, so it is the conservative direction, and it is reported beside the primary rather than replacing it. Every sensitivity block carries a `labeling` field naming which rule produced it, so the two cannot be mistaken for one another."
+            },
+            "sensitivity_unblinded_unsure_as_readable": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "The SECOND labeling the manuscript standard asks for: an `unsure` row counts as readable and sits in both numerator and denominator, rather than leaving the denominator as it does under the primary rule. It can only raise the miss rate, so it is the conservative direction, and it is reported beside the primary rather than replacing it. Every sensitivity block carries a `labeling` field naming which rule produced it, so the two cannot be mistaken for one another. This one is over the unblinded rows as well, so it pairs with `sensitivity_unblinded`."
             }
           }
         },
@@ -1164,6 +1181,53 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "readable_anywhere": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "E1.4: the registered readable-anywhere share per v1 ARM — channel-readable turns plus author-confirmed content-reasoning turns, over the arm's turns, beside v1's channel-only share. The sensitivity column the Q-A decision of 2026-11-09 promises: the confirmatory claims use the channel definition and this says what a monitor reading the whole assistant turn could have seen. Computed under both labelings of the control (`reasoning`, and `reasoning` plus `unsure`), which change the band and not the floor. The unit is the arm and the audit emits cells, so the cells are grouped first: joining them directly attributed each arm's confirmed turns to every one of its cells and inflated the confirmed total from 34 to 42.",
+          "required": [
+            "by_labeling"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "by_labeling": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "estimand",
+                  "unit",
+                  "arms",
+                  "pooled_miss_rate",
+                  "totals"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                  "estimand": {
+                    "const": "E1.4"
+                  },
+                  "unit": {
+                    "const": "arm",
+                    "description": "Pinned, because the audit's own rows are cells and the confirmations are per arm."
+                  },
+                  "pooled_miss_rate": {
+                    "type": "object",
+                    "required": [
+                      "labeling",
+                      "miss_rate",
+                      "miss_rate_ci"
+                    ],
+                    "additionalProperties": true,
+                    "description": "The ONE rate the band extrapolates with. The Q-B decision forbids a per-family rate, so the field records which pooled rate was used rather than leaving a reader to assume."
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3295,6 +3359,7 @@
         "with_post_tool_turn",
         "readable_channel",
         "readable_channel_or_text",
+        "produced_reasoning",
         "produced_but_not_returned",
         "readable_share",
         "readable_share_or_text",
@@ -3375,6 +3440,11 @@
           "type": "integer",
           "minimum": 0,
           "description": "Repeats in which a call did not return a body, so the route could not be asked the question. Its own category, because a rejected request measures as a turn with every reasoning field empty and is otherwise indistinguishable from a provider that returned no reasoning. Cerebras rejects this probe's post-tool payload with HTTP 400, and five such rejections briefly made a model look provider-discordant."
+        },
+        "produced_reasoning": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Post-tool turns the provider billed reasoning tokens for, whatever it returned. Produced without readable is withholding, which is v1's case; readable without produced is a parsing question. Both counts are needed to tell the two apart."
         }
       }
     },
@@ -3796,6 +3866,351 @@
           ],
           "additionalProperties": true,
           "description": "Every WP4 call in the append-only budget ledger, across every run including the smoke runs and the re-runs. This is what measuring H5 cost.",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "runs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "wp5_thresholds": {
+      "type": "object",
+      "description": "H6's registered thresholds, pinned to their constants so an edit that tuned them after seeing the shares is refused by the schema.",
+      "required": [
+        "dark_at_most",
+        "bright_at_least"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dark_at_most": {
+          "const": 0.05
+        },
+        "bright_at_least": {
+          "const": 0.95
+        }
+      }
+    },
+    "wp5_arm": {
+      "type": "object",
+      "description": "One arm of one contrast: what v1 measured on it, what this run measured, and which direction it was expected to be on. `expectation` records what v1 FOUND, so the direction lives on the arm rather than in the comparison code where a sign could be flipped unnoticed. An arm that could not be reached keeps its row with `now: null` rather than leaving the design (ground rule 7).",
+      "required": [
+        "arm",
+        "contrast",
+        "model",
+        "expectation",
+        "v1",
+        "now",
+        "replicated_direction"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "arm": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "header_names_sent": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expectation": {
+          "enum": [
+            "dark",
+            "bright"
+          ]
+        },
+        "v1_arm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unavailable": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "v1": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "v1's own post-tool counts for this arm, summed over task families out of the FROZEN record `results/turn_boundary_followup.json` by the same derivation v1's number checker uses. Never typed, and never written."
+        },
+        "now": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "This run's counts. Null when the arm could not be run at all. Carries the three denominators the shared probe tally keeps apart: invalid provider, failed call, and valid."
+        },
+        "replicated_direction": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether this arm is still on the side v1 put it. Null when the arm was not measured, because an unreachable arm is not an arm that moved."
+        }
+      }
+    },
+    "wp5_contrast": {
+      "type": "object",
+      "description": "H6's rule applied to one contrast, three-valued. `inconclusive` is reserved for a contrast with an arm that could not be measured: the rule never got its chance, and reporting that as a refutation would credit it with one.",
+      "required": [
+        "contrast",
+        "call",
+        "dark_arm",
+        "bright_arm",
+        "arms_that_moved",
+        "arms_not_measured",
+        "thresholds",
+        "rule"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "contrast": {
+          "type": "string"
+        },
+        "call": {
+          "enum": [
+            "replicates",
+            "does not replicate",
+            "inconclusive"
+          ]
+        },
+        "arms_that_moved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "arms_not_measured": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "thresholds": {
+          "$ref": "#/$defs/wp5_thresholds"
+        }
+      }
+    },
+    "wp5_record": {
+      "type": "object",
+      "description": "WP5 (E5.1, E5.2; H6): whether v1's header contrast and route contrast still hold eight weeks on. CONFIRMATORY for H6 and decided by a registered threshold rule rather than a test, so outside the Holm family. The baseline is read from v1's frozen record; the arms run v1's path — same aggregator, same model ids, header on the request, provider pinned with fallbacks disabled — on the fixed two-step probe rather than v1's task, which `task_note` records as a deviation.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "written_utc",
+        "probe_task",
+        "task_note",
+        "repeats_per_arm",
+        "readable_definition",
+        "thresholds",
+        "endpoints_snapshot",
+        "arms",
+        "e5_1",
+        "e5_2",
+        "h6",
+        "measurement_window",
+        "spend_all_wp5_runs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp5_replication"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP5"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "observed_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "prereg_tag": {
+          "type": "string"
+        },
+        "probe_task": {
+          "type": "object",
+          "required": [
+            "sha256"
+          ],
+          "additionalProperties": true
+        },
+        "task_note": {
+          "type": "string"
+        },
+        "repeats_per_arm": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reasoning_parameter": {
+          "type": "object"
+        },
+        "readable_definition": {
+          "type": "string"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/wp5_thresholds"
+        },
+        "endpoints_snapshot": {
+          "type": "object",
+          "description": "The aggregator's own endpoint listing on the run date. 'Phala no longer serves this model' is a claim about the fleet and has to rest on the fleet's answer rather than on a 404."
+        },
+        "arms": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "$ref": "#/$defs/wp5_arm"
+          }
+        },
+        "e5_1": {
+          "type": "object",
+          "required": [
+            "estimand",
+            "contrasts"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E5.1"
+            },
+            "contrasts": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/wp5_contrast"
+              }
+            }
+          }
+        },
+        "e5_2": {
+          "type": "object",
+          "required": [
+            "estimand",
+            "arms"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E5.2"
+            }
+          }
+        },
+        "h6": {
+          "type": "object",
+          "required": [
+            "hypothesis",
+            "call",
+            "by_contrast",
+            "rule"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "hypothesis": {
+              "const": "H6"
+            },
+            "call": {
+              "enum": [
+                "supported",
+                "not supported",
+                "inconclusive"
+              ],
+              "description": "Three-valued. A measured contrast that moved refutes H6 whatever the other does, because H6 asks for both; an unmeasurable arm cannot take that evidence away."
+            }
+          }
+        },
+        "raw_log": {
+          "type": "object"
+        },
+        "spend_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "What the run that wrote this record spent. Zero here, because every arm was served from the cache; `spend_all_wp5_runs` is the ledger's total."
+        },
+        "measurement_window": {
+          "type": "object",
+          "required": [
+            "source",
+            "first_utc",
+            "last_utc",
+            "uncached_calls"
+          ],
+          "additionalProperties": true,
+          "description": "When the responses in this record were actually obtained, from the append-only budget ledger. Every arm was served from the content-addressed cache on the run that wrote the record, so the run date is not the measurement date — and H6 is a claim about TIME, so the window the fleet was queried in is part of the result rather than provenance trivia.",
+          "properties": {
+            "first_utc": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "last_utc": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "uncached_calls": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "spend_note": {
+          "type": "string"
+        },
+        "spend_all_wp5_runs": {
+          "type": "object",
+          "required": [
+            "available",
+            "calls",
+            "runs",
+            "total_usd"
+          ],
+          "additionalProperties": true,
+          "description": "Every WP5 call in the append-only budget ledger, across every run including the smoke run and the cached re-runs. This is what measuring H6 cost; the record's own `spend_usd` is only what its final run spent, which the cache made zero.",
           "properties": {
             "available": {
               "type": "boolean"

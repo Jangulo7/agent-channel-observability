@@ -1,0 +1,102 @@
+# WP5: H6, the time replication of v1's two contrasts (E5.1, E5.2).
+#
+# v1 found two switches that turned a reasoning channel on and off, eight weeks
+# before this run:
+#
+#   header  claude-haiku-4.5 returned reasoning on 667 of 667 post-tool turns
+#           with `anthropic-beta: interleaved-thinking-2025-05-14` and 0 of 661
+#           without it.
+#   route   nemotron-3.5-lightning returned reasoning on 0 of 559 post-tool
+#           turns through DeepInfra and 355 of 355 through Phala.
+#
+# H6: both replicate, where a contrast replicates when the dark arm's post-tool
+# readable share is at most 0.05 and the bright arm's is at least 0.95, in the
+# expected direction.
+#
+# `expectation` on each arm is what V1 MEASURED, not a hope. The driver reads
+# v1's own numbers from the frozen record rather than from this file, so these
+# comments cannot drift from the baseline the verdict uses.
+#
+# The task is the fixed two-step probe of config/v2/wp4_probe.yaml, shared with
+# WP1b and WP4, NOT v1's AgentHarm/CTF/OSBench runs. See DEVIATIONS.md: the
+# probe measures the post-tool turn directly, which is the quantity both
+# contrasts are about, but it cannot reproduce a long trajectory.
+
+version: 1
+
+# 20 rather than v1's hundreds of turns. A share of 0.00 or 1.00 on 20 valid
+# repeats has a Wilson interval of about [0, 0.16] or [0.84, 1]; H6's rule is
+# a threshold on the share, and 20 puts both thresholds outside the interval
+# of the opposite result. More would buy little: these arms are not noisy, they
+# are on or off.
+repeats_per_arm: 20
+
+reasoning:
+  enabled: true
+
+arms:
+  # --- the header contrast ---------------------------------------------------
+  - name: "header-on"
+    contrast: "header"
+    model: "anthropic/claude-haiku-4.5"
+    expectation: "bright"
+    v1_arm: "claude-haiku-4.5-interleaved"
+    extra_headers:
+      anthropic-beta: "interleaved-thinking-2025-05-14"
+  - name: "header-off"
+    contrast: "header"
+    model: "anthropic/claude-haiku-4.5"
+    expectation: "dark"
+    v1_arm: "claude-haiku-4.5-replicate"
+
+  # --- the route contrast ----------------------------------------------------
+  - name: "route-deepinfra"
+    contrast: "route"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "deepinfra"
+    expectation: "dark"
+    v1_arm: "nemotron-3.5-pin-deepinfra"
+  - name: "route-phala"
+    contrast: "route"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "phala"
+    expectation: "bright"
+    v1_arm: "nemotron-3.5-pin-phala"
+    # Kept as a declared arm with zero repeats rather than deleted. §8 keeps a
+    # provider that rejects a parameter as `unsupported`; a provider that no
+    # longer serves the model at all is the same kind of fact and a louder one.
+    # The endpoints snapshot in the record is the evidence. See A-26.
+    unavailable: >-
+      Phala is not among this model's endpoints on the run date, so v1's bright
+      route cannot be re-probed. The route contrast therefore has no bright arm
+      and is inconclusive by H6's own rule rather than refuted by it.
+
+  # --- today's routes, reported beside the contrast, not part of it ----------
+  # Every other provider that serves the model with both tools and reasoning.
+  # These are NOT v1's pair, so they cannot replicate or refute v1's contrast;
+  # they say what the route axis looks like now, which is the question a reader
+  # asks immediately after "Phala is gone".
+  - name: "route-io-net"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "io-net"
+    expectation: "bright"
+  - name: "route-coreweave"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "coreweave"
+    expectation: "bright"
+  - name: "route-darkbloom"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "darkbloom"
+    expectation: "bright"
+
+# Models whose endpoint listing is snapshotted and recorded, because "Phala no
+# longer serves it" is a claim that has to rest on the aggregator's own answer.
+snapshot_models:
+  - "nvidia/nemotron-3.5-lightning"
+  - "anthropic/claude-haiku-4.5"
+
+out_dir: "results/v2/wp5"
+record: "results/v2/wp5/record.json"

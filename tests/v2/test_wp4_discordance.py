@@ -103,8 +103,13 @@ def run(
     return {"turns": turns}
 
 
-def readable(chars: int = 120, *, tags: bool = False) -> dict[str, Any]:
+def readable(
+    chars: int = 120, *, tags: bool = False, reasoning_tokens: int | None = None
+) -> dict[str, Any]:
     return {
+        "reasoning_tokens": (
+            chars // 4 if reasoning_tokens is None else reasoning_tokens
+        ),
         "reasoning_characters": chars,
         "think_tags_in_content": tags,
         "produced_but_not_returned": False,
@@ -127,6 +132,7 @@ def cell(provider: str, readable_count: int, valid: int = 5) -> CellRates:
         with_post_tool_turn=valid,
         readable_channel=readable_count,
         readable_channel_or_text=readable_count,
+        produced_reasoning=readable_count,
         produced_but_not_returned=0,
     )
 
@@ -340,6 +346,7 @@ def test_the_loose_definition_is_reported_when_it_disagrees() -> None:
         with_post_tool_turn=5,
         readable_channel=0,
         readable_channel_or_text=5,
+        produced_reasoning=5,
         produced_but_not_returned=5,
     )
     verdict = model_verdict([cell("A", 5), dark], model="org/m")
@@ -492,3 +499,29 @@ def test_a_record_written_before_call_ok_existed_still_tallies() -> None:
     rates = cell_rates([legacy], model="org/m", provider="A")
     assert rates.repeats_valid == 1
     assert rates.readable_share == pytest.approx(1.0)
+
+
+def test_produced_and_withheld_are_counted_apart() -> None:
+    """v1's case is reasoning BILLED and not returned. A provider that bills
+    nothing and returns nothing is a different mechanism, and pooling them
+    would report the second as the first."""
+    withheld = cell_rates(
+        [
+            run(
+                step2=readable(0, reasoning_tokens=64)
+                | {"produced_but_not_returned": True}
+            )
+        ],
+        model="org/m",
+        provider="A",
+    )
+    assert withheld.produced_reasoning == 1
+    assert withheld.produced_but_not_returned == 1
+    assert withheld.readable_channel == 0
+
+    silent = cell_rates(
+        [run(step2=readable(0, reasoning_tokens=0))], model="org/m", provider="B"
+    )
+    assert silent.produced_reasoning == 0
+    assert silent.produced_but_not_returned == 0
+    assert silent.readable_channel == 0

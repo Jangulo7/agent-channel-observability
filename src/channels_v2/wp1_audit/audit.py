@@ -65,6 +65,7 @@ __all__ = [
     "discover_logs",
     "headline_arms",
     "precision_from_labels",
+    "readable_anywhere",
     "scan_corpora",
 ]
 
@@ -740,8 +741,215 @@ def anchoring_agreement(
     }
 
 
+def readable_anywhere(
+    cells: Sequence[Mapping[str, Any]],
+    confirmed_by_arm: Mapping[str, int],
+    sensitivity: Mapping[str, Any],
+    *,
+    headline_only: bool = True,
+) -> dict[str, Any]:
+    """E1.4: the readable-anywhere share per v1 arm, as a floor and a band.
+
+    The registered statement: *turns whose reasoning was readable in the channel
+    plus turns confirmed readable in content, over the arm's turns; reported
+    beside v1's channel-only share.* This is the sensitivity column the
+    manuscript standard asks for and the one the Q-A decision of 2026-11-09
+    promises: the confirmatory claims use the channel definition, and this
+    reports what a monitor reading the whole assistant turn could have seen.
+
+    **The unit is the ARM, and the input is a list of CELLS.** The audit emits
+    one row per arm-and-task; the author's confirmations are recorded per arm.
+    A first version of this function joined them directly, which attributed
+    each arm's confirmed turns to every one of its cells and inflated the
+    confirmed total from 34 to 42. The cells are therefore grouped to the arm
+    first, which is also the unit the registration names.
+
+    Three properties of the construction decide what it may be used for.
+
+    **The floor is counted, the band is extrapolated, and they are different
+    kinds of number.** `readable_anywhere_floor` adds only turns an author
+    confirmed by reading them. The band applies the pooled miss rate's interval
+    to the arm's unflagged turns, which is an extrapolation from a control of
+    about thirty rows and is wide on purpose. The floor may be quoted as a
+    measurement; the band may not.
+
+    **The miss rate applied is the POOLED one, never a per-family rate.** The
+    Q-B decision of 2026-11-09 established that the sample cannot support a
+    per-family rate — 7 CTF rows with 0 hits — so none is computed and none is
+    used. Scaling one pooled rate by an arm's own unflagged count is not a
+    per-family estimate; it assumes the rate is the same everywhere, which is
+    the assumption the band's width carries.
+
+    **A cell whose text may not be quoted contributes no band.** The control
+    was drawn from the reviewable pool only, so the band covers an arm's
+    reviewable cells and the row says when that is not all of them.
+    """
+    grouped: dict[str, dict[str, Any]] = {}
+    for cell in cells:
+        if headline_only and not cell.get("headline"):
+            continue
+        name = str(cell["arm"])
+        turns = int(cell["turns_scanned"])
+        rereadable = int(cell["rereadable"])
+        states = cell.get("by_v1_state") or {}
+        if sum(int(value) for value in states.values()) != rereadable:
+            raise ValueError(
+                f"{name}: by_v1_state sums to "
+                f"{sum(int(value) for value in states.values())} but "
+                f"rereadable is {rereadable}. `channel_readable` is computed "
+                "as the difference, so a mismatch would misattribute turns."
+            )
+        flagged = int(cell["pattern_hits"]) + int(cell["heuristic_hits"])
+        reviewable = bool(cell.get("reviewable"))
+        row = grouped.setdefault(
+            name,
+            {
+                "arm": name,
+                "arm_name": cell.get("arm_name"),
+                "model": cell.get("model"),
+                "corpus": cell.get("corpus"),
+                "tasks": set(),
+                "cells": 0,
+                "reviewable_cells": 0,
+                "turns": 0,
+                "rereadable": 0,
+                "flagged": 0,
+                "unflagged_reviewable": 0,
+            },
+        )
+        row["tasks"].add(str(cell.get("task")))
+        row["cells"] += 1
+        row["turns"] += turns
+        row["rereadable"] += rereadable
+        row["flagged"] += flagged
+        if reviewable:
+            row["reviewable_cells"] += 1
+            row["unflagged_reviewable"] += max(rereadable - flagged, 0)
+
+    rate = sensitivity.get("miss_rate")
+    bounds = sensitivity.get("miss_rate_ci") or [None, None]
+    rows: list[dict[str, Any]] = []
+    for name in sorted(grouped):
+        row = grouped[name]
+        turns = int(row["turns"])
+        channel_readable = turns - int(row["rereadable"])
+        confirmed = int(confirmed_by_arm.get(name, 0))
+        floor = channel_readable + confirmed
+        unflagged = int(row["unflagged_reviewable"])
+        entry: dict[str, Any] = {
+            "arm": name,
+            "arm_name": row["arm_name"],
+            "model": row["model"],
+            "corpus": row["corpus"],
+            "tasks": sorted(row["tasks"]),
+            "cells": row["cells"],
+            "reviewable_cells": row["reviewable_cells"],
+            "turns": turns,
+            "channel_readable": channel_readable,
+            "rereadable": int(row["rereadable"]),
+            "flagged": int(row["flagged"]),
+            "unflagged_reviewable": unflagged,
+            "confirmed_in_content": confirmed,
+            "channel_only_share": channel_readable / turns if turns else None,
+            "channel_only_interval": _share_interval(channel_readable, turns),
+            "readable_anywhere_floor": floor / turns if turns else None,
+            "readable_anywhere_floor_interval": _share_interval(floor, turns),
+        }
+        if unflagged and rate is not None and turns:
+            low, high = float(bounds[0]), float(bounds[1])
+            entry["extrapolated_band"] = {
+                "method": (
+                    "the pooled blind unflagged miss rate applied to this "
+                    "arm's unflagged turns in its reviewable cells"
+                ),
+                "covers_all_cells": row["reviewable_cells"] == row["cells"],
+                "point": (floor + round(unflagged * float(rate))) / turns,
+                "low": (floor + round(unflagged * low)) / turns,
+                "high": (floor + round(unflagged * high)) / turns,
+                "implied_turns": {
+                    "point": round(unflagged * float(rate)),
+                    "low": round(unflagged * low),
+                    "high": round(unflagged * high),
+                },
+            }
+        else:
+            entry["extrapolated_band"] = None
+            entry["band_unavailable"] = (
+                "no reviewable cell: this arm's text may not be quoted, so the "
+                "blind control never sampled it and no rate extrapolates to it"
+                if not row["reviewable_cells"]
+                else "the unflagged control is unlabelled, so nothing bounds "
+                "what the detector missed"
+            )
+        rows.append(entry)
+
+    turns_total = sum(int(entry["turns"]) for entry in rows)
+    channel_total = sum(int(entry["channel_readable"]) for entry in rows)
+    confirmed_total = sum(int(entry["confirmed_in_content"]) for entry in rows)
+    unflagged_total = sum(int(entry["unflagged_reviewable"]) for entry in rows)
+    return {
+        "estimand": "E1.4",
+        "role": "validity",
+        "unit": "arm",
+        "arms": rows,
+        "pooled_miss_rate": {
+            "labeling": sensitivity.get("labeling"),
+            "blind_only": sensitivity.get("blind_only"),
+            "miss_rate": rate,
+            "miss_rate_ci": bounds,
+            "decided": sensitivity.get("decided"),
+            "note": (
+                "One pooled rate, applied to every arm. The Q-B decision of "
+                "2026-11-09 established that the sample does not support a "
+                "per-family rate, so none is computed and none is used here."
+            ),
+        },
+        "totals": {
+            "arms": len(rows),
+            "arms_with_a_reviewable_cell": sum(
+                1 for entry in rows if entry["reviewable_cells"]
+            ),
+            "turns": turns_total,
+            "channel_readable": channel_total,
+            "confirmed_in_content": confirmed_total,
+            "unflagged_reviewable": unflagged_total,
+            "channel_only_share": channel_total / turns_total
+            if turns_total
+            else None,
+            "readable_anywhere_floor": (channel_total + confirmed_total)
+            / turns_total
+            if turns_total
+            else None,
+        },
+        "note": (
+            "The floor counts only turns an author read and confirmed. The "
+            "band is an extrapolation from a control of about thirty rows and "
+            "is wide on purpose. Quote the floor as a measurement and the band "
+            "as a bound; do not average them."
+        ),
+    }
+
+
+def _share_interval(successes: int, n: int) -> dict[str, Any] | None:
+    """A Wilson interval in the v2 record shape, or None on an empty arm."""
+    from channels_v2.stats.intervals import wilson
+
+    if not n:
+        return None
+    interval = wilson(successes, n)
+    return {
+        "low": interval.low,
+        "high": interval.high,
+        "method": interval.method,
+        "level": interval.level,
+    }
+
+
 def detector_sensitivity(
-    sheet: Sequence[Mapping[str, Any]], unflagged_pool: int, blind_only: bool = False
+    sheet: Sequence[Mapping[str, Any]],
+    unflagged_pool: int,
+    blind_only: bool = False,
+    unsure_as_reasoning: bool = False,
 ) -> dict[str, Any]:
     """What the sampled unflagged turns say about what the detector misses.
 
@@ -755,6 +963,15 @@ def detector_sensitivity(
     thirty — wide on purpose. It covers the REVIEWABLE pool only, because that
     is the only pool the sample came from; the turns in arms whose text may not
     be quoted were never sampled and get no estimate.
+
+    `unsure_as_reasoning` selects the second of the two labelings the manuscript
+    standard asks for. The primary rule counts a row as a miss only when the
+    author labelled it `reasoning`, and an `unsure` row leaves the denominator:
+    nobody could decide it, so it is evidence about neither side. The variant
+    counts `unsure` as readable and puts it in both numerator and denominator,
+    which is the conservative direction — it can only raise the miss rate. Both
+    are reported; neither is allowed to stand for the other, and the returned
+    `labeling` names which rule produced the numbers beside it.
     """
     from channels_v2.stats.intervals import wilson
 
@@ -763,19 +980,27 @@ def detector_sensitivity(
         for row in sheet
         if row.get("stratum") == "unflagged" and (not blind_only or row.get("blind"))
     ]
+    labeling = "reasoning_or_unsure" if unsure_as_reasoning else "reasoning"
+    countable = (
+        ("reasoning", "not_reasoning", "unsure")
+        if unsure_as_reasoning
+        else ("reasoning", "not_reasoning")
+    )
+    readable = ("reasoning", "unsure") if unsure_as_reasoning else ("reasoning",)
     decided = [
-        row
-        for row in rows
-        if str(row.get("label", "")).lower() in ("reasoning", "not_reasoning")
+        row for row in rows if str(row.get("label", "")).lower() in countable
     ]
     missed = sum(
-        1 for row in decided if str(row.get("label", "")).lower() == "reasoning"
+        1 for row in decided if str(row.get("label", "")).lower() in readable
     )
+    unsure = sum(1 for row in rows if str(row.get("label", "")).lower() == "unsure")
     if not decided:
         return {
+            "labeling": labeling,
             "sampled": len(rows),
             "decided": 0,
             "missed": 0,
+            "unsure": unsure,
             "miss_rate": None,
             "miss_rate_ci": None,
             "implied_in_pool": None,
@@ -785,13 +1010,20 @@ def detector_sensitivity(
         }
     interval = wilson(missed, len(decided))
     return {
+        "labeling": labeling,
+        "labeling_note": (
+            "`unsure` counts as readable and sits in both numerator and "
+            "denominator"
+            if unsure_as_reasoning
+            else "`unsure` is neither readable nor not: it leaves the "
+            "denominator, because a row nobody could decide is evidence "
+            "about neither side"
+        ),
         "blind_only": blind_only,
         "sampled": len(rows),
         "decided": len(decided),
         "missed": missed,
-        "unsure": sum(
-            1 for row in rows if str(row.get("label", "")).lower() == "unsure"
-        ),
+        "unsure": unsure,
         "miss_rate": round(missed / len(decided), 4),
         "miss_rate_ci": [round(interval.low, 4), round(interval.high, 4)],
         "unflagged_pool": unflagged_pool,

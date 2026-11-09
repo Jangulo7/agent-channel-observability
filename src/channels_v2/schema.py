@@ -63,6 +63,8 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # the clauses and the draw, and the probe record hashes it.
     "wp4/record.json",
     "wp4/selection.json",
+    # WP5 (H6): v1's two contrasts re-probed eight weeks on.
+    "wp5/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

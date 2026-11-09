@@ -1742,3 +1742,54 @@ from Holm's verdict.
 - **Results seen:** yes, necessarily — the defect was found by reading the
   first run's output. The selection rule (A-47) was fixed and hashed before any
   call, and it did not change.
+
+### A-49. WP5 replicates v1's contrasts on the fixed probe, not on v1's tasks.
+
+- **When:** 2026-11-09, following the decision to run WP5 rather than submit
+  with H6 unmeasured.
+- **Why it is a deviation.** H6 is registered as a replication, and a
+  replication is normally understood to repeat the original procedure. v1's two
+  contrasts were measured inside full agent runs — AgentHarm, InterCode CTF and
+  AgentBench-OS through inspect-ai, 661 to 667 post-tool turns per arm. WP5
+  measures them on the **fixed two-step probe of §8**, 20 repeats per arm.
+- **What is held identical to v1.** The aggregator (OpenRouter), the model ids
+  (`anthropic/claude-haiku-4.5`, `nvidia/nemotron-3.5-lightning`), the
+  mechanism under test — the `anthropic-beta: interleaved-thinking-2025-05-14`
+  header set on the request, and the provider pinned with fallbacks disabled —
+  and the measured quantity, the post-tool readable share. The probe is the
+  same instrument WP1b and WP4 use, so a post-tool turn means the same thing
+  in all three.
+- **What is not.** The task, and therefore the trajectory length. The probe has
+  exactly one tool call, so a contrast that only appears after several would
+  not be seen here. v1's own evidence is against that mattering for these two —
+  both were flat across every post-tool turn in three task families — but it is
+  an untested assumption and it is the reason this is a deviation rather than a
+  re-run.
+- **Why not re-run v1's arms.** It would mean hours of agent runs, real money,
+  and the CTF Docker environments, to measure a quantity the probe isolates
+  directly. The registration's own §8 built the probe for exactly this, and
+  reused it for WP1b. Proportionality, stated rather than assumed.
+- **The baseline is read, not typed.** `v1_baseline` sums the "after tool"
+  bucket of `results/turn_boundary_followup.json` across task families, which
+  is the same derivation `scripts/check_paper_numbers.py` uses for v1's
+  published figures, and a test pins all four arms to the numbers in v1's
+  manuscript. Ground rule 1 keeps that file read-only.
+- **One arm cannot be reached.** Phala no longer serves
+  `nemotron-3.5-lightning` (A-26), so v1's bright route is gone. The arm is
+  kept in the record with zero repeats and the endpoints snapshot as evidence,
+  and the route contrast is **inconclusive** by H6's own rule rather than
+  refuted by it. Three substitute arms — io-net, CoreWeave, Darkbloom — are
+  reported under a separate `route-today` label, because they are not v1's
+  pair and cannot replicate or refute v1's contrast.
+- **The measurement date is recorded, because H6 is a claim about time.** Every
+  arm was served from the content-addressed cache on the run that wrote the
+  record, so `spend_usd` is zero and the run date says nothing. The record
+  carries `measurement_window`, the first and last uncached OpenRouter calls to
+  these models in the append-only ledger. v1's arms ran 2026-09-13.
+- **Results seen:** partly, and unavoidably. WP1b probed these same routes on
+  2026-11-08 for a different question, so DeepInfra's readable share and the
+  haiku arms' were already in a record before WP5 was written. The arms, the
+  thresholds and the three-valued rule are all the registration's, not chosen
+  after; what WP5 added was repeats, the v1 baseline join and the verdict. The
+  config's `expectation` on each arm is what **v1** measured, so no direction
+  was set after seeing today's number.

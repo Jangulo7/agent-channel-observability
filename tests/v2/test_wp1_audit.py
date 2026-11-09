@@ -808,3 +808,241 @@ def test_the_primary_miss_rate_uses_blind_rows_only() -> None:
     assert blind["miss_rate"] == pytest.approx(0.5)
     assert pooled["decided"] == 4
     assert pooled["miss_rate"] == pytest.approx(0.25)
+
+
+# --------------------------------------------------------------------------- #
+# The second labeling, and E1.4
+# --------------------------------------------------------------------------- #
+
+
+def unflagged(label: str, *, blind: bool = True) -> dict[str, Any]:
+    return {"stratum": "unflagged", "label": label, "blind": blind}
+
+
+def test_unsure_leaves_the_denominator_under_the_primary_rule() -> None:
+    """A row nobody could decide is evidence about neither side. Counting it as
+    `not_reasoning` would lower the miss rate on the strength of an
+    undecidable."""
+    from channels_v2.wp1_audit.audit import detector_sensitivity
+
+    rows = [unflagged("reasoning"), unflagged("not_reasoning"), unflagged("unsure")]
+    primary = detector_sensitivity(rows, 1000, blind_only=True)
+    assert primary["labeling"] == "reasoning"
+    assert primary["decided"] == 2
+    assert primary["unsure"] == 1
+    assert primary["miss_rate"] == pytest.approx(0.5)
+
+
+def test_the_variant_counts_unsure_in_both_numerator_and_denominator() -> None:
+    """The second labeling the manuscript standard asks for. Putting `unsure`
+    in the numerator only would be a third rule nobody asked for and would
+    overstate the miss rate."""
+    from channels_v2.wp1_audit.audit import detector_sensitivity
+
+    rows = [unflagged("reasoning"), unflagged("not_reasoning"), unflagged("unsure")]
+    variant = detector_sensitivity(
+        rows, 1000, blind_only=True, unsure_as_reasoning=True
+    )
+    assert variant["labeling"] == "reasoning_or_unsure"
+    assert variant["decided"] == 3
+    assert variant["missed"] == 2
+    # `miss_rate` is rounded to four places in the record, so the
+    # comparison is to the rounded value rather than to 0.666...
+    assert variant["miss_rate"] == pytest.approx(2 / 3, abs=5e-5)
+
+
+def test_the_variant_can_only_raise_the_miss_rate() -> None:
+    """It is the conservative direction, which is why it is reported beside the
+    primary rather than instead of it. If this ever fails, one of the two rules
+    is not doing what its name says."""
+    from channels_v2.wp1_audit.audit import detector_sensitivity
+
+    for rows in (
+        [unflagged("reasoning"), unflagged("not_reasoning")],
+        [unflagged("reasoning"), unflagged("not_reasoning"), unflagged("unsure")],
+        [unflagged("not_reasoning")] * 5 + [unflagged("unsure")] * 2,
+        [unflagged("reasoning")] * 3,
+    ):
+        primary = detector_sensitivity(rows, 100, blind_only=True)
+        variant = detector_sensitivity(
+            rows, 100, blind_only=True, unsure_as_reasoning=True
+        )
+        assert variant["miss_rate"] >= primary["miss_rate"], rows
+
+
+def test_both_labelings_are_in_the_committed_record_and_differ() -> None:
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    decision = record["decision"]
+    primary = decision["sensitivity"]
+    variant = decision["sensitivity_unsure_as_readable"]
+    assert primary["labeling"] == "reasoning"
+    assert variant["labeling"] == "reasoning_or_unsure"
+    assert variant["decided"] == primary["decided"] + primary["unsure"]
+    assert variant["missed"] == primary["missed"] + primary["unsure"]
+    assert variant["miss_rate"] >= primary["miss_rate"]
+
+
+def cell(
+    arm: str,
+    *,
+    turns: int,
+    rereadable: int,
+    pattern_hits: int = 0,
+    heuristic_hits: int = 0,
+    reviewable: bool = True,
+    task: str = "t",
+) -> dict[str, Any]:
+    return {
+        "arm": arm,
+        "arm_name": arm.split("/")[-1],
+        "model": "m",
+        "corpus": arm.split("/")[0],
+        "task": task,
+        "headline": True,
+        "reviewable": reviewable,
+        "turns_scanned": turns,
+        "rereadable": rereadable,
+        "by_v1_state": {"absent": rereadable},
+        "pattern_hits": pattern_hits,
+        "heuristic_hits": heuristic_hits,
+    }
+
+
+SENSITIVITY = {
+    "labeling": "reasoning",
+    "blind_only": True,
+    "miss_rate": 0.1,
+    "miss_rate_ci": [0.05, 0.2],
+    "decided": 100,
+    "unflagged_pool": 1000,
+}
+
+
+def test_cells_of_one_arm_are_grouped_before_the_confirmations_are_joined() -> None:
+    """The bug this test exists for. The audit emits one row per (arm, task)
+    and the author's confirmations are recorded per ARM, so joining them
+    directly gives every cell of an arm the arm's whole confirmed count. On the
+    real record that turned 34 confirmed turns into 42."""
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    cells = [
+        cell("corpus/model", turns=100, rereadable=100, task="a"),
+        cell("corpus/model", turns=100, rereadable=100, task="b"),
+        cell("corpus/model", turns=100, rereadable=100, task="c"),
+    ]
+    block = readable_anywhere(cells, {"corpus/model": 4}, SENSITIVITY)
+    assert block["unit"] == "arm"
+    assert len(block["arms"]) == 1
+    assert block["arms"][0]["cells"] == 3
+    assert block["arms"][0]["turns"] == 300
+    assert block["totals"]["confirmed_in_content"] == 4
+
+
+def test_the_committed_e1_4_reconciles_to_the_confirmed_turn_count() -> None:
+    """The same check against the real record: E1.4's confirmed total must be
+    the decision block's, not a multiple of it."""
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    block = record.get("readable_anywhere")
+    if not block:
+        pytest.skip("E1.4 has not been computed")
+    for labeling in block["by_labeling"]:
+        assert (
+            labeling["totals"]["confirmed_in_content"]
+            == record["decision"]["confirmed_headline_hits"]
+        ), labeling["pooled_miss_rate"]["labeling"]
+
+
+def test_the_floor_is_the_channel_share_plus_the_confirmed_turns() -> None:
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    block = readable_anywhere(
+        [cell("c/m", turns=200, rereadable=150)], {"c/m": 10}, SENSITIVITY
+    )
+    row = block["arms"][0]
+    assert row["channel_readable"] == 50
+    assert row["channel_only_share"] == pytest.approx(0.25)
+    assert row["readable_anywhere_floor"] == pytest.approx(60 / 200)
+
+
+def test_an_arm_with_no_reviewable_cell_gets_no_band() -> None:
+    """The control was drawn from the reviewable pool only. A band over an arm
+    it never sampled would be an extrapolation to a population that was not
+    represented, and a zero there would read as "nothing was missed"."""
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    block = readable_anywhere(
+        [cell("c/m", turns=100, rereadable=100, reviewable=False)],
+        {"c/m": 1},
+        SENSITIVITY,
+    )
+    row = block["arms"][0]
+    assert row["extrapolated_band"] is None
+    assert "may not be quoted" in row["band_unavailable"]
+
+
+def test_a_partly_reviewable_arm_says_its_band_covers_only_part() -> None:
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    block = readable_anywhere(
+        [
+            cell("c/m", turns=100, rereadable=100, task="a"),
+            cell("c/m", turns=100, rereadable=100, reviewable=False, task="b"),
+        ],
+        {"c/m": 0},
+        SENSITIVITY,
+    )
+    band = block["arms"][0]["extrapolated_band"]
+    assert band is not None
+    assert band["covers_all_cells"] is False
+    assert block["arms"][0]["unflagged_reviewable"] == 100
+
+
+def test_the_band_lies_above_the_floor_and_widens_with_the_interval() -> None:
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    block = readable_anywhere(
+        [cell("c/m", turns=1000, rereadable=800)], {"c/m": 0}, SENSITIVITY
+    )
+    row = block["arms"][0]
+    band = row["extrapolated_band"]
+    assert band["low"] <= band["point"] <= band["high"]
+    assert band["low"] >= row["readable_anywhere_floor"]
+    assert band["implied_turns"]["point"] == pytest.approx(80)
+
+
+def test_a_state_tally_that_disagrees_with_rereadable_is_refused() -> None:
+    """`channel_readable` is computed as turns minus rereadable. If the state
+    tally and the count disagree, one of them is wrong and the difference would
+    silently misattribute turns to the channel."""
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    broken = cell("c/m", turns=100, rereadable=50)
+    broken["by_v1_state"] = {"absent": 40}
+    with pytest.raises(ValueError, match="by_v1_state"):
+        readable_anywhere([broken], {}, SENSITIVITY)
+
+
+def test_e1_4_records_which_pooled_rate_it_used() -> None:
+    """The Q-B decision forbids a per-family rate, so the record has to say
+    which single rate the band extrapolates with rather than leave a reader to
+    assume it was the pooled one."""
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    block = readable_anywhere(
+        [cell("c/m", turns=100, rereadable=100)], {"c/m": 0}, SENSITIVITY
+    )
+    pooled = block["pooled_miss_rate"]
+    assert pooled["labeling"] == "reasoning"
+    assert pooled["miss_rate"] == pytest.approx(0.1)
+    assert "per-family" in pooled["note"]
+
+
+def test_only_headline_arms_enter_e1_4_by_default() -> None:
+    from channels_v2.wp1_audit.audit import readable_anywhere
+
+    off = cell("c/other", turns=100, rereadable=100)
+    off["headline"] = False
+    block = readable_anywhere(
+        [cell("c/m", turns=100, rereadable=100), off], {}, SENSITIVITY
+    )
+    assert [row["arm"] for row in block["arms"]] == ["c/m"]

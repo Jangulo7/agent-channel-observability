@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import yaml
 
 from channels_v2.atomic import append_jsonl_atomic, canonical_json
-from channels_v2.budget import BudgetLedger
+from channels_v2.budget import BudgetLedger, total_for_work_package
 from channels_v2.cache import ResponseCache
 from channels_v2.clients.openrouter import (
     OpenRouterClient,
@@ -99,37 +99,6 @@ def providers_for(
         for provider, tag in sorted(by_provider.items())[:limit]
     ]
 
-
-def ledger_total_for_wp4(path: Path) -> dict[str, Any]:
-    """Every WP4 call the budget ledger has seen, across all runs.
-
-    `spend_usd` below is what the run that wrote the record spent, and a
-    re-run served entirely from cache spends nothing — so on its own it reads
-    as "measuring H5 was free", which is false. The ledger is append-only and
-    records cache hits at zero cost alongside paid calls, so summing its WP4
-    run ids gives what the work actually cost. Both numbers go in the record;
-    neither is allowed to stand for the other.
-    """
-    total = 0.0
-    calls = 0
-    runs: set[str] = set()
-    if not path.is_file():
-        return {"available": False, "calls": 0, "runs": 0, "total_usd": None}
-    with path.open(encoding="utf-8") as handle:
-        for line in handle:
-            row = json.loads(line)
-            run_id = str(row.get("run_id") or "")
-            if not run_id.startswith("WP4-"):
-                continue
-            runs.add(run_id)
-            calls += 1
-            total += float(row.get("cost_usd") or 0.0)
-    return {
-        "available": True,
-        "calls": calls,
-        "runs": len(runs),
-        "total_usd": round(total, 6),
-    }
 
 
 def step_select(config: Mapping[str, Any], path: Path) -> dict[str, Any]:
@@ -418,9 +387,7 @@ def step_probe(
             "`spend_all_wp4_runs` sums every WP4 call in the append-only "
             "budget ledger, which is what the work cost."
         ),
-        "spend_all_wp4_runs": ledger_total_for_wp4(
-            REPO_ROOT / "results" / "v2" / "budget_ledger.jsonl"
-        ),
+        "spend_all_wp4_runs": total_for_work_package("WP4-"),
     }
 
 
