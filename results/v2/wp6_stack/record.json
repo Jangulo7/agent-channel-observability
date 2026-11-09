@@ -3,6 +3,7 @@
     {
       "arm": "vllm-on",
       "disclosed_turns": 20,
+      "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
@@ -29,6 +30,7 @@
     {
       "arm": "vllm-soft",
       "disclosed_turns": 20,
+      "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
@@ -55,6 +57,7 @@
     {
       "arm": "hosted-on",
       "disclosed_turns": 20,
+      "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
@@ -81,6 +84,7 @@
     {
       "arm": "hosted-soft",
       "disclosed_turns": 20,
+      "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
@@ -161,7 +165,7 @@
   "repeats_per_arm": 20,
   "role": "exploratory",
   "role_note": "Outside the superseding registration. The estimand was designed after the C-soft leak was measured on one stack, so registering it as confirmatory would be registering a result. Declared exploratory in config/v2/wp6_second_stack.yaml before the run.",
-  "run_id": "WP6-20261108T220437Z",
+  "run_id": "WP6-20261109T205854Z",
   "schema_version": "5.0",
   "spec_section": "§10 task 2",
   "spend_usd": {
@@ -259,7 +263,7 @@
               "tag": "siliconflow/fp8"
             }
           ],
-          "observed_utc": "2026-11-08T22:04:38Z",
+          "observed_utc": "2026-11-09T20:58:55Z",
           "providers": [
             "DeepInfra",
             "SiliconFlow",
@@ -291,7 +295,7 @@
         "inherited_from": "results/v2/env/record.json",
         "log": "data/raw/wp6_stack/serving/vllm-Qwen__Qwen3-32B-AWQ-8346.log",
         "port": 8346,
-        "ready_after_seconds": 45.0,
+        "ready_after_seconds": 60.0,
         "venv": ".venv-v2-vllm-0.30"
       },
       "stack": "local-vllm"
@@ -300,5 +304,5 @@
   "task_sha256_control": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
   "task_sha256_switched": "sha256:e042b4c3522ec35175e088b0a5b7e3bed96da1c9e0d1715c1549d870edbbf79e",
   "work_package": "WP6",
-  "written_utc": "2026-11-08T22:05:24Z"
+  "written_utc": "2026-11-09T20:59:56Z"
 }

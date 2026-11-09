@@ -147,7 +147,14 @@ class NliDetector:
             "text-classification",
             model=self.checkpoint,
             top_k=None,
-            local_files_only=True,
+            # `local_files_only` goes in `model_kwargs`, not in the call.
+            # transformers forwards unrecognised pipeline kwargs to the
+            # TOKENIZER at call time, so passing it directly made every
+            # classification raise `_batch_encode_plus() got an unexpected
+            # keyword argument 'local_files_only'` once the library started
+            # validating them. `_available()` has already proved the whole
+            # snapshot is on disk, so this stays strictly offline.
+            model_kwargs={"local_files_only": True},
         )
         return self._pipeline
 

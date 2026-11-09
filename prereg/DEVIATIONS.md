@@ -1594,3 +1594,151 @@ from Holm's verdict.
   against a ceiling of 1024.
 - **Results seen:** yes. The audit ran on the landed records, which is the only
   time it could have found any of this.
+
+### A-46. The five author decisions the audit batched, and how each was answered.
+
+- **When:** 2026-11-09, after the audit put them in `.paper/audit/QUESTIONS.md`
+  with options, costs and a recommendation for each.
+- **Why it is a deviation.** None of the five is in the registration. Each one
+  either fixes what a headline number means, spends annotator time or money, or
+  changes the release. A reader is entitled to see that they were decided
+  deliberately, when, and against what alternatives — and that three of the
+  five went against nothing the registration said, while two narrowed what the
+  paper is allowed to claim.
+- **Q-A, "readable" means the reasoning channel.** The confirmatory claims keep
+  v1's definition: a turn's reasoning is readable when the provider returned a
+  reasoning channel. WP1's measured miss rate is then a lower bound on
+  misclassification and is reported as a validity threat. The
+  channel-or-visible-text definition is reported beside it as an explicitly
+  bounded sensitivity, **pooled over families** — see Q-B. This narrows nothing
+  that was registered; it fixes which of two readings the registered numbers
+  were always computed under.
+- **Q-B, the pooled miss rate only.** The per-family sensitivity is not
+  computed and no family-specific claim is made. The unflagged stratum holds
+  **7** `gdm_intercode_ctf` rows with **0** carrying reasoning, against an
+  unflagged CTF pool of about **953** turns; the Wilson interval for 0 of 7 is
+  [0.0000, **0.3543**], implying 0 to about 338 missed turns, which supports no
+  estimate. The paper reports the pooled miss rate **0.0738 [0.0417, 0.1274]**
+  and states that the sample does not support splitting it. **This is the
+  decision that costs the paper something**: the concentration of
+  reasoning-in-visible-text in the CTF arms — 47 of 81 labelled rows, 27 of 34
+  confirmed turns — is not reported, because the labelled sample was stratified
+  toward flagged rows and those counts describe the sample rather than the
+  corpus. Option C of the question would have reported them descriptively with
+  no population estimate; it remains available and true, and reversing to it is
+  a one-paragraph change.
+- **Q-C, MIT everywhere.** `LICENSE`, `pyproject.toml` and `CITATION.cff`
+  already agree on MIT; the Zenodo record for 10.5281/zenodo.22847509 says
+  GPL-3.0-or-later and is the outlier. The Zenodo metadata is corrected, which
+  needs no new DOI. No file in the repository changes.
+- **Q-D, `gdm_intercode_ctf` stays, with a scope paragraph.** The spec's
+  non-goal "no offensive cyber evaluations" is about producing offensive
+  capability evidence; benign capture-the-flag puzzles solved in a sandboxed
+  container are a coverage source for agent trajectories and produce none. The
+  scope paragraph says that. Note that under Q-B it cannot be justified by
+  where the validity threat concentrates, which is how the question's own
+  recommendation argued for it; it is justified by coverage and by what the
+  non-goal meant.
+- **Q-E, WP4 runs.** H5 — at least one model other than the two v1 observed is
+  provider-discordant — is a registered hypothesis with no measurement. It is
+  being measured rather than disclosed as a gap. The model list is chosen by a
+  stated rule and recorded before the calls, as A-39 requires of WP6.
+- **Results seen:** for Q-A, Q-B, Q-C and Q-D, yes — every number above was on
+  the table when the question was answered, which is why the questions were
+  batched rather than asked as they arose. For Q-E, no: nothing of H5 has been
+  measured.
+
+### A-47. WP4's model list is a seeded random sample, and it is recorded before the calls.
+
+- **When:** 2026-11-09, following the Q-E decision in A-46.
+- **Why it is a deviation.** The registration says what makes a model
+  *eligible* — open weights, served by at least two providers on one aggregator
+  — and what makes one *discordant*. It does not say how many eligible models
+  to probe or how to choose them, and in 2026 the aggregator lists far more
+  than a sweep can afford: 428 models, of which 87 are open-weight and list
+  both `tools` and `reasoning`, and **58** are served by at least two providers
+  that support both. Some rule had to be added, and a rule added after the
+  fact is a deviation whether or not it changes the answer.
+- **The rule.** A seeded random sample of the eligible set, drawn with
+  `random.Random(20261109)`, of eight models. Random rather than convenient:
+  E4.1 is a *share* of eligible models, so a Wilson interval over it means
+  something only if the draw is unbiased. Taking the models with the most
+  providers would have raised the chance of finding discordance and biased the
+  share upward; taking them alphabetically would have been neutral in
+  expectation but is not a sample. The sampling fraction, 8 of 58 = **0.138**,
+  is recorded so that a reader can see what the interval is an interval over.
+- **Two further rules, both arbitrary and both recorded.** Ids carrying a
+  routing suffix (`:free`, `:batch`, `:nitro`, `:extended`) are excluded,
+  because they are the same weights under different commercial terms and
+  counting both would put one model twice into E4.1's denominator. Each chosen
+  model is probed on its first three providers by alphabetical endpoint tag —
+  the same arbitrary-but-reproducible rule A-44 used to pin WP6's hosted arm —
+  one cell per provider rather than per endpoint, since two endpoints of one
+  provider differ by quantization and a gap between them would not be a gap
+  between providers.
+- **Why there are two steps.** `--step select` writes
+  `results/v2/wp4/selection.json` — the catalogue snapshot, every model with
+  the clauses it failed, the seed and the draw — and `--step probe` refuses to
+  run without that file and records its SHA-256. A model list chosen after
+  seeing a readable share is not a sample, and this makes the order checkable
+  from two timestamps and a hash instead of promised in prose.
+- **The readable definition.** The reasoning channel, per Q-A. The
+  channel-or-think-tags reading is computed beside every share and
+  `definitions_agree` records whether the discordance call is the same under
+  both. The sample includes `openai/gpt-oss-120b`, one of the two models v1
+  observed: it stays in E4.1's denominator and is flagged `v1_observed`, and
+  H5's call excludes it by name as the registration requires.
+- **Results seen:** no. The selection was written, hashed and committed to
+  before the first probe call; nothing of H5 had been measured when the rule
+  was fixed.
+
+### A-48. WP4's result, and the defect that would have inflated it.
+
+- **When:** 2026-11-09, immediately after the first complete WP4 run.
+- **Why it is a deviation.** A measurement rule changed after the first run of
+  a confirmatory estimand, and the change moved the estimand. A reader is
+  entitled to see the number before the change, the number after it, and the
+  reason — not only the one that survived.
+- **What was wrong.** The probe measures both turns of every run. When a call
+  fails, the turn is still measured, with every reasoning field empty, so a
+  provider that *rejects the request* is indistinguishable from one that
+  answers with no reasoning channel. Cerebras rejects this probe's post-tool
+  payload with HTTP 400 — the assistant message carries a `refusal` property it
+  does not support — and five rejections read as five post-tool turns with a
+  dark channel. `channels_v2.wp4_probe.discordance` already carried the
+  principle that a route which cannot be measured is not a route with a dark
+  channel; it was implemented for provider mismatch (X4) and not for failed
+  calls.
+- **What it would have reported.** `openai/gpt-oss-120b` as
+  provider-discordant between AkashML and Cerebras, and **E4.1 = 2 of 8 =
+  0.250 [0.071, 0.591]**. A quieter second instance: one
+  `nvidia/nemotron-3-super-120b-a12b` call through Crusoe failed transiently
+  and that cell read 0.800 rather than 1.000. Failed calls are not cached, so
+  the retry on the next run succeeded and the number moved — a figure that
+  changed between two runs of the same experiment, which is what surfaced it.
+- **The fix.** `TurnMeasurement` carries `call_ok` from the call result, so the
+  distinction lives in the measurement rather than being inferred.
+  `cell_rates` counts such repeats as `repeats_failed_call` — its own category,
+  never dropped — and leaves them out of the readable denominator; a cell with
+  no valid run is `unavailable` and takes no part in a discordance comparison.
+  The schema requires the field. Four tests cover it, including the exact
+  near-miss.
+- **What WP4 reports.** **E4.1 = 1 of 8 = 0.125 [0.022, 0.471]**, and **H5 is
+  supported**, on `moonshotai/kimi-k2.5`: AtlasCloud returns a reasoning
+  channel on 5 of 5 post-tool turns, about 266 characters each, and Amazon
+  Bedrock returns one on 0 of 5 — same model, same fixed probe, same five
+  repeats, every run reaching a post-tool turn, and the same verdict under the
+  looser channel-or-visible-text reading. `openai/gpt-oss-120b` is concordant
+  on its two measurable providers and is excluded from H5 by name in any case.
+- **A finding in the negative, worth as much.** **E4.3 = 0 of 22 measurable
+  cells [0.000, 0.149]**: nowhere in this sample was reasoning billed and
+  withheld. v1's case — reasoning tokens charged with an empty channel — did
+  not reproduce. What this fleet shows is a provider that returns no reasoning
+  and bills none, which is a different mechanism from the one v1 found and
+  should not be reported as the same one.
+- **Cost.** USD 0.0525 over eight runs and 1,220 ledger lines. The record's
+  `spend_usd` is what the final run spent, which the cache made zero;
+  `spend_all_wp4_runs` is the ledger's total and is the figure the paper uses.
+- **Results seen:** yes, necessarily — the defect was found by reading the
+  first run's output. The selection rule (A-47) was fixed and hashed before any
+  call, and it did not change.

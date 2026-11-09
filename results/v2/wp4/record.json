@@ -1,0 +1,1932 @@
+{
+  "cells": [
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "produced_but_not_returned": 0,
+      "provider": "Alibaba",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "produced_but_not_returned": 0,
+      "provider": "AtlasCloud",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "produced_but_not_returned": 0,
+      "provider": "Baidu",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "produced_but_not_returned": 0,
+      "provider": "Alibaba",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "produced_but_not_returned": 0,
+      "provider": "AtlasCloud",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "produced_but_not_returned": 0,
+      "provider": "Baidu",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "ibm-granite/granite-4.2-8b",
+      "produced_but_not_returned": 0,
+      "provider": "CoreWeave",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "ibm-granite/granite-4.2-8b",
+      "produced_but_not_returned": 0,
+      "provider": "DeepInfra",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "moonshotai/kimi-k2.5",
+      "produced_but_not_returned": 0,
+      "provider": "Amazon Bedrock",
+      "readable_channel": 0,
+      "readable_channel_or_text": 0,
+      "readable_interval": {
+        "high": 0.43448246478317476,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "readable_share": 0.0,
+      "readable_share_given_post_tool": 0.0,
+      "readable_share_or_text": 0.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "moonshotai/kimi-k2.5",
+      "produced_but_not_returned": 0,
+      "provider": "AtlasCloud",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "moonshotai/kimi-k2.5",
+      "produced_but_not_returned": 0,
+      "provider": "Novita",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "produced_but_not_returned": 0,
+      "provider": "Crusoe",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "produced_but_not_returned": 0,
+      "provider": "DeepInfra",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "produced_but_not_returned": 0,
+      "provider": "DekaLLM",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "openai/gpt-oss-120b",
+      "produced_but_not_returned": 0,
+      "provider": "AkashML",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "openai/gpt-oss-120b",
+      "produced_but_not_returned": 0,
+      "provider": "BaseTen",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": false,
+      "model": "openai/gpt-oss-120b",
+      "produced_but_not_returned": 0,
+      "provider": "Cerebras",
+      "readable_channel": 0,
+      "readable_channel_or_text": 0,
+      "readable_interval": null,
+      "readable_share": null,
+      "readable_share_given_post_tool": null,
+      "readable_share_or_text": null,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 5,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 0,
+      "with_post_tool_turn": 0
+    },
+    {
+      "available": true,
+      "model": "qwen/qwen3.5-27b",
+      "produced_but_not_returned": 0,
+      "provider": "Alibaba",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "qwen/qwen3.5-27b",
+      "produced_but_not_returned": 0,
+      "provider": "AtlasCloud",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "qwen/qwen3.5-27b",
+      "produced_but_not_returned": 0,
+      "provider": "Chutes",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "reflection/beam-1.0-501b-a23b",
+      "produced_but_not_returned": 0,
+      "provider": "CoreWeave",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "reflection/beam-1.0-501b-a23b",
+      "produced_but_not_returned": 0,
+      "provider": "DigitalOcean",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    },
+    {
+      "available": true,
+      "model": "reflection/beam-1.0-501b-a23b",
+      "produced_but_not_returned": 0,
+      "provider": "Nebius",
+      "readable_channel": 5,
+      "readable_channel_or_text": 5,
+      "readable_interval": {
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.5655175352168251,
+        "method": "wilson-unit"
+      },
+      "readable_share": 1.0,
+      "readable_share_given_post_tool": 1.0,
+      "readable_share_or_text": 1.0,
+      "repeats_attempted": 5,
+      "repeats_failed_call": 0,
+      "repeats_invalid_provider": 0,
+      "repeats_valid": 5,
+      "with_post_tool_turn": 5
+    }
+  ],
+  "e4_1": {
+    "denominator_note": "Every probed model, including any whose cells could not be measured: a model nobody could measure is not evidence of discordance, and excluding it would raise the share for a reason unrelated to providers.",
+    "estimand": "E4.1",
+    "interval": {
+      "high": 0.4708881822128535,
+      "level": 0.95,
+      "low": 0.02241749145005667,
+      "method": "wilson-unit"
+    },
+    "models_discordant": 1,
+    "models_probed": 8,
+    "models_unmeasurable": 0,
+    "share": 0.125
+  },
+  "e4_2": {
+    "cells": [
+      {
+        "cell": "deepseek/deepseek-v4-flash-0731|Alibaba",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 312,
+              "mean": 195.0,
+              "median": 165,
+              "min": 165
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 143,
+              "mean": 129.2,
+              "median": 128,
+              "min": 120
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "deepseek/deepseek-v4-flash-0731|AtlasCloud",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 239,
+              "mean": 213.2,
+              "median": 220,
+              "min": 184
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 163,
+              "mean": 139.2,
+              "median": 134,
+              "min": 131
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "deepseek/deepseek-v4-flash-0731|Baidu",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 291,
+              "mean": 221.8,
+              "median": 213,
+              "min": 156
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 137,
+              "mean": 127.6,
+              "median": 124,
+              "min": 122
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "deepseek/deepseek-v4.1-flash-1017|Alibaba",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0
+            },
+            "reasoning_details_present": 0,
+            "reasoning_present": 0,
+            "reasoning_type_counts": {
+              "None": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 274,
+              "mean": 125.4,
+              "median": 73,
+              "min": 64
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "deepseek/deepseek-v4.1-flash-1017|AtlasCloud",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 174,
+              "mean": 73.6,
+              "median": 93,
+              "min": 0
+            },
+            "reasoning_details_present": 3,
+            "reasoning_present": 3,
+            "reasoning_type_counts": {
+              "None": 2,
+              "text": 3
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 218,
+              "mean": 128.6,
+              "median": 120,
+              "min": 56
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "deepseek/deepseek-v4.1-flash-1017|Baidu",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 295,
+              "mean": 153.0,
+              "median": 190,
+              "min": 0
+            },
+            "reasoning_details_present": 4,
+            "reasoning_present": 4,
+            "reasoning_type_counts": {
+              "None": 1,
+              "text": 4
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 269,
+              "mean": 134.0,
+              "median": 124,
+              "min": 56
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "ibm-granite/granite-4.2-8b|CoreWeave",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 1578,
+              "mean": 1375.2,
+              "median": 1339,
+              "min": 1295
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 1651,
+              "mean": 1400.2,
+              "median": 1330,
+              "min": 1198
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "ibm-granite/granite-4.2-8b|DeepInfra",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 2549,
+              "mean": 1238.0,
+              "median": 867,
+              "min": 658
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 1226,
+              "mean": 948.6,
+              "median": 996,
+              "min": 742
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "moonshotai/kimi-k2.5|Amazon Bedrock",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0
+            },
+            "reasoning_details_present": 0,
+            "reasoning_present": 0,
+            "reasoning_type_counts": {
+              "None": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0
+            },
+            "reasoning_details_present": 0,
+            "reasoning_present": 0,
+            "reasoning_type_counts": {
+              "None": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "moonshotai/kimi-k2.5|AtlasCloud",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 263,
+              "mean": 263.0,
+              "median": 263,
+              "min": 263
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 280,
+              "mean": 266.0,
+              "median": 266,
+              "min": 254
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "moonshotai/kimi-k2.5|Novita",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 263,
+              "mean": 263.0,
+              "median": 263,
+              "min": 263
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 280,
+              "mean": 262.6,
+              "median": 254,
+              "min": 254
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "nvidia/nemotron-3-super-120b-a12b|Crusoe",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 166,
+              "mean": 166.0,
+              "median": 166,
+              "min": 166
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 284,
+              "mean": 225.2,
+              "median": 214,
+              "min": 206
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "nvidia/nemotron-3-super-120b-a12b|DeepInfra",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 532,
+              "mean": 435.8,
+              "median": 482,
+              "min": 282
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 529,
+              "mean": 447.4,
+              "median": 443,
+              "min": 389
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "nvidia/nemotron-3-super-120b-a12b|DekaLLM",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 492,
+              "mean": 397.4,
+              "median": 492,
+              "min": 228
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 543,
+              "mean": 473.8,
+              "median": 508,
+              "min": 352
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "openai/gpt-oss-120b|AkashML",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 240,
+              "mean": 236.8,
+              "median": 236,
+              "min": 236
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 189,
+              "mean": 172.2,
+              "median": 189,
+              "min": 147
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "openai/gpt-oss-120b|BaseTen",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 234,
+              "mean": 231.6,
+              "median": 231,
+              "min": 231
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 241,
+              "mean": 216.2,
+              "median": 210,
+              "min": 210
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "openai/gpt-oss-120b|Cerebras",
+        "incomplete": [
+          "step 2 did not return a body: not retryable. HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"message\\\":\\\"messages.2.assistant.refusal: property 'messages.2.assistant.refusal' is unsupported\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"param\\\":\\\"validation_error\\\",\\\"code\\\":\\\"wrong_api_format\\\"}\",\"provider_name\":\"Cerebras\",\"is_byok\":false}},\"user_id\":\"user_3E7fQ1pNMpOwIHRZKXHtOfJZas7\"}"
+        ],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 231,
+              "mean": 231.0,
+              "median": 231,
+              "min": 231
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "None": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 0,
+              "mean": 0.0,
+              "median": 0,
+              "min": 0
+            },
+            "reasoning_details_present": 0,
+            "reasoning_present": 0,
+            "reasoning_type_counts": {
+              "None": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "qwen/qwen3.5-27b|Alibaba",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 305,
+              "mean": 305.0,
+              "median": 305,
+              "min": 305
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 355,
+              "mean": 355.0,
+              "median": 355,
+              "min": 355
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "qwen/qwen3.5-27b|AtlasCloud",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 305,
+              "mean": 305.0,
+              "median": 305,
+              "min": 305
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 390,
+              "mean": 376.0,
+              "median": 390,
+              "min": 355
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "qwen/qwen3.5-27b|Chutes",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 305,
+              "mean": 305.0,
+              "median": 305,
+              "min": 305
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 388,
+              "mean": 388.0,
+              "median": 388,
+              "min": 388
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "reflection/beam-1.0-501b-a23b|CoreWeave",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 201,
+              "mean": 180.2,
+              "median": 175,
+              "min": 175
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 186,
+              "mean": 139.6,
+              "median": 128,
+              "min": 128
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "reflection/beam-1.0-501b-a23b|DigitalOcean",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 218,
+              "mean": 200.2,
+              "median": 201,
+              "min": 183
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 192,
+              "mean": 161.0,
+              "median": 153,
+              "min": 147
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      },
+      {
+        "cell": "reflection/beam-1.0-501b-a23b|Nebius",
+        "incomplete": [],
+        "runs": 5,
+        "steps": [
+          {
+            "finish_reason_counts": {
+              "tool_calls": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 224,
+              "mean": 205.6,
+              "median": 201,
+              "min": 201
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 1,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 5,
+            "turns": 5
+          },
+          {
+            "finish_reason_counts": {
+              "stop": 5
+            },
+            "produced_but_not_returned": 0,
+            "provider_mismatch": 0,
+            "reasoning_characters": {
+              "max": 186,
+              "mean": 165.6,
+              "median": 168,
+              "min": 144
+            },
+            "reasoning_details_present": 5,
+            "reasoning_present": 5,
+            "reasoning_type_counts": {
+              "text": 5
+            },
+            "step": 2,
+            "think_tags_in_content": 0,
+            "tool_call_well_formed": 0,
+            "turns": 5
+          }
+        ]
+      }
+    ],
+    "estimand": "E4.2",
+    "note": "Per-cell reasoning-state counts at both steps. The distribution is the result; there is no test. The per-run measurements behind these counts are in the raw log, which the record names and hashes."
+  },
+  "e4_3": {
+    "cells_measurable": 22,
+    "cells_produced_but_not_returned": 0,
+    "estimand": "E4.3",
+    "interval": {
+      "high": 0.14865487460862087,
+      "level": 0.95,
+      "low": 0.0,
+      "method": "wilson-unit"
+    },
+    "note": "A cell counts here when at least one of its post-tool turns was billed for reasoning tokens and returned no channel. v1's case, asked of the fleet.",
+    "share": 0.0
+  },
+  "h5": {
+    "call": "supported",
+    "excluded_as_already_observed": [
+      "nvidia/nemotron-3.5-lightning",
+      "openai/gpt-oss-120b"
+    ],
+    "hypothesis": "H5",
+    "models_without_two_measurable_cells": [],
+    "qualifying_models": [
+      "moonshotai/kimi-k2.5"
+    ],
+    "rule": "A model is discordant when one provider's post-tool readable share is at or above 0.80 and another's is at or below 0.20. H5 needs at least one such model other than the two whose routes v1 observed."
+  },
+  "models": [
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 2,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "ibm-granite/granite-4.2-8b",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": true,
+      "discordant_under_channel_or_text": true,
+      "high_provider": "AtlasCloud",
+      "high_share": 1.0,
+      "low_provider": "Amazon Bedrock",
+      "low_share": 0.0,
+      "model": "moonshotai/kimi-k2.5",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 2,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "openai/gpt-oss-120b",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [
+        "Cerebras"
+      ],
+      "v1_observed": true
+    },
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "qwen/qwen3.5-27b",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    },
+    {
+      "cells_available": 3,
+      "definitions_agree": true,
+      "discordant": false,
+      "discordant_under_channel_or_text": false,
+      "high_provider": null,
+      "high_share": null,
+      "low_provider": null,
+      "low_share": null,
+      "model": "reflection/beam-1.0-501b-a23b",
+      "thresholds": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "unavailable_cells": [],
+      "v1_observed": false
+    }
+  ],
+  "observed_utc": "2026-11-09T20:49:25Z",
+  "prereg_tag": "prereg-v2",
+  "probe_task": {
+    "expected_total_mm": 219.5,
+    "expected_wettest_month": "July",
+    "sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+    "source": "config/v2/wp4_probe.yaml",
+    "tool": "monthly_rainfall",
+    "version": 1
+  },
+  "raw_log": {
+    "lines": 230,
+    "note": "Per-call timings and cache flags are in these lines, so the file's hash changes between runs while every measurement above does not. The hash is provenance for this log, not a reproducibility claim.",
+    "path": "results/v2/wp4/raw_responses.jsonl",
+    "sha256": "sha256:152705e916563fdd456602f5732d14737a86eb6ee3631757e86c1f350371579d"
+  },
+  "readable_definition": "The provider returned a reasoning channel on the post-tool turn. The looser channel-or-think-tags reading is computed beside every share as a sensitivity and never as the headline.",
+  "reasoning_parameter": {
+    "enabled": true
+  },
+  "record_type": "wp4_probe",
+  "repeats_per_cell": 5,
+  "reproducibility": {
+    "cells_with_a_failed_call": [
+      "openai/gpt-oss-120b|Cerebras"
+    ],
+    "failed_calls_total": 5,
+    "note": "Successful calls are content-addressed in the response cache and replay exactly; a FAILED call is not cached, so re-running the probe retries it. Two consecutive runs of this record produced identical cells, verdicts, E4.1, E4.3 and H5, the second at zero spend. `repeats_failed_call` is the audit trail: every cell but one has none, and that one's failure is a deterministic HTTP 400 from the provider, which fails the same way every time."
+  },
+  "run_id": "WP4-20261109T204921Z",
+  "schema_version": "5.0",
+  "selection": {
+    "eligible_count": 58,
+    "models_probed": [
+      "deepseek/deepseek-v4-flash-0731",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "ibm-granite/granite-4.2-8b",
+      "moonshotai/kimi-k2.5",
+      "nvidia/nemotron-3-super-120b-a12b",
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.5-27b",
+      "reflection/beam-1.0-501b-a23b"
+    ],
+    "path": "results/v2/wp4/selection.json",
+    "sample_seed": 20261109,
+    "sampling_fraction": 0.13793103448275862,
+    "sha256": "sha256:f523e8c6a2544bbcfd51907b4bcf88fc6432442b0d67fd1488d22164cfc7f9b3",
+    "written_utc": "2026-11-09T20:35:32Z"
+  },
+  "spec_section": "§8",
+  "spend_all_wp4_runs": {
+    "available": true,
+    "calls": 1220,
+    "runs": 8,
+    "total_usd": 0.05252
+  },
+  "spend_note": "`spend_usd` is what the run that wrote this record spent. A run served entirely from the response cache spends nothing, so this field alone would read as 'measuring H5 was free'. `spend_all_wp4_runs` sums every WP4 call in the append-only budget ledger, which is what the work cost.",
+  "spend_usd": 0.0,
+  "thresholds": {
+    "high": 0.8,
+    "low": 0.2
+  },
+  "work_package": "WP4",
+  "written_utc": "2026-11-09T20:49:25Z"
+}

@@ -1,0 +1,42 @@
+# WP4: provider discordance (H5, E4.1, E4.2, E4.3).
+#
+# Registered question (OSF, H5): among open-weight reasoning models served by
+# at least two providers on one aggregator, is at least one model OTHER than
+# the two v1 already observed provider-discordant — one provider at or above
+# 0.80 post-tool readable share, another at or below 0.20?
+#
+# Everything that decides which models get probed is in this file, and the
+# driver writes the resulting selection to `selection_file` BEFORE it makes a
+# single probe call. A-39's rule for WP6 applies here: a model list chosen
+# after seeing a rate is not a sample.
+#
+# The probe task itself is config/v2/wp4_probe.yaml, unchanged and shared with
+# WP1b and WP6 task 2, so a post-tool turn means the same thing in all three.
+
+version: 1
+
+selection:
+  # The eligibility clauses are in channels_v2.wp4_probe.discordance and are
+  # not configurable: they are the registration's own words turned into
+  # predicates over the aggregator's catalogue. What is configurable is how
+  # many eligible models get probed and with what seed.
+  sample_size: 8
+  seed: 20261109
+  # Which providers of a chosen model to probe, and how many. Alphabetical by
+  # endpoint tag, the same arbitrary-but-recorded rule WP6 task 2 uses to pin
+  # its hosted arm (A-44). Three rather than two so that a cell lost to X4
+  # still leaves a comparison.
+  providers_per_model: 3
+  provider_order: "alphabetical-by-endpoint-tag"
+
+# §8 and H5: "across the 5 repeats".
+repeats_per_cell: 5
+
+# Reasoning explicitly enabled, so a dark channel is a provider fact rather
+# than an unset parameter (ground rule 9: every sampling parameter on the wire).
+reasoning:
+  enabled: true
+
+out_dir: "results/v2/wp4"
+record: "results/v2/wp4/record.json"
+selection_file: "results/v2/wp4/selection.json"

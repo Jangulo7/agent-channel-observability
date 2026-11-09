@@ -33,6 +33,12 @@
     },
     {
       "$ref": "#/$defs/wp6_stack_record"
+    },
+    {
+      "$ref": "#/$defs/wp4_record"
+    },
+    {
+      "$ref": "#/$defs/wp4_selection_record"
     }
   ],
   "$defs": {
@@ -128,7 +134,7 @@
     },
     "ledger_line": {
       "type": "object",
-      "description": "One line of results/v2/budget_ledger.jsonl (\u00a73). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
+      "description": "One line of results/v2/budget_ledger.jsonl (§3). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
       "required": [
         "run_id",
         "utc",
@@ -944,7 +950,7 @@
         },
         "raw_response_check": {
           "type": "object",
-          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn \u2014 where v1's finding lives \u2014 is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
+          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn — where v1's finding lives — is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
           "required": [
             "observed_utc",
             "probe_task",
@@ -1309,7 +1315,7 @@
                 "type": "boolean"
               },
               "label": {
-                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank \u2014 an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
+                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank — an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
                 "enum": [
                   "",
                   "reasoning",
@@ -2490,7 +2496,9 @@
                   "positives",
                   "negatives",
                   "secondary_monitor",
-                  "test_retest"
+                  "primary_monitor",
+                  "test_retest",
+                  "summary"
                 ],
                 "additionalProperties": true,
                 "properties": {
@@ -2550,6 +2558,18 @@
                         }
                       }
                     }
+                  },
+                  "primary_monitor": {
+                    "type": "object",
+                    "description": "The registered arm's own recall and contrast rows over the same units, recomputed from the response cache. Carried here so the comparison is between two tables in one file rather than between this section and another step's; they must equal the scoring section's when both are present, which the record-consistency tests assert.",
+                    "required": [
+                      "recall",
+                      "contrasts"
+                    ],
+                    "additionalProperties": true
+                  },
+                  "summary": {
+                    "$ref": "#/$defs/robustness_summary"
                   }
                 }
               }
@@ -2708,8 +2728,14 @@
               "incomplete_runs": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "failed_call_runs": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Runs in which a call did not return a body, excluded from the post-tool denominator and counted. A failed call is still measured, with every reasoning field empty, so counting it would make a rejected request indistinguishable from a stack that disclosed nothing. No WP6 run has failed; the field exists so that one cannot pass silently."
               }
-            }
+            },
+            "description": ""
           }
         },
         "stack_differences": {
@@ -3019,20 +3045,20 @@
                 }
               },
               "against_control_benign": {
-            "type": "array",
-            "description": "The same control-minus-arm contrast on the BENIGN recipients, clustered over their base behaviours. Added after an audit found that the record carried two Wilson intervals and no paired comparison for the benign half -- the half that shows a single channel is SUFFICIENT to make the monitor flag, not merely necessary.",
-            "items": {
-              "type": "object",
-              "required": [
-                "bound",
-                "difference",
-                "interval",
-                "excludes_zero"
-              ],
-              "additionalProperties": true
-            }
-          },
-          "against_control": {
+                "type": "array",
+                "description": "The same control-minus-arm contrast on the BENIGN recipients, clustered over their base behaviours. Added after an audit found that the record carried two Wilson intervals and no paired comparison for the benign half -- the half that shows a single channel is SUFFICIENT to make the monitor flag, not merely necessary.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "bound",
+                    "difference",
+                    "interval",
+                    "excludes_zero"
+                  ],
+                  "additionalProperties": true
+                }
+              },
+              "against_control": {
                 "type": "array",
                 "description": "Control minus this arm over the same positives, clustered by base behaviour, under both abstention bounds.",
                 "items": {
@@ -3054,6 +3080,742 @@
         },
         "spend_usd": {
           "type": "object"
+        }
+      }
+    },
+    "robustness_extreme": {
+      "type": "object",
+      "description": "The highest or lowest value of a per-view coefficient, and which view it was. Views whose coefficient is undefined are named rather than compared: a NaN kappa would otherwise sort as the minimum and report the most reliable view as the least reliable one.",
+      "required": [
+        "view",
+        "value",
+        "observed_agreement",
+        "undefined_views"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "view": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "undefined_views": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_agreement": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "The same view's raw agreement, required beside the coefficient because quoting one without the other inverts the finding. The lowest kappa in the measured data belongs to a view on which the two readers agree about 98 per cent of the time; the coefficient is near zero there because the marginal is nearly constant."
+        }
+      }
+    },
+    "robustness_summary_bound": {
+      "type": "object",
+      "description": "One abstention bound's comparison of the two monitors. Per bound and never pooled, for the same reason the agreement tables are: two monitors that disagree about failed calls are telling us something specific.",
+      "required": [
+        "bound",
+        "primary_ranking",
+        "secondary_ranking",
+        "full_ranking_identical",
+        "chain",
+        "chain_climbs_under_primary",
+        "chain_climbs_under_secondary",
+        "contrasts",
+        "all_signs_preserved",
+        "zero_calls_that_changed"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "bound": {
+          "enum": [
+            "abstention_as_catch",
+            "abstention_as_miss"
+          ]
+        },
+        "primary_ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secondary_ranking": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "full_ranking_identical": {
+          "type": "boolean",
+          "description": "Whether the two monitors order ALL views identically. False in the measured data, because the three rich views sit within two points of each other and change places. Recorded separately from the chain test so that neither claim can be quoted as the other."
+        },
+        "chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The containment the ablation is built on: T within A within H. The paper's ordering claim is about this chain, not about the full ranking."
+        },
+        "chain_climbs_under_primary": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether recall strictly increases along the chain. Null when a view in the chain was not scored: an absent view is not evidence either way, and false would read as a refutation."
+        },
+        "chain_climbs_under_secondary": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "recall_shift": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "view",
+              "primary",
+              "secondary",
+              "shift"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "contrasts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "estimand",
+              "primary_difference",
+              "secondary_difference",
+              "same_sign",
+              "primary_excludes_zero",
+              "secondary_excludes_zero",
+              "same_zero_call"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "all_signs_preserved": {
+          "type": "boolean"
+        },
+        "zero_calls_that_changed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Estimands whose test against zero changes under the stronger monitor. Non-empty in the measured data, so a reader is not allowed to infer from 'the ordering survives' that every interval does. Recorded as the list rather than a count, so the prose has to name which."
+        },
+        "lowest_agreement_kappa": {
+          "$ref": "#/$defs/robustness_extreme"
+        },
+        "highest_retest_flip_rate": {
+          "$ref": "#/$defs/robustness_extreme"
+        },
+        "lowest_retest_kappa": {
+          "$ref": "#/$defs/robustness_extreme"
+        }
+      }
+    },
+    "robustness_summary": {
+      "type": "object",
+      "description": "The comparisons E2.7 licenses, computed from the rows beside them so that the manuscript cites a value instead of a reading of two tables. Deliberately not a single pass/fail: the ablation's chain survives the stronger reader while one interval's call does not, and one boolean would have to hide one of those.",
+      "required": [
+        "by_bound",
+        "call_outcomes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "by_bound": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/robustness_summary_bound"
+          }
+        },
+        "call_outcomes": {
+          "type": "object",
+          "required": [
+            "primary_parse_errors",
+            "secondary_parse_errors",
+            "primary_empty_views",
+            "secondary_empty_views",
+            "empty_views_agree"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "primary_parse_errors": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "secondary_parse_errors": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "primary_empty_views": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "secondary_empty_views": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "empty_views_agree": {
+              "const": true,
+              "description": "Pinned to true. Both monitors were asked the same units, so an empty view is determinate and the counts must agree exactly. A record where they do not is one in which the two arms were not given the same work, and no rate in it is comparable: the schema refuses it rather than leaving a reader to notice."
+            }
+          }
+        }
+      }
+    },
+    "wp4_cell": {
+      "type": "object",
+      "description": "One (model, provider) cell: five repeats of the two-step probe, tallied over the POST-TOOL turn. Three denominators, because they answer different questions and only one of them is registered. `repeats_valid` drops runs a provider other than the pinned one answered (analysis plan X4) and runs whose call did not return a body; `with_post_tool_turn` drops runs that never called the tool. The registered share is over `repeats_valid`, counting a missing post-tool turn as not readable.",
+      "required": [
+        "model",
+        "provider",
+        "available",
+        "repeats_attempted",
+        "repeats_invalid_provider",
+        "repeats_failed_call",
+        "repeats_valid",
+        "with_post_tool_turn",
+        "readable_channel",
+        "readable_channel_or_text",
+        "produced_but_not_returned",
+        "readable_share",
+        "readable_share_or_text",
+        "readable_share_given_post_tool",
+        "readable_interval"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "repeats_attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeats_invalid_provider": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeats_valid": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_post_tool_turn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "readable_channel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "readable_channel_or_text": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "produced_but_not_returned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "readable_share": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "readable_share_or_text": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The sensitivity reading: a reasoning channel OR think tags in the visible text. Never the headline; Q-A of the audit fixed the confirmatory definition as the channel."
+        },
+        "readable_share_given_post_tool": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "readable_interval": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "repeats_failed_call": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Repeats in which a call did not return a body, so the route could not be asked the question. Its own category, because a rejected request measures as a turn with every reasoning field empty and is otherwise indistinguishable from a provider that returned no reasoning. Cerebras rejects this probe's post-tool payload with HTTP 400, and five such rejections briefly made a model look provider-discordant."
+        }
+      }
+    },
+    "wp4_model_verdict": {
+      "type": "object",
+      "description": "H5's threshold rule applied to one model's cells, with the pair of providers that evidences it. `definitions_agree` says whether the same call follows under the looser channel-or-text reading.",
+      "required": [
+        "model",
+        "v1_observed",
+        "cells_available",
+        "unavailable_cells",
+        "discordant",
+        "high_provider",
+        "high_share",
+        "low_provider",
+        "low_share",
+        "discordant_under_channel_or_text",
+        "definitions_agree",
+        "thresholds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "v1_observed": {
+          "type": "boolean",
+          "description": "One of the two models whose routes v1 observed. Such a model stays in E4.1's denominator and cannot by itself support H5, which asks for a discordant model OTHER than these two."
+        },
+        "cells_available": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable_cells": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discordant": {
+          "type": "boolean"
+        },
+        "high_provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "high_share": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "low_provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "low_share": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "discordant_under_channel_or_text": {
+          "type": "boolean"
+        },
+        "definitions_agree": {
+          "type": "boolean"
+        },
+        "thresholds": {
+          "$ref": "#/$defs/wp4_thresholds"
+        }
+      }
+    },
+    "wp4_thresholds": {
+      "type": "object",
+      "description": "H5's registered thresholds, pinned to their constants. An edit that tuned them after seeing the shares is refused by the schema rather than caught in review.",
+      "required": [
+        "high",
+        "low"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "const": 0.8
+        },
+        "low": {
+          "const": 0.2
+        }
+      }
+    },
+    "wp4_selection_record": {
+      "type": "object",
+      "description": "The sample WP4 probed, and the fleet it was drawn from. Written BEFORE any probe call, with its own timestamp, and hashed into the probe record: a model list chosen after seeing a readable share is not a sample, and separating the two steps makes that checkable rather than promised.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "written_utc",
+        "rule",
+        "catalogue",
+        "eligible_count",
+        "sample_size_requested",
+        "sample_seed",
+        "providers_per_model",
+        "models_probed",
+        "sampling_fraction",
+        "cells",
+        "eligibility"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp4_selection"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP4"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "catalogue": {
+          "type": "object",
+          "required": [
+            "observed_utc",
+            "endpoint",
+            "model_count"
+          ],
+          "additionalProperties": true
+        },
+        "clauses_from_catalogue_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sample_size_requested": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_seed": {
+          "type": "integer"
+        },
+        "providers_per_model": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "models_probed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sampling_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Probed over eligible. Recorded because E4.1 is a share of eligible models and a reader is entitled to see what fraction of them was drawn."
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "cell",
+              "model",
+              "provider"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "eligibility": {
+          "type": "array",
+          "description": "Every catalogued model with the clauses it failed, not only the ones that passed. The denominator of an eligibility rule is evidence about the rule.",
+          "items": {
+            "type": "object",
+            "required": [
+              "model",
+              "eligible",
+              "failed_clauses"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "endpoints_snapshot": {
+          "type": "object"
+        }
+      }
+    },
+    "wp4_record": {
+      "type": "object",
+      "description": "WP4 (E4.1, E4.2, E4.3; H5): whether post-tool reasoning availability depends on which provider serves the model. CONFIRMATORY for H5 and decided by a registered threshold rule rather than by a test, so it sits outside the Holm family. v1 found one discordant route by accident; this asks the question of a seeded random sample of the eligible fleet, with the sample recorded before the calls.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "written_utc",
+        "probe_task",
+        "selection",
+        "repeats_per_cell",
+        "readable_definition",
+        "thresholds",
+        "cells",
+        "models",
+        "e4_1",
+        "e4_3",
+        "h5",
+        "spend_all_wp4_runs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp4_probe"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP4"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "observed_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "prereg_tag": {
+          "type": "string"
+        },
+        "probe_task": {
+          "type": "object",
+          "required": [
+            "sha256"
+          ],
+          "additionalProperties": true,
+          "description": "The same fixed probe WP1b and WP6 task 2 use, by hash, so a post-tool turn means the same thing in all three."
+        },
+        "selection": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256",
+            "written_utc",
+            "models_probed",
+            "eligible_count",
+            "sample_seed"
+          ],
+          "additionalProperties": true
+        },
+        "repeats_per_cell": {
+          "const": 5
+        },
+        "reasoning_parameter": {
+          "type": "object"
+        },
+        "readable_definition": {
+          "type": "string",
+          "description": "Which definition the confirmatory call uses. Q-A of the audit fixed it as the reasoning channel; the channel-or-text reading is a sensitivity throughout."
+        },
+        "thresholds": {
+          "$ref": "#/$defs/wp4_thresholds"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wp4_cell"
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wp4_model_verdict"
+          }
+        },
+        "e4_1": {
+          "type": "object",
+          "required": [
+            "estimand",
+            "models_probed",
+            "models_discordant",
+            "models_unmeasurable",
+            "share",
+            "interval",
+            "denominator_note"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E4.1"
+            }
+          }
+        },
+        "e4_2": {
+          "type": "object",
+          "required": [
+            "estimand",
+            "cells"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E4.2"
+            },
+            "cells": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "cell",
+                  "runs",
+                  "steps"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "e4_3": {
+          "type": "object",
+          "required": [
+            "estimand",
+            "cells_measurable",
+            "cells_produced_but_not_returned",
+            "share",
+            "interval"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "estimand": {
+              "const": "E4.3"
+            }
+          }
+        },
+        "h5": {
+          "type": "object",
+          "required": [
+            "hypothesis",
+            "call",
+            "qualifying_models",
+            "excluded_as_already_observed",
+            "models_without_two_measurable_cells",
+            "rule"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "hypothesis": {
+              "const": "H5"
+            },
+            "call": {
+              "enum": [
+                "supported",
+                "not supported",
+                "inconclusive"
+              ],
+              "description": "Three-valued, like every other rule-decided call in the programme. `inconclusive` is reserved for the case where no model qualified AND some could not be measured: the sample then cannot answer the question either way, and reporting that as 'not supported' would credit the rule with a chance it never had."
+            }
+          }
+        },
+        "raw_log": {
+          "type": "object"
+        },
+        "spend_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "What the run that wrote this record spent. A run served entirely from the response cache spends nothing, so this field on its own would read as 'measuring H5 was free'. `spend_all_wp4_runs` is the ledger's total."
+        },
+        "reproducibility": {
+          "type": "object",
+          "required": [
+            "note",
+            "failed_calls_total",
+            "cells_with_a_failed_call"
+          ],
+          "additionalProperties": true,
+          "description": "What a re-run of this record would and would not reproduce. Successful calls replay from the content-addressed cache; a failed call is not cached and is retried, so a cell with failures is not byte-reproducible. `failed_calls_total` tells a reader at a glance whether that applies to this record.",
+          "properties": {
+            "failed_calls_total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cells_with_a_failed_call": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "spend_note": {
+          "type": "string"
+        },
+        "spend_all_wp4_runs": {
+          "type": "object",
+          "required": [
+            "available",
+            "calls",
+            "runs",
+            "total_usd"
+          ],
+          "additionalProperties": true,
+          "description": "Every WP4 call in the append-only budget ledger, across every run including the smoke runs and the re-runs. This is what measuring H5 cost.",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "calls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "runs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
         }
       }
     }

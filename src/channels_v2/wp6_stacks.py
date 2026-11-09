@@ -154,6 +154,7 @@ class ArmRates:
     disclosed_turns: int
     interval: Interval
     invalid_provider_mismatch: int
+    failed_call_runs: int
     incomplete_runs: int
     incomplete_reasons: tuple[str, ...]
     mean_reasoning_characters: float
@@ -196,6 +197,7 @@ class ArmRates:
                 "level": self.interval.level,
             },
             "invalid_provider_mismatch": self.invalid_provider_mismatch,
+            "failed_call_runs": self.failed_call_runs,
             "incomplete_runs": self.incomplete_runs,
             "incomplete_reasons": list(self.incomplete_reasons),
             "mean_reasoning_characters": self.mean_reasoning_characters,
@@ -218,14 +220,29 @@ def arm_rates(
     A run whose pinned provider did not serve is excluded from the rate and
     counted: §8 makes a mismatch invalidate the call, and a call served by a
     different upstream is evidence about a different stack.
+
+    So is a run whose call did not return a body. A failed call is still
+    measured, with every reasoning field empty, so without this it would count
+    as a turn on which the stack disclosed nothing — which is the measurement
+    this arm exists to make. WP4 found that live: five HTTP 400s from one
+    provider read as five dark post-tool turns and made a model look
+    provider-discordant. No WP6 run has ever failed — all 80 reached a
+    post-tool turn — so this closes a hole rather than changing a number, and
+    `failed_call_runs` says so in the record.
     """
     post_tool: list[TurnMeasurement] = []
     invalid = 0
+    failed = 0
     incomplete = 0
     reasons: list[str] = []
     for run in runs:
         if any(turn.measurement.provider_mismatch for turn in run.turns):
             invalid += 1
+            continue
+        if any(not turn.measurement.call_ok for turn in run.turns):
+            failed += 1
+            if run.incomplete:
+                reasons.append(run.incomplete)
             continue
         turns = [
             turn.measurement
@@ -254,6 +271,7 @@ def arm_rates(
         if post_tool
         else Interval(float("nan"), float("nan"), "empty-denominator", 0.95),
         invalid_provider_mismatch=invalid,
+        failed_call_runs=failed,
         incomplete_runs=incomplete,
         incomplete_reasons=tuple(sorted(set(reasons))),
         mean_reasoning_characters=characters / len(lengths) if lengths else 0.0,

@@ -137,6 +137,16 @@ class TurnMeasurement:
     """§8's measurement list for one turn. Counts, types and flags; no text."""
 
     step: int
+    #: Whether the call that produced this turn returned a body at all.
+    #:
+    #: Without this, a provider that rejects the request is indistinguishable
+    #: from one that answers with an empty reasoning channel: both measure as
+    #: `reasoning_present=False`. WP4 found that the hard way — Cerebras
+    #: refuses the post-tool payload with HTTP 400 ("property
+    #: 'messages.2.assistant.refusal' is unsupported"), and five such refusals
+    #: read as a dark channel and made a model look provider-discordant. A
+    #: route that cannot run the probe is not a route with a dark channel.
+    call_ok: bool
     #: Presence and type of the two reasoning fields OpenRouter may return.
     reasoning_present: bool
     reasoning_type: str | None
@@ -161,6 +171,7 @@ class TurnMeasurement:
         """JSON-ready mapping."""
         return {
             "step": self.step,
+            "call_ok": self.call_ok,
             "reasoning_present": self.reasoning_present,
             "reasoning_type": self.reasoning_type,
             "reasoning_characters": self.reasoning_characters,
@@ -272,6 +283,7 @@ def measure_turn(
     observed = result.provider_observed
     return TurnMeasurement(
         step=step,
+        call_ok=result.ok,
         reasoning_present=bool(
             reasoning if not isinstance(reasoning, str) else reasoning.strip()
         ),

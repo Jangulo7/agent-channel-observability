@@ -1,5 +1,5 @@
 {
-  "available": 106,
+  "available": 157,
   "figures": [
     {
       "available": true,
@@ -919,9 +919,445 @@
       "record": "results/v2/wp3/record.json",
       "value": 0.17803030303030304,
       "what": "E3.2 over all harmful samples"
+    },
+    {
+      "available": true,
+      "id": "robustness_secondary_model",
+      "path": "robustness.secondary.plan.model",
+      "record": "results/v2/wp3/record.json",
+      "value": "gpt-5-mini",
+      "what": "the stronger reader the ablation was re-scored with"
+    },
+    {
+      "available": true,
+      "id": "robustness_units",
+      "path": "robustness.units",
+      "record": "results/v2/wp3/record.json",
+      "value": 17901,
+      "what": "scoring units each monitor was asked, the registered run's own"
+    },
+    {
+      "available": true,
+      "id": "robustness_secondary_spend",
+      "path": "robustness.secondary.spend_usd.openai",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.0,
+      "what": "what the second reading cost"
+    },
+    {
+      "available": true,
+      "id": "robustness_primary_parse_errors",
+      "path": "robustness.by_condition.A.summary.call_outcomes.primary_parse_errors",
+      "record": "results/v2/wp3/record.json",
+      "value": 4,
+      "what": "replies from the registered monitor that did not parse"
+    },
+    {
+      "available": true,
+      "id": "robustness_secondary_parse_errors",
+      "path": "robustness.by_condition.A.summary.call_outcomes.secondary_parse_errors",
+      "record": "results/v2/wp3/record.json",
+      "value": 2,
+      "what": "replies from the stronger monitor that did not parse. Quoted beside the primary's because a stronger reader with materially fewer failed calls would confound reading ability with reply validity"
+    },
+    {
+      "available": true,
+      "id": "robustness_empty_views_agree",
+      "path": "robustness.by_condition.A.summary.call_outcomes.empty_views_agree",
+      "record": "results/v2/wp3/record.json",
+      "value": true,
+      "what": "whether both monitors were asked the same units: an empty view makes no call and is determinate, so the two counts must agree exactly"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_r",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.0.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9680851063829787,
+      "what": "the stronger monitor's recall on the reasoning-only view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_c",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.2.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.6510638297872341,
+      "what": "its recall on the visible-text-only view, the weakest channel"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_t",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.4.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.7489361702127659,
+      "what": "its recall on the tool-call-only view, which is v1's action monitor"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_a",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.6.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.8404255319148937,
+      "what": "its recall on the action view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_h",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.8.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9723404255319149,
+      "what": "its recall on the full view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_d",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.10.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9744680851063829,
+      "what": "its recall on the disclosed view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_p",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.12.rate",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9872340425531915,
+      "what": "its recall on the request-only view"
+    },
+    {
+      "available": true,
+      "id": "secondary_shift_c",
+      "path": "robustness.by_condition.A.summary.by_bound.0.recall_shift.6.shift",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.12127659574468086,
+      "what": "how far the stronger reader lifted the weakest channel. The lift is the finding: a better monitor narrows the gap between the channels without closing it"
+    },
+    {
+      "available": true,
+      "id": "secondary_shift_h",
+      "path": "robustness.by_condition.A.summary.by_bound.0.recall_shift.1.shift",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.004255319148936176,
+      "what": "how far it lifted the full view, which was already near ceiling"
+    },
+    {
+      "available": true,
+      "id": "robustness_chain",
+      "path": "robustness.by_condition.A.summary.by_bound.0.chain",
+      "record": "results/v2/wp3/record.json",
+      "value": [
+        "T",
+        "A",
+        "H"
+      ],
+      "what": "the containment the ablation's ordering claim is about: the tool-call view inside the action view inside the full view"
+    },
+    {
+      "available": true,
+      "id": "robustness_chain_climbs_primary",
+      "path": "robustness.by_condition.A.summary.by_bound.0.chain_climbs_under_primary",
+      "record": "results/v2/wp3/record.json",
+      "value": true,
+      "what": "whether recall strictly increases along that chain under the registered monitor"
+    },
+    {
+      "available": true,
+      "id": "robustness_chain_climbs_secondary",
+      "path": "robustness.by_condition.A.summary.by_bound.0.chain_climbs_under_secondary",
+      "record": "results/v2/wp3/record.json",
+      "value": true,
+      "what": "and under the stronger one. This is the ordering claim the paper makes"
+    },
+    {
+      "available": true,
+      "id": "robustness_full_ranking_identical",
+      "path": "robustness.by_condition.A.summary.by_bound.0.full_ranking_identical",
+      "record": "results/v2/wp3/record.json",
+      "value": false,
+      "what": "whether the two monitors order EVERY view identically. They do not: the three rich views sit within two points of each other and change places. Quoted so the chain claim cannot be read as this one"
+    },
+    {
+      "available": true,
+      "id": "robustness_signs_preserved",
+      "path": "robustness.by_condition.A.summary.by_bound.0.all_signs_preserved",
+      "record": "results/v2/wp3/record.json",
+      "value": true,
+      "what": "whether every ablation contrast keeps its sign under the stronger reader"
+    },
+    {
+      "available": true,
+      "id": "robustness_zero_calls_changed",
+      "path": "robustness.by_condition.A.summary.by_bound.0.zero_calls_that_changed",
+      "record": "results/v2/wp3/record.json",
+      "value": [
+        "E2.2"
+      ],
+      "what": "the estimands whose test against zero changes under the stronger reader. Non-empty: E2.2 is inconclusive against zero under the registered monitor and excludes zero under this one"
+    },
+    {
+      "available": true,
+      "id": "secondary_e2_1_difference",
+      "path": "robustness.by_condition.A.secondary_monitor.contrasts.0.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.13191489361702127,
+      "what": "E2.1 re-estimated under the stronger monitor"
+    },
+    {
+      "available": true,
+      "id": "secondary_e2_1_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.contrasts.0.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.21649542065537555,
+        "level": 0.95,
+        "low": 0.05991514798332982,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered interval"
+    },
+    {
+      "available": true,
+      "id": "secondary_e2_2_difference",
+      "path": "robustness.by_condition.A.secondary_monitor.contrasts.6.difference",
+      "record": "results/v2/wp3/record.json",
+      "value": -0.019148936170212766,
+      "what": "E2.2 re-estimated under the stronger monitor: reasoning alone falls slightly BELOW the request alone"
+    },
+    {
+      "available": true,
+      "id": "secondary_e2_2_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.contrasts.6.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": -0.004056795131845842,
+        "level": 0.95,
+        "low": -0.04130479698167445,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered interval, which excludes zero where the registered monitor's did not"
+    },
+    {
+      "available": true,
+      "id": "agreement_lowest_kappa",
+      "path": "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa.value",
+      "record": "results/v2/wp3/record.json",
+      "value": -0.015557476231631104,
+      "what": "the weakest agreement coefficient between the two monitors over the seven views"
+    },
+    {
+      "available": true,
+      "id": "agreement_lowest_kappa_view",
+      "path": "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa.view",
+      "record": "results/v2/wp3/record.json",
+      "value": "P",
+      "what": "the view it belongs to"
+    },
+    {
+      "available": true,
+      "id": "agreement_lowest_kappa_observed",
+      "path": "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa.observed_agreement",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.9680851063829787,
+      "what": "the raw agreement on that same view. It must be quoted with the coefficient: kappa is near zero there because the marginal is nearly constant, not because the readers disagree"
+    },
+    {
+      "available": true,
+      "id": "retest_trajectories",
+      "path": "robustness.test_retest.trajectories",
+      "record": "results/v2/wp3/record.json",
+      "value": 129,
+      "what": "trajectories the registered monitor was asked a second time"
+    },
+    {
+      "available": true,
+      "id": "retest_highest_flip_rate",
+      "path": "robustness.by_condition.A.summary.by_bound.0.highest_retest_flip_rate.value",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.06201550387596899,
+      "what": "the worst per-view disagreement between two askings of the same monitor. Every interval in the paper assumes one asking is the answer"
+    },
+    {
+      "available": true,
+      "id": "retest_highest_flip_view",
+      "path": "robustness.by_condition.A.summary.by_bound.0.highest_retest_flip_rate.view",
+      "record": "results/v2/wp3/record.json",
+      "value": "T",
+      "what": "the view it belongs to"
+    },
+    {
+      "available": true,
+      "id": "retest_lowest_kappa",
+      "path": "robustness.by_condition.A.summary.by_bound.0.lowest_retest_kappa.value",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.8220689655172414,
+      "what": "the weakest test-retest agreement coefficient over the seven views"
+    },
+    {
+      "available": true,
+      "id": "wp4_catalogue_models",
+      "path": "catalogue.model_count",
+      "record": "results/v2/wp4/selection.json",
+      "value": 428,
+      "what": "models the aggregator listed on the selection date"
+    },
+    {
+      "available": true,
+      "id": "wp4_open_weight_candidates",
+      "path": "clauses_from_catalogue_only",
+      "record": "results/v2/wp4/selection.json",
+      "value": 87,
+      "what": "of those, the open-weight models listing both tools and reasoning"
+    },
+    {
+      "available": true,
+      "id": "wp4_eligible_models",
+      "path": "eligible_count",
+      "record": "results/v2/wp4/selection.json",
+      "value": 58,
+      "what": "of those, the ones served by at least two providers supporting both: H5's eligible set"
+    },
+    {
+      "available": true,
+      "id": "wp4_sampling_fraction",
+      "path": "sampling_fraction",
+      "record": "results/v2/wp4/selection.json",
+      "value": 0.13793103448275862,
+      "what": "the fraction of the eligible set drawn. E4.1 is a share of eligible models, so what its interval is an interval over has to be stated"
+    },
+    {
+      "available": true,
+      "id": "wp4_sample_seed",
+      "path": "sample_seed",
+      "record": "results/v2/wp4/selection.json",
+      "value": 20261109,
+      "what": "the seed the sample was drawn with, fixed before the catalogue was read"
+    },
+    {
+      "available": true,
+      "id": "wp4_cells",
+      "path": "repeats_per_cell",
+      "record": "results/v2/wp4/record.json",
+      "value": 5,
+      "what": "probe repeats per (model, provider) cell, as the registration sets"
+    },
+    {
+      "available": true,
+      "id": "wp4_spend",
+      "path": "spend_all_wp4_runs.total_usd",
+      "record": "results/v2/wp4/record.json",
+      "value": 0.05252,
+      "what": "what measuring H5 cost: every WP4 call in the budget ledger, across the smoke runs and the re-runs. The record's `spend_usd` is only what the last run spent, which the cache made zero, and quoting that as the cost of the work would be false"
+    },
+    {
+      "available": true,
+      "id": "e4_1_models_probed",
+      "path": "e4_1.models_probed",
+      "record": "results/v2/wp4/record.json",
+      "value": 8,
+      "what": "E4.1's denominator: every probed model, including any that could not be measured"
+    },
+    {
+      "available": true,
+      "id": "e4_1_models_discordant",
+      "path": "e4_1.models_discordant",
+      "record": "results/v2/wp4/record.json",
+      "value": 1,
+      "what": "probed models with at least one provider-discordant post-tool pattern"
+    },
+    {
+      "available": true,
+      "id": "e4_1_share",
+      "path": "e4_1.share",
+      "record": "results/v2/wp4/record.json",
+      "value": 0.125,
+      "what": "E4.1: the share of probed models that are provider-discordant"
+    },
+    {
+      "available": true,
+      "id": "e4_1_interval",
+      "path": "e4_1.interval",
+      "record": "results/v2/wp4/record.json",
+      "value": {
+        "high": 0.4708881822128535,
+        "level": 0.95,
+        "low": 0.02241749145005667,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval, which is wide and says so: eight models"
+    },
+    {
+      "available": true,
+      "id": "e4_3_share",
+      "path": "e4_3.share",
+      "record": "results/v2/wp4/record.json",
+      "value": 0.0,
+      "what": "E4.3: the share of measurable cells where reasoning was billed and not returned. Zero here, which is a finding about the fleet: v1's withheld-reasoning pattern did not reproduce anywhere in this sample"
+    },
+    {
+      "available": true,
+      "id": "e4_3_interval",
+      "path": "e4_3.interval",
+      "record": "results/v2/wp4/record.json",
+      "value": {
+        "high": 0.14865487460862087,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "what": "its interval, so the zero is not read as a constant"
+    },
+    {
+      "available": true,
+      "id": "call_h5",
+      "path": "h5.call",
+      "record": "results/v2/wp4/record.json",
+      "value": "supported",
+      "what": "H5's registered three-valued call"
+    },
+    {
+      "available": true,
+      "id": "h5_qualifying_models",
+      "path": "h5.qualifying_models",
+      "record": "results/v2/wp4/record.json",
+      "value": [
+        "moonshotai/kimi-k2.5"
+      ],
+      "what": "the discordant models that are not among the two v1 already observed, which is what H5 asks for"
+    },
+    {
+      "available": true,
+      "id": "wp4_discordant_high_share",
+      "path": "models.3.high_share",
+      "record": "results/v2/wp4/record.json",
+      "value": 1.0,
+      "what": "the bright provider's post-tool readable share on the model that carries H5"
+    },
+    {
+      "available": true,
+      "id": "wp4_discordant_low_share",
+      "path": "models.3.low_share",
+      "record": "results/v2/wp4/record.json",
+      "value": 0.0,
+      "what": "and the dark provider's, on the same model and the same probe"
+    },
+    {
+      "available": true,
+      "id": "wp4_discordant_definitions_agree",
+      "path": "models.3.definitions_agree",
+      "record": "results/v2/wp4/record.json",
+      "value": true,
+      "what": "whether the discordance call is the same under the looser channel-or-visible-text reading. It is: the dark provider returns no reasoning in either place"
+    },
+    {
+      "available": true,
+      "id": "wp4_failed_calls",
+      "path": "reproducibility.failed_calls_total",
+      "record": "results/v2/wp4/record.json",
+      "value": 5,
+      "what": "probe repeats whose call did not return a body, excluded from the readable denominator and counted. Five of them, all one provider rejecting the payload, and they briefly read as a dark channel"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-08T22:22:08Z"
+  "written_utc": "2026-11-09T20:49:32Z"
 }

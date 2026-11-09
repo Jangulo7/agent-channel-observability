@@ -311,6 +311,10 @@ Two notes on things that look like errors and are not:
 
 ## Open items
 
+> **All of these closed on 2026-11-09. See Part III at the end of this file.**
+> The text below is left as it was written, so what was outstanding at the time
+> of the audit can be read against what happened.
+
 * **E2.7** (stronger monitor, test-retest) is running: ~15,000 `gpt-5-mini`
   calls at roughly 38 a minute, about six hours. Its token-budget confound is
   already cleared (table above, row 11). When it lands, three things need
@@ -534,6 +538,16 @@ The prompt flags a license conflict. Checked, and it is real.
 Two different licenses on the same work. This is an authors' decision and a
 §9 stop-and-ask; it is in `QUESTIONS.md`.
 
+**Decided 2026-11-09 (Q-C, A-46): MIT everywhere.** No file in the repository
+changes — all three already say MIT. **The Zenodo field is the one thing that
+has to change, and it cannot be changed from here:** there is no Zenodo token
+in `.env`, and editing a published record is an outward-facing action on the
+author's account. It is a manual step, and a small one: open the record, *Edit*,
+set the license to **MIT**, *Publish*. Zenodo allows a metadata edit without
+minting a new DOI, so `10.5281/zenodo.22847509` keeps resolving and no citation
+breaks. Until that is done, the conflict is still live, and anything the paper
+says about the artifact's license should be written after it, not before.
+
 ---
 
 ## Deliverables the manuscript standard requires that do not exist
@@ -560,12 +574,12 @@ position.
 |---|---|
 | **Q9** Mythos partial redactions, 0.3328 vs 0.1824 | **Out of scope for v2, must be disclosed if Mythos appears.** No v2 record references Mythos. If the paper cites it, both figures must be reported; `docs/DATA_PROVENANCE.md` already carries both |
 | **Q10** Separate produced from readable via `reasoning_tokens` | **Resolved in v2 by other means.** The v2 instrument separates them structurally: the view ablation distinguishes what was produced (condition A's field) from what a monitor can read (the R, C, T, A, H, D views), and WP6 task 2 adds reasoning length |
-| **Q11** `gdm_intercode_ctf` vs the "no offensive cyber" non-goal | **Unresolved, authors'.** Still flagged in `BUILD_LOG.md`; needs a scope sentence in the paper. Finding 12 raises the stakes: CTF is where reasoning-in-visible-text concentrates |
+| **Q11** `gdm_intercode_ctf` vs the "no offensive cyber" non-goal | **Resolved 2026-11-09 (Q-D, A-46): keep, with a scope paragraph.** The paragraph argues coverage and what the non-goal meant, *not* where the validity threat concentrates — the WP1 decision (Q-B) forbids that claim, which is the one place where two of the five answers pull against each other |
 | **Q12** Replaced RQ3 sensitivity analyses | **Resolved.** `rq3_endpoint` declares the substitution in its own result under `deviations` |
 | **Q13** The known failing test | **Resolved.** See *Cleared*: it passes, and the premise that CI is red is stale |
 | **Q14** `test_zz_prefix_consistent_across_sources` claims independent sources | **Unresolved, authors'.** Unchanged since it was raised |
 | **Q15** transformers/torch core vs the `nli` extra | **Resolved.** `pyproject.toml` records the author decision of 2026-09-13: they stay core, with the reason |
-| **Q16** Which OpenRouter runs to fund next | **Partly resolved by events.** WP1b ran the probe; WP6 task 2 ran the hosted arms for about USD 0.008. What remains unfunded is WP4's provider sweep (H5), which is the largest unmeasured registered hypothesis |
+| **Q16** Which OpenRouter runs to fund next | **Resolved 2026-11-09 (Q-E, A-46): WP4 funded and run.** WP1b ran the probe; WP6 task 2 ran the hosted arms for about USD 0.008; WP4's provider sweep is in Part III. WP5 (H6) is the remaining unmeasured registered hypothesis |
 
 ---
 
@@ -577,5 +591,151 @@ drift**; `check_paper_numbers.py --self-check` and `--check` both green over
 v1's 66; `verify_references.py` resolves all 25 bibliography entries;
 `verify_citations.py` 0 mismatches over the transcribed quotations (a different
 corpus — see the deliverables table). The audit's own mechanical checks are now a committed test file,
-`tests/v2/test_record_consistency.py` (**22 tests**), so Part I's one-off
-scripts become a standing guarantee rather than a snapshot.
+`tests/v2/test_record_consistency.py`, so Part I's one-off
+scripts become a standing guarantee rather than a snapshot. It was 22 tests
+when this was written and grew with E2.7; Part III says what was added.
+
+---
+
+# Part III — what landed after the audit
+
+Written 2026-11-09. Part I's four open items are all closed here, and the five
+author questions are answered. One new defect was found and fixed in the course
+of it, which is why this is a part of the audit rather than a note in the log.
+
+## E2.7: the three checks Part I set for it
+
+Part I said that when E2.7 landed, three things needed checking. All three were
+checked, and the record now computes each of them rather than leaving them to a
+reader comparing tables.
+
+| Part I's question | Answer |
+|---|---|
+| Do the secondary monitor's abstention and parse-error rates match the primary's? A spike would confound model quality with call failures | **Yes.** Parse errors 4 (primary) against 2 (secondary) out of 15,019 calls each. Empty views 2,882 against 2,882 — identical, as they must be for two arms asked the same units. The schema now pins `empty_views_agree` to the constant `true`, so a record where they differ is refused rather than read |
+| Does the ablation's **ordering** survive a stronger reader? | **The claim had to be made precise before it could be answered.** The two monitors do *not* rank all seven views identically — P, H, R and D sit within two points and change places — so `full_ranking_identical` is **false**. What survives is the containment the ablation is built on, T ⊂ A ⊂ H, recorded as `chain_climbs_under_primary` and `chain_climbs_under_secondary`, **both true under both abstention bounds**. Both booleans are in the record so neither claim can be quoted as the other |
+| Is the retest's flip rate small enough that the intervals are not understating their own variance? | **Yes.** Flip rates 0.008 to 0.062, worst on the tool-call view; kappa 0.822 to 0.978 |
+
+**A fourth thing, not asked for and worth more than the three.** The stronger
+reader gains most where the channel is poorest: C 0.530 → 0.651, T 0.683 →
+0.749, A 0.755 → 0.840, H 0.968 → 0.972. Every contrast keeps its sign and
+still excludes zero. That is the shape a channel finding should have — a better
+monitor narrows the gap between a rich view and a poor one without closing it —
+and it is a stronger answer to "your result is an artefact of a weak monitor"
+than the ordering check alone.
+
+**And one call changes.** E2.2 is inconclusive against zero under the
+registered monitor and **excludes** zero under the stronger one, with reasoning
+*below* the bare request: −0.019 [−0.041, −0.004]. The record carries
+`zero_calls_that_changed = ["E2.2"]`, so the paper cannot report "the ordering
+survives" as though every interval did.
+
+### 13. A near-zero kappa on the most reproducible view — MEDIUM (reporting trap)
+
+Between the two monitors the lowest agreement coefficient is the request-only
+view's **−0.016**, on a view where they agree on **96.8 per cent** of
+trajectories. Kappa collapses there because the marginal is nearly constant,
+not because the readers disagree. Quoted alone — and "lowest kappa over the
+seven views" is exactly the sort of number a robustness paragraph reaches for —
+it reports the most reproducible view as the least.
+
+**Fixed.** `observed_agreement` is a required field beside every extreme
+coefficient in the record, and the schema requires it. The two cannot be quoted
+apart.
+
+## 14. WP4: a rejected request read as a dark reasoning channel — HIGH
+
+Found by reading the per-cell distributions rather than the summary table, in
+the first complete WP4 run.
+
+**What happened.** The probe measures both turns of every run. When a call
+fails, `measure_turn` still produces a measurement, with every reasoning field
+empty. Cerebras rejects this probe's post-tool payload with HTTP 400 — the
+assistant message carries a `refusal` property it does not support — so five
+rejections measured as five post-tool turns with no reasoning channel. That is
+indistinguishable from a provider that answered and returned nothing.
+
+**What it would have put in the paper.** `openai/gpt-oss-120b` read as
+provider-discordant, AkashML 1.00 against Cerebras 0.00, and E4.1 read as
+**2 of 8 = 0.250 [0.071, 0.591]**. The second instance was quieter: one
+`nvidia/nemotron-3-super-120b-a12b` call through Crusoe failed transiently, and
+that cell read 0.800 instead of 1.000. Failed calls are not cached, so the
+retry on the next run succeeded and the number moved — a figure that changes
+between two runs of the same experiment, which is how the whole thing surfaced.
+
+**Why it matters more than one number.** The module already carried the
+principle: *a route that cannot be measured is not a route with a dark
+channel.* It was implemented for provider mismatch (X4) and not for failed
+calls. The paper's claim is about providers withholding reasoning; a provider
+that never answered the question is the one thing that must not count as
+evidence for it.
+
+**Fixed.** `TurnMeasurement` now carries `call_ok`, taken from the call result,
+so the distinction is in the measurement rather than inferred. `cell_rates`
+counts such repeats as `repeats_failed_call`, a category of its own, and leaves
+them out of the readable denominator; a cell with no valid run is `unavailable`
+and takes no part in a discordance comparison. Four tests cover it, including
+the exact near-miss and a legacy record written before `call_ok` existed.
+
+**After the fix:** E4.1 is **1 of 8 = 0.125 [0.022, 0.471]**, the Cerebras cell
+is `unavailable` (0 of 5 valid), `gpt-oss-120b` is concordant on its two
+measurable providers, and H5 is **supported** on `moonshotai/kimi-k2.5` alone —
+AtlasCloud 1.00 against Amazon Bedrock 0.00, five of five each way, every run
+reaching a post-tool turn, and the same call under the looser
+channel-or-visible-text reading.
+
+### 15. The record's spend field read as the cost of the work — LOW
+
+`spend_usd` is what the run that wrote the record spent. WP4's final run was
+served entirely from cache, so the field was **0.0**, and the paper-numbers
+entry pointing at it was described as "what measuring H5 cost". It cost
+**USD 0.0525** over eight runs and 1,220 ledger lines.
+
+**Fixed.** The record carries `spend_all_wp4_runs`, summed from the append-only
+budget ledger, with a note saying which field is which; the registered figure
+points at the ledger total, and the schema requires it.
+
+## The five author decisions
+
+Answered 2026-11-09 and recorded as DEVIATIONS A-46, with the full reasoning in
+`QUESTIONS.md`. Q-A: "readable" means the reasoning channel for every
+confirmatory claim, with channel-or-text reported as a **pooled** bounded
+sensitivity. Q-B: the pooled WP1 miss rate only, and no family-specific claim —
+which costs the paper the CTF concentration. Q-C: MIT everywhere; the Zenodo
+field is the outlier and the edit is a manual step on the author's account
+(see *Verified inconsistency*, above). Q-D: CTF stays, with a scope paragraph.
+Q-E: WP4 runs — it did.
+
+**One conflict between two answers, resolved conservatively and flagged.**
+Q-D's own recommendation argued for keeping CTF partly because that is where
+reasoning-in-visible-text concentrates, which is exactly the claim Q-B forbids.
+The scope paragraph therefore argues coverage and what the non-goal meant, and
+cites no concentration. Reverting to Q-B's option C — those counts reported
+descriptively, labelled as a stratified sample with no population estimate — is
+true, already in the record, and a one-paragraph change.
+
+## What is still outstanding
+
+* **H6 (WP5) has no decision and no measurement.** It was not one of the five
+  questions. It is now the only registered hypothesis with no result, and a
+  reviewer who reads the registration will find it. The v1 arms are the arms;
+  WP4 cost five cents.
+* **The Q-A sensitivity column does not exist yet.** The pooled miss rate is in
+  the WP1 record — 0.0738 [0.0417, 0.1274] over 149 decided, against an
+  unflagged pool of 6,014, implying 251 to 766 turns. The variant the
+  manuscript prompt asks for in the same breath, *`reasoning` + `unsure`
+  treated as readable*, is **not computed**: the record carries the `unsure`
+  counts (1 blind, 2 unblinded) and no recomputed share. It needs a WP1 re-run,
+  not new labelling.
+* **The six absent manuscript deliverables** in the Part II table are
+  unchanged: `emit_numbers.py` → `numbers.tex`, `CLAIMS.md` and
+  `check_claims.py`, `CITATION_CHECKS.md` and the attribution reading behind it,
+  `VENUE.md`, Croissant metadata, the anonymised bundle.
+
+## Verification of Part III
+
+`ruff check src scripts tests` clean; `mypy --strict` clean over 84 source
+files; `paper_numbers.py --check` reports **157 available, 0 unavailable, no
+drift** — 106 at the end of Part II, 138 with E2.7 registered, 157 with WP4.
+Two consecutive WP4 runs produced identical cells, verdicts, E4.1, E4.3 and H5,
+the second at zero spend, and the record says in `reproducibility` what a
+re-run does and does not reproduce.

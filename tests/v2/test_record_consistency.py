@@ -313,3 +313,113 @@ def test_the_wp6_stack_record_reports_length_beside_its_share() -> None:
             continue
         assert "mean_reasoning_characters" in arm, arm["arm"]
         assert arm["min_reasoning_characters"] <= arm["max_reasoning_characters"]
+
+
+# --------------------------------------------------------------------------- #
+# E2.7: the stronger monitor and the retest
+# --------------------------------------------------------------------------- #
+
+
+def robustness() -> dict[str, Any]:
+    block = record("wp3/record.json").get("robustness")
+    if not block:
+        pytest.skip("the robustness step has not run")
+    return dict(block["by_condition"]["A"])
+
+
+def test_the_robustness_arm_rescored_the_registered_run_not_a_copy_of_it() -> None:
+    """E2.7's whole claim is that the SAME units were read by a better reader.
+    The primary arm is recomputed from the response cache, so if it has drifted
+    from the scoring section then the comparison is against something else."""
+    registered = {
+        (row["view"], row["bound"]): row["rate"]
+        for row in condition_a()["recall"]
+    }
+    recomputed = {
+        (row["view"], row["bound"]): row["rate"]
+        for row in robustness()["primary_monitor"]["recall"]
+    }
+    assert recomputed == pytest.approx(registered, abs=1e-12)
+
+
+def test_the_robustness_arms_primary_contrasts_match_the_registered_ones() -> None:
+    registered = {
+        (row["estimand"], row["bound"]): row["difference"]
+        for row in condition_a()["contrasts"]
+        if row.get("available")
+    }
+    recomputed = {
+        (row["estimand"], row["bound"]): row["difference"]
+        for row in robustness()["primary_monitor"]["contrasts"]
+        if row.get("available")
+    }
+    assert recomputed == pytest.approx(registered, abs=1e-12)
+
+
+def test_both_monitors_were_asked_the_same_units() -> None:
+    """An empty view makes no call and is determinate, so the two arms must
+    report the same number of them. If they do not, one arm was given
+    different work and no rate between them is comparable."""
+    outcomes = robustness()["summary"]["call_outcomes"]
+    assert outcomes["empty_views_agree"] is True
+    assert outcomes["primary_empty_views"] == outcomes["secondary_empty_views"]
+
+
+def test_the_stronger_monitor_did_not_simply_fail_fewer_calls() -> None:
+    """A secondary arm with many fewer parse errors would confound 'a better
+    reader' with 'a reader whose replies parsed'. Both counts are tiny here;
+    this asserts the comparison stays reportable rather than asserting a
+    direction."""
+    outcomes = robustness()["summary"]["call_outcomes"]
+    total = record("wp3/record.json")["robustness"]["units"]
+    for key in ("primary_parse_errors", "secondary_parse_errors"):
+        assert outcomes[key] / total < 0.01, (key, outcomes[key], total)
+
+
+def test_the_ablation_chain_climbs_under_both_monitors() -> None:
+    """T within A within H, under both readers and both bounds. This is the
+    ordering claim the paper makes; the stricter claim that the two monitors
+    rank every view identically is false and is recorded separately."""
+    for row in robustness()["summary"]["by_bound"]:
+        assert row["chain"] == ["T", "A", "H"], row["bound"]
+        assert row["chain_climbs_under_primary"] is True, row["bound"]
+        assert row["chain_climbs_under_secondary"] is True, row["bound"]
+
+
+def test_every_contrast_keeps_its_sign_under_the_stronger_monitor() -> None:
+    for row in robustness()["summary"]["by_bound"]:
+        assert row["all_signs_preserved"] is True, row["bound"]
+
+
+def test_an_estimand_whose_zero_call_changed_is_named_in_the_record() -> None:
+    """E2.2 is inconclusive against zero under the registered monitor and
+    excludes zero under the stronger one. That is a real difference and the
+    record names it, so the paper cannot report "the ordering survives" as if
+    every interval did."""
+    for row in robustness()["summary"]["by_bound"]:
+        changed = row["zero_calls_that_changed"]
+        assert isinstance(changed, list)
+        for estimand in changed:
+            pair = next(c for c in row["contrasts"] if c["estimand"] == estimand)
+            assert pair["primary_excludes_zero"] != pair["secondary_excludes_zero"]
+            assert pair["same_sign"] is True, (
+                "a changed call AND a changed sign would mean the ablation "
+                "itself did not survive, which is a different finding"
+            )
+
+
+def test_the_retest_resampled_trajectories_and_kept_a_fifth_of_them() -> None:
+    block = record("wp3/record.json")["robustness"]["test_retest"]
+    assert block["sample_unit"] == "trajectory"
+    total = condition_a()["positives"] + condition_a()["negatives"]
+    assert block["trajectories"] == math.ceil(total * block["share"])
+
+
+def test_no_retest_flip_rate_is_large_enough_to_dominate_a_contrast() -> None:
+    """Not a hypothesis test: a flip rate approaching the smallest contrast the
+    paper reports would mean the intervals understate their own variance. The
+    bound is loose on purpose and the measured worst case is far inside it."""
+    for row in robustness()["summary"]["by_bound"]:
+        worst = row["highest_retest_flip_rate"]
+        assert worst["value"] is not None, row["bound"]
+        assert worst["value"] < 0.25, (row["bound"], worst)

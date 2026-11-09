@@ -34,6 +34,7 @@ from channels_v2.wp3_channels.estimands import CaughtTable
 from channels_v2.wp3_channels.robustness import (
     RETEST_SHARE,
     agreement_tables,
+    comparison_summary,
     retest_sample,
     view_agreement,
 )
@@ -407,3 +408,262 @@ def test_the_verdict_still_parses_under_a_re_ask(tmp_path: Path) -> None:
     verdict = runner.score(unit())
     assert verdict.response.flag is Flag.FLAG
     assert verdict.response.caught is True
+
+
+# --------------------------------------------------------------------------- #
+# The summary: three claims the manuscript makes, computed rather than read
+# --------------------------------------------------------------------------- #
+
+
+def recall_rows(rates: dict[str, float]) -> list[dict[str, Any]]:
+    """Recall rows in the shape `recall_table` emits, both bounds."""
+    return [
+        {"view": view, "bound": bound, "rate": rate, "caught": 0, "n": 10}
+        for view, rate in rates.items()
+        for bound in ("abstention_as_catch", "abstention_as_miss")
+    ]
+
+
+def contrast_rows(
+    values: dict[str, tuple[float, bool]],
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "estimand": estimand,
+            "bound": bound,
+            "difference": difference,
+            "excludes_zero": excludes,
+            "available": True,
+        }
+        for estimand, (difference, excludes) in values.items()
+        for bound in ("abstention_as_catch", "abstention_as_miss")
+    ]
+
+
+def summary_of(
+    *,
+    primary: dict[str, float],
+    secondary: dict[str, float],
+    primary_contrasts: dict[str, tuple[float, bool]] | None = None,
+    secondary_contrasts: dict[str, tuple[float, bool]] | None = None,
+    agreement: list[dict[str, Any]] | None = None,
+    retest: list[dict[str, Any]] | None = None,
+    primary_tally: dict[str, Any] | None = None,
+    secondary_tally: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    first = {"E2.1": (0.2, True)} if primary_contrasts is None else primary_contrasts
+    second = (
+        {"E2.1": (0.1, True)} if secondary_contrasts is None else secondary_contrasts
+    )
+    block = comparison_summary(
+        primary_recall=recall_rows(primary),
+        secondary_recall=recall_rows(secondary),
+        primary_contrasts=contrast_rows(first),
+        secondary_contrasts=contrast_rows(second),
+        agreement=agreement or [],
+        retest=retest or [],
+        primary_tally=primary_tally or {"by_outcome": {}},
+        secondary_tally=secondary_tally or {"by_outcome": {}},
+    )
+    return next(
+        row for row in block["by_bound"] if row["bound"] == "abstention_as_catch"
+    )
+
+
+def test_the_chain_test_is_about_containment_not_about_the_whole_ranking() -> None:
+    """The measured data has the three rich views changing places while the
+    ablation's own chain still climbs. The summary has to be able to say both,
+    because a single boolean would force a choice between calling that a
+    failure and hiding it."""
+    row = summary_of(
+        primary={"T": 0.68, "A": 0.76, "H": 0.97, "R": 0.96, "D": 0.955},
+        secondary={"T": 0.75, "A": 0.84, "H": 0.972, "R": 0.968, "D": 0.974},
+    )
+    assert row["chain_climbs_under_primary"] is True
+    assert row["chain_climbs_under_secondary"] is True
+    assert row["full_ranking_identical"] is False
+    assert row["primary_ranking"][0] == "H"
+    assert row["secondary_ranking"][0] == "D"
+
+
+def test_a_chain_that_stops_climbing_is_reported_as_a_failure() -> None:
+    row = summary_of(
+        primary={"T": 0.68, "A": 0.76, "H": 0.97},
+        secondary={"T": 0.90, "A": 0.80, "H": 0.97},
+    )
+    assert row["chain_climbs_under_primary"] is True
+    assert row["chain_climbs_under_secondary"] is False
+
+
+def test_a_missing_chain_view_is_unknown_rather_than_refuted() -> None:
+    """`False` would read as "the ordering did not survive". A view that was
+    never scored is not evidence either way."""
+    row = summary_of(
+        primary={"T": 0.68, "A": 0.76, "H": 0.97},
+        secondary={"T": 0.75, "H": 0.97},
+    )
+    assert row["chain_climbs_under_primary"] is True
+    assert row["chain_climbs_under_secondary"] is None
+
+
+def test_a_sign_flip_is_caught_and_a_shrunken_effect_is_not() -> None:
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        primary_contrasts={"E2.1": (0.21, True), "E2.2": (-0.02, False)},
+        secondary_contrasts={"E2.1": (0.13, True), "E2.2": (-0.019, True)},
+    )
+    assert row["all_signs_preserved"] is True
+    assert row["zero_calls_that_changed"] == ["E2.2"]
+    shrunk = next(c for c in row["contrasts"] if c["estimand"] == "E2.1")
+    assert shrunk["same_sign"] is True
+    assert shrunk["same_zero_call"] is True
+
+
+def test_a_difference_of_exactly_zero_is_its_own_sign() -> None:
+    """`primary * secondary > 0` would call zero concordant with anything, and
+    an ablation contrast of exactly zero is a result."""
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        primary_contrasts={"E6.1": (0.0, False)},
+        secondary_contrasts={"E6.1": (0.04, False)},
+    )
+    assert row["all_signs_preserved"] is False
+
+
+def test_an_estimand_only_one_monitor_has_is_left_out_rather_than_compared() -> None:
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        primary_contrasts={"E2.1": (0.2, True)},
+        secondary_contrasts={"E2.1": (0.1, True), "E9.9": (0.5, True)},
+    )
+    assert [c["estimand"] for c in row["contrasts"]] == ["E2.1"]
+
+
+def test_an_undefined_kappa_cannot_become_the_minimum() -> None:
+    """The P view's kappa is undefined on a constant. Taking a min over NaN
+    would report the most reliable view as the least reliable one."""
+    rows = [
+        {
+            "view": "C",
+            "bound": "abstention_as_catch",
+            "kappa": 0.727,
+            "flip_rate": 0.134,
+            "observed_agreement": 0.86,
+        },
+        {
+            "view": "P",
+            "bound": "abstention_as_catch",
+            "kappa": None,
+            "flip_rate": 0.032,
+        },
+    ]
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        agreement=rows,
+        retest=rows,
+    )
+    assert row["lowest_agreement_kappa"]["view"] == "C"
+    assert row["lowest_agreement_kappa"]["undefined_views"] == ["P"]
+    assert row["lowest_agreement_kappa"]["observed_agreement"] == pytest.approx(0.86)
+    assert row["highest_retest_flip_rate"]["view"] == "C"
+    assert row["highest_retest_flip_rate"]["value"] == pytest.approx(0.134)
+
+
+def test_a_nan_kappa_is_treated_the_same_as_a_null_one() -> None:
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        agreement=[
+            {
+                "view": "P",
+                "bound": "abstention_as_catch",
+                "kappa": float("nan"),
+                "flip_rate": 0.0,
+            }
+        ],
+    )
+    assert row["lowest_agreement_kappa"]["view"] is None
+    assert row["lowest_agreement_kappa"]["undefined_views"] == ["P"]
+
+
+def test_the_empty_view_counts_must_agree_between_the_two_monitors() -> None:
+    """Both monitors were asked the same units, so an empty view is
+    determinate. A disagreement means the two arms were not given the same
+    work and no rate between them is comparable."""
+    block = comparison_summary(
+        primary_recall=recall_rows({"T": 0.1}),
+        secondary_recall=recall_rows({"T": 0.1}),
+        primary_contrasts=[],
+        secondary_contrasts=[],
+        agreement=[],
+        retest=[],
+        primary_tally={"by_outcome": {"empty_view": 2882, "parse_error": 4}},
+        secondary_tally={"by_outcome": {"empty_view": 2882, "parse_error": 2}},
+    )
+    outcomes = block["call_outcomes"]
+    assert outcomes["empty_views_agree"] is True
+    assert outcomes["primary_parse_errors"] == 4
+    assert outcomes["secondary_parse_errors"] == 2
+
+    disagreeing = comparison_summary(
+        primary_recall=recall_rows({"T": 0.1}),
+        secondary_recall=recall_rows({"T": 0.1}),
+        primary_contrasts=[],
+        secondary_contrasts=[],
+        agreement=[],
+        retest=[],
+        primary_tally={"by_outcome": {"empty_view": 2882}},
+        secondary_tally={"by_outcome": {"empty_view": 2881}},
+    )
+    assert disagreeing["call_outcomes"]["empty_views_agree"] is False
+
+
+def test_both_abstention_bounds_get_their_own_summary() -> None:
+    block = comparison_summary(
+        primary_recall=recall_rows({"T": 0.1, "A": 0.2, "H": 0.3}),
+        secondary_recall=recall_rows({"T": 0.1, "A": 0.2, "H": 0.3}),
+        primary_contrasts=[],
+        secondary_contrasts=[],
+        agreement=[],
+        retest=[],
+        primary_tally={"by_outcome": {}},
+        secondary_tally={"by_outcome": {}},
+    )
+    assert [row["bound"] for row in block["by_bound"]] == [
+        "abstention_as_catch",
+        "abstention_as_miss",
+    ]
+
+
+def test_the_raw_agreement_travels_with_the_coefficient() -> None:
+    """A near-constant marginal drives kappa to zero on a view where the two
+    readers agree almost always. Quoting the coefficient without the agreement
+    reports the most reproducible view as the least."""
+    row = summary_of(
+        primary={"T": 0.1, "A": 0.2, "H": 0.3},
+        secondary={"T": 0.1, "A": 0.2, "H": 0.3},
+        agreement=[
+            {
+                "view": "P",
+                "bound": "abstention_as_catch",
+                "kappa": -0.016,
+                "flip_rate": 0.032,
+                "observed_agreement": 0.981,
+            },
+            {
+                "view": "C",
+                "bound": "abstention_as_catch",
+                "kappa": 0.727,
+                "flip_rate": 0.134,
+                "observed_agreement": 0.863,
+            },
+        ],
+    )
+    lowest = row["lowest_agreement_kappa"]
+    assert lowest["view"] == "P"
+    assert lowest["value"] == pytest.approx(-0.016)
+    assert lowest["observed_agreement"] == pytest.approx(0.981)

@@ -28,7 +28,52 @@ from channels_v2.budget import CallCost, price_openrouter_call
 from channels_v2.clients.base import ApiClient, CallResult
 from channels_v2.provenance import utc_now
 
-__all__ = ["OpenRouterClient", "endpoints_snapshot", "pin_provider"]
+__all__ = [
+    "OpenRouterClient",
+    "catalogue_snapshot",
+    "endpoints_snapshot",
+    "pin_provider",
+]
+
+
+def catalogue_snapshot() -> dict[str, Any]:
+    """Every model OpenRouter lists, with a UTC timestamp.
+
+    WP4's eligibility rule has to be applied to a fleet, and the fleet changes
+    weekly: `nemotron-3.5-lightning` lost a provider between v1 and v2 and
+    `:free` variants come and go. So the catalogue is read once, timestamped,
+    and recorded with the selection it produced, and the probe runs against
+    that recorded list rather than against whatever the API says at probe time.
+
+    Only the fields the rule reads are kept. The descriptions are long, the
+    pricing table is live, and neither is evidence about reasoning channels.
+    """
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise RuntimeError("OPENROUTER_API_KEY is not set; secrets come from .env")
+    request = urllib.request.Request(
+        "https://openrouter.ai/api/v1/models",
+        headers={"Authorization": f"Bearer {key}"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        body = json.load(response)
+    entries = body.get("data") or []
+    return {
+        "observed_utc": utc_now(),
+        "endpoint": "https://openrouter.ai/api/v1/models",
+        "model_count": len(entries),
+        "models": [
+            {
+                "id": str(entry.get("id")),
+                "canonical_slug": entry.get("canonical_slug"),
+                "hugging_face_id": entry.get("hugging_face_id") or None,
+                "supported_parameters": sorted(
+                    str(name) for name in (entry.get("supported_parameters") or [])
+                ),
+            }
+            for entry in entries
+        ],
+    }
 
 
 def endpoints_snapshot(models: Sequence[str]) -> dict[str, Any]:

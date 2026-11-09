@@ -55,9 +55,11 @@ def measurement(
     reasoning_tokens: int = 0,
     produced_but_not_returned: bool = False,
     provider_mismatch: bool = False,
+    call_ok: bool = True,
 ) -> TurnMeasurement:
     return TurnMeasurement(
         step=step,
+        call_ok=call_ok,
         reasoning_present=reasoning_present or reasoning_characters > 0,
         reasoning_type="text" if reasoning_characters else None,
         reasoning_characters=reasoning_characters,
@@ -399,3 +401,29 @@ def test_separation_invents_no_threshold() -> None:
                   task_sha256="sha256:" + "0" * 64),
     )
     assert "chosen after seeing these counts" in sep["why"]
+
+
+def test_a_failed_call_is_not_a_turn_on_which_nothing_was_disclosed() -> None:
+    """The WP4 defect, in the place it could have appeared next. A call that
+    did not return a body is measured with every reasoning field empty, so
+    without `call_ok` it would count as a post-tool turn that disclosed
+    nothing — which is exactly the measurement this arm exists to make. No WP6
+    run has ever failed, so this guards a hole rather than fixing a number."""
+    arm = StackArm(name="vllm-on", stack="vllm_0_30", manipulation=None)
+    rates = arm_rates(
+        arm,
+        [
+            run(measurement(reasoning_characters=600)),
+            run(
+                measurement(reasoning_characters=0, call_ok=False),
+                incomplete="step 2 did not return a body: HTTP 400",
+            ),
+        ],
+        task_sha256=TASK.hash,
+    )
+    assert rates.runs == 2
+    assert rates.failed_call_runs == 1
+    assert rates.post_tool_turns == 1
+    assert rates.disclosed_turns == 1
+    assert rates.min_reasoning_characters == 600
+    assert rates.incomplete_reasons

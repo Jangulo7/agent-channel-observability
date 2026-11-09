@@ -7,6 +7,12 @@ the options, what each one costs, and a recommendation.
 Raised by the execution audit, 2026-11-08. Evidence for every number here is in
 `.paper/audit/audit.md`.
 
+**All five were answered by the author on 2026-11-09.** The answers, and the
+two places where one answer constrains another, are recorded in **Answers**
+at the end of this file and in `prereg/DEVIATIONS.md` A-46. The questions are
+left exactly as they were asked, so that what was decided can be read against
+what the options were.
+
 ---
 
 ## Q-A. Which monitor definition counts as "readable"?
@@ -131,3 +137,44 @@ has to wonder whether they were decided silently:
 * **Disclosure shares are now reported at both the turn and the trajectory
   level.** The trajectory level is new, not a replacement; no existing number
   was altered (finding 9).
+
+---
+
+## Answers
+
+Author decisions, 2026-11-09. Recorded as deviation A-46.
+
+| | Decision | Effect on the paper |
+|---|---|---|
+| **Q-A** | **A** for the confirmatory claims — "readable" means the provider returned a reasoning channel — with the channel-or-text definition reported beside it as an explicitly bounded sensitivity | Fixes what the registered numbers always meant. The sensitivity column is **pooled**, per Q-B |
+| **Q-B** | **B** — report the pooled miss rate 0.0738 [0.0417, 0.1274] only, and state that the sample does not support splitting it by family | Costs the CTF concentration. No family-specific claim of any kind |
+| **Q-C** | **A** — MIT everywhere; the Zenodo metadata is the outlier and gets corrected | No file in the repository changes. No new DOI |
+| **Q-D** | **A** — `gdm_intercode_ctf` stays, with a scope paragraph | A paragraph. Its argument has to change; see below |
+| **Q-E** | **A** — run WP4, measure H5 | A few dollars and a driver. H5 stops being unmeasured |
+
+### Two places where one answer constrains another
+
+**Q-A's sensitivity column survives Q-B, pooled.** Q-A asks for the
+channel-or-text definition reported as a bounded sensitivity "once Q-B is
+settled", and Q-B settles it as *not splittable by family*. The sensitivity
+does not need a per-family split: it needs the share of unflagged turns
+carrying reasoning in visible text, which is exactly the pooled miss rate, and
+that is estimated with an interval over the whole unflagged pool. So the second
+column is computed as the channel share plus the pooled miss rate applied to
+the unflagged pool, carrying its Wilson interval, and labelled as resting on a
+stratified sample. What Q-B removes is any statement that the correction falls
+mostly on one family.
+
+**Q-D's scope paragraph has to argue coverage, not concentration.** The
+question's own recommendation argued for keeping CTF partly because that is
+where reasoning in visible text concentrates — which is precisely the claim
+Q-B forbids. The paragraph as written therefore rests on two things that remain
+available: the arms contribute re-readable agent trajectories that the other
+families do not, and the spec's non-goal ("no offensive cyber evaluations") is
+about producing offensive capability evidence, which benign capture-the-flag
+puzzles in a sandboxed container do not. The concentration is not cited.
+
+If the author later prefers Q-B option C — the counts reported descriptively,
+labelled as a stratified sample with no population estimate — it is true, it is
+already in the record, and reinstating it is a one-paragraph change. It is left
+out because B was chosen, not because it was found wanting.

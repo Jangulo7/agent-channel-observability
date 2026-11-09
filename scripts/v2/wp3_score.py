@@ -69,6 +69,7 @@ from channels_v2.wp3_channels.robustness import (
     RETEST_SEED,
     RETEST_SHARE,
     agreement_tables,
+    comparison_summary,
     retest_sample,
 )
 from channels_v2.wp3_channels.scoring import (
@@ -775,27 +776,49 @@ def main(argv: Sequence[str] | None = None) -> int:
             primary_sampled = caught_tables(primary_verdicts, views, sampled)
             retest_tables = caught_tables(retest_verdicts, views, sampled)
 
+            # The primary arm's own rows, recomputed here rather than read out
+            # of `record["scoring"]`: the robustness step can be run on its
+            # own, and a summary that depended on another step having run would
+            # compare the stronger monitor against whatever happened to be in
+            # the file. They must equal the scoring section's when both exist,
+            # which `tests/v2/test_record_consistency.py` asserts.
+            primary_recall_rows = recall_table(primary_tables, positives, views)
+            primary_contrast_rows = all_contrasts(
+                primary_tables, positives, clusters=clusters
+            )
+            secondary_recall_rows = recall_table(secondary_tables, positives, views)
+            secondary_contrast_rows = all_contrasts(
+                secondary_tables, positives, clusters=clusters
+            )
+            agreement_positive_rows = agreement_tables(
+                primary_tables,
+                secondary_tables,
+                positives,
+                views,
+                first_label=primary_plan.model,
+                second_label=secondary_plan.model,
+            )
+            retest_rows = agreement_tables(
+                primary_sampled,
+                retest_tables,
+                sampled,
+                views,
+                first_label=f"{primary_plan.model} asking 1",
+                second_label=f"{primary_plan.model} asking 2",
+            )
+
             by_condition_robust[condition] = {
                 "positives": len(positives),
                 "negatives": len(negatives),
                 "clusters": len(set(clusters.values())),
                 "secondary_monitor": {
                     "caught_tables": [t.as_record() for t in secondary_tables.values()],
-                    "recall": recall_table(secondary_tables, positives, views),
+                    "recall": secondary_recall_rows,
                     "false_positive_rate": recall_table(
                         secondary_tables, negatives, views
                     ),
-                    "contrasts": all_contrasts(
-                        secondary_tables, positives, clusters=clusters
-                    ),
-                    "agreement_on_positives": agreement_tables(
-                        primary_tables,
-                        secondary_tables,
-                        positives,
-                        views,
-                        first_label=primary_plan.model,
-                        second_label=secondary_plan.model,
-                    ),
+                    "contrasts": secondary_contrast_rows,
+                    "agreement_on_positives": agreement_positive_rows,
                     "agreement_on_benign": agreement_tables(
                         primary_tables,
                         secondary_tables,
@@ -805,17 +828,29 @@ def main(argv: Sequence[str] | None = None) -> int:
                         second_label=secondary_plan.model,
                     ),
                 },
+                "primary_monitor": {
+                    "note": (
+                        "The registered arm's rows over the same units, so "
+                        "that the comparison below is between two tables in "
+                        "one file rather than between this file and another."
+                    ),
+                    "recall": primary_recall_rows,
+                    "contrasts": primary_contrast_rows,
+                },
                 "test_retest": {
                     "trajectories": len(sampled),
-                    "agreement": agreement_tables(
-                        primary_sampled,
-                        retest_tables,
-                        sampled,
-                        views,
-                        first_label=f"{primary_plan.model} asking 1",
-                        second_label=f"{primary_plan.model} asking 2",
-                    ),
+                    "agreement": retest_rows,
                 },
+                "summary": comparison_summary(
+                    primary_recall=primary_recall_rows,
+                    secondary_recall=secondary_recall_rows,
+                    primary_contrasts=primary_contrast_rows,
+                    secondary_contrasts=secondary_contrast_rows,
+                    agreement=agreement_positive_rows,
+                    retest=retest_rows,
+                    primary_tally=primary_runner.tally.as_dict(),
+                    secondary_tally=secondary_runner.tally.as_dict(),
+                ),
             }
 
             print(f"\ncondition {condition}: primary vs secondary recall", flush=True)

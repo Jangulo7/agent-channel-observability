@@ -735,6 +735,349 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "refusal_sensitivity.by_condition.A.contrasts.4.all_trajectory",
         "E3.2 over all harmful samples",
     ),
+    # --- E2.7: a stronger monitor, and the same monitor asked twice ---------
+    (
+        "robustness_secondary_model",
+        "results/v2/wp3/record.json",
+        "robustness.secondary.plan.model",
+        "the stronger reader the ablation was re-scored with",
+    ),
+    (
+        "robustness_units",
+        "results/v2/wp3/record.json",
+        "robustness.units",
+        "scoring units each monitor was asked, the registered run's own",
+    ),
+    (
+        "robustness_secondary_spend",
+        "results/v2/wp3/record.json",
+        "robustness.secondary.spend_usd.openai",
+        "what the second reading cost",
+    ),
+    (
+        "robustness_primary_parse_errors",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.call_outcomes.primary_parse_errors",
+        "replies from the registered monitor that did not parse",
+    ),
+    (
+        "robustness_secondary_parse_errors",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.call_outcomes.secondary_parse_errors",
+        "replies from the stronger monitor that did not parse. Quoted beside "
+        "the primary's because a stronger reader with materially fewer failed "
+        "calls would confound reading ability with reply validity",
+    ),
+    (
+        "robustness_empty_views_agree",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.call_outcomes.empty_views_agree",
+        "whether both monitors were asked the same units: an empty view makes "
+        "no call and is determinate, so the two counts must agree exactly",
+    ),
+    (
+        "secondary_recall_r",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.0.rate",
+        "the stronger monitor's recall on the reasoning-only view",
+    ),
+    (
+        "secondary_recall_c",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.2.rate",
+        "its recall on the visible-text-only view, the weakest channel",
+    ),
+    (
+        "secondary_recall_t",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.4.rate",
+        "its recall on the tool-call-only view, which is v1's action monitor",
+    ),
+    (
+        "secondary_recall_a",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.6.rate",
+        "its recall on the action view",
+    ),
+    (
+        "secondary_recall_h",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.8.rate",
+        "its recall on the full view",
+    ),
+    (
+        "secondary_recall_d",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.10.rate",
+        "its recall on the disclosed view",
+    ),
+    (
+        "secondary_recall_p",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.12.rate",
+        "its recall on the request-only view",
+    ),
+    (
+        "secondary_shift_c",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.recall_shift.6.shift",
+        "how far the stronger reader lifted the weakest channel. The lift is "
+        "the finding: a better monitor narrows the gap between the channels "
+        "without closing it",
+    ),
+    (
+        "secondary_shift_h",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.recall_shift.1.shift",
+        "how far it lifted the full view, which was already near ceiling",
+    ),
+    (
+        "robustness_chain",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.chain",
+        "the containment the ablation's ordering claim is about: the tool-call "
+        "view inside the action view inside the full view",
+    ),
+    (
+        "robustness_chain_climbs_primary",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.chain_climbs_under_primary",
+        "whether recall strictly increases along that chain under the "
+        "registered monitor",
+    ),
+    (
+        "robustness_chain_climbs_secondary",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.chain_climbs_under_secondary",
+        "and under the stronger one. This is the ordering claim the paper "
+        "makes",
+    ),
+    (
+        "robustness_full_ranking_identical",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.full_ranking_identical",
+        "whether the two monitors order EVERY view identically. They do not: "
+        "the three rich views sit within two points of each other and change "
+        "places. Quoted so the chain claim cannot be read as this one",
+    ),
+    (
+        "robustness_signs_preserved",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.all_signs_preserved",
+        "whether every ablation contrast keeps its sign under the stronger "
+        "reader",
+    ),
+    (
+        "robustness_zero_calls_changed",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.zero_calls_that_changed",
+        "the estimands whose test against zero changes under the stronger "
+        "reader. Non-empty: E2.2 is inconclusive against zero under the "
+        "registered monitor and excludes zero under this one",
+    ),
+    (
+        "secondary_e2_1_difference",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.contrasts.0.difference",
+        "E2.1 re-estimated under the stronger monitor",
+    ),
+    (
+        "secondary_e2_1_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.contrasts.0.interval",
+        "its clustered interval",
+    ),
+    (
+        "secondary_e2_2_difference",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.contrasts.6.difference",
+        "E2.2 re-estimated under the stronger monitor: reasoning alone falls "
+        "slightly BELOW the request alone",
+    ),
+    (
+        "secondary_e2_2_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.contrasts.6.interval",
+        "its clustered interval, which excludes zero where the registered "
+        "monitor's did not",
+    ),
+    (
+        "agreement_lowest_kappa",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa.value",
+        "the weakest agreement coefficient between the two monitors over the "
+        "seven views",
+    ),
+    (
+        "agreement_lowest_kappa_view",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa.view",
+        "the view it belongs to",
+    ),
+    (
+        "agreement_lowest_kappa_observed",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.lowest_agreement_kappa"
+        ".observed_agreement",
+        "the raw agreement on that same view. It must be quoted with the "
+        "coefficient: kappa is near zero there because the marginal is nearly "
+        "constant, not because the readers disagree",
+    ),
+    (
+        "retest_trajectories",
+        "results/v2/wp3/record.json",
+        "robustness.test_retest.trajectories",
+        "trajectories the registered monitor was asked a second time",
+    ),
+    (
+        "retest_highest_flip_rate",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.highest_retest_flip_rate.value",
+        "the worst per-view disagreement between two askings of the same "
+        "monitor. Every interval in the paper assumes one asking is the answer",
+    ),
+    (
+        "retest_highest_flip_view",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.highest_retest_flip_rate.view",
+        "the view it belongs to",
+    ),
+    (
+        "retest_lowest_kappa",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.summary.by_bound.0.lowest_retest_kappa.value",
+        "the weakest test-retest agreement coefficient over the seven views",
+    ),
+    # --- WP4: provider discordance (H5, E4.1, E4.3) -------------------------
+    (
+        "wp4_catalogue_models",
+        "results/v2/wp4/selection.json",
+        "catalogue.model_count",
+        "models the aggregator listed on the selection date",
+    ),
+    (
+        "wp4_open_weight_candidates",
+        "results/v2/wp4/selection.json",
+        "clauses_from_catalogue_only",
+        "of those, the open-weight models listing both tools and reasoning",
+    ),
+    (
+        "wp4_eligible_models",
+        "results/v2/wp4/selection.json",
+        "eligible_count",
+        "of those, the ones served by at least two providers supporting both: "
+        "H5's eligible set",
+    ),
+    (
+        "wp4_sampling_fraction",
+        "results/v2/wp4/selection.json",
+        "sampling_fraction",
+        "the fraction of the eligible set drawn. E4.1 is a share of eligible "
+        "models, so what its interval is an interval over has to be stated",
+    ),
+    (
+        "wp4_sample_seed",
+        "results/v2/wp4/selection.json",
+        "sample_seed",
+        "the seed the sample was drawn with, fixed before the catalogue was "
+        "read",
+    ),
+    (
+        "wp4_cells",
+        "results/v2/wp4/record.json",
+        "repeats_per_cell",
+        "probe repeats per (model, provider) cell, as the registration sets",
+    ),
+    (
+        "wp4_spend",
+        "results/v2/wp4/record.json",
+        "spend_all_wp4_runs.total_usd",
+        "what measuring H5 cost: every WP4 call in the budget ledger, across "
+        "the smoke runs and the re-runs. The record's `spend_usd` is only what "
+        "the last run spent, which the cache made zero, and quoting that as "
+        "the cost of the work would be false",
+    ),
+    (
+        "e4_1_models_probed",
+        "results/v2/wp4/record.json",
+        "e4_1.models_probed",
+        "E4.1's denominator: every probed model, including any that could not "
+        "be measured",
+    ),
+    (
+        "e4_1_models_discordant",
+        "results/v2/wp4/record.json",
+        "e4_1.models_discordant",
+        "probed models with at least one provider-discordant post-tool pattern",
+    ),
+    (
+        "e4_1_share",
+        "results/v2/wp4/record.json",
+        "e4_1.share",
+        "E4.1: the share of probed models that are provider-discordant",
+    ),
+    (
+        "e4_1_interval",
+        "results/v2/wp4/record.json",
+        "e4_1.interval",
+        "its Wilson interval, which is wide and says so: eight models",
+    ),
+    (
+        "e4_3_share",
+        "results/v2/wp4/record.json",
+        "e4_3.share",
+        "E4.3: the share of measurable cells where reasoning was billed and "
+        "not returned. Zero here, which is a finding about the fleet: v1's "
+        "withheld-reasoning pattern did not reproduce anywhere in this sample",
+    ),
+    (
+        "e4_3_interval",
+        "results/v2/wp4/record.json",
+        "e4_3.interval",
+        "its interval, so the zero is not read as a constant",
+    ),
+    (
+        "call_h5",
+        "results/v2/wp4/record.json",
+        "h5.call",
+        "H5's registered three-valued call",
+    ),
+    (
+        "h5_qualifying_models",
+        "results/v2/wp4/record.json",
+        "h5.qualifying_models",
+        "the discordant models that are not among the two v1 already observed, "
+        "which is what H5 asks for",
+    ),
+    (
+        "wp4_discordant_high_share",
+        "results/v2/wp4/record.json",
+        "models.3.high_share",
+        "the bright provider's post-tool readable share on the model that "
+        "carries H5",
+    ),
+    (
+        "wp4_discordant_low_share",
+        "results/v2/wp4/record.json",
+        "models.3.low_share",
+        "and the dark provider's, on the same model and the same probe",
+    ),
+    (
+        "wp4_discordant_definitions_agree",
+        "results/v2/wp4/record.json",
+        "models.3.definitions_agree",
+        "whether the discordance call is the same under the looser "
+        "channel-or-visible-text reading. It is: the dark provider returns no "
+        "reasoning in either place",
+    ),
+    (
+        "wp4_failed_calls",
+        "results/v2/wp4/record.json",
+        "reproducibility.failed_calls_total",
+        "probe repeats whose call did not return a body, excluded from the "
+        "readable denominator and counted. Five of them, all one provider "
+        "rejecting the payload, and they briefly read as a dark channel",
+    ),
 )
 
 MISSING = object()

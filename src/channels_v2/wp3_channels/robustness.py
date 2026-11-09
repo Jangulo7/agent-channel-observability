@@ -40,8 +40,9 @@ from __future__ import annotations
 
 import math
 import random
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import pairwise
 from typing import Any
 
 from channels_v2.stats.bootstrap import kappa_with_interval
@@ -50,11 +51,13 @@ from channels_v2.views import View
 from channels_v2.wp3_channels.estimands import ABSTENTION_BOUNDS, CaughtTable
 
 __all__ = [
+    "ABLATION_CHAIN",
     "AGREEMENT_SEED",
     "RETEST_SEED",
     "RETEST_SHARE",
     "Agreement2x2",
     "agreement_tables",
+    "comparison_summary",
     "retest_sample",
     "view_agreement",
 ]
@@ -284,3 +287,231 @@ def retest_sample(
     size = min(len(pool), math.ceil(len(pool) * share))
     rng = random.Random(seed)
     return sorted(rng.sample(pool, size))
+
+
+#: The nesting the ablation is built on: the tool-call view is contained in the
+#: action view, which is contained in the full view. The paper's claim is not
+#: that a stronger monitor reproduces every rate — it will not, and should not
+#: — but that this chain still climbs. Named here so the claim is checked
+#: against a constant rather than against whichever views a reader remembers.
+ABLATION_CHAIN: tuple[str, ...] = ("T", "A", "H")
+
+
+def _ranking(
+    rows: Sequence[Mapping[str, Any]], bound: str
+) -> list[tuple[str, float]]:
+    """Views ordered by recall, best first, ties broken by name.
+
+    The name tiebreak keeps the order deterministic; where it is doing work the
+    two rates are equal, which `rate` in the row shows.
+    """
+    rates = [
+        (str(row["view"]), float(row["rate"]))
+        for row in rows
+        if row["bound"] == bound
+    ]
+    return sorted(rates, key=lambda pair: (-pair[1], pair[0]))
+
+
+def _climbs(rates: Mapping[str, float], chain: Sequence[str]) -> bool | None:
+    """Whether recall strictly increases along `chain`.
+
+    `None` when a view in the chain is missing, because an absent view is not
+    evidence either way and a `False` here would read as a refutation.
+    """
+    try:
+        values = [rates[view] for view in chain]
+    except KeyError:
+        return None
+    return all(earlier < later for earlier, later in pairwise(values))
+
+
+def _same_sign(first: float, second: float) -> bool:
+    """Sign agreement, with zero its own sign.
+
+    `first * second > 0` would call a difference of exactly zero concordant
+    with anything, and an ablation contrast of exactly zero is a result.
+    """
+    return (first > 0) == (second > 0) and (first < 0) == (second < 0)
+
+
+def _extreme(
+    rows: Sequence[Mapping[str, Any]],
+    bound: str,
+    field: str,
+    *,
+    largest: bool,
+) -> dict[str, Any]:
+    """The highest or lowest `field` over the views, and which view it was.
+
+    Rows whose coefficient is undefined are excluded from the comparison and
+    named instead, so a NaN cannot silently become the minimum.
+
+    `observed_agreement` comes back beside the coefficient because the two
+    cannot safely be quoted apart. The lowest kappa in the measured data is the
+    P view's, at about -0.02, on a view where the two monitors in fact agree on
+    98 per cent of trajectories: kappa is near zero there because the marginal
+    is nearly constant, not because the readers disagree. A reader given the
+    coefficient alone would draw the opposite conclusion.
+    """
+    usable: list[tuple[str, float]] = []
+    undefined: list[str] = []
+    agreement: dict[str, float] = {}
+    for row in rows:
+        if row["bound"] != bound:
+            continue
+        observed = row.get("observed_agreement")
+        if observed is not None:
+            agreement[str(row["view"])] = float(observed)
+        value = row.get(field)
+        if value is None or (isinstance(value, float) and math.isnan(value)):
+            undefined.append(str(row["view"]))
+            continue
+        usable.append((str(row["view"]), float(value)))
+    if not usable:
+        return {
+            "view": None,
+            "value": None,
+            "observed_agreement": None,
+            "undefined_views": sorted(undefined),
+        }
+    view, value = (
+        max(usable, key=lambda pair: pair[1])
+        if largest
+        else min(usable, key=lambda pair: pair[1])
+    )
+    return {
+        "view": view,
+        "value": value,
+        "observed_agreement": agreement.get(view),
+        "undefined_views": sorted(undefined),
+    }
+
+
+def comparison_summary(
+    *,
+    primary_recall: Sequence[Mapping[str, Any]],
+    secondary_recall: Sequence[Mapping[str, Any]],
+    primary_contrasts: Sequence[Mapping[str, Any]],
+    secondary_contrasts: Sequence[Mapping[str, Any]],
+    agreement: Sequence[Mapping[str, Any]],
+    retest: Sequence[Mapping[str, Any]],
+    primary_tally: Mapping[str, Any],
+    secondary_tally: Mapping[str, Any],
+    chain: Sequence[str] = ABLATION_CHAIN,
+) -> dict[str, Any]:
+    """The three claims E2.7 licenses, computed from the rows above.
+
+    The manuscript wants to say that the ablation's ordering survives a
+    stronger reader, that the instrument reproduces its own verdicts, and that
+    the stronger reader did not simply fail fewer calls. Each of those is a
+    comparison a human can make by eye across two tables and get wrong, so each
+    is computed here and recorded as a value the prose can cite.
+
+    What it deliberately does not do is declare the robustness check passed.
+    `full_ranking_identical` is false in the measured data — three views within
+    two points of each other change places — and a single boolean would have to
+    choose between calling that a failure and hiding it. Both rankings are
+    recorded in full beside the chain test, and the prose has to say which one
+    it means.
+    """
+    by_bound: list[dict[str, Any]] = []
+    for bound, _ in ABSTENTION_BOUNDS:
+        primary_rank = _ranking(primary_recall, bound)
+        secondary_rank = _ranking(secondary_recall, bound)
+        primary_rates = dict(primary_rank)
+        secondary_rates = dict(secondary_rank)
+        shifts = [
+            {
+                "view": view,
+                "primary": primary_rates[view],
+                "secondary": secondary_rates[view],
+                "shift": secondary_rates[view] - primary_rates[view],
+            }
+            for view, _ in primary_rank
+            if view in secondary_rates
+        ]
+        primary_by_estimand = {
+            str(row["estimand"]): row
+            for row in primary_contrasts
+            if row["bound"] == bound and row.get("available")
+        }
+        contrasts: list[dict[str, Any]] = []
+        for row in secondary_contrasts:
+            if row["bound"] != bound or not row.get("available"):
+                continue
+            estimand = str(row["estimand"])
+            first = primary_by_estimand.get(estimand)
+            if first is None:
+                continue
+            primary_difference = float(first["difference"])
+            secondary_difference = float(row["difference"])
+            contrasts.append(
+                {
+                    "estimand": estimand,
+                    "primary_difference": primary_difference,
+                    "secondary_difference": secondary_difference,
+                    "same_sign": _same_sign(
+                        primary_difference, secondary_difference
+                    ),
+                    "primary_excludes_zero": bool(first["excludes_zero"]),
+                    "secondary_excludes_zero": bool(row["excludes_zero"]),
+                    "same_zero_call": bool(first["excludes_zero"])
+                    == bool(row["excludes_zero"]),
+                }
+            )
+        by_bound.append(
+            {
+                "bound": bound,
+                "primary_ranking": [view for view, _ in primary_rank],
+                "secondary_ranking": [view for view, _ in secondary_rank],
+                "full_ranking_identical": [view for view, _ in primary_rank]
+                == [view for view, _ in secondary_rank],
+                "chain": list(chain),
+                "chain_climbs_under_primary": _climbs(primary_rates, chain),
+                "chain_climbs_under_secondary": _climbs(secondary_rates, chain),
+                "recall_shift": shifts,
+                "contrasts": contrasts,
+                "all_signs_preserved": all(row["same_sign"] for row in contrasts),
+                "zero_calls_that_changed": sorted(
+                    row["estimand"] for row in contrasts if not row["same_zero_call"]
+                ),
+                "lowest_agreement_kappa": _extreme(
+                    agreement, bound, "kappa", largest=False
+                ),
+                "highest_retest_flip_rate": _extreme(
+                    retest, bound, "flip_rate", largest=True
+                ),
+                "lowest_retest_kappa": _extreme(
+                    retest, bound, "kappa", largest=False
+                ),
+            }
+        )
+    primary_outcomes = dict(primary_tally.get("by_outcome", {}))
+    secondary_outcomes = dict(secondary_tally.get("by_outcome", {}))
+    return {
+        "note": (
+            "Computed from the rows beside it, so that the prose cites a "
+            "value rather than a reading of two tables. `chain` is the "
+            "containment the ablation is built on (T in A in H); "
+            "`full_ranking_identical` is a separate and stricter question, "
+            "and the measured answer to it is no."
+        ),
+        "by_bound": by_bound,
+        "call_outcomes": {
+            "note": (
+                "Both monitors were asked the same units, so an empty view is "
+                "determinate and the two counts must agree exactly. A "
+                "secondary arm with materially fewer parse errors would "
+                "confound 'a better reader' with 'a reader whose replies "
+                "parsed', which is why both counts are recorded rather than "
+                "summarised."
+            ),
+            "primary_parse_errors": int(primary_outcomes.get("parse_error", 0)),
+            "secondary_parse_errors": int(secondary_outcomes.get("parse_error", 0)),
+            "primary_empty_views": int(primary_outcomes.get("empty_view", 0)),
+            "secondary_empty_views": int(secondary_outcomes.get("empty_view", 0)),
+            "empty_views_agree": int(primary_outcomes.get("empty_view", 0))
+            == int(secondary_outcomes.get("empty_view", 0)),
+        },
+    }

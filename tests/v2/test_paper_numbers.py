@@ -158,8 +158,15 @@ def _element(record: dict, path: str) -> object:
 
 
 def _estimand_of(identifier: str) -> str | None:
-    """`e3_3b_difference` and `call_e3_4` -> `E3.3B` / `E3.4`. None otherwise."""
+    """`e3_3b_difference` and `call_e3_4` -> `E3.3B` / `E3.4`. None otherwise.
+
+    A `secondary_` prefix is stripped first: E2.7 re-estimates the same
+    estimands under a stronger monitor, so `secondary_e2_2_difference` must
+    land on E2.2 exactly as `e2_2_difference` does.
+    """
     stem = identifier
+    if stem.startswith("secondary_"):
+        stem = stem[len("secondary_") :]
     for suffix in ("_difference", "_interval"):
         if stem.endswith(suffix):
             stem = stem[: -len(suffix)]
@@ -187,7 +194,20 @@ def test_every_view_rate_lands_on_the_view_its_id_names() -> None:
     checked = 0
     for identifier, record_name, path, _ in FIGURES:
         prefix = next(
-            (p for p in ("recall_", "fpr_") if identifier.startswith(p)), None
+            (
+                p
+                for p in (
+                    "recall_",
+                    "fpr_",
+                    # E2.7's per-view rows and recall shifts. The shift rows
+                    # are ordered by the PRIMARY monitor's ranking, so their
+                    # index means nothing without this check.
+                    "secondary_recall_",
+                    "secondary_shift_",
+                )
+                if identifier.startswith(p)
+            ),
+            None,
         )
         if prefix is None:
             continue
@@ -200,7 +220,7 @@ def test_every_view_rate_lands_on_the_view_its_id_names() -> None:
             "the list it indexes has changed order or length"
         )
         checked += 1
-    assert checked >= 14, f"only {checked} view rates were checked"
+    assert checked >= 23, f"only {checked} view rates were checked"
 
 
 def test_every_estimand_number_lands_on_the_estimand_its_id_names() -> None:
@@ -217,7 +237,7 @@ def test_every_estimand_number_lands_on_the_estimand_its_id_names() -> None:
             f"{wanted!r}"
         )
         checked += 1
-    assert checked >= 8, f"only {checked} estimand numbers were checked"
+    assert checked >= 12, f"only {checked} estimand numbers were checked"
 
 
 def test_every_transplant_number_lands_on_the_arm_its_id_names() -> None:

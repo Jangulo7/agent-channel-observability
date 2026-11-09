@@ -58,6 +58,11 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.
     "wp6_stack/record.json",
+    # WP4 (H5). Two files, because the sample is chosen in a step of its own
+    # and written before any probe call: `selection.json` carries the fleet,
+    # the clauses and the draw, and the probe record hashes it.
+    "wp4/record.json",
+    "wp4/selection.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
