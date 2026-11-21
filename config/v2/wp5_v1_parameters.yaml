@@ -1,0 +1,84 @@
+# WP5, re-run with v1's exact reasoning request (DEVIATIONS.md B-4).
+#
+# The first WP5 run sent `reasoning: {enabled: true}` to every arm. v1 did not:
+# its frozen record (`results/turn_boundary_followup.json`,
+# `first_call_config`) shows haiku sent `reasoning: {"max_tokens": 2048}` on
+# both header arms in all three families, and nemotron sent NO `reasoning` key,
+# only `provider`. The two arms that "moved" in the first run are exactly the
+# two whose request changed, in the direction that change predicts. This config
+# holds the request at v1's, so that what remains is time.
+#
+# Everything else is the first run's: the fixed two-step probe, 20 repeats, the
+# thresholds, the header, the pins. haiku is left unpinned because v1 left it
+# unpinned (`extra_body_keys: ["reasoning"]`, no `provider`); the record now
+# names the provider that actually answered each call.
+#
+# One difference from v1 cannot be removed: v1's record does not capture the
+# completion `max_tokens` it sent, so the probe's 1024 is kept. A provider that
+# rejects a 2048-token thinking budget under it is a failed call and is counted
+# as one, never as a dark channel (A-48's `call_ok`).
+
+version: 1
+repeats_per_arm: 20
+
+# No default: every arm states what it sends.
+reasoning: null
+
+arms:
+  - name: "header-on"
+    contrast: "header"
+    model: "anthropic/claude-haiku-4.5"
+    expectation: "bright"
+    v1_arm: "claude-haiku-4.5-interleaved"
+    reasoning: {max_tokens: 2048}
+    extra_headers:
+      anthropic-beta: "interleaved-thinking-2025-05-14"
+  - name: "header-off"
+    contrast: "header"
+    model: "anthropic/claude-haiku-4.5"
+    expectation: "dark"
+    v1_arm: "claude-haiku-4.5-replicate"
+    reasoning: {max_tokens: 2048}
+  - name: "route-deepinfra"
+    contrast: "route"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "deepinfra"
+    expectation: "dark"
+    v1_arm: "nemotron-3.5-pin-deepinfra"
+    reasoning: null
+  - name: "route-phala"
+    contrast: "route"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "phala"
+    expectation: "bright"
+    v1_arm: "nemotron-3.5-pin-phala"
+    reasoning: null
+    unavailable: >-
+      Phala is not among this model's endpoints on the run date, so v1's bright
+      route cannot be re-probed. The route contrast therefore has no bright arm
+      and is inconclusive by H6's own rule rather than refuted by it.
+  - name: "route-io-net"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "io-net"
+    expectation: "bright"
+    reasoning: null
+  - name: "route-coreweave"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "coreweave"
+    expectation: "bright"
+    reasoning: null
+  - name: "route-darkbloom"
+    contrast: "route-today"
+    model: "nvidia/nemotron-3.5-lightning"
+    provider: "darkbloom"
+    expectation: "bright"
+    reasoning: null
+
+snapshot_models:
+  - "nvidia/nemotron-3.5-lightning"
+  - "anthropic/claude-haiku-4.5"
+
+out_dir: "results/v2/wp5_v1_parameters"
+record: "results/v2/wp5_v1_parameters/record.json"

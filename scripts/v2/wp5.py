@@ -66,7 +66,12 @@ def arms_from_config(config: Mapping[str, Any]) -> tuple[ReplicationArm, ...]:
 
     An arm whose `contrast` nothing else shares cannot be compared with
     anything, which would make its row look like a result.
+
+    An arm's `reasoning` key, when present, is what that arm sends — `null`
+    meaning no `reasoning` key on the wire. Absent, the config's top-level
+    `reasoning` applies.
     """
+    default_reasoning = config.get("reasoning") or None
     arms = tuple(
         ReplicationArm(
             name=str(entry["name"]),
@@ -80,6 +85,11 @@ def arms_from_config(config: Mapping[str, Any]) -> tuple[ReplicationArm, ...]:
                 str(entry["unavailable"]).strip()
                 if entry.get("unavailable")
                 else None
+            ),
+            reasoning=(
+                (dict(entry["reasoning"]) if entry["reasoning"] else None)
+                if "reasoning" in entry
+                else (dict(default_reasoning) if default_reasoning else None)
             ),
         )
         for entry in config["arms"]
@@ -196,6 +206,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 continue
             runs: list[dict[str, Any]] = []
             cached_calls = fresh_calls = 0
+            providers_observed: dict[str, int] = {}
             for repeat in range(1, repeats + 1):
                 run = run_probe(
                     client,
@@ -205,7 +216,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     repeat=repeat,
                     provider=arm.provider,
                     extra_headers=dict(arm.extra_headers) or None,
-                    reasoning=reasoning,
+                    reasoning=dict(arm.reasoning) if arm.reasoning else None,
                 )
                 runs.append(run.as_record())
                 for turn in run.turns:
@@ -213,6 +224,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                         cached_calls += 1
                     else:
                         fresh_calls += 1
+                    entry = turn.as_log_entry()
+                    body = entry.get("response_body") or {}
+                    observed = str(body.get("provider") or "none returned")
+                    providers_observed[observed] = (
+                        providers_observed.get(observed, 0) + 1
+                    )
                     append_jsonl_atomic(
                         {
                             "arm": arm.name,
@@ -221,7 +238,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "provider_requested": arm.provider,
                             "header_names_sent": sorted(arm.extra_headers),
                             "repeat": repeat,
-                            **turn.as_log_entry(),
+                            **entry,
                         },
                         log_path,
                     )
@@ -232,6 +249,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             served[arm.name] = {
                 "cached_calls": cached_calls,
                 "fresh_calls": fresh_calls,
+                # Who answered, from each response body. An unpinned arm has
+                # no provider to compare against, so without this a route
+                # change would be invisible in the record (second audit,
+                # finding 10).
+                "providers_observed": dict(sorted(providers_observed.items())),
             }
             share = tally.readable_share
             print(
@@ -289,7 +311,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "Recorded as a deviation."
             ),
             "repeats_per_arm": repeats,
-            "reasoning_parameter": reasoning,
+            # What each arm sent. The top-level value is only the config's
+            # default; arms may override it, and v1 itself sent different
+            # values to different arms (DEVIATIONS.md B-4).
+            "reasoning_parameter": {
+                "default": reasoning or None,
+                "per_arm": {
+                    arm.name: (dict(arm.reasoning) if arm.reasoning else None)
+                    for arm in arms
+                },
+            },
             "readable_definition": (
                 "The provider returned a reasoning channel on the post-tool "
                 "turn, which is v1's own definition and the one Q-A fixes for "

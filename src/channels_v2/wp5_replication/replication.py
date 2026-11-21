@@ -89,6 +89,12 @@ class ReplicationArm:
     provider: str | None = None
     extra_headers: Mapping[str, str] = field(default_factory=dict)
     unavailable: str | None = None
+    #: The `reasoning` request parameter this arm sends, or None to send no
+    #: `reasoning` key at all. Per arm, because v1 did not send one value: it
+    #: sent haiku `{"max_tokens": 2048}` and nemotron nothing. A replication
+    #: that does not hold this fixed is confounded with it (second audit,
+    #: finding 2; DEVIATIONS.md B-4).
+    reasoning: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         if self.expectation not in ("dark", "bright"):
@@ -108,6 +114,7 @@ class ReplicationArm:
             "expectation": self.expectation,
             "v1_arm": self.v1_arm,
             "unavailable": self.unavailable,
+            "reasoning_sent": dict(self.reasoning) if self.reasoning else None,
         }
 
 

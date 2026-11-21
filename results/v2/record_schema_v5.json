@@ -3979,6 +3979,13 @@
             "null"
           ],
           "description": "Whether this arm is still on the side v1 put it. Null when the arm was not measured, because an unreachable arm is not an arm that moved."
+        },
+        "reasoning_sent": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "The `reasoning` request parameter this arm sent, or null when it sent no `reasoning` key. Per arm because v1 sent different values to different arms (DEVIATIONS.md B-4)."
         }
       }
     },

@@ -1839,3 +1839,43 @@ from Holm's verdict.
   and that anchoring compares every re-presented turn.
 - **Not frozen.** `wp1.py` is a driver, not one of `frozen.json`'s analysis
   modules, so the freeze is unaffected.
+
+### B-4. WP5 is re-run with v1's exact reasoning request. Written before the run.
+
+- **When:** 2026-11-22, before any call of the run it describes. Results seen:
+  the first WP5 run's, yes; this run's, **no**.
+- **What was wrong with the first run.** It sent `reasoning: {enabled: true}`
+  to every arm. v1's frozen record (`results/turn_boundary_followup.json`,
+  `first_call_config`) shows v1 sent haiku `reasoning: {"max_tokens": 2048}`
+  on both header arms in all three families, and sent nemotron **no
+  `reasoning` key at all** (`extra_body_keys: ["provider"]`). A-49 listed what
+  WP5 held identical and what it did not; the reasoning parameter was in
+  neither list. The two arms that "moved" are exactly the two whose request
+  changed, each in the direction the change predicts: haiku lost its thinking
+  budget and returned no reasoning on 40 of 40 calls, served by v1's own
+  provider; nemotron gained a reasoning request and returned reasoning on 40 of
+  40 calls on every route, DeepInfra included. So the first run cannot separate
+  time from request. Second audit, finding 2.
+- **What this run changes, and only this.** Each arm now states the
+  `reasoning` parameter it sends, and the v1 arms send v1's:
+  `config/v2/wp5_v1_parameters.yaml`. A test reads v1's frozen record and
+  asserts every v1 arm's request matches it. Probe, repeats, thresholds, the
+  header and the pins are the first run's. haiku stays unpinned because v1 left
+  it unpinned — contrary to four places that described it as pinned, which were
+  wrong about v1 as well as about WP5. The record now names the provider that
+  answered every call (`now.served.providers_observed`; finding 10).
+- **What cannot be held at v1's.** v1's record does not capture the completion
+  `max_tokens`; the probe's 1024 is kept. A provider that rejects a 2048-token
+  thinking budget under it is a failed call, counted as one (A-48's `call_ok`).
+- **Which run is H6's test — decided here, before this run's result.** This
+  one. H6 asks whether *v1's contrasts* replicate, and v1's contrasts were
+  measured under v1's request; a run that changes the request asks a different
+  question. The first run is kept, unchanged, and reported beside it as what
+  happens to the same arms under a different request — which is itself a
+  measurement about how much readability depends on a request parameter. The
+  verdict rule, thresholds and three-valued call are the registration's.
+- **Frozen artefacts touched.** `results/v2/record_schema_v5.json` gains a
+  documented `reasoning_sent` property on `wp5_arm`, and
+  `SCHEMA_COVERED_RECORDS` gains the new record. Describes, computes nothing.
+- **Cost.** The first WP5 run cost USD 0.0764 over four runs; this is one more
+  of the same size.

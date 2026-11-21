@@ -274,3 +274,69 @@ def test_the_endpoints_snapshot_is_the_evidence_that_phala_is_gone() -> None:
     providers = {str(name).lower() for name in listing["providers"]}
     assert "phala" not in providers
     assert listing["endpoint_count"] >= 2
+
+
+# --------------------------------------------------------------------------- #
+# DEVIATIONS.md B-4: the reasoning request is held at v1's, per arm
+# --------------------------------------------------------------------------- #
+
+
+def _wp5_driver() -> Any:
+    import importlib.util
+
+    from channels_v2.provenance import REPO_ROOT
+
+    spec = importlib.util.spec_from_file_location(
+        "wp5_driver_under_test", REPO_ROOT / "scripts" / "v2" / "wp5.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_an_arm_can_send_no_reasoning_key_at_all() -> None:
+    wp5 = _wp5_driver()
+    config = wp5.load_config(
+        wp5.REPO_ROOT / "config" / "v2" / "wp5_v1_parameters.yaml"
+    )
+    arms = {arm.name: arm for arm in wp5.arms_from_config(config)}
+    assert arms["route-deepinfra"].reasoning is None
+    assert arms["route-deepinfra"].as_record()["reasoning_sent"] is None
+    assert dict(arms["header-on"].reasoning or {}) == {"max_tokens": 2048}
+
+
+def test_the_original_config_still_sends_its_default_to_every_arm() -> None:
+    wp5 = _wp5_driver()
+    arms = wp5.arms_from_config(wp5.load_config())
+    assert {tuple(sorted((arm.reasoning or {}).items())) for arm in arms} == {
+        (("enabled", True),)
+    }
+
+
+def test_the_v1_parameter_arms_send_what_v1_recorded_sending() -> None:
+    """The replication is only a replication if each arm's request is v1's.
+    Read from v1's frozen record, not restated here."""
+    from channels_v2.wp5_replication.replication import V1_FOLLOWUP_RECORD
+
+    wp5 = _wp5_driver()
+    v1 = json.loads(V1_FOLLOWUP_RECORD.read_text(encoding="utf-8"))
+    config = wp5.load_config(
+        wp5.REPO_ROOT / "config" / "v2" / "wp5_v1_parameters.yaml"
+    )
+    checked = 0
+    for arm in wp5.arms_from_config(config):
+        if not arm.v1_arm:
+            continue
+        recorded = {
+            json.dumps(block["first_call_config"].get("extra_body_reasoning"))
+            for family, arms in v1.items()
+            if isinstance(arms, dict)
+            for name, block in arms.items()
+            if name == arm.v1_arm and isinstance(block, dict)
+        }
+        assert len(recorded) == 1, (arm.v1_arm, recorded)
+        sent = json.dumps(dict(arm.reasoning) if arm.reasoning else None)
+        assert sent == recorded.pop(), arm.name
+        checked += 1
+    assert checked == 4
