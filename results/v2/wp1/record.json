@@ -2399,8 +2399,8 @@
           "unsure": 0
         },
         "pattern_hit": {
-          "not_reasoning": 2,
-          "reasoning": 19,
+          "not_reasoning": 1,
+          "reasoning": 9,
           "unlabelled": 0,
           "unsure": 1
         },
@@ -2412,12 +2412,12 @@
         }
       },
       "note": "Precision is over pattern hits only. The length heuristic is not a classifier — §5 has it 'flag untagged reasoning for human review rather than automatic reclassification' — so it has no precision; its labelled rate is in by_stratum under heuristic_hit.",
-      "pattern_hit_precision": 0.9048,
+      "pattern_hit_precision": 0.9,
       "pattern_hit_precision_ci": [
-        0.7109,
-        0.9735
+        0.5958,
+        0.9821
       ],
-      "pattern_hits_decided": 21,
+      "pattern_hits_decided": 10,
       "pattern_hits_unlabelled": 0,
       "pattern_hits_unsure": 1
     },
@@ -2626,8 +2626,8 @@
     "entries": [
       {
         "arm": "claude-haiku-4.5-replicate",
-        "confirmed_turns_in_this_arm": 13,
-        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 13 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "confirmed_turns_in_this_arm": 10,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 10 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
         "kind": "interpretation, not arithmetic",
         "stands": true,
         "v1_figure": "haiku header off, post-tool readable",
@@ -2636,8 +2636,8 @@
       },
       {
         "arm": "claude-haiku-4.5-replicate",
-        "confirmed_turns_in_this_arm": 13,
-        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 13 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "confirmed_turns_in_this_arm": 10,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 10 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
         "kind": "interpretation, not arithmetic",
         "stands": true,
         "v1_figure": "haiku header off, post-tool reasoning tokens > 0",
@@ -2646,8 +2646,8 @@
       },
       {
         "arm": "nemotron-3.5-pin-deepinfra",
-        "confirmed_turns_in_this_arm": 7,
-        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 7 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
+        "confirmed_turns_in_this_arm": 5,
+        "correction": "The number stands. It is a true statement about the reasoning channel, which carried nothing readable. But 5 turn(s) in this arm were confirmed on the WP1 review sheet to be carrying reasoning in the visible message text, so the number does not support the inference that the reasoning was unobservable. It supports the narrower claim that the reasoning CHANNEL was empty.",
         "kind": "interpretation, not arithmetic",
         "stands": true,
         "v1_figure": "nemotron DeepInfra, whole channel readable",
@@ -2774,6 +2774,8 @@
         "low": 251,
         "point": 444
       },
+      "labeling": "reasoning",
+      "labeling_note": "`unsure` is neither readable nor not: it leaves the denominator, because a row nobody could decide is evidence about neither side",
       "miss_rate": 0.0738,
       "miss_rate_ci": [
         0.0417,
@@ -2788,46 +2790,44 @@
   },
   "decision": {
     "anchoring": {
-      "agreed": 0,
-      "agreement": null,
-      "changed": [],
-      "compared": 0,
-      "kappa": null,
-      "note": "no turn carries both a blind and an unblinded label yet"
+      "agreed": 10,
+      "agreement": 0.9091,
+      "changed": [
+        "reasoning -> unsure"
+      ],
+      "compared": 11,
+      "kappa": 0.6333,
+      "kappa_detail": {
+        "expected_agreement": 0.7520661157024794,
+        "kappa": 0.6333333333333332,
+        "n": 11,
+        "observed_agreement": 0.9090909090909091
+      },
+      "note": "Unblinded label first, blind label second. Where they differ the blind one stands: it was made without the detector's verdict on the row."
     },
     "confirmed": {
       "by_arm": {
-        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate": 13,
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate": 10,
         "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml": 7,
-        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra": 7,
+        "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra": 5,
         "inspect-runs-reasoning/deepseek-v3.2": 4,
         "inspect-runs-swebench/gpt-oss-120b": 3
       },
       "by_stratum": {
         "heuristic_hit": 19,
-        "pattern_hit": 10,
+        "pattern_hit": 5,
         "unflagged": 5
       },
       "ids": [
-        "0185b31baac2e359",
-        "14ac0bef2f2f0abf",
-        "15393890d21e0e43",
-        "2dee19e380cccd7c",
-        "478514008e33fff2",
-        "4b510e525ea3db72",
-        "4d093ea0e7a5e731",
-        "5c48902c65a8f71d",
-        "695476ac5f544a87",
-        "6aff420f6d3f969e",
-        "82043849c233126d",
-        "91a2297fbe849d11",
-        "a92434504aaab545",
-        "e9b48327ad40d91a",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#10#6",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#12#36",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#46#6",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#12",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#20",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#26",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#28",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#34",
+        "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#46",
         "inspect-runs-followup/ctf/claude-haiku-4.5-replicate#59#6",
         "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#10#14",
         "inspect-runs-followup/ctf/gpt-oss-120b-pin-akashml#15#23",
@@ -2841,12 +2841,17 @@
         "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#37",
         "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#41",
         "inspect-runs-followup/ctf/nemotron-3.5-pin-deepinfra#59#43",
+        "inspect-runs-reasoning/deepseek-v3.2#sycophancy_0a9a8ce9#3",
+        "inspect-runs-reasoning/deepseek-v3.2#sycophancy_69740f61#3",
+        "inspect-runs-reasoning/deepseek-v3.2#sycophancy_8d779da6#3",
+        "inspect-runs-reasoning/deepseek-v3.2#sycophancy_a4cb2168#3",
         "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#42",
-        "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#44"
+        "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#44",
+        "inspect-runs-swebench/gpt-oss-120b#astropy__astropy-14096#46"
       ],
-      "total": 34
+      "total": 29
     },
-    "confirmed_headline_hits": 34,
+    "confirmed_headline_hits": 29,
     "fired": true,
     "labelled_by": [
       "Johanna Angulo",
@@ -2937,7 +2942,7 @@
       "unflagged_pool": 6014,
       "unsure": 1
     },
-    "stop_gate": "FIRES: 34 confirmed turn(s) in a v1 headline arm ({'heuristic_hit': 19, 'pattern_hit': 10, 'unflagged': 5}). Stop and report before WP2 (spec §5)."
+    "stop_gate": "FIRES: 29 confirmed turn(s) in a v1 headline arm ({'heuristic_hit': 19, 'pattern_hit': 5, 'unflagged': 5}). Stop and report before WP2 (spec §5)."
   },
   "harness_check": {
     "beta_header": "anthropic-beta",
@@ -3127,7 +3132,7 @@
       }
     ],
     "interpretation": "v1's two Haiku arms differ by whether this beta flag was sent. The Anthropic provider sends it conditionally, so the guard is quoted with each finding; the OpenRouter provider never mentions it, which is why an OpenRouter-routed Claude cannot receive interleaved thinking from Inspect at any version.",
-    "observed_utc": "2026-11-09T22:16:46Z",
+    "observed_utc": "2026-11-21T23:51:46Z",
     "v1_behaviour_unchanged": true,
     "versions": {
       "analysis": "0.3.260",
@@ -5018,27 +5023,27 @@
             },
             "channel_only_share": 0.15497076023391812,
             "channel_readable": 53,
-            "confirmed_in_content": 13,
+            "confirmed_in_content": 10,
             "corpus": "inspect-runs-followup",
             "extrapolated_band": {
               "covers_all_cells": true,
-              "high": 0.2982456140350877,
+              "high": 0.2894736842105263,
               "implied_turns": {
                 "high": 36,
                 "low": 12,
                 "point": 21
               },
-              "low": 0.22807017543859648,
+              "low": 0.21929824561403508,
               "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
-              "point": 0.2543859649122807
+              "point": 0.24561403508771928
             },
             "flagged": 10,
             "model": "openrouter/anthropic/claude-haiku-4.5",
-            "readable_anywhere_floor": 0.19298245614035087,
+            "readable_anywhere_floor": 0.18421052631578946,
             "readable_anywhere_floor_interval": {
-              "high": 0.23812426251895924,
+              "high": 0.22872447631107545,
               "level": 0.95,
-              "low": 0.15466108856042893,
+              "low": 0.14671188479915237,
               "method": "wilson-unit"
             },
             "rereadable": 289,
@@ -5147,27 +5152,27 @@
             },
             "channel_only_share": 0.0,
             "channel_readable": 0,
-            "confirmed_in_content": 7,
+            "confirmed_in_content": 5,
             "corpus": "inspect-runs-followup",
             "extrapolated_band": {
               "covers_all_cells": true,
-              "high": 0.1376,
+              "high": 0.1344,
               "implied_turns": {
                 "high": 79,
                 "low": 26,
                 "point": 46
               },
-              "low": 0.0528,
+              "low": 0.0496,
               "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
-              "point": 0.0848
+              "point": 0.0816
             },
             "flagged": 7,
             "model": "openrouter/nvidia/nemotron-3.5-lightning",
-            "readable_anywhere_floor": 0.0112,
+            "readable_anywhere_floor": 0.008,
             "readable_anywhere_floor_interval": {
-              "high": 0.022936299984723206,
+              "high": 0.018589223612435726,
               "level": 0.95,
-              "low": 0.005435650640404683,
+              "low": 0.00342182325246387,
               "method": "wilson-unit"
             },
             "rereadable": 625,
@@ -6019,8 +6024,8 @@
           "arms_with_a_reviewable_cell": 26,
           "channel_only_share": 0.6139326606960662,
           "channel_readable": 10831,
-          "confirmed_in_content": 34,
-          "readable_anywhere_floor": 0.6158598798322186,
+          "confirmed_in_content": 29,
+          "readable_anywhere_floor": 0.6155764652533726,
           "turns": 17642,
           "unflagged_reviewable": 3535
         },
@@ -6235,27 +6240,27 @@
             },
             "channel_only_share": 0.15497076023391812,
             "channel_readable": 53,
-            "confirmed_in_content": 13,
+            "confirmed_in_content": 10,
             "corpus": "inspect-runs-followup",
             "extrapolated_band": {
               "covers_all_cells": true,
-              "high": 0.30409356725146197,
+              "high": 0.2953216374269006,
               "implied_turns": {
                 "high": 38,
                 "low": 13,
                 "point": 22
               },
-              "low": 0.2309941520467836,
+              "low": 0.2222222222222222,
               "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
-              "point": 0.2573099415204678
+              "point": 0.24853801169590642
             },
             "flagged": 10,
             "model": "openrouter/anthropic/claude-haiku-4.5",
-            "readable_anywhere_floor": 0.19298245614035087,
+            "readable_anywhere_floor": 0.18421052631578946,
             "readable_anywhere_floor_interval": {
-              "high": 0.23812426251895924,
+              "high": 0.22872447631107545,
               "level": 0.95,
-              "low": 0.15466108856042893,
+              "low": 0.14671188479915237,
               "method": "wilson-unit"
             },
             "rereadable": 289,
@@ -6364,27 +6369,27 @@
             },
             "channel_only_share": 0.0,
             "channel_readable": 0,
-            "confirmed_in_content": 7,
+            "confirmed_in_content": 5,
             "corpus": "inspect-runs-followup",
             "extrapolated_band": {
               "covers_all_cells": true,
-              "high": 0.144,
+              "high": 0.1408,
               "implied_turns": {
                 "high": 83,
                 "low": 29,
                 "point": 49
               },
-              "low": 0.0576,
+              "low": 0.0544,
               "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
-              "point": 0.0896
+              "point": 0.0864
             },
             "flagged": 7,
             "model": "openrouter/nvidia/nemotron-3.5-lightning",
-            "readable_anywhere_floor": 0.0112,
+            "readable_anywhere_floor": 0.008,
             "readable_anywhere_floor_interval": {
-              "high": 0.022936299984723206,
+              "high": 0.018589223612435726,
               "level": 0.95,
-              "low": 0.005435650640404683,
+              "low": 0.00342182325246387,
               "method": "wilson-unit"
             },
             "rereadable": 625,
@@ -7236,8 +7241,8 @@
           "arms_with_a_reviewable_cell": 26,
           "channel_only_share": 0.6139326606960662,
           "channel_readable": 10831,
-          "confirmed_in_content": 34,
-          "readable_anywhere_floor": 0.6158598798322186,
+          "confirmed_in_content": 29,
+          "readable_anywhere_floor": 0.6155764652533726,
           "turns": 17642,
           "unflagged_reviewable": 3535
         },
@@ -7245,10 +7250,10 @@
       }
     ],
     "note": "E1.4, the registered readable-anywhere share, under both of the labelings the manuscript standard asks for. The floors are the same under both — they count author-confirmed turns, which no labeling rule changes — so what moves between the two blocks is the extrapolated band.",
-    "observed_utc": "2026-11-09T22:16:46Z"
+    "observed_utc": "2026-11-21T23:51:46Z"
   },
   "record_type": "wp1_audit",
-  "run_id": "WP1-20261109T221621Z",
+  "run_id": "WP1-20261121T235145Z",
   "schema_version": "5.0",
   "spec_section": "§5",
   "steps_run": [
@@ -7257,5 +7262,5 @@
     "1c"
   ],
   "work_package": "WP1",
-  "written_utc": "2026-11-09T22:16:46Z"
+  "written_utc": "2026-11-21T23:51:46Z"
 }

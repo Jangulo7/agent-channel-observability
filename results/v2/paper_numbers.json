@@ -1,12 +1,12 @@
 {
-  "available": 184,
+  "available": 187,
   "figures": [
     {
       "available": true,
       "id": "detector_precision",
       "path": "content_field_audit.precision.pattern_hit_precision",
       "record": "results/v2/wp1/record.json",
-      "value": 0.9048,
+      "value": 0.9,
       "what": "precision of the REASONING_IN_CONTENT detector on author-labelled pattern hits"
     },
     {
@@ -15,8 +15,8 @@
       "path": "content_field_audit.precision.pattern_hit_precision_ci",
       "record": "results/v2/wp1/record.json",
       "value": [
-        0.7109,
-        0.9735
+        0.5958,
+        0.9821
       ],
       "what": "its 95 per cent Wilson interval"
     },
@@ -57,10 +57,34 @@
     },
     {
       "available": true,
+      "id": "anchoring_compared",
+      "path": "decision.anchoring.compared",
+      "record": "results/v2/wp1/record.json",
+      "value": 11,
+      "what": "turns labelled twice, unblinded on sheet 1 and blind on sheet 2: the eleven pattern hits sheet 2 re-presented"
+    },
+    {
+      "available": true,
+      "id": "anchoring_agreement",
+      "path": "decision.anchoring.agreement",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.9091,
+      "what": "observed agreement between the unblinded and the blind label of the same turn; the intra-annotator reliability estimate"
+    },
+    {
+      "available": true,
+      "id": "anchoring_kappa",
+      "path": "decision.anchoring.kappa",
+      "record": "results/v2/wp1/record.json",
+      "value": 0.6333,
+      "what": "Cohen's kappa on the same pairs. Low beside high agreement because ten of eleven turns are one label: report the two together"
+    },
+    {
+      "available": true,
       "id": "confirmed_turns",
       "path": "decision.confirmed_headline_hits",
       "record": "results/v2/wp1/record.json",
-      "value": 34,
+      "value": 29,
       "what": "author-confirmed turns in v1 headline arms; H1's refutation"
     },
     {
@@ -1412,7 +1436,7 @@
       "id": "readable_anywhere_floor",
       "path": "readable_anywhere.by_labeling.0.totals.readable_anywhere_floor",
       "record": "results/v2/wp1/record.json",
-      "value": 0.6158598798322186,
+      "value": 0.6155764652533726,
       "what": "E1.4: the same share counting author-confirmed reasoning in visible text as readable too. A FLOOR, because only turns somebody read are counted; the per-arm extrapolated bands are the bound"
     },
     {
@@ -1420,7 +1444,7 @@
       "id": "readable_anywhere_confirmed",
       "path": "readable_anywhere.by_labeling.0.totals.confirmed_in_content",
       "record": "results/v2/wp1/record.json",
-      "value": 34,
+      "value": 29,
       "what": "the confirmed content-reasoning turns the floor adds, which must equal the decision block's confirmed count"
     },
     {
@@ -1436,7 +1460,7 @@
       "id": "nemotron_deepinfra_floor",
       "path": "readable_anywhere.by_labeling.0.arms.8.readable_anywhere_floor",
       "record": "results/v2/wp1/record.json",
-      "value": 0.0112,
+      "value": 0.008,
       "what": "the same arm's floor once confirmed visible-text reasoning is counted"
     },
     {
@@ -1446,15 +1470,15 @@
       "record": "results/v2/wp1/record.json",
       "value": {
         "covers_all_cells": true,
-        "high": 0.1376,
+        "high": 0.1344,
         "implied_turns": {
           "high": 79,
           "low": 26,
           "point": 46
         },
-        "low": 0.0528,
+        "low": 0.0496,
         "method": "the pooled blind unflagged miss rate applied to this arm's unflagged turns in its reviewable cells",
-        "point": 0.0848
+        "point": 0.0816
       },
       "what": "and its extrapolated band, which is the widest statement the sample supports about that arm"
     },
@@ -1599,5 +1623,5 @@
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-09T22:41:07Z"
+  "written_utc": "2026-11-21T23:52:42Z"
 }

@@ -1793,3 +1793,49 @@ from Holm's verdict.
   after; what WP5 added was repeats, the v1 baseline join and the verdict. The
   config's `expectation` on each arm is what **v1** measured, so no direction
   was set after seeing today's number.
+
+### B-3. A turn re-presented blind was counted twice; corrected to 29 confirmed turns.
+
+- **When:** 2026-11-22, after the second audit (`.paper/audit/audit2.md`,
+  finding 1). Results seen: yes — this corrects reported numbers.
+- **What was wrong.** Review sheet 2 re-presented, blind, all eleven of sheet
+  1's pattern hits (`plan.represented_strata: ["pattern_hit"]`), by design, to
+  measure anchoring. `scripts/v2/wp1.py:rejoined_rows` merged each blind row
+  with its key entry as `{**entry, **row}`, so the row's blind hash overwrote
+  the key's real turn id. Every consumer keys on `id` as the real turn.
+  `pooled_rows`, whose own comment says it deduplicates "on the REAL id" so that
+  "the blind label is the one that stands", therefore saw twenty-two turns where
+  there were eleven and kept both labels of each. The anchoring comparison
+  against sheet 1 matched no id and reported that no turn carried both labels.
+- **What changes, all by re-running the code, nothing edited by hand.**
+
+  | figure | before | after |
+  |---|---|---|
+  | confirmed headline turns (H1) | 34 | **29** |
+  | — of which pattern hits | 10 | **5** |
+  | `…/claude-haiku-4.5-replicate` | 13 | **10** |
+  | `…/nemotron-3.5-pin-deepinfra` | 7 | **5** |
+  | detector precision (E1.2) | 19/21 = 0.9048 [0.7109, 0.9735] | **9/10 = 0.900 [0.596, 0.982]** |
+  | anchoring: turns compared | 0 | **11** |
+  | anchoring: agreement | — | **10/11 = 0.909**, κ = 0.633 |
+  | E1.4 floor | 0.61586 | **0.61558** |
+
+  Precision now follows the rule the code already documented: for a
+  re-presented turn the blind label stands. One of the eleven moved from
+  `reasoning` (unblinded) to `unsure` (blind); it sits outside the headline
+  arms, so the confirmed count is unaffected by it. κ is low beside high
+  agreement because ten of the eleven turns carry one label — the base-rate
+  effect — and the two are reported together.
+- **What does not change.** H1's call: the registered rule is "refuted by one
+  or more author-confirmed turns", and 29 refutes it. The detector miss rate
+  (0.0738 [0.0417, 0.1274]) and everything that rests on it, because the
+  unflagged stratum was never re-presented. The seven v1 correction notices
+  still fire; their per-arm turn counts follow the table above.
+- **Also fixed with it.** `--precision` recomputed the decision but not E1.4,
+  so a precision re-run left the readable-anywhere floor on the old confirmed
+  count. Both tests that would have caught this compared two quantities that
+  shared the bug; the new tests check the confirmed set holds real turn ids
+  only, that precision's denominator never exceeds the distinct pattern hits,
+  and that anchoring compares every re-presented turn.
+- **Not frozen.** `wp1.py` is a driver, not one of `frozen.json`'s analysis
+  modules, so the freeze is unaffected.

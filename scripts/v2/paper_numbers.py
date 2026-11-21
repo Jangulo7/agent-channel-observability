@@ -77,6 +77,27 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "turns in that pool implied to carry reasoning in content",
     ),
     (
+        "anchoring_compared",
+        "results/v2/wp1/record.json",
+        "decision.anchoring.compared",
+        "turns labelled twice, unblinded on sheet 1 and blind on sheet 2: "
+        "the eleven pattern hits sheet 2 re-presented",
+    ),
+    (
+        "anchoring_agreement",
+        "results/v2/wp1/record.json",
+        "decision.anchoring.agreement",
+        "observed agreement between the unblinded and the blind label of the "
+        "same turn; the intra-annotator reliability estimate",
+    ),
+    (
+        "anchoring_kappa",
+        "results/v2/wp1/record.json",
+        "decision.anchoring.kappa",
+        "Cohen's kappa on the same pairs. Low beside high agreement because "
+        "ten of eleven turns are one label: report the two together",
+    ),
+    (
         "confirmed_turns",
         "results/v2/wp1/record.json",
         "decision.confirmed_headline_hits",

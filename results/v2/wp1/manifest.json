@@ -29,20 +29,16 @@
     "uv_lock_hash": "sha256:676351d9ee9fd50904c5d85afa4afd5a555281baeffdbfbcdc8e951d729ef194",
     "uv_lock_path": "uv.lock"
   },
-  "finished_utc": "2026-11-09T22:16:46Z",
+  "finished_utc": "2026-11-21T23:51:46Z",
   "git": {
     "branch": "v2/wp-env",
-    "commit": "93d0340e0c1322c3b107a593caa7808faa51a790",
+    "commit": "4d43f530f43cd31d9bb37973d8887c8bacf7d562",
     "dirty": true,
     "dirty_paths": [
       ".paper/PAPER_PROMPT_neurips_db.md",
-      "gitignore",
-      "results/v2/record_schema_v5.json",
-      "results/v2/wp1/manifest.json",
-      "results/v2/wp1/record.json",
-      "results/v2/wp1/review_sheet.json",
-      "scripts/v2/wp1.py",
-      "src/channels_v2/wp1_audit/audit.py"
+      ".paper/VENUE.md",
+      ".paper/audit/audit2.md",
+      "esults/v2/wp1/record.json"
     ],
     "osf_registration_id": "35k4u",
     "osf_registration_timestamp": "2026-11-07T15:45:00Z",
@@ -65,11 +61,11 @@
   "models": [],
   "notes": [],
   "request_parameters": {},
-  "run_id": "WP1-20261109T221621Z",
+  "run_id": "WP1-20261121T235145Z",
   "seeds": {
     "review_sheet": 20261107
   },
-  "started_utc": "2026-11-09T22:16:21Z",
+  "started_utc": "2026-11-21T23:51:45Z",
   "status": "complete",
   "tallies": {},
   "total_cost_usd": 0,

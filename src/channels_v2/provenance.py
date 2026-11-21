@@ -87,6 +87,18 @@ def sha256_text(text: str) -> str:
     return f"sha256:{hashlib.sha256(text.encode('utf-8')).hexdigest()}"
 
 
+def porcelain_paths(status: str) -> tuple[str, ...]:
+    """The paths named by `git status --porcelain` output, sorted.
+
+    Every line is `XY PATH`: two status columns and a space, either of which
+    may itself be a space. So the path starts at column 3 of the UNSTRIPPED
+    line; stripping first shifts it.
+    """
+    return tuple(
+        sorted(line[3:].strip() for line in status.splitlines() if line.strip())
+    )
+
+
 def _git(*args: str) -> str | None:
     """Run a git command in the repository, returning stdout or None on failure.
 
@@ -107,7 +119,11 @@ def _git(*args: str) -> str | None:
         return None
     if done.returncode != 0:
         return None
-    return done.stdout.strip()
+    # rstrip, never strip: `git status --porcelain` begins a worktree-modified
+    # line with a SPACE (" M path"), and stripping the whole output removed it
+    # from the first line only, so `line[3:]` then cut the path's first
+    # character ("esults/v2/..."). Eleven committed manifests carry such paths.
+    return done.stdout.rstrip()
 
 
 class GitState(BaseModel):
@@ -162,7 +178,7 @@ class GitState(BaseModel):
         if status is not None:
             lines = [line for line in status.splitlines() if line.strip()]
             dirty = bool(lines)
-            paths = tuple(sorted(line[3:].strip() for line in lines))
+            paths = porcelain_paths(status)
         branch = _git("rev-parse", "--abbrev-ref", "HEAD")
         return cls(
             commit=_git("rev-parse", "HEAD"),
