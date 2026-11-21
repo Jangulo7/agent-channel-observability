@@ -460,7 +460,21 @@ def rejoined_rows(number: int) -> list[dict[str, Any]]:
                 f"sheet {number} row {row['id']!r} is not in its key, so the "
                 "sheet and the key come from different draws"
             )
-        merged.append({**entry, **row, "blind_id": str(row["id"]), "blind": True})
+        # `id` is the REAL turn id, from the key. The sheet row's own `id` is
+        # the blind hash, and spreading `row` last used to overwrite the real
+        # id with it. Every consumer keys on `id` as the real turn: the pooled
+        # dedup, the anchoring comparison against sheet 1, the confirmed set.
+        # With the hash in its place, a turn re-presented blind was counted
+        # twice and its two labels were never compared (DEVIATIONS.md B-3).
+        merged.append(
+            {
+                **entry,
+                **row,
+                "id": str(entry["id"]),
+                "blind_id": str(row["id"]),
+                "blind": True,
+            }
+        )
     return merged
 
 
@@ -1018,6 +1032,10 @@ def main(argv: list[str] | None = None) -> int:
         # once the rule has actually fired on a confirmed turn.
         if record["decision"].get("fired"):
             record["corrections"] = build_correction_record(record, {"rows": rows})
+        # E1.4 reads the confirmed set this path has just recomputed, so it is
+        # recomputed with it. Left out, a precision re-run would leave the
+        # readable-anywhere floor describing the previous confirmed count.
+        record["readable_anywhere"] = readable_anywhere_block(record)
         record["written_utc"] = utc_now()
         write_v2_record(record, RECORD_PATH)
         print(json.dumps(precision, indent=2), flush=True)

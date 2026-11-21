@@ -1046,3 +1046,148 @@ def test_only_headline_arms_enter_e1_4_by_default() -> None:
         [cell("c/m", turns=100, rereadable=100), off], {}, SENSITIVITY
     )
     assert [row["arm"] for row in block["arms"]] == ["c/m"]
+
+
+# --------------------------------------------------------------------------- #
+# DEVIATIONS.md B-3: a turn re-presented blind is one turn, not two
+# --------------------------------------------------------------------------- #
+
+
+def _wp1_driver() -> Any:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "wp1_driver_under_test", REPO_ROOT / "scripts" / "v2" / "wp1.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _two_sheets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
+    """Sheet 1 labels a pattern hit unblinded; sheet 2 re-presents it blind."""
+    wp1 = _wp1_driver()
+    real, blind = "corpus/model#task#7", "0123456789abcdef"
+    sheet1 = tmp_path / "review_sheet.json"
+    sheet2 = tmp_path / "review_sheet_2.json"
+    sheet1.write_text(
+        json.dumps(
+            {
+                "blind": False,
+                "rows": [
+                    {
+                        "id": real,
+                        "arm": "corpus/model",
+                        "headline": True,
+                        "stratum": "pattern_hit",
+                        "label": "reasoning",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    sheet2.write_text(
+        json.dumps({"blind": True, "rows": [{"id": blind, "label": "unsure"}]}),
+        encoding="utf-8",
+    )
+    (tmp_path / "review_sheet_2_key.json").write_text(
+        json.dumps(
+            {
+                "entries": [
+                    {
+                        "blind_id": blind,
+                        "id": real,
+                        "arm": "corpus/model",
+                        "headline": True,
+                        "stratum": "pattern_hit",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(wp1, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(wp1, "SHEET_PATH", sheet1)
+    monkeypatch.setattr(
+        wp1,
+        "SHEETS",
+        {
+            1: ("review_sheet", sheet1, tmp_path / "a.md"),
+            2: ("review_sheet_2", sheet2, tmp_path / "b.md"),
+        },
+    )
+    return wp1
+
+
+def test_a_turn_re_presented_blind_is_pooled_once_under_its_real_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The bug this exists for: the blind hash overwrote the real id in the
+    join, so the pooled dedup saw two turns and kept both labels. On the real
+    record that turned 29 confirmed turns into 34."""
+    from channels_v2.wp1_audit.audit import confirmed_turns
+
+    wp1 = _two_sheets(tmp_path, monkeypatch)
+    rows = wp1.pooled_rows()
+    assert len(rows) == 1
+    assert rows[0]["id"] == "corpus/model#task#7"
+    assert rows[0]["blind_id"] == "0123456789abcdef"
+    # The blind label stands, as `pooled_rows` documents.
+    assert rows[0]["label"] == "unsure"
+    assert confirmed_turns(rows)["total"] == 0
+
+
+def test_the_anchoring_comparison_finds_the_re_presented_turn(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With the hash in place of the id, the comparison matched nothing and the
+    record said no turn carried both labels while eleven did."""
+    from channels_v2.wp1_audit.audit import anchoring_agreement
+
+    wp1 = _two_sheets(tmp_path, monkeypatch)
+    out = anchoring_agreement(
+        [row for row in wp1.pooled_rows() if row.get("blind")],
+        wp1.unblinded_sheet_rows(),
+    )
+    assert out["compared"] == 1
+    assert out["changed"] == ["reasoning -> unsure"]
+
+
+def test_the_committed_confirmed_set_holds_real_turn_ids_only() -> None:
+    """Every confirmed id is a real `arm#task#turn` id, never a blind hash, and
+    no turn appears twice."""
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    confirmed = (record.get("decision") or {}).get("confirmed")
+    if not confirmed:
+        pytest.skip("no confirmed set yet")
+    ids = confirmed["ids"]
+    assert len(ids) == len(set(ids))
+    assert all("#" in identifier for identifier in ids), [
+        identifier for identifier in ids if "#" not in identifier
+    ]
+
+
+def test_precision_never_has_more_decided_hits_than_distinct_hits() -> None:
+    """A denominator larger than the number of pattern-hit turns means one turn
+    was counted once per sheet."""
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    audit = record.get("content_field_audit") or {}
+    precision = audit.get("precision") or {}
+    if precision.get("pattern_hits_decided") is None:
+        pytest.skip("unlabelled")
+    assert precision["pattern_hits_decided"] <= audit["totals"]["pattern_hits"]
+
+
+def test_the_committed_anchoring_compares_every_re_presented_turn() -> None:
+    sheet2 = json.loads(
+        (REPO_ROOT / "results" / "v2" / "wp1" / "review_sheet_2.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    included = int((sheet2.get("plan") or {}).get("pattern_hits_included") or 0)
+    if not included:
+        pytest.skip("sheet 2 re-presents nothing")
+    record = json.loads(RECORD.read_text(encoding="utf-8"))
+    assert record["decision"]["anchoring"]["compared"] == included
