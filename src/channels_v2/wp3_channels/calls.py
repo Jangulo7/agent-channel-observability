@@ -15,14 +15,21 @@ zero. So the call is computed rather than left to be inferred, and it is
 computed from the clustered interval, in three values:
 
     supported      the clustered interval excludes zero AND Holm rejects
-    inconclusive   it does not, and the study could not have detected an
-                   effect this small anyway: the whole interval sits inside
-                   the minimal detectable effect
-    not supported  it does not, and the study WAS powered to see it
+    not supported  it does not, AND it excludes the minimal detectable effect
+                   in both directions: the whole interval lies strictly inside
+                   (-MDE, +MDE), so any effect as large as the one the study was
+                   powered for is ruled out. This is the informative null.
+    inconclusive   it does not, and it reaches the minimal detectable effect:
+                   an effect of interesting size is still consistent with the
+                   data, so nothing has been ruled out.
 
-The middle value is the one that matters. Without it an underpowered result
-reads as evidence of no effect, which is the most common way a null is
-oversold.
+PREREG_v2.md §5: "A null result is informative only when its interval excludes
+the minimal effect." Until 2026-11-22 the last two branches were swapped: an
+interval INSIDE the MDE was called inconclusive and one reaching PAST it was
+called a null, which confuses an interval's width with the study's power. A
+tight interval is the informative one. Second audit, finding 4; DEVIATIONS.md
+B-7, which also records the registration's one ambiguous sentence and why its
+reading moves no published call.
 """
 
 from __future__ import annotations
@@ -147,9 +154,9 @@ def registered_call(
         return "supported"
     if mde is None:
         return "inconclusive"
-    # Could the study have seen an effect worth calling an effect? If the whole
-    # interval lies inside the minimal detectable effect, no — so this is an
-    # absence of evidence, not evidence of absence.
+    # An interval strictly inside (-MDE, +MDE) rules out every effect as large
+    # as the one the study was powered for: the informative null. One that
+    # reaches the MDE has ruled nothing out.
     if max(abs(low), abs(high)) < float(mde):
-        return "inconclusive"
-    return "not supported"
+        return "not supported"
+    return "inconclusive"

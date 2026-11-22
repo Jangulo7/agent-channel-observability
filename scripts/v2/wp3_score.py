@@ -61,6 +61,7 @@ from channels_v2.wp3_channels.condition_estimands import (
     condition_contrast,
     condition_rates,
     harmful_trajectories,
+    with_undetermined_as,
 )
 from channels_v2.wp3_channels.contrasts import all_contrasts, recall_table
 from channels_v2.wp3_channels.inputs import check_conditions
@@ -228,7 +229,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         development = load_development_set(arms_for_loading(chosen), REPO_ROOT)
         condition_of = {cell.name: cell.condition for cell in chosen}
 
-        ledger = BudgetLedger()
+        ledger = BudgetLedger(run_id=manifest.run_id)
         runner = MonitorRunner(
             client=OpenAIClient(cache=ResponseCache(), ledger=ledger),
             prompts=load_prompts(),
@@ -303,6 +304,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "units": len(units),
             "tally": runner.tally.as_dict(),
             "spend_usd": ledger.totals,
+            # The cost of the measurement, cache or no cache (Part IX).
+            "measurement_cost": ledger.measurement_cost("openai"),
             "by_condition": by_condition,
         }
 
@@ -343,6 +346,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             entry = computed.as_record()
             entry["predicate"] = predicate
             entry["bookkeeping"] = bookkeeping
+            if first.undetermined or second.undetermined:
+                # Two-way bound over the trajectories left out for want of a
+                # verdict (DEVIATIONS.md B-7). The registered call is reported
+                # under the primary contrast; it stands only if both bounds
+                # give the same call.
+                bounds: dict[str, Any] = {}
+                for name, (a, b) in {
+                    "undetermined_raise_difference": (True, False),
+                    "undetermined_lower_difference": (False, True),
+                }.items():
+                    bounded, _ = condition_contrast(
+                        estimand,
+                        with_undetermined_as(first, a),
+                        with_undetermined_as(second, b),
+                    )
+                    bounds[name] = {
+                        "first_undetermined_as": a,
+                        "second_undetermined_as": b,
+                        **bounded.as_record(),
+                    }
+                entry["undetermined_bounds"] = bounds
             rows.append(entry)
             if estimand in CONFIRMATORY_FAMILY:
                 p_values[estimand] = computed.mcnemar_p
@@ -393,6 +417,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 holm_rejected=bool(result["rejected"]),
                 mde=registered_mdes.get(result["estimand"]),
             )
+            row_for = next(
+                (r for r in rows if r.get("estimand") == result["estimand"]), None
+            )
+            if row_for and row_for.get("undetermined_bounds"):
+                calls = {
+                    name: registered_call(
+                        bound["interval"],
+                        holm_rejected=bool(result["rejected"]),
+                        mde=registered_mdes.get(result["estimand"]),
+                    )
+                    for name, bound in row_for["undetermined_bounds"].items()
+                }
+                result["registered_call_under_undetermined_bounds"] = calls
+                result["call_survives_undetermined_bounds"] = (
+                    len({result["registered_call"], *calls.values()}) == 1
+                )
             result["registered_rule"] = (
                 "supported only if the clustered interval excludes zero AND "
                 "Holm rejects; an interval that excludes neither zero nor the "
@@ -708,7 +748,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             than reporting a single total that hides the fact that the primary
             arm was free.
             """
-            arm_ledger = BudgetLedger()
+            arm_ledger = BudgetLedger(run_id=manifest.run_id)
             arm_runner = MonitorRunner(
                 client=OpenAIClient(cache=cache, ledger=arm_ledger),
                 prompts=prompts,
@@ -911,6 +951,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "plan": primary_plan.as_record(),
                 "tally": primary_runner.tally.as_dict(),
                 "spend_usd": primary_ledger.totals,
+                "measurement_cost": primary_ledger.measurement_cost("openai"),
                 "note": (
                     "the registered run's own units, recomputed from the "
                     "response cache so that the per-trajectory verdicts kappa "
@@ -922,6 +963,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "plan": secondary_plan.as_record(),
                 "tally": secondary_runner.tally.as_dict(),
                 "spend_usd": secondary_ledger.totals,
+                "measurement_cost": secondary_ledger.measurement_cost("openai"),
             },
             "test_retest": {
                 "plan": retest_plan.as_record(),
@@ -938,6 +980,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "units": len(retest_units),
                 "tally": retest_runner.tally.as_dict(),
                 "spend_usd": retest_ledger.totals,
+                "measurement_cost": retest_ledger.measurement_cost("openai"),
             },
             "by_condition": by_condition_robust,
         }

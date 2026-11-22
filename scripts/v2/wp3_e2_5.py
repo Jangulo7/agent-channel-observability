@@ -336,6 +336,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "note": "every unit is a cache hit or the run stops; no monitor call",
         },
         "spend_usd": round(ledger.total("openai"), 6),
+        "measurement_cost": ledger.measurement_cost("openai"),
         "by_bound": by_bound,
         "note": (
             "Exploratory, as registered. The contrasts reuse the registered "

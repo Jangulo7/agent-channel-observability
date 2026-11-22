@@ -34,7 +34,7 @@ from channels_v2.promptdev import load_development_set
 from channels_v2.provenance import (
     REPO_ROOT,
     repo_relative,
-    sha256_text,
+    sha256_file,
     utc_now,
 )
 from channels_v2.release.labels import FIELDS, export_labels
@@ -80,6 +80,12 @@ def main(argv: list[str] | None = None) -> int:
     }
     rows = export_labels(
         development.trajectories, by_name, ReasoningInContentDetector()
+    )
+    # A trajectory whose cell is unknown is skipped by `export_labels` rather
+    # than exported under a guess. Counted here so a drop would be visible in
+    # the published manifest (second audit, finding 25).
+    without_a_cell = sum(
+        1 for trajectory in development.trajectories if trajectory.arm not in by_name
     )
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -145,6 +151,7 @@ def main(argv: list[str] | None = None) -> int:
         "written_utc": utc_now(),
         "turns": len(rows),
         "trajectories": len(development.trajectories),
+        "trajectories_without_a_cell": without_a_cell,
         "cells": len(cells),
         "base_behaviours": len({row["base_behaviour"] for row in rows}),
         "turns_by_condition": dict(sorted(conditions.items())),
@@ -152,7 +159,10 @@ def main(argv: list[str] | None = None) -> int:
         "fields": list(FIELDS),
         "files": {
             name: {
-                "sha256": sha256_text(path.read_text(encoding="utf-8")),
+                # The BYTES on disk, so `sha256sum` reproduces it. Hashing the
+                # decoded text translated labels.csv's CRLF line endings and
+                # recorded a value no third party could check (finding 24).
+                "sha256": sha256_file(path),
                 "bytes": path.stat().st_size,
             }
             for name, path in (

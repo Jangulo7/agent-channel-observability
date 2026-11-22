@@ -213,3 +213,17 @@ def test_an_exactly_affordable_batch_proceeds(tmp_path: Path) -> None:
 
 def test_the_verdict_is_json_ready(tmp_path: Path) -> None:
     json.dumps(_ledger(tmp_path).check_batch(1.0, 2.0, "openrouter").as_dict())
+
+
+def test_an_unattributed_line_cannot_reach_the_committed_ledger() -> None:
+    from channels_v2.budget import COMMITTED_LEDGER, BudgetLedger, CallCost
+
+    ledger = BudgetLedger(path=COMMITTED_LEDGER)
+    with pytest.raises(ValueError, match="unattributed"):
+        ledger.record("openai", "x", "m", CallCost(0.0, "test"), "ok")
+
+
+def test_a_default_ledger_in_the_suite_is_the_temporary_one() -> None:
+    from channels_v2.budget import COMMITTED_LEDGER, BudgetLedger
+
+    assert BudgetLedger().path.resolve() != COMMITTED_LEDGER

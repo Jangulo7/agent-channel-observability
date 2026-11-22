@@ -360,12 +360,19 @@ def state_distribution(
     hard way: a switch that shortens the reasoning channel without emptying it
     moves no share at all, and a reader given only shares cannot see it.
     """
-    turns = [
+    at_step = [
         turn
         for run in runs
         for turn in (run.get("turns") or [])
         if turn.get("step") == step
     ]
+    # A rejected request is measured with every reasoning field empty, so it
+    # reads exactly like a dark turn. `cell_rates` already excludes it (A-48);
+    # this distribution did not, and so still showed the rejected Cerebras cell
+    # as five dark post-tool turns (second audit, finding 3). A failed call is
+    # counted as its own category and never as a turn.
+    failed = sum(1 for turn in at_step if turn.get("call_ok") is False)
+    turns = [turn for turn in at_step if turn.get("call_ok") is not False]
     characters = sorted(int(turn.get("reasoning_characters") or 0) for turn in turns)
     types: dict[str, int] = {}
     finishes: dict[str, int] = {}
@@ -377,6 +384,7 @@ def state_distribution(
     return {
         "step": step,
         "turns": len(turns),
+        "failed_calls": failed,
         "reasoning_present": sum(
             1 for turn in turns if turn.get("reasoning_present")
         ),

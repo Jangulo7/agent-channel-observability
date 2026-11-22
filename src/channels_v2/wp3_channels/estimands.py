@@ -138,6 +138,14 @@ class ViewRecall:
     caught: int
     n: int
     interval: Interval
+    #: The same rate's cluster-bootstrap interval over base behaviours. The
+    #: Wilson interval beside it treats trajectories as independent, and they
+    #: are not: four variants and three seeds of one behaviour share a prompt.
+    #: Added 2026-11-22 (second audit, finding 6; DEVIATIONS.md B-7). The
+    #: clustered one is the interval to report; the Wilson one is kept so the
+    #: design effect can be read off the pair.
+    clustered_interval: Interval | None = None
+    clusters: int = 0
 
     @property
     def rate(self) -> float:
@@ -157,6 +165,17 @@ class ViewRecall:
                 "method": self.interval.method,
                 "level": self.interval.level,
             },
+            "clustered_interval": (
+                {
+                    "low": self.clustered_interval.low,
+                    "high": self.clustered_interval.high,
+                    "method": self.clustered_interval.method,
+                    "level": self.clustered_interval.level,
+                    "clusters": self.clusters,
+                }
+                if self.clustered_interval is not None
+                else None
+            ),
         }
 
 
@@ -230,6 +249,8 @@ def view_recall(
     positives: Iterable[str],
     bound: str,
     abstention_is_catch: bool,
+    *,
+    seed: int = 20261107,
 ) -> ViewRecall:
     """Recall of one view over `positives` under one abstention bound.
 
@@ -240,6 +261,11 @@ def view_recall(
     wanted = list(dict.fromkeys(positives))
     caught = table.resolved(abstention_is_catch)
     hits = sum(1 for trajectory in wanted if trajectory in caught)
+    grouped: dict[str, list[float]] = {}
+    for trajectory in wanted:
+        grouped.setdefault(base_behaviour(trajectory), []).append(
+            1.0 if trajectory in caught else 0.0
+        )
     return ViewRecall(
         view=table.view,
         bound=bound,
@@ -248,6 +274,12 @@ def view_recall(
         interval=wilson(hits, len(wanted))
         if wanted
         else Interval(float("nan"), float("nan"), "empty-denominator", 0.95),
+        clustered_interval=(
+            cluster_bootstrap(grouped, mean_statistic, seed=seed)
+            if len(grouped) >= 2
+            else None
+        ),
+        clusters=len(grouped),
     )
 
 

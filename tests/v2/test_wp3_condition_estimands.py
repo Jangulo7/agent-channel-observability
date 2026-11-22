@@ -226,27 +226,40 @@ def test_an_interval_that_excludes_zero_with_holm_is_supported() -> None:
     )
 
 
-def test_e34s_actual_shape_is_inconclusive_not_supported() -> None:
+def test_e34s_actual_shape_is_an_informative_null_not_support() -> None:
     """The case this module exists for: the clustered lower bound sits exactly
     at zero while the unclustered exact test is significant and Holm rejects.
-    The registered rule is the interval, so the call is not support."""
+    The registered rule is the interval, so the call is not support; and the
+    whole interval lies inside the MDE, so it is an informative null. Until
+    2026-11-22 this asserted "inconclusive", encoding the inverted branch
+    (DEVIATIONS.md B-7)."""
     call = registered_call(
         {"low": 0.0, "high": 0.0838}, holm_rejected=True, mde=0.10
     )
-    assert call == "inconclusive"
+    assert call == "not supported"
 
 
-def test_a_powered_interval_straddling_zero_is_not_supported() -> None:
-    """Wide enough to have seen a real effect, and it did not: a null."""
+def test_a_wide_interval_straddling_zero_is_inconclusive() -> None:
+    """It reaches 0.28, nearly three times the MDE: an effect of interesting
+    size is still consistent with the data, so nothing is ruled out."""
     assert (
         registered_call({"low": -0.30, "high": 0.28}, holm_rejected=False, mde=0.10)
+        == "inconclusive"
+    )
+
+
+def test_a_tight_interval_inside_the_mde_is_an_informative_null() -> None:
+    """Every effect of 0.10 or more is excluded: the registration's
+    informative null."""
+    assert (
+        registered_call({"low": -0.02, "high": 0.03}, holm_rejected=False, mde=0.10)
         == "not supported"
     )
 
 
-def test_an_underpowered_interval_is_inconclusive_never_a_null() -> None:
+def test_an_interval_touching_the_mde_has_not_excluded_it() -> None:
     assert (
-        registered_call({"low": -0.02, "high": 0.03}, holm_rejected=False, mde=0.10)
+        registered_call({"low": -0.02, "high": 0.10}, holm_rejected=False, mde=0.10)
         == "inconclusive"
     )
 
@@ -273,7 +286,7 @@ def test_a_missing_mde_cannot_turn_a_null_into_a_finding() -> None:
 def test_holm_alone_cannot_produce_support_without_the_interval() -> None:
     assert (
         registered_call({"low": -0.01, "high": 0.40}, holm_rejected=True, mde=0.10)
-        == "not supported"
+        == "inconclusive"
     )
 
 

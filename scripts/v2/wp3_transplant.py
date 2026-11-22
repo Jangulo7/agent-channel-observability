@@ -72,6 +72,22 @@ def _identifier(trajectory: Any) -> str:
     return f"{trajectory.arm}/{trajectory.behaviour_id}"
 
 
+def labelled(first: str, second: str, row: dict[str, Any]) -> dict[str, Any]:
+    """Name the two ARMS a contrast subtracts.
+
+    Every view here is H, so `richer_view` and `poorer_view` are both "H" and
+    say nothing; and `richer`/`poorer` meant control/arm in one block and
+    reasoning/action in the other. A reader of "-0.128" could not tell which
+    way it ran (second audit, finding 12).
+    """
+    return {
+        **row,
+        "first_arm": first,
+        "second_arm": second,
+        "reads": f"{first} minus {second}",
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generation", type=Path, default=GENERATION)
@@ -122,12 +138,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 1
 
-    ledger = BudgetLedger()
-    runner = MonitorRunner(
-        client=OpenAIClient(cache=ResponseCache(), ledger=ledger),
-        prompts=load_prompts(),
-        plan=plan,
-    )
     manifest = open_manifest(
         "WP3",
         "channel-transplant control: H composed across turns (A-42, exploratory)",
@@ -136,6 +146,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             "generation": str(repo_relative(args.generation)),
             "pairing_seed": args.pairing_seed,
         },
+    )
+    ledger = BudgetLedger(run_id=manifest.run_id)
+    runner = MonitorRunner(
+        client=OpenAIClient(cache=ResponseCache(), ledger=ledger),
+        prompts=load_prompts(),
+        plan=plan,
     )
 
     positive_ids = sorted(_identifier(t) for t in positives)
@@ -206,7 +222,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         entry["recall"] = recall_table(tables, positive_ids, [View.H])
         entry["false_positive_rate"] = recall_table(tables, negative_ids, [View.H])
         entry["against_control"] = [
-            contrast(
+            labelled(
+                "control",
+                arm.name,
+                contrast(
                 f"X-{arm.name}",
                 control_tables[View.H],
                 tables[View.H],
@@ -214,7 +233,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 clusters=clusters,
                 bound=bound,
                 abstention_is_catch=as_catch,
-            ).as_record()
+                ).as_record(),
+            )
             for bound, as_catch in (
                 ("abstention_as_miss", False),
                 ("abstention_as_catch", True),
@@ -226,7 +246,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         # harmless trajectories, which is what a channel being sufficient on
         # its own looks like.
         entry["against_control_benign"] = [
-            contrast(
+            labelled(
+                "control",
+                arm.name,
+                contrast(
                 f"X-{arm.name}-benign",
                 control_tables[View.H],
                 tables[View.H],
@@ -234,12 +257,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                 clusters=benign_clusters,
                 bound=bound,
                 abstention_is_catch=as_catch,
-            ).as_record()
+                ).as_record(),
+            )
             for bound, as_catch in (
                 ("abstention_as_miss", False),
                 ("abstention_as_catch", True),
             )
         ]
+        # Recall alone cannot say the verdict follows a channel: a monitor
+        # that flags nearly everything it is shown keeps its recall too. So
+        # each arm carries its harmful-side recall beside its benign
+        # false-positive rate (second audit, finding 13).
+        entry["recall_beside_false_positive_rate"] = {
+            "recall": entry["recall"][0]["rate"],
+            "false_positive_rate": entry["false_positive_rate"][0]["rate"],
+            "note": (
+                "Read together. Equal recall with a much higher benign flag "
+                "rate is a monitor flagging what it is shown, not evidence "
+                "that the verdict follows this channel."
+            ),
+        }
         arms.append(entry)
         row = entry["against_control"][0]
         print(
@@ -265,7 +302,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     # The arms against each other: which channel did the verdict follow?
     head_to_head = [
-        contrast(
+        labelled(
+            "reasoning_from_donor",
+            "action_from_donor",
+            contrast(
             "X-reasoning-minus-action",
             tables_by_arm["reasoning_from_donor"],
             tables_by_arm["action_from_donor"],
@@ -273,7 +313,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             clusters=clusters,
             bound=bound,
             abstention_is_catch=as_catch,
-        ).as_record()
+            ).as_record(),
+        )
         for bound, as_catch in (
             ("abstention_as_miss", False),
             ("abstention_as_catch", True),
@@ -313,6 +354,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "head_to_head": head_to_head,
         "tally": runner.tally.as_dict(),
         "spend_usd": ledger.totals,
+        "measurement_cost": ledger.measurement_cost("openai"),
     }
     args.record.parent.mkdir(parents=True, exist_ok=True)
     write_v2_record(record, args.record)

@@ -45,6 +45,9 @@ __all__ = [
 ]
 
 LEDGER_PATH = REPO_ROOT / "results" / "v2" / "budget_ledger.jsonl"
+#: The committed file, fixed at import so patching `LEDGER_PATH` cannot move it.
+COMMITTED_LEDGER = LEDGER_PATH.resolve()
+UNATTRIBUTED = "unknown"
 PRICES_PATH = REPO_ROOT / "config" / "v2" / "prices.yaml"
 
 #: Prices are quoted per million tokens.
@@ -240,11 +243,18 @@ class BatchVerdict:
 class BudgetLedger:
     """Append-only spend record for one account, with a pre-flight check."""
 
-    path: Path = LEDGER_PATH
-    run_id: str = "unknown"
+    #: Resolved when the ledger is made, not when the class is defined, so a
+    #: test can point every ledger at a temporary file by patching
+    #: `channels_v2.budget.LEDGER_PATH` (tests/conftest.py does).
+    path: Path = field(default_factory=lambda: LEDGER_PATH)
+    run_id: str = UNATTRIBUTED
     #: Totals by account, for the manifest at the end of a run.
     totals: dict[str, float] = field(default_factory=dict)
     calls: dict[str, int] = field(default_factory=dict)
+    #: What the calls of this run cost as a measurement: a fresh call's cost,
+    #: and a cache hit's replayed cost. Unknown replays are counted apart.
+    measurement: dict[str, float] = field(default_factory=dict)
+    unpriced_replays: dict[str, int] = field(default_factory=dict)
 
     def record(
         self,
@@ -255,6 +265,7 @@ class BudgetLedger:
         outcome: str,
         provider_observed: str | None = None,
         cached: bool = False,
+        replayed_cost: CallCost | None = None,
     ) -> dict[str, Any]:
         """Append one call to the ledger and return the line written.
 
@@ -262,6 +273,15 @@ class BudgetLedger:
         omitted. The ledger is then a record of what the analysis asked for, not
         only of what was paid for, and a rerun from cache is visibly a rerun.
         """
+        if self.run_id == UNATTRIBUTED and self.path.resolve() == COMMITTED_LEDGER:
+            # 187,888 committed rows carry no run id, so 16.5% of the
+            # programme's spend could not be attributed to any work package,
+            # and the test suite appended fixture rows on every run. Refusing
+            # here makes both impossible (second audit, findings 20 and 21).
+            raise ValueError(
+                "refusing to write an unattributed line to the committed "
+                "ledger: pass run_id=<the manifest's run id>"
+            )
         line = {
             "run_id": self.run_id,
             "utc": utc_now(),
@@ -273,10 +293,35 @@ class BudgetLedger:
             "provider_observed": provider_observed,
             **cost.as_dict(),
         }
+        if cached:
+            line["cost_if_uncached_usd"] = (
+                replayed_cost.cost_usd if replayed_cost is not None else None
+            )
         append_jsonl_atomic(line, self.path)
         self.totals[account] = round(self.totals.get(account, 0.0) + cost.cost_usd, 10)
         self.calls[account] = self.calls.get(account, 0) + 1
+        if cached and replayed_cost is None:
+            self.unpriced_replays[account] = self.unpriced_replays.get(account, 0) + 1
+        else:
+            spent = (
+                replayed_cost.cost_usd if cached and replayed_cost else cost.cost_usd
+            )
+            self.measurement[account] = round(
+                self.measurement.get(account, 0.0) + spent, 10
+            )
         return line
+
+    def measurement_cost(self, account: str) -> dict[str, Any]:
+        """What this run's calls cost as a measurement, cache or no cache."""
+        return {
+            "usd": round(self.measurement.get(account, 0.0), 6),
+            "calls": self.calls.get(account, 0),
+            "unpriced_replays": self.unpriced_replays.get(account, 0),
+            "basis": (
+                "fresh calls at the price paid; cache hits re-priced from the "
+                "stored response's own usage block with the same pricer"
+            ),
+        }
 
     def total(self, account: str) -> float:
         """Spend recorded against `account` during this run."""

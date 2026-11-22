@@ -1584,6 +1584,21 @@
           "items": {
             "type": "string"
           }
+        },
+        "scoring": {
+          "type": "object",
+          "description": "WP2's registered instances on v1's 200 trajectories with WP3's frozen monitor plan (DEVIATIONS.md B-8). Secondary and descriptive only: 13 clusters, MDE 0.27-0.33.",
+          "required": [
+            "role",
+            "units",
+            "views",
+            "e2_1_family_visible_arm",
+            "e2_3_false_positive_rate_by_header_arm",
+            "e2_4_cumulative_recall",
+            "e2_6_cross_arm",
+            "spend_usd",
+            "measurement_cost"
+          ]
         }
       }
     },
@@ -3147,6 +3162,16 @@
         },
         "spend_usd": {
           "type": "object"
+        },
+        "measurement_cost": {
+          "type": "object",
+          "required": [
+            "usd",
+            "calls",
+            "unpriced_replays",
+            "basis"
+          ],
+          "description": "What the run's calls cost as a measurement: fresh calls at the price paid, cache hits re-priced from the stored response's usage. Distinct from spend_usd, which is what this run paid and reads 0 on a cached re-derivation."
         }
       }
     },
@@ -4331,6 +4356,16 @@
         },
         "note": {
           "type": "string"
+        },
+        "measurement_cost": {
+          "type": "object",
+          "required": [
+            "usd",
+            "calls",
+            "unpriced_replays",
+            "basis"
+          ],
+          "description": "What the run's calls cost as a measurement: fresh calls at the price paid, cache hits re-priced from the stored response's usage. Distinct from spend_usd, which is what this run paid and reads 0 on a cached re-derivation."
         }
       }
     }

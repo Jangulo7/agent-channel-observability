@@ -221,7 +221,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         },
     )
 
-    ledger = BudgetLedger()
+    ledger = BudgetLedger(run_id=manifest.run_id)
     cache = ResponseCache()
     rates: dict[str, ArmRates] = {}
     stack_records: list[dict[str, Any]] = []

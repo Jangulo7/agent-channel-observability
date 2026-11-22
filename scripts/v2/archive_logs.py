@@ -52,6 +52,17 @@ RISKY = (
     re.compile(r"<\s*think\s*>", re.IGNORECASE),
     re.compile(r'"(content|reasoning|input|prompt)"\s*:\s*"[^"]{200,}'),
     re.compile(r"^(user|assistant|system)\s*:", re.IGNORECASE | re.MULTILINE),
+    # A framework warning that quotes a model's reply. inspect-ai's semantic
+    # judge interpolates the judge's raw answer into "returned an invalid
+    # response"; had it failed differently, that slot could have carried the
+    # trajectory text the judge was shown. Four such lines are committed, all
+    # the judge saying it was given nothing to evaluate (second audit, finding
+    # 22); from here on the template blocks archiving outright.
+    re.compile(
+        r"(judge|grader|scorer|model)\s+returned\s+an?\s+"
+        r"(invalid|unparse?able|unexpected|malformed)\b[^\n]*['\"{]",
+        re.IGNORECASE,
+    ),
 )
 
 

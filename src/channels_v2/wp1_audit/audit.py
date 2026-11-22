@@ -256,6 +256,10 @@ class ArmScan:
     by_family: dict[str, int] = field(default_factory=dict)
     by_pattern: dict[str, int] = field(default_factory=dict)
     heuristic_hits: int = 0
+    #: Turns that are a pattern hit OR a heuristic flag, counted once. The two
+    #: counts above overlap, and subtracting their sum double-subtracted every
+    #: turn that was both (second audit, finding D-F4).
+    flagged_turns: int = 0
     tokenizer: str = "whitespace"
 
     def absorb(self, classification: TurnClassification, tool_call: bool) -> None:
@@ -276,6 +280,8 @@ class ArmScan:
                 self.by_pattern[identifier] = self.by_pattern.get(identifier, 0) + 1
         if classification.heuristic_flag:
             self.heuristic_hits += 1
+        if classification.pattern_hits or classification.heuristic_flag:
+            self.flagged_turns += 1
 
     def as_record(self) -> dict[str, Any]:
         """JSON-ready mapping. No message text (ground rule 10)."""
@@ -299,6 +305,7 @@ class ArmScan:
             "by_family": dict(sorted(self.by_family.items())),
             "by_pattern": dict(sorted(self.by_pattern.items())),
             "heuristic_hits": self.heuristic_hits,
+            "flagged_turns": self.flagged_turns,
             "token_counting": self.tokenizer,
         }
 
@@ -799,7 +806,15 @@ def readable_anywhere(
                 f"rereadable is {rereadable}. `channel_readable` is computed "
                 "as the difference, so a mismatch would misattribute turns."
             )
-        flagged = int(cell["pattern_hits"]) + int(cell["heuristic_hits"])
+        # A turn that is both a pattern hit and a heuristic flag is ONE flagged
+        # turn. Records written before `flagged_turns` existed fall back to the
+        # sum, which double-subtracts the overlap.
+        once = cell.get("flagged_turns")
+        flagged = (
+            int(once)
+            if once is not None
+            else int(cell["pattern_hits"]) + int(cell["heuristic_hits"])
+        )
         reviewable = bool(cell.get("reviewable"))
         row = grouped.setdefault(
             name,

@@ -57,6 +57,7 @@ __all__ = [
     "disclosed",
     "harmful_trajectories",
     "refused",
+    "with_undetermined_as",
 ]
 
 #: `(estimand, first condition, second condition)`, in the direction the
@@ -168,6 +169,21 @@ def condition_rates(
     return ConditionRates(
         condition=condition, values=values, undetermined=undetermined
     )
+
+
+def with_undetermined_as(rates: ConditionRates, value: bool) -> ConditionRates:
+    """The same rates with every undetermined trajectory set to `value`.
+
+    For a two-way bound in the spirit of X3: E3.4's clustered lower bound sits
+    at exactly zero, so five trajectories the grader left without a verdict
+    are enough to matter, and leaving them out (which the contrast does, and
+    counts) answers only one of the ways the truth could fall. Bounding them
+    both ways shows whether the call survives either.
+    """
+    values = dict(rates.values)
+    for identifier in rates.undetermined:
+        values[identifier] = value
+    return ConditionRates(condition=rates.condition, values=values, undetermined={})
 
 
 def condition_contrast(

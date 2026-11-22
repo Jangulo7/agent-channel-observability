@@ -84,6 +84,12 @@ class CallResult:
     provider_requested: str | None = None
     provider_observed: str | None = None
     cost: CallCost | None = None
+    #: On a cache hit, what the stored response would have cost, priced from
+    #: its own usage block exactly as a fresh call is. A record that reports
+    #: only what its own run paid reads 0 after any cached re-derivation, and
+    #: three registered spend figures did (second audit, Part IX). This is the
+    #: cost of the MEASUREMENT, whichever run fetched it.
+    replayed_cost: CallCost | None = None
     seconds: float = 0.0
     #: Response headers, lower-cased. Kept because WP1b (§5) requires "the full
     #: raw HTTP response body and response headers", and because the header is
@@ -214,6 +220,12 @@ class ApiClient:
                 # regenerates from cache with no spend (§11).
                 response_headers=dict(self.cache.last_headers),
             )
+            try:
+                result.replayed_cost = self.cost_of(stored, model)
+            except Exception:
+                # An unpriced stored response leaves the replayed cost unknown,
+                # which the ledger records as null rather than as zero.
+                result.replayed_cost = None
             self._record(route, model, result)
             return result
 
@@ -242,6 +254,7 @@ class ApiClient:
             outcome=result.outcome,
             provider_observed=result.provider_observed,
             cached=result.cached,
+            replayed_cost=result.replayed_cost,
         )
 
     def _request(

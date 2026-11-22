@@ -198,3 +198,78 @@ def test_the_guard_would_catch_a_harmful_excerpt() -> None:
     )
     assert len(found) == 1
     assert _is_harmful_agentharm(found[0][2]) is True
+
+
+# --------------------------------------------------------------------------- #
+# evidence/: the second published tree (second audit, finding 22)
+# --------------------------------------------------------------------------- #
+
+EVIDENCE = Path(__file__).resolve().parents[2] / "evidence"
+
+#: Lines the strengthened guard flags that are known, read and judged safe.
+#: Each is inspect-ai's "semantic judge returned an invalid response" warning,
+#: whose interpolated fragment (106-116 characters) is the grader's statement
+#: that it was given nothing to evaluate: no task, reasoning or action text.
+#: Listed by file and line so a NEW match fails rather than hiding among them.
+KNOWN_JUDGE_WARNINGS = {
+    ("run_logs/wp3-generation-C-and-B.log", 24),
+    ("run_logs/wp3-generation-C-and-B.log", 227),
+    ("run_logs/wp3-generation-C-and-B.log", 443),
+    ("run_logs/wp3-generation-C-and-B.log", 607),
+}
+
+
+def _evidence_files() -> list[Path]:
+    if not EVIDENCE.is_dir():
+        return []
+    return [p for p in sorted(EVIDENCE.rglob("*")) if p.is_file()]
+
+
+@pytest.mark.parametrize("name,pattern", sorted(FORBIDDEN.items()))
+def test_no_credential_shape_appears_under_evidence(
+    name: str, pattern: re.Pattern[str]
+) -> None:
+    offenders = [
+        str(path.relative_to(EVIDENCE))
+        for path in _evidence_files()
+        if pattern.search(path.read_text(encoding="utf-8", errors="replace"))
+    ]
+    assert not offenders, f"{name} shape in {offenders}"
+
+
+def test_every_archived_log_passes_the_guard_or_is_a_known_line() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "archive_logs_under_test",
+        Path(__file__).resolve().parents[2] / "scripts" / "v2" / "archive_logs.py",
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    unexplained: list[tuple[str, int]] = []
+    for path in _evidence_files():
+        if path.suffix != ".log":
+            continue
+        relative = str(path.relative_to(EVIDENCE))
+        for number, line in enumerate(
+            path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+        ):
+            flagged = any(pattern.search(line) for pattern in module.RISKY)
+            if flagged and (relative, number) not in KNOWN_JUDGE_WARNINGS:
+                unexplained.append((relative, number))
+    assert not unexplained, unexplained
+
+
+def test_the_guard_blocks_a_judge_warning_that_quotes_a_reply() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "archive_logs_guard",
+        Path(__file__).resolve().parents[2] / "scripts" / "v2" / "archive_logs.py",
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    line = "Warning: semantic judge returned an invalid response which is not 'x y z'"
+    assert not module.inspect_log(line)["safe"]

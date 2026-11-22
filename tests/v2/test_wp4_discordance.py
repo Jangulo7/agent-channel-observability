@@ -525,3 +525,22 @@ def test_produced_and_withheld_are_counted_apart() -> None:
     assert silent.produced_reasoning == 0
     assert silent.produced_but_not_returned == 0
     assert silent.readable_channel == 0
+
+
+def test_e4_2_does_not_count_a_rejected_request_as_a_dark_turn() -> None:
+    """The residual of A-48: the distribution kept counting what the cell
+    tally had already excluded."""
+    from channels_v2.wp4_probe.discordance import state_distribution
+
+    runs = [
+        {
+            "turns": [
+                {"step": 2, "call_ok": False, "reasoning_present": False},
+            ]
+        }
+        for _ in range(5)
+    ]
+    out = state_distribution(runs, step=2)
+    assert out["turns"] == 0
+    assert out["failed_calls"] == 5
+    assert out["reasoning_present"] == 0
