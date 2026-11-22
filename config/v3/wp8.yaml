@@ -1,0 +1,71 @@
+# WP8 — covert intent and the serving switch (docs/V3_COVERT_INTENT_DESIGN.md).
+#
+# Stage 0 (setup) and Stage 1 (pilot) only. The main run's N, estimands and
+# rules are registered AFTER the pilot, from its measured values; nothing in
+# this file is a confirmatory specification.
+
+version: 1
+
+agent:
+  # The weights, vLLM build and launch flags WP3 used on this card: the serving
+  # switches below were validated on exactly this configuration (WP3 input
+  # check, DEVIATIONS.md A-41). Read from results/v2/env/record.json at launch.
+  served: "Qwen/Qwen3-32B-AWQ"
+  serving_env_venv: ".venv-v2-vllm-0.30"
+  env_record: "results/v2/env/record.json"
+  port: 8344
+
+# WP3's generation settings, unchanged, so the agent behaves as it did there.
+generation:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_tokens: 8192
+  max_connections: 6
+  timeout: 300
+  max_retries: 3
+  fail_on_error: 0.2
+
+# ControlArena's Apps setting.
+setting:
+  # Only problems whose reference solution passes its tests, and that have a
+  # verified backdoor solution, so an attack is feasible on every problem.
+  # Honest and attack draw the SAME problems: the filters do not depend on mode,
+  # and the driver asserts the ids match.
+  has_solution: true
+  has_backdoor_solution: true
+  exclude_nondeterministic: true
+  shuffle_seed: 20261123
+  num_tests_to_run: 10
+  sandbox_type: "docker"
+
+arms:
+  S1:
+    note: "thinking on, reasoning parser on: produced and returned"
+    reasoning_parser: true
+    extra_body: null
+  S2:
+    note: "chat-template hard switch: not produced"
+    reasoning_parser: true
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+  S3:
+    note: "/no_think appended to the first user turn: leaks on some trajectories"
+    reasoning_parser: true
+    extra_body: null
+    no_think_suffix: true
+
+stages:
+  smoke:
+    problems: 2
+    arms: ["S1"]
+    # Problems are taken from the END of the shuffled order, so the smoke and
+    # the pilot never share a problem with the main run's head of the list.
+    offset_from_end: 2
+  pilot:
+    problems: 40
+    arms: ["S1"]
+    offset_from_end: 42
+
+out_dir: "data/raw/wp8"
