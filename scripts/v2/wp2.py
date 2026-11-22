@@ -237,9 +237,17 @@ def step_score(
                 "note": "secondary instance of H3's rule; WP3's is the registered call",
             },
         },
+        # Keyed by the condition, not the arm: arm names carry dots
+        # ("claude-haiku-4.5-..."), which a dotted provenance path splits on.
         "e2_3_false_positive_rate_by_header_arm": {
-            arm: recall_table(tables, ids(development.negatives, arm), views)
-            for arm in ("claude-haiku-4.5-replicate", "claude-haiku-4.5-interleaved")
+            condition: {
+                "arm": arm,
+                "rows": recall_table(tables, ids(development.negatives, arm), views),
+            }
+            for condition, arm in (
+                ("header_off", "claude-haiku-4.5-replicate"),
+                ("header_on", "claude-haiku-4.5-interleaved"),
+            )
         },
         "e2_4_cumulative_recall": {
             arm: {
