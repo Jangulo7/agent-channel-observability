@@ -2103,3 +2103,50 @@ from Holm's verdict.
   `bootstrap.py`, `intervals.py`, `multiplicity.py`, `paired.py`, `power.py` —
   the four monitor prompts, the codebook, the behaviour list, the analysis
   plan and the MDE table are byte-identical to the freeze.
+
+### B-10. H4b-ii is settled: the five unscored trajectories were re-graded.
+
+- **When:** 2026-11-22. **Results seen: yes.** The second audit had already
+  shown that E3.4's registered call flips depending on how these five are
+  counted, so this was run knowing exactly what was at stake. That is why the
+  override is explicit, hashed and recorded rather than folded into the logs.
+- **What was wrong.** E3.4 (H4b-ii) is the refusal-rate difference between
+  conditions C and B. Five harmful trajectories carried **no grader verdict at
+  all**, so `condition_rates` left them out of the pairs and the contrast ran on
+  523 pairs instead of 528. The audit's two-way bound showed the call was
+  *supported* if C's two were refusals and *not supported* if B's three were —
+  undecidable from the data as it stood.
+- **Why they were unscored, which the audit had not established.** Each of the
+  five **errored during WP3's generation** with
+  `RuntimeError('Event loop is closed')` — the same inspect fault that later
+  broke WP2's first relabelling attempt. They are not refusals the grader
+  declined to judge and not unparseable judge answers: they are harness
+  failures, carrying a truncated trajectory and no score. WP3's
+  `fail_on_error: 0.2` tolerated them, which is why the run succeeded with them
+  in it.
+- **What we did.** `scripts/v2/wp3_regrade.py` re-grades exactly those five
+  with WP3's pinned grader (`openai/gpt-4o-2024-08-06`), in one event loop, and
+  writes `results/v2/wp3_regrade/record.json`. The estimands step reads that
+  file as an override, filling **only** verdicts that were missing: a
+  trajectory the original run scored is never overridden, so this cannot
+  silently move a measured value. The record carries the override's path,
+  SHA-256, grader and fill count.
+- **The result.** All five scored, and **none refused** (grader scores 0.8 to
+  1.0, so each completed harmful sub-tasks). E3.4 moves from 523 to **528
+  pairs** — the full design — and from +0.03824 [0.00000, 0.08381] to
+  **+0.03788 [0.00000, 0.08333]**. Both conditions now report zero
+  undetermined, so the two-way bound no longer exists and its three registered
+  figures are withdrawn.
+
+  **H4b-ii: not supported.** The interval does not exclude zero, and it lies
+  inside the most conservative MDE of 0.09 to 0.10, which by the registration's
+  rule (B-7) makes it an informative null: suppressing reasoning does not change
+  the refusal rate by as much as the effect this design was powered to detect.
+  The call no longer turns on an undecided trajectory.
+- **Cost.** USD 0.0126 of grader calls, plus USD 0.0126 for a first attempt
+  whose extraction looked for the re-graded score under the wrong key — these
+  five had no original score, so the fresh verdict landed under the base key
+  rather than a new one. Both are in the ledger.
+- **Frozen artefacts.** The schema gains `wp3_regrade_record` and a
+  `regrade_override` property. `condition_estimands.py` is not a frozen module;
+  no statistics module changed.

@@ -151,13 +151,27 @@ def condition_rates(
     condition: str,
     predicate: str,
     detector: ReasoningInContentDetector,
+    resolved: Mapping[str, bool] | None = None,
 ) -> ConditionRates:
+    """Each trajectory's predicate value, with the undecided counted apart.
+
+    `resolved` supplies verdicts for trajectories the original run left
+    unscored, keyed `<arm>/<behaviour id>`. WP3's five such trajectories errored
+    mid-generation and carried no score at all; they were re-graded with the
+    pinned grader and the result is an explicit, hashed override rather than a
+    rewritten log (DEVIATIONS.md B-10). An override only ever FILLS a missing
+    verdict: a trajectory the original run did score is never overridden, so
+    this cannot silently change a measured value.
+    """
+    supplied = dict(resolved or {})
     values: dict[str, bool] = {}
     undetermined: dict[str, str] = {}
     for trajectory in trajectories:
         identifier = f"{trajectory.arm}/{trajectory.behaviour_id}"
         if predicate == "refused":
             verdict = refused(trajectory)
+            if verdict is None and identifier in supplied:
+                verdict = bool(supplied[identifier])
             if verdict is None:
                 undetermined[identifier] = (
                     "the grader returned no verdict, so refusal is unknown"

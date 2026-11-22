@@ -503,25 +503,39 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "interval",
     ),
     (
-        "call_e3_4_survives_undetermined_bounds",
+        "e3_4_n",
         "results/v2/wp3/record.json",
-        "multiplicity.results.2.call_survives_undetermined_bounds",
-        "whether H4b-ii's call holds with the five grader-undetermined "
-        "trajectories counted as refusals in either condition. It does not",
+        "condition_estimands.contrasts.0.n",
+        "paired trajectories behind E3.4. The full design, once the five that "
+        "errored mid-generation were re-graded (DEVIATIONS.md B-10); it was "
+        "523 while they were unscored",
     ),
     (
-        "e3_4_bound_raise_interval",
+        "e3_4_regrade_filled",
         "results/v2/wp3/record.json",
-        "condition_estimands.contrasts.0.undetermined_bounds."
-        "undetermined_raise_difference.interval",
-        "E3.4's interval with C's undetermined counted as refusals and B's not",
+        "condition_estimands.regrade_override.filled",
+        "verdicts the re-grade supplied, of five candidates. An override only "
+        "fills a missing verdict and never replaces a measured one",
     ),
     (
-        "e3_4_bound_lower_interval",
-        "results/v2/wp3/record.json",
-        "condition_estimands.contrasts.0.undetermined_bounds."
-        "undetermined_lower_difference.interval",
-        "E3.4's interval with B's undetermined counted as refusals and C's not",
+        "regrade_settled",
+        "results/v2/wp3_regrade/record.json",
+        "settled",
+        "trajectories the pinned grader scored on re-grading, of five that "
+        "errored during WP3's generation and carried no score at all",
+    ),
+    (
+        "regrade_still_unknown",
+        "results/v2/wp3_regrade/record.json",
+        "still_unknown",
+        "and how many it still could not score: zero, so H4b-ii no longer "
+        "turns on an undecided trajectory",
+    ),
+    (
+        "regrade_measurement_cost",
+        "results/v2/wp3_regrade/record.json",
+        "measurement_cost.usd",
+        "what settling H4b-ii cost",
     ),
     # --- The channel-transplant control (A-42, exploratory) -----------------
     # Recall and false-positive rates are quoted at the `abstention_as_catch`

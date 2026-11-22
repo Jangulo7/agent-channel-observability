@@ -45,6 +45,9 @@
     },
     {
       "$ref": "#/$defs/wp3_e2_5_record"
+    },
+    {
+      "$ref": "#/$defs/wp3_regrade_record"
     }
   ],
   "$defs": {
@@ -2284,6 +2287,13 @@
                   }
                 }
               }
+            },
+            "regrade_override": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "description": "The re-graded verdicts filled into this computation, with the override file's path and SHA-256 (DEVIATIONS.md B-10)."
             }
           }
         },
@@ -4395,6 +4405,94 @@
             "basis"
           ],
           "description": "What the run's calls cost as a measurement: fresh calls at the price paid, cache hits re-priced from the stored response's usage. Distinct from spend_usd, which is what this run paid and reads 0 on a cached re-derivation."
+        }
+      }
+    },
+    "wp3_regrade_record": {
+      "type": "object",
+      "description": "E3.4's missing refusal verdicts, re-graded with WP3's pinned grader (DEVIATIONS.md B-10). Read by the estimands step as an explicit override; the raw logs are unchanged.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "estimand",
+        "role",
+        "run_id",
+        "written_utc",
+        "candidates",
+        "settled",
+        "still_unknown",
+        "resolved",
+        "grader",
+        "spend_usd",
+        "measurement_cost"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp3_regrade"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "estimand": {
+          "const": "E3.4"
+        },
+        "role": {
+          "const": "validity"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "observed_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "candidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "settled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "still_unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resolved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "condition",
+              "arm",
+              "behaviour_id",
+              "before",
+              "after",
+              "settled"
+            ]
+          }
+        },
+        "grader": {
+          "type": "string"
+        },
+        "spend_usd": {
+          "type": "object"
+        },
+        "measurement_cost": {
+          "type": "object"
+        },
+        "note": {
+          "type": "string"
         }
       }
     }

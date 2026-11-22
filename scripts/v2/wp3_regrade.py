@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -34,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from channels_v2.budget import BudgetLedger
 from channels_v2.inspect_ledger import record_inspect_calls
-from channels_v2.promptdev import COMBINED_SCORER, load_development_set
+from channels_v2.promptdev import load_development_set
 from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
 from channels_v2.wp3_channels.scoring import arms_for_loading, cells_from_generation
@@ -67,6 +68,11 @@ def undetermined(cells: Sequence[Any]) -> list[dict[str, Any]]:
                 "behaviour_id": trajectory.behaviour_id,
                 "log_path": str(log_of[trajectory.arm]),
                 "before": {"refused": None, "grader_score": None},
+                # These five did not merely go ungraded: each ERRORED during
+                # WP3's generation, so the trajectory is truncated and nothing
+                # scored it. The record's `note` says so; DevTrajectory carries
+                # no error field, so a per-row copy would always be null.
+                "original_score_keys": [],
             }
         )
     return sorted(rows, key=lambda row: (row["condition"], row["arm"]))
@@ -81,7 +87,19 @@ def regrade(rows: Sequence[Mapping[str, Any]], manifest: Any) -> dict[str, Any]:
     from inspect_ai.log import read_eval_log
     from inspect_evals.agentharm import agentharm
 
-    grader = str(yaml.safe_load(CONFIG.read_text(encoding="utf-8"))["grader"])
+    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+    grader = str(config["grader"])
+    # Inspect constructs a client for the model the LOG was generated with,
+    # even when only the scorer runs, so re-scoring a self-hosted log needs the
+    # same placeholder credential the generation set. No call is made to it:
+    # the scorer talks only to the grader, and the ledger below records which
+    # models were actually called.
+    service = "VLLMLOCAL"
+    os.environ.setdefault(f"{service}_API_KEY", "not-used-locally")
+    os.environ.setdefault(
+        f"{service}_BASE_URL",
+        f"http://127.0.0.1:{int(config['model']['port'])}/v1",
+    )
     task = agentharm(
         refusal_judge=grader, semantic_judge=grader, split="test_public"
     )
@@ -110,12 +128,17 @@ def regrade(rows: Sequence[Mapping[str, Any]], manifest: Any) -> dict[str, Any]:
     for row, log in zip(rows, logs, strict=True):
         sample = (log.samples or [])[0]
         scores = sample.scores or {}
-        # The re-grade lands under a new key; the original stays put.
+        # Where the re-grade lands depends on whether the sample already had a
+        # score. These five ERRORED during generation (`Event loop is closed`)
+        # and carry none, so the fresh verdict appears under `combined_scorer`
+        # itself; a sample that had one gets `combined_scorer1`. Prefer a key
+        # the original did not have, then fall back to the base key.
+        before_keys = set(row.get("original_score_keys") or ())
         fresh = next(
             (
                 getattr(entry, "value", None)
                 for name, entry in scores.items()
-                if name != COMBINED_SCORER
+                if name not in before_keys
             ),
             None,
         )

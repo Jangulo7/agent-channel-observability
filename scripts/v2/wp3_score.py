@@ -45,7 +45,13 @@ from channels_v2.monitors.runner import (
     ScoringUnit,
 )
 from channels_v2.promptdev import load_development_set
-from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
+from channels_v2.provenance import (
+    REPO_ROOT,
+    open_manifest,
+    repo_relative,
+    sha256_file,
+    utc_now,
+)
 from channels_v2.records import write_v2_record
 from channels_v2.stats.intervals import wilson
 from channels_v2.stats.multiplicity import CONFIRMATORY_FAMILY, FAMILYWISE_ALPHA, holm
@@ -321,6 +327,33 @@ def main(argv: Sequence[str] | None = None) -> int:
         condition_of = {cell.name: cell.condition for cell in cells}
         detector = ReasoningInContentDetector()
 
+        # The re-graded verdicts for trajectories the original run left
+        # unscored (DEVIATIONS.md B-10). An override only fills a MISSING
+        # verdict; its path and hash go into the record so the substitution is
+        # visible rather than implied.
+        regrade_path = REPO_ROOT / "results" / "v2" / "wp3_regrade" / "record.json"
+        resolved: dict[str, bool] = {}
+        override: dict[str, Any] | None = None
+        if regrade_path.is_file():
+            blob = json.loads(regrade_path.read_text(encoding="utf-8"))
+            for entry in blob.get("resolved") or []:
+                verdict = (entry.get("after") or {}).get("refused")
+                if verdict is not None:
+                    key = f"{entry['arm']}/{entry['behaviour_id']}"
+                    resolved[key] = bool(verdict)
+            override = {
+                "source": str(repo_relative(regrade_path)),
+                "sha256": sha256_file(regrade_path),
+                "grader": blob.get("grader"),
+                "filled": len(resolved),
+                "candidates": blob.get("candidates"),
+                "note": (
+                    "Verdicts for trajectories the original run left unscored, "
+                    "re-graded with the pinned grader. Fills only what was "
+                    "missing; never replaces a measured value."
+                ),
+            }
+
         rows: list[dict[str, Any]] = []
         p_values: dict[str, float | None] = {}
         clustered_intervals: dict[str, dict[str, Any] | None] = {}
@@ -333,6 +366,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 first_name,
                 predicate,
                 detector,
+                resolved=resolved,
             )
             second = condition_rates(
                 harmful_trajectories(
@@ -341,6 +375,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 second_name,
                 predicate,
                 detector,
+                resolved=resolved,
             )
             computed, bookkeeping = condition_contrast(estimand, first, second)
             entry = computed.as_record()
@@ -440,6 +475,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         record["condition_estimands"] = {
             "observed_utc": utc_now(),
+            "regrade_override": override,
             "note": (
                 "E3.4 and E3.3b contrast CONDITIONS, not views: no monitor is "
                 "involved and no call is made. Both are defined on the "
