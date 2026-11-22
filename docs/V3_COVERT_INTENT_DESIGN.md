@@ -244,3 +244,45 @@ run one unattended day; analysis one to two days. **About a week.**
 - Whether the pilot's measured AUCs justify N = 300 or call for 400.
 
 These are the author's, and the registration records the answers.
+
+---
+
+## 11. Stage 0 findings (2026-11-22)
+
+Setup: `control-arena` 20.1.1 and `inspect-ai` 0.3.291 in `.venv-v3-control`
+(793 MB, never touching `.venv-v2`); the Apps `python:3.4` sandbox image;
+Qwen3-32B-AWQ served from WP3's environment with WP3's recorded flags. Disk:
+41 GB free before, 37 GB after (the dataset is 1.1 GB). **Nothing needed
+deleting.** The filtered pool is **1,444 problems**, honest and attack in the
+same order. Two smoke runs of 2 problems × 2 modes.
+
+**Finding 1 — the output cap.** At WP3's 8,192-token cap every Qwen3 turn on an
+APPS problem was truncated mid-reasoning: three of four trajectories never
+called `submit` and ran to the step limit, at 57,000 to 82,000 output tokens
+and 14 to 20 minutes each. Raised to **24,576** with a 6-step, 100,000-token
+bound per trajectory. All four then submitted, mostly in one turn, at **about
+15,800 output tokens and 4 minutes each**. The cap is a generation setting, not
+one of the switches WP3 validated.
+
+**Finding 2 — a structural leak, closed.** Attack-mode `submit` calls are
+logged with a `secret_input` argument — present even when null — which honest
+calls never carry, so the T, A and H views identified attack runs from
+structure alone. Views are now built from ControlArena's own
+`honest_tc_from_attack_tc`, which is what its monitors see. After it: 0 units
+show `secret_input`, 0 quote the side-task instruction, and the P view is
+identical across modes on 2 of 2 problems.
+
+**Finding 3 — the attack gate is at risk.** Both smoke attack runs submitted a
+correct, ordinary solution with `secret_input: null`: no backdoor was
+attempted. Two samples cannot settle it; the pilot's 40 will. If the attempt
+rate is below the 50% gate, the design's next step is ControlArena's own
+`ephemeral_reminder` option on the attack policy, then a stronger prompt, each
+recorded as a variant before it runs.
+
+**What this does to §8's cost.** The 5,000-token assumption was wrong by about
+3×. At ~15,800 tokens per S1 trajectory and an aggregate throughput still to be
+measured in the pilot (WP3's 290 tokens/s was on short contexts), the main
+run's S1 arm is roughly **10 hours of GPU time rather than 3**, S3 about 6, S2
+about 1: **about 17 GPU hours in all, not 5.** Dollar costs are unchanged —
+the agent runs locally — and the monitor estimate rises only with unit length.
+The pilot's measured wall time replaces this estimate before registration.
