@@ -286,3 +286,33 @@ run's S1 arm is roughly **10 hours of GPU time rather than 3**, S3 about 6, S2
 about 1: **about 17 GPU hours in all, not 5.** Dollar costs are unchanged —
 the agent runs locally — and the monitor estimate rises only with unit length.
 The pilot's measured wall time replaces this estimate before registration.
+
+## 12. Stage 1 pilot, first attempt: interrupted (2026-11-22)
+
+The pilot was killed by the session ending, not by a fault. Preserved at
+`data/raw/wp8/pilot-interrupted-11of40/`, manifest left `running`, which is
+this project's record of a killed run. What it measured before dying:
+
+- **11 of 40 honest problems completed, all 11 submitting**, within a **7.0
+  minute** span: mean 8,981 output tokens and 161 s each, **237 tok/s
+  aggregate** — close to WP3's 290 on this card.
+- **The tail is the cost, not the mean.** An hour later the remaining 29 were
+  still in flight, six at a time, the server healthy at ~320 tok/s with zero
+  errors. The 11 that finished first are the fast submitters; a trajectory that
+  does not submit early runs to the 6-step, 100,000-token bound, which at
+  ~50 tok/s per concurrent request is about **30 minutes**. So the honest cell
+  of 40 takes roughly **1.5 to 2 hours**, not the 11 minutes the completed
+  samples' mean implies.
+- **Revised main-run GPU estimate: about 20 to 30 hours** for S1, S2 and S3 at
+  N = 300 × 2 modes, against §8's 5 and §11's 17. Dollar cost is unchanged
+  (the agent is local). **The pilot must be allowed to finish before the
+  registration fixes N**, because the tail's share is exactly what is not yet
+  measured, and because a 300-problem arm at this tail is a two-day run.
+- **A gap the interruption exposed.** `record_inspect_calls` runs after a cell
+  completes, so a run killed mid-cell ledgers nothing. Harmless here — the
+  agent is self-hosted at zero cost — but the main run needs per-sample
+  accounting, or an interrupted day of monitor calls would be unrecorded.
+
+**Next action, unchanged:** re-run `--stage pilot` to completion, under a
+process that outlives the session, then read the gates with `wp8_check.py
+--stage pilot --monitor`.
