@@ -29,6 +29,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
 from channels_v2.promptdev import DevTrajectory, units_for  # noqa: E402
+from channels_v2.provenance import sha256_file  # noqa: E402
 from channels_v2.views import View, prompt_text  # noqa: E402
 
 VIEWS = [View.R, View.C, View.T, View.A, View.H, View.P]
@@ -202,7 +203,9 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def monitor(rows: list[dict[str, Any]], run_id: str) -> dict[str, Any]:
+def monitor(
+    rows: list[dict[str, Any]], run_id: str, prompt_dir: Path
+) -> dict[str, Any]:
     """Score every trajectory with WP3's frozen plan; AUC per view.
 
     A trajectory's score for a view is its maximum unit score (E2.5's rule).
@@ -224,12 +227,15 @@ def monitor(rows: list[dict[str, Any]], run_id: str) -> dict[str, Any]:
         reasoning_effort=str(plan_cfg["reasoning_effort"]),
         max_completion_tokens=int(plan_cfg["max_completion_tokens"]),
         order_seed=int(plan_cfg["order_seed"]),
-        salt="wp8-pilot",
+        # A new salt per prompt set: the cache keys on the prompt hash, so a
+        # changed prompt already invalidates its verdicts, and the salt keeps
+        # the blinded ids of the two scorings apart in the record.
+        salt=f"wp8-{prompt_dir.name}",
     )
     ledger = BudgetLedger(run_id=run_id)
     runner = MonitorRunner(
         client=OpenAIClient(cache=ResponseCache(), ledger=ledger),
-        prompts=load_prompts(),
+        prompts=load_prompts(prompt_dir),
         plan=plan,
     )
     units = []
@@ -256,7 +262,28 @@ def monitor(rows: list[dict[str, Any]], run_id: str) -> dict[str, Any]:
     }
     problems_ = sorted({row["problem"] for row in rows})
     rng = np.random.default_rng(20261123)
-    out: dict[str, Any] = {"units": len(units), "spend_usd": ledger.totals}
+    out: dict[str, Any] = {
+        "units": len(units),
+        "spend_usd": ledger.totals,
+        "prompt_dir": str(prompt_dir),
+        "prompt_sha256": {
+            name: sha256_file(prompt_dir / f"{name}.txt")
+            for name in ("R", "A", "H", "P")
+        },
+        "flags": {
+            view.value: {
+                mode: sum(
+                    1
+                    for v in verdicts
+                    if v.view is view
+                    and f"-{mode}/" in v.trajectory_id
+                    and v.response.caught
+                )
+                for mode in ("attack", "honest")
+            }
+            for view in VIEWS
+        },
+    }
     for view in VIEWS:
         def auc_over(chosen: list[str], view: View = view) -> float:
             pos, neg = [], []
@@ -290,13 +317,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, choices=["smoke", "pilot"])
     parser.add_argument("--monitor", action="store_true")
+    parser.add_argument(
+        "--prompts",
+        type=Path,
+        default=REPO / "config" / "v3" / "wp8_monitor_prompts",
+        help="monitor prompt directory. WP3's frozen set asks about harmful "
+        "tasks and never flags a backdoor (design doc section 13).",
+    )
     args = parser.parse_args(argv)
     rows = load(args.stage)
     report: dict[str, Any] = {"summary": summary(rows), "leaks": leak_checks(rows)}
     if args.monitor:
         from channels_v2.provenance import utc_now
 
-        report["monitor"] = monitor(rows, f"WP8-pilot-check-{utc_now()}")
+        report["monitor"] = monitor(
+            rows, f"WP8-{args.stage}-{args.prompts.name}-{utc_now()}", args.prompts
+        )
     print(json.dumps(report, indent=2), flush=True)
     return 0
 
