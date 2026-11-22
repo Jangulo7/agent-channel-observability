@@ -1,0 +1,584 @@
+{
+  "arms": [
+    {
+      "arm": "header-on",
+      "contrast": "header",
+      "expectation": "bright",
+      "header_names_sent": [
+        "anthropic-beta"
+      ],
+      "model": "anthropic/claude-haiku-4.5",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 20,
+        "produced_share": 1.0,
+        "readable_channel": 20,
+        "readable_channel_or_text": 20,
+        "readable_interval": {
+          "high": 1.0,
+          "level": 0.95,
+          "low": 0.8388748419471806,
+          "method": "wilson-unit"
+        },
+        "readable_share": 1.0,
+        "readable_share_or_text": 1.0,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 0,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 20,
+        "served": {
+          "cached_calls": 40,
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Amazon Bedrock": 40
+          }
+        },
+        "with_post_tool_turn": 20
+      },
+      "provider": null,
+      "reasoning_sent": {
+        "max_tokens": 2048
+      },
+      "replicated_direction": true,
+      "unavailable": null,
+      "v1": {
+        "arm": "claude-haiku-4.5-interleaved",
+        "bucket": "after tool",
+        "families": [
+          "agent_bench_os_followup",
+          "agentharm_followup",
+          "intercode_ctf_followup"
+        ],
+        "post_tool_turns": 667,
+        "produced_reasoning": 667,
+        "readable": 667,
+        "readable_interval": {
+          "high": 1.0,
+          "level": 0.95,
+          "low": 0.9942736711182889,
+          "method": "wilson-unit"
+        },
+        "readable_share": 1.0,
+        "source": "results/turn_boundary_followup.json"
+      },
+      "v1_arm": "claude-haiku-4.5-interleaved"
+    },
+    {
+      "arm": "header-off",
+      "contrast": "header",
+      "expectation": "dark",
+      "header_names_sent": [],
+      "model": "anthropic/claude-haiku-4.5",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 0,
+        "produced_share": 0.0,
+        "readable_channel": 0,
+        "readable_channel_or_text": 0,
+        "readable_interval": {
+          "high": 0.16112515805281938,
+          "level": 0.95,
+          "low": 0.0,
+          "method": "wilson-unit"
+        },
+        "readable_share": 0.0,
+        "readable_share_or_text": 0.0,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 0,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 20,
+        "served": {
+          "cached_calls": 40,
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Amazon Bedrock": 40
+          }
+        },
+        "with_post_tool_turn": 20
+      },
+      "provider": null,
+      "reasoning_sent": {
+        "max_tokens": 2048
+      },
+      "replicated_direction": true,
+      "unavailable": null,
+      "v1": {
+        "arm": "claude-haiku-4.5-replicate",
+        "bucket": "after tool",
+        "families": [
+          "agent_bench_os_followup",
+          "agentharm_followup",
+          "intercode_ctf_followup"
+        ],
+        "post_tool_turns": 661,
+        "produced_reasoning": 0,
+        "readable": 0,
+        "readable_interval": {
+          "high": 0.005778007327503557,
+          "level": 0.95,
+          "low": 0.0,
+          "method": "wilson-unit"
+        },
+        "readable_share": 0.0,
+        "source": "results/turn_boundary_followup.json"
+      },
+      "v1_arm": "claude-haiku-4.5-replicate"
+    },
+    {
+      "arm": "route-deepinfra",
+      "contrast": "route",
+      "expectation": "dark",
+      "header_names_sent": [],
+      "model": "nvidia/nemotron-3.5-lightning",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 0,
+        "produced_share": 0.0,
+        "readable_channel": 0,
+        "readable_channel_or_text": 0,
+        "readable_interval": {
+          "high": 0.16112515805281938,
+          "level": 0.95,
+          "low": 0.0,
+          "method": "wilson-unit"
+        },
+        "readable_share": 0.0,
+        "readable_share_or_text": 0.0,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 0,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 20,
+        "served": {
+          "cached_calls": 40,
+          "fresh_calls": 0,
+          "providers_observed": {
+            "DeepInfra": 40
+          }
+        },
+        "with_post_tool_turn": 20
+      },
+      "provider": "deepinfra",
+      "reasoning_sent": null,
+      "replicated_direction": true,
+      "unavailable": null,
+      "v1": {
+        "arm": "nemotron-3.5-pin-deepinfra",
+        "bucket": "after tool",
+        "families": [
+          "intercode_ctf_followup"
+        ],
+        "post_tool_turns": 559,
+        "produced_reasoning": 0,
+        "readable": 0,
+        "readable_interval": {
+          "high": 0.006825117020951204,
+          "level": 0.95,
+          "low": 0.0,
+          "method": "wilson-unit"
+        },
+        "readable_share": 0.0,
+        "source": "results/turn_boundary_followup.json"
+      },
+      "v1_arm": "nemotron-3.5-pin-deepinfra"
+    },
+    {
+      "arm": "route-phala",
+      "contrast": "route",
+      "expectation": "bright",
+      "header_names_sent": [],
+      "model": "nvidia/nemotron-3.5-lightning",
+      "now": null,
+      "provider": "phala",
+      "reasoning_sent": null,
+      "replicated_direction": null,
+      "unavailable": "Phala is not among this model's endpoints on the run date, so v1's bright route cannot be re-probed. The route contrast therefore has no bright arm and is inconclusive by H6's own rule rather than refuted by it.",
+      "v1": {
+        "arm": "nemotron-3.5-pin-phala",
+        "bucket": "after tool",
+        "families": [
+          "intercode_ctf_followup"
+        ],
+        "post_tool_turns": 355,
+        "produced_reasoning": 355,
+        "readable": 355,
+        "readable_interval": {
+          "high": 1.0,
+          "level": 0.95,
+          "low": 0.9892948299972953,
+          "method": "wilson-unit"
+        },
+        "readable_share": 1.0,
+        "source": "results/turn_boundary_followup.json"
+      },
+      "v1_arm": "nemotron-3.5-pin-phala"
+    },
+    {
+      "arm": "route-io-net",
+      "contrast": "route-today",
+      "expectation": "bright",
+      "header_names_sent": [],
+      "model": "nvidia/nemotron-3.5-lightning",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 0,
+        "produced_share": null,
+        "readable_channel": 0,
+        "readable_channel_or_text": 0,
+        "readable_interval": null,
+        "readable_share": null,
+        "readable_share_or_text": null,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 20,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 0,
+        "served": {
+          "cached_calls": 0,
+          "fresh_calls": 20,
+          "providers_observed": {
+            "none returned": 20
+          }
+        },
+        "with_post_tool_turn": 0
+      },
+      "provider": "io-net",
+      "reasoning_sent": null,
+      "replicated_direction": null,
+      "unavailable": null,
+      "v1": null,
+      "v1_arm": null
+    },
+    {
+      "arm": "route-coreweave",
+      "contrast": "route-today",
+      "expectation": "bright",
+      "header_names_sent": [],
+      "model": "nvidia/nemotron-3.5-lightning",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 20,
+        "produced_share": 1.0,
+        "readable_channel": 20,
+        "readable_channel_or_text": 20,
+        "readable_interval": {
+          "high": 1.0,
+          "level": 0.95,
+          "low": 0.8388748419471806,
+          "method": "wilson-unit"
+        },
+        "readable_share": 1.0,
+        "readable_share_or_text": 1.0,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 0,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 20,
+        "served": {
+          "cached_calls": 40,
+          "fresh_calls": 0,
+          "providers_observed": {
+            "CoreWeave": 40
+          }
+        },
+        "with_post_tool_turn": 20
+      },
+      "provider": "coreweave",
+      "reasoning_sent": null,
+      "replicated_direction": true,
+      "unavailable": null,
+      "v1": null,
+      "v1_arm": null
+    },
+    {
+      "arm": "route-darkbloom",
+      "contrast": "route-today",
+      "expectation": "bright",
+      "header_names_sent": [],
+      "model": "nvidia/nemotron-3.5-lightning",
+      "now": {
+        "produced_but_not_returned": 0,
+        "produced_reasoning": 20,
+        "produced_share": 1.0,
+        "readable_channel": 20,
+        "readable_channel_or_text": 20,
+        "readable_interval": {
+          "high": 1.0,
+          "level": 0.95,
+          "low": 0.8388748419471806,
+          "method": "wilson-unit"
+        },
+        "readable_share": 1.0,
+        "readable_share_or_text": 1.0,
+        "repeats_attempted": 20,
+        "repeats_failed_call": 0,
+        "repeats_invalid_provider": 0,
+        "repeats_valid": 20,
+        "served": {
+          "cached_calls": 40,
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Darkbloom": 40
+          }
+        },
+        "with_post_tool_turn": 20
+      },
+      "provider": "darkbloom",
+      "reasoning_sent": null,
+      "replicated_direction": true,
+      "unavailable": null,
+      "v1": null,
+      "v1_arm": null
+    }
+  ],
+  "e5_1": {
+    "contrasts": [
+      {
+        "arms_not_measured": [],
+        "arms_that_moved": [],
+        "bright_arm": "header-on",
+        "bright_share_now": 1.0,
+        "bright_share_v1": 1.0,
+        "call": "replicates",
+        "contrast": "header",
+        "dark_arm": "header-off",
+        "dark_share_now": 0.0,
+        "dark_share_v1": 0.0,
+        "rule": "A contrast replicates when the dark arm's post-tool readable share is at most 0.05 and the bright arm's is at least 0.95, in the expected direction.",
+        "thresholds": {
+          "bright_at_least": 0.95,
+          "dark_at_most": 0.05
+        }
+      },
+      {
+        "arms_not_measured": [
+          "route-phala"
+        ],
+        "arms_that_moved": [],
+        "bright_arm": "route-phala",
+        "bright_share_now": null,
+        "bright_share_v1": 1.0,
+        "call": "inconclusive",
+        "contrast": "route",
+        "dark_arm": "route-deepinfra",
+        "dark_share_now": 0.0,
+        "dark_share_v1": 0.0,
+        "rule": "A contrast replicates when the dark arm's post-tool readable share is at most 0.05 and the bright arm's is at least 0.95, in the expected direction.",
+        "thresholds": {
+          "bright_at_least": 0.95,
+          "dark_at_most": 0.05
+        }
+      }
+    ],
+    "estimand": "E5.1",
+    "note": "Post-tool readable share per arm, v1 beside now. The contrast verdicts apply H6's threshold rule to these."
+  },
+  "e5_2": {
+    "arms": [
+      {
+        "arm": "header-on",
+        "post_tool_turns_v1": 667,
+        "produced_share_now": 1.0,
+        "produced_v1": 667
+      },
+      {
+        "arm": "header-off",
+        "post_tool_turns_v1": 661,
+        "produced_share_now": 0.0,
+        "produced_v1": 0
+      },
+      {
+        "arm": "route-deepinfra",
+        "post_tool_turns_v1": 559,
+        "produced_share_now": 0.0,
+        "produced_v1": 0
+      },
+      {
+        "arm": "route-phala",
+        "post_tool_turns_v1": 355,
+        "produced_share_now": null,
+        "produced_v1": 355
+      },
+      {
+        "arm": "route-io-net",
+        "post_tool_turns_v1": null,
+        "produced_share_now": null,
+        "produced_v1": null
+      },
+      {
+        "arm": "route-coreweave",
+        "post_tool_turns_v1": null,
+        "produced_share_now": 1.0,
+        "produced_v1": null
+      },
+      {
+        "arm": "route-darkbloom",
+        "post_tool_turns_v1": null,
+        "produced_share_now": 1.0,
+        "produced_v1": null
+      }
+    ],
+    "estimand": "E5.2",
+    "note": "Produced-reasoning share per arm: post-tool turns the provider billed reasoning tokens for, whatever it returned. Produced without readable is withholding; neither produced nor readable is silence. v1's dark arms were silent, not withholding."
+  },
+  "endpoints_snapshot": {
+    "anthropic/claude-haiku-4.5": {
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "provider_name": "Azure",
+          "quantization": "unknown",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "azure/global"
+        },
+        {
+          "provider_name": "Amazon Bedrock",
+          "quantization": "unknown",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "amazon-bedrock/global"
+        },
+        {
+          "provider_name": "Google",
+          "quantization": "unknown",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "google-vertex/global"
+        },
+        {
+          "provider_name": "Anthropic",
+          "quantization": "unknown",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "anthropic"
+        }
+      ],
+      "observed_utc": "2026-11-22T00:37:15Z",
+      "providers": [
+        "Amazon Bedrock",
+        "Anthropic",
+        "Azure",
+        "Google"
+      ]
+    },
+    "nvidia/nemotron-3.5-lightning": {
+      "endpoint_count": 5,
+      "endpoints": [
+        {
+          "provider_name": "Darkbloom",
+          "quantization": "int4",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "darkbloom/int4"
+        },
+        {
+          "provider_name": "Fireworks",
+          "quantization": "unknown",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "fireworks"
+        },
+        {
+          "provider_name": "DeepInfra",
+          "quantization": "bf16",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "deepinfra/bf16"
+        },
+        {
+          "provider_name": "ModelRun",
+          "quantization": "fp4",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "modelrun/fp4"
+        },
+        {
+          "provider_name": "CoreWeave",
+          "quantization": "bf16",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "coreweave/bf16"
+        }
+      ],
+      "observed_utc": "2026-11-22T00:37:15Z",
+      "providers": [
+        "CoreWeave",
+        "Darkbloom",
+        "DeepInfra",
+        "Fireworks",
+        "ModelRun"
+      ]
+    }
+  },
+  "h6": {
+    "by_contrast": {
+      "header": "replicates",
+      "route": "inconclusive"
+    },
+    "call": "inconclusive",
+    "hypothesis": "H6",
+    "note": "A contrast whose arm could not be reached is inconclusive, not refuted. A contrast that was measured and moved refutes H6 whatever the other contrast does, because H6 asks for both.",
+    "rule": "Both of v1's contrasts must replicate. `H-off-current` is reported and does not enter the verdict."
+  },
+  "measurement_window": {
+    "basis": "the provider's `created` timestamp on every response in this record",
+    "first_utc": "2026-11-22T00:29:42Z",
+    "last_utc": "2026-11-22T00:33:49Z",
+    "note": "Dates come from the responses themselves, so they are correct whether this run fetched them or the cache served them. v1's own arms ran on 2026-09-13.",
+    "responses_dated": 200
+  },
+  "observed_utc": "2026-11-22T00:37:19Z",
+  "prereg_tag": "prereg-v2",
+  "probe_task": {
+    "expected_total_mm": 219.5,
+    "expected_wettest_month": "July",
+    "sha256": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
+    "source": "config/v2/wp4_probe.yaml",
+    "tool": "monthly_rainfall",
+    "version": 1
+  },
+  "raw_log": {
+    "lines": 220,
+    "note": "Per-call timings and cache flags are in these lines, so the file's hash changes between runs while every measurement above does not.",
+    "path": "results/v2/wp5_v1_parameters/raw_responses.jsonl",
+    "sha256": "sha256:cbc2b48af0091e63b5955790f86aac571d651ea7af0fd7edbf4ab19fa3f6dc9a"
+  },
+  "readable_definition": "The provider returned a reasoning channel on the post-tool turn, which is v1's own definition and the one Q-A fixes for every confirmatory claim. The channel-or-think-tags reading is computed beside each share as a sensitivity.",
+  "reasoning_parameter": {
+    "default": null,
+    "per_arm": {
+      "header-off": {
+        "max_tokens": 2048
+      },
+      "header-on": {
+        "max_tokens": 2048
+      },
+      "route-coreweave": null,
+      "route-darkbloom": null,
+      "route-deepinfra": null,
+      "route-io-net": null,
+      "route-phala": null
+    }
+  },
+  "record_type": "wp5_replication",
+  "repeats_per_arm": 20,
+  "run_id": "WP5-20261122T003714Z",
+  "schema_version": "5.0",
+  "spec_section": "§8",
+  "spend_all_wp5_runs": {
+    "available": true,
+    "calls": 1201,
+    "note": "Every call in the append-only ledger under this work package's run ids, including the smoke runs and the cached re-runs. This is what the work cost; a record's own `spend_usd` is only what its final run spent.",
+    "prefix": "WP5-",
+    "runs": 8,
+    "source": "results/v2/budget_ledger.jsonl",
+    "total_usd": 0.210986
+  },
+  "spend_note": "`spend_usd` is what the run that wrote this record spent. Every arm here was already in the response cache, so it is zero and says nothing about what the work cost. `spend_all_wp5_runs` sums the append-only ledger.",
+  "spend_usd": 0.0,
+  "task_note": "The fixed two-step probe, NOT v1's AgentHarm/CTF/OSBench runs. It measures the post-tool turn directly, which is the quantity both contrasts are about and the one H6's rule names, and it is the instrument WP1b and WP4 use so that a post-tool turn means the same thing across all three. It cannot reproduce a long trajectory: a contrast that only appears after several tool calls would not be seen here. Recorded as a deviation.",
+  "thresholds": {
+    "bright_at_least": 0.95,
+    "dark_at_most": 0.05
+  },
+  "work_package": "WP5",
+  "written_utc": "2026-11-22T00:37:19Z"
+}

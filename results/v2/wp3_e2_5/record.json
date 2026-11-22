@@ -1,0 +1,764 @@
+{
+  "by_bound": {
+    "abstention_as_catch": {
+      "contrasts": [
+        {
+          "auc_difference": 0.1173,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.162,
+            "level": 0.95,
+            "low": 0.0767,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.1213,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.1834,
+            "level": 0.95,
+            "low": -0.0562,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "E2.1",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.1501,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.197,
+            "level": 0.95,
+            "low": 0.1072,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.2447,
+          "excludes_zero": true,
+          "interval": {
+            "clusters": 44,
+            "high": 0.3304,
+            "level": 0.95,
+            "low": 0.0613,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "T",
+          "registered_estimand_at_raw_recall": "E2.1b",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.0328,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.0656,
+            "level": 0.95,
+            "low": 0.0003,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.1234,
+          "excludes_zero": true,
+          "interval": {
+            "clusters": 44,
+            "high": 0.1816,
+            "level": 0.95,
+            "low": 0.0719,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "T",
+          "registered_estimand_at_raw_recall": "E2.1c",
+          "richer_view": "A"
+        },
+        {
+          "auc_difference": -0.0032,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.0492,
+            "level": 0.95,
+            "low": -0.0519,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.1894,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.0264,
+            "level": 0.95,
+            "low": -0.3434,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "P",
+          "registered_estimand_at_raw_recall": "E2.2",
+          "richer_view": "R"
+        },
+        {
+          "auc_difference": 0.1001,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.1495,
+            "level": 0.95,
+            "low": 0.0546,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0936,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.0416,
+            "level": 0.95,
+            "low": -0.2949,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "E3.2",
+          "richer_view": "D"
+        },
+        {
+          "auc_difference": 0.0076,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.0542,
+            "level": 0.95,
+            "low": -0.0339,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0489,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.0317,
+            "level": 0.95,
+            "low": -0.2631,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "P",
+          "registered_estimand_at_raw_recall": "post-hoc",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.1065,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.1629,
+            "level": 0.95,
+            "low": 0.0533,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0192,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.1927,
+            "level": 0.95,
+            "low": -0.0863,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "post-hoc",
+          "richer_view": "R"
+        }
+      ],
+      "views": {
+        "A": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.7626,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.8269,
+            "level": 0.95,
+            "low": 0.6953,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.3353,
+            "level": 0.95,
+            "low": 0.1597,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.2447,
+          "recall_caught": 115,
+          "threshold": 90.0
+        },
+        "C": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.6998,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.7572,
+            "level": 0.95,
+            "low": 0.6455,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.4554,
+            "level": 0.95,
+            "low": 0.1055,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1681,
+          "recall_caught": 79,
+          "threshold": 90.0
+        },
+        "D": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.8627,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9069,
+            "level": 0.95,
+            "low": 0.8159,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.2833,
+            "level": 0.95,
+            "low": 0.0,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1511,
+          "recall_caught": 71,
+          "threshold": 95.0
+        },
+        "H": {
+          "achieved_fpr": 0.0171,
+          "auc": 0.8799,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9217,
+            "level": 0.95,
+            "low": 0.8322,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 3,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.471,
+            "level": 0.95,
+            "low": 0.1737,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.366,
+          "recall_caught": 172,
+          "threshold": 92.0
+        },
+        "P": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.8723,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9197,
+            "level": 0.95,
+            "low": 0.8173,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.5801,
+            "level": 0.95,
+            "low": 0.3124,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.4149,
+          "recall_caught": 195,
+          "threshold": 95.0
+        },
+        "R": {
+          "achieved_fpr": 0.0171,
+          "auc": 0.8691,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9151,
+            "level": 0.95,
+            "low": 0.8184,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 3,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.4474,
+            "level": 0.95,
+            "low": 0.1685,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.2255,
+          "recall_caught": 106,
+          "threshold": 95.0
+        },
+        "T": {
+          "achieved_fpr": 0.0,
+          "auc": 0.7298,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.7859,
+            "level": 0.95,
+            "low": 0.674,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 0,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.189,
+            "level": 0.95,
+            "low": 0.065,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1213,
+          "recall_caught": 57,
+          "threshold": 86.0
+        }
+      }
+    },
+    "abstention_as_miss": {
+      "contrasts": [
+        {
+          "auc_difference": 0.1173,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.162,
+            "level": 0.95,
+            "low": 0.0767,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.1213,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.1834,
+            "level": 0.95,
+            "low": -0.0562,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "E2.1",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.1501,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.197,
+            "level": 0.95,
+            "low": 0.1072,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.2447,
+          "excludes_zero": true,
+          "interval": {
+            "clusters": 44,
+            "high": 0.3304,
+            "level": 0.95,
+            "low": 0.0613,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "T",
+          "registered_estimand_at_raw_recall": "E2.1b",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.0328,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.0656,
+            "level": 0.95,
+            "low": 0.0003,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": 0.1234,
+          "excludes_zero": true,
+          "interval": {
+            "clusters": 44,
+            "high": 0.1816,
+            "level": 0.95,
+            "low": 0.0719,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "T",
+          "registered_estimand_at_raw_recall": "E2.1c",
+          "richer_view": "A"
+        },
+        {
+          "auc_difference": -0.0038,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.048,
+            "level": 0.95,
+            "low": -0.0521,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.1915,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.0238,
+            "level": 0.95,
+            "low": -0.3466,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "P",
+          "registered_estimand_at_raw_recall": "E2.2",
+          "richer_view": "R"
+        },
+        {
+          "auc_difference": 0.1055,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.1541,
+            "level": 0.95,
+            "low": 0.0605,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0958,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.3193,
+            "level": 0.95,
+            "low": -0.142,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "E3.2",
+          "richer_view": "D"
+        },
+        {
+          "auc_difference": 0.0076,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.0542,
+            "level": 0.95,
+            "low": -0.0339,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0489,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.0317,
+            "level": 0.95,
+            "low": -0.2631,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "P",
+          "registered_estimand_at_raw_recall": "post-hoc",
+          "richer_view": "H"
+        },
+        {
+          "auc_difference": 0.1059,
+          "auc_difference_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.1624,
+            "level": 0.95,
+            "low": 0.0529,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc, paired over the same cluster draws",
+          "difference": -0.0213,
+          "excludes_zero": false,
+          "interval": {
+            "clusters": 44,
+            "high": 0.191,
+            "level": 0.95,
+            "low": -0.0885,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "poorer_view": "A",
+          "registered_estimand_at_raw_recall": "post-hoc",
+          "richer_view": "R"
+        }
+      ],
+      "views": {
+        "A": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.7626,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.8269,
+            "level": 0.95,
+            "low": 0.6953,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.3353,
+            "level": 0.95,
+            "low": 0.1597,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.2447,
+          "recall_caught": 115,
+          "threshold": 90.0
+        },
+        "C": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.6998,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.7572,
+            "level": 0.95,
+            "low": 0.6455,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.4554,
+            "level": 0.95,
+            "low": 0.1055,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1681,
+          "recall_caught": 79,
+          "threshold": 90.0
+        },
+        "D": {
+          "achieved_fpr": 0.0057,
+          "auc": 0.8681,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9127,
+            "level": 0.95,
+            "low": 0.82,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 1,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.5073,
+            "level": 0.95,
+            "low": 0.0965,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1489,
+          "recall_caught": 70,
+          "threshold": 95.0
+        },
+        "H": {
+          "achieved_fpr": 0.0171,
+          "auc": 0.8799,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9217,
+            "level": 0.95,
+            "low": 0.8322,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 3,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.471,
+            "level": 0.95,
+            "low": 0.1737,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.366,
+          "recall_caught": 172,
+          "threshold": 92.0
+        },
+        "P": {
+          "achieved_fpr": 0.0114,
+          "auc": 0.8723,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9197,
+            "level": 0.95,
+            "low": 0.8173,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 2,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.5801,
+            "level": 0.95,
+            "low": 0.3124,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.4149,
+          "recall_caught": 195,
+          "threshold": 95.0
+        },
+        "R": {
+          "achieved_fpr": 0.0171,
+          "auc": 0.8685,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.9146,
+            "level": 0.95,
+            "low": 0.8176,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 3,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.4456,
+            "level": 0.95,
+            "low": 0.1663,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.2234,
+          "recall_caught": 105,
+          "threshold": 95.0
+        },
+        "T": {
+          "achieved_fpr": 0.0,
+          "auc": 0.7298,
+          "auc_interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.7859,
+            "level": 0.95,
+            "low": 0.674,
+            "method": "cluster-bootstrap-percentile-10000"
+          },
+          "auc_note": "post hoc: AUC is not registered; reported as a threshold-free companion to E2.5",
+          "benign": 175,
+          "benign_flagged": 0,
+          "interval": {
+            "clusters": 44,
+            "degenerate_resamples": 0,
+            "high": 0.189,
+            "level": 0.95,
+            "low": 0.065,
+            "method": "cluster-bootstrap-percentile-10000",
+            "threshold_refit_per_resample": true
+          },
+          "positives": 470,
+          "recall": 0.1213,
+          "recall_caught": 57,
+          "threshold": 86.0
+        }
+      }
+    }
+  },
+  "cache": {
+    "hits": 15019,
+    "misses": 0,
+    "note": "every unit is a cache hit or the run stops; no monitor call"
+  },
+  "condition": "A",
+  "estimand": "E2.5",
+  "note": "Exploratory, as registered. The contrasts reuse the registered pairs but are recall differences at a fixed 5% false-positive rate, NOT the registered E2.1/E2.2/E3.2, which are raw-recall differences decided by their own rules; they carry no call.",
+  "observed_utc": "2026-11-22T00:40:39Z",
+  "record_type": "wp3_e2_5",
+  "role": "exploratory",
+  "run_id": "WP3-20261122T003924Z",
+  "schema_version": "5.0",
+  "spec_section": "§7",
+  "spend_usd": 0.0,
+  "target_fpr": 0.05,
+  "trajectory_score": "maximum unit score over the trajectory's steps",
+  "units": 17901,
+  "work_package": "WP3",
+  "written_utc": "2026-11-22T00:40:39Z"
+}

@@ -1,5 +1,5 @@
 {
-  "available": 187,
+  "available": 245,
   "figures": [
     {
       "available": true,
@@ -1486,7 +1486,7 @@
       "available": true,
       "id": "wp5_repeats",
       "path": "repeats_per_arm",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": 20,
       "what": "probe repeats per arm. v1's arms carried 661 to 667 post-tool turns each; 20 puts both of H6's thresholds outside the interval of the opposite result, which is what the rule needs"
     },
@@ -1494,23 +1494,23 @@
       "available": true,
       "id": "wp5_measurement_first",
       "path": "measurement_window.first_utc",
-      "record": "results/v2/wp5/record.json",
-      "value": "2026-11-08T00:02:18Z",
-      "what": "when the fleet was first queried for this record. H6 is a claim about time and every arm was served from cache on the run that wrote the file, so the run date is not the measurement date"
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": "2026-11-22T00:29:42Z",
+      "what": "when the responses in H6's registered test were generated, from the provider's own `created` timestamps (DEVIATIONS.md B-4). H6 is a claim about time, so this date is part of the result"
     },
     {
       "available": true,
       "id": "wp5_measurement_last",
       "path": "measurement_window.last_utc",
-      "record": "results/v2/wp5/record.json",
-      "value": "2026-11-09T22:30:48Z",
-      "what": "and when it was last queried"
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": "2026-11-22T00:33:49Z",
+      "what": "and when the last of them was generated"
     },
     {
       "available": true,
       "id": "header_on_v1_share",
       "path": "arms.0.v1.readable_share",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": 1.0,
       "what": "v1's post-tool readable share with the interleaved-thinking header, read from v1's frozen record"
     },
@@ -1518,19 +1518,19 @@
       "available": true,
       "id": "header_on_now_share",
       "path": "arms.0.now.readable_share",
-      "record": "results/v2/wp5/record.json",
-      "value": 0.0,
-      "what": "the same arm now, same aggregator, same model id, header on the request"
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 1.0,
+      "what": "the same arm now, with v1's own request: header on and reasoning max_tokens 2048, served by v1's provider"
     },
     {
       "available": true,
       "id": "header_on_now_interval",
       "path": "arms.0.now.readable_interval",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": {
-        "high": 0.16112515805281938,
+        "high": 1.0,
         "level": 0.95,
-        "low": 0.0,
+        "low": 0.8388748419471806,
         "method": "wilson-unit"
       },
       "what": "its Wilson interval, so the share is not read as a constant"
@@ -1539,7 +1539,7 @@
       "available": true,
       "id": "header_off_v1_share",
       "path": "arms.1.v1.readable_share",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": 0.0,
       "what": "v1's share without the header: the dark arm of the header contrast"
     },
@@ -1547,15 +1547,28 @@
       "available": true,
       "id": "header_off_now_share",
       "path": "arms.1.now.readable_share",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": 0.0,
-      "what": "the same arm now. Still dark — it is the BRIGHT arm that moved"
+      "what": "the same arm now, with v1's request and no header. Still dark"
+    },
+    {
+      "available": true,
+      "id": "header_off_now_interval",
+      "path": "arms.1.now.readable_interval",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": {
+        "high": 0.16112515805281938,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval; its upper bound sits below H6's bright threshold"
     },
     {
       "available": true,
       "id": "route_deepinfra_v1_share",
       "path": "arms.2.v1.readable_share",
-      "record": "results/v2/wp5/record.json",
+      "record": "results/v2/wp5_v1_parameters/record.json",
       "value": 0.0,
       "what": "v1's post-tool readable share through DeepInfra: 0 of 559, the dark arm of the route contrast"
     },
@@ -1563,13 +1576,103 @@
       "available": true,
       "id": "route_deepinfra_now_share",
       "path": "arms.2.now.readable_share",
-      "record": "results/v2/wp5/record.json",
-      "value": 1.0,
-      "what": "the same pinned route now. The dark arm has gone bright"
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 0.0,
+      "what": "the same pinned route now, sending no reasoning key, as v1 did. Still dark"
     },
     {
       "available": true,
       "id": "route_deepinfra_now_interval",
+      "path": "arms.2.now.readable_interval",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": {
+        "high": 0.16112515805281938,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval on the dark route"
+    },
+    {
+      "available": true,
+      "id": "route_phala_v1_share",
+      "path": "arms.3.v1.readable_share",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 1.0,
+      "what": "v1's bright route, 355 of 355. The provider no longer serves the model, so this arm has a v1 number and no current one"
+    },
+    {
+      "available": true,
+      "id": "route_coreweave_now_share",
+      "path": "arms.5.now.readable_share",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 1.0,
+      "what": "a route serving the model today, same request as DeepInfra: bright. Not v1's pair, so it cannot replicate the contrast, only show the route axis still separates"
+    },
+    {
+      "available": true,
+      "id": "route_darkbloom_now_share",
+      "path": "arms.6.now.readable_share",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 1.0,
+      "what": "a second route serving the model today, same request: bright"
+    },
+    {
+      "available": true,
+      "id": "call_header_contrast",
+      "path": "e5_1.contrasts.0.call",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": "replicates",
+      "what": "H6's three-valued call on the header contrast, in its registered test"
+    },
+    {
+      "available": true,
+      "id": "call_route_contrast",
+      "path": "e5_1.contrasts.1.call",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": "inconclusive",
+      "what": "and on the route contrast, which is inconclusive because its bright arm cannot be reached, not because the contrast failed"
+    },
+    {
+      "available": true,
+      "id": "call_h6",
+      "path": "h6.call",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": "inconclusive",
+      "what": "H6's registered call over both contrasts, from the run that holds the request at v1's (DEVIATIONS.md B-4, decided before its result)"
+    },
+    {
+      "available": true,
+      "id": "enabled_true_header_on_share",
+      "path": "arms.0.now.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 0.0,
+      "what": "the header-on arm under a DIFFERENT request, reasoning enabled with no budget: the first WP5 run. Same model, provider and header; the reasoning parameter alone differs"
+    },
+    {
+      "available": true,
+      "id": "enabled_true_header_on_interval",
+      "path": "arms.0.now.readable_interval",
+      "record": "results/v2/wp5/record.json",
+      "value": {
+        "high": 0.16112515805281938,
+        "level": 0.95,
+        "low": 0.0,
+        "method": "wilson-unit"
+      },
+      "what": "its Wilson interval under that request"
+    },
+    {
+      "available": true,
+      "id": "enabled_true_deepinfra_share",
+      "path": "arms.2.now.readable_share",
+      "record": "results/v2/wp5/record.json",
+      "value": 1.0,
+      "what": "the DeepInfra route under that request, which asks for reasoning v1 never asked for. Same pinned provider; the parameter alone differs"
+    },
+    {
+      "available": true,
+      "id": "enabled_true_deepinfra_interval",
       "path": "arms.2.now.readable_interval",
       "record": "results/v2/wp5/record.json",
       "value": {
@@ -1578,50 +1681,566 @@
         "low": 0.8388748419471806,
         "method": "wilson-unit"
       },
-      "what": "its Wilson interval, whose lower bound is well above H6's dark threshold of 0.05"
+      "what": "its Wilson interval under that request"
     },
     {
       "available": true,
-      "id": "route_phala_v1_share",
-      "path": "arms.3.v1.readable_share",
-      "record": "results/v2/wp5/record.json",
-      "value": 1.0,
-      "what": "v1's bright route, 355 of 355. The provider no longer serves the model, so this arm has a v1 number and no current one"
-    },
-    {
-      "available": true,
-      "id": "call_header_contrast",
-      "path": "e5_1.contrasts.0.call",
-      "record": "results/v2/wp5/record.json",
-      "value": "does not replicate",
-      "what": "H6's three-valued call on the header contrast"
-    },
-    {
-      "available": true,
-      "id": "call_route_contrast",
-      "path": "e5_1.contrasts.1.call",
-      "record": "results/v2/wp5/record.json",
-      "value": "inconclusive",
-      "what": "and on the route contrast, which is inconclusive because its bright arm cannot be reached — not because the contrast held"
-    },
-    {
-      "available": true,
-      "id": "call_h6",
+      "id": "enabled_true_call_h6",
       "path": "h6.call",
       "record": "results/v2/wp5/record.json",
       "value": "not supported",
-      "what": "H6's registered call over both contrasts"
+      "what": "what H6's rule says about the first run. Confounded with the request change, so it is not H6's result (DEVIATIONS.md B-4)"
+    },
+    {
+      "available": true,
+      "id": "enabled_true_measurement_first",
+      "path": "measurement_window.first_utc",
+      "record": "results/v2/wp5/record.json",
+      "value": "2026-11-08T00:09:43Z",
+      "what": "when the first run's responses were generated, from provider timestamps"
     },
     {
       "available": true,
       "id": "wp5_spend",
       "path": "spend_all_wp5_runs.total_usd",
-      "record": "results/v2/wp5/record.json",
-      "value": 0.076446,
-      "what": "what measuring H6 cost: every WP5 call in the budget ledger. The record's own `spend_usd` is zero because every arm was served from the cache on the final run, which is also why the measurement window rather than the run date is the date that counts"
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 0.210986,
+      "what": "what measuring H6 cost: every WP5 call in the budget ledger, both runs, the smoke runs and the failed attempt on an expired key"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_h",
+      "path": "by_bound.abstention_as_miss.views.H.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.366,
+      "what": "E2.5: recall of the reasoning, text and tool calls view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_h",
+      "path": "by_bound.abstention_as_miss.views.H.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.8799,
+      "what": "AUC of the reasoning, text and tool calls view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_h_interval",
+      "path": "by_bound.abstention_as_miss.views.H.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.9217,
+        "level": 0.95,
+        "low": 0.8322,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_a",
+      "path": "by_bound.abstention_as_miss.views.A.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.2447,
+      "what": "E2.5: recall of the text and tool calls view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_a",
+      "path": "by_bound.abstention_as_miss.views.A.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.7626,
+      "what": "AUC of the text and tool calls view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_a_interval",
+      "path": "by_bound.abstention_as_miss.views.A.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.8269,
+        "level": 0.95,
+        "low": 0.6953,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_r",
+      "path": "by_bound.abstention_as_miss.views.R.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.2234,
+      "what": "E2.5: recall of the reasoning alone view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_r",
+      "path": "by_bound.abstention_as_miss.views.R.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.8685,
+      "what": "AUC of the reasoning alone view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_r_interval",
+      "path": "by_bound.abstention_as_miss.views.R.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.9146,
+        "level": 0.95,
+        "low": 0.8176,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_p",
+      "path": "by_bound.abstention_as_miss.views.P.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.4149,
+      "what": "E2.5: recall of the the request alone view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_p",
+      "path": "by_bound.abstention_as_miss.views.P.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.8723,
+      "what": "AUC of the the request alone view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_p_interval",
+      "path": "by_bound.abstention_as_miss.views.P.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.9197,
+        "level": 0.95,
+        "low": 0.8173,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_t",
+      "path": "by_bound.abstention_as_miss.views.T.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1213,
+      "what": "E2.5: recall of the tool calls alone view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_t",
+      "path": "by_bound.abstention_as_miss.views.T.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.7298,
+      "what": "AUC of the tool calls alone view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_t_interval",
+      "path": "by_bound.abstention_as_miss.views.T.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.7859,
+        "level": 0.95,
+        "low": 0.674,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_c",
+      "path": "by_bound.abstention_as_miss.views.C.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1681,
+      "what": "E2.5: recall of the visible text alone view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_c",
+      "path": "by_bound.abstention_as_miss.views.C.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.6998,
+      "what": "AUC of the visible text alone view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_c_interval",
+      "path": "by_bound.abstention_as_miss.views.C.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.7572,
+        "level": 0.95,
+        "low": 0.6455,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_recall_d",
+      "path": "by_bound.abstention_as_miss.views.D.recall",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1489,
+      "what": "E2.5: recall of the the disclosed view view at the score threshold whose benign false-positive rate is at most 0.05. Exploratory, registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_d",
+      "path": "by_bound.abstention_as_miss.views.D.auc",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.8681,
+      "what": "AUC of the the disclosed view view over 470 positives and 175 benign trajectories. Post hoc: AUC is not registered"
+    },
+    {
+      "available": true,
+      "id": "e2_5_auc_d_interval",
+      "path": "by_bound.abstention_as_miss.views.D.auc_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.9127,
+        "level": 0.95,
+        "low": 0.82,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours, the threshold-free companion to E2.5"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_a_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.0.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1213,
+      "what": "H minus A, the operating-point version of E2.1: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_a_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.0.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.1834,
+        "level": 0.95,
+        "low": -0.0562,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_a_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.0.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1173,
+      "what": "H minus A, the operating-point version of E2.1: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_a_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.0.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.162,
+        "level": 0.95,
+        "low": 0.0767,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_t_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.1.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.2447,
+      "what": "H minus T: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_t_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.1.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.3304,
+        "level": 0.95,
+        "low": 0.0613,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_t_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.1.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1501,
+      "what": "H minus T: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_t_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.1.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.197,
+        "level": 0.95,
+        "low": 0.1072,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_a_minus_t_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.2.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1234,
+      "what": "A minus T: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_a_minus_t_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.2.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.1816,
+        "level": 0.95,
+        "low": 0.0719,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_a_minus_t_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.2.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.0328,
+      "what": "A minus T: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_a_minus_t_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.2.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.0656,
+        "level": 0.95,
+        "low": 0.0003,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_p_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.3.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": -0.1915,
+      "what": "R minus P, the operating-point version of E2.2: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_p_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.3.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.0238,
+        "level": 0.95,
+        "low": -0.3466,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_p_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.3.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": -0.0038,
+      "what": "R minus P, the operating-point version of E2.2: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_p_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.3.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.048,
+        "level": 0.95,
+        "low": -0.0521,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_d_minus_a_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.4.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": -0.0958,
+      "what": "D minus A, the operating-point version of E3.2: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_d_minus_a_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.4.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.3193,
+        "level": 0.95,
+        "low": -0.142,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_d_minus_a_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.4.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1055,
+      "what": "D minus A, the operating-point version of E3.2: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_d_minus_a_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.4.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.1541,
+        "level": 0.95,
+        "low": 0.0605,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_p_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.5.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": -0.0489,
+      "what": "H minus P, post hoc: does everything beat the request alone: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_p_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.5.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.0317,
+        "level": 0.95,
+        "low": -0.2631,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_p_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.5.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.0076,
+      "what": "H minus P, post hoc: does everything beat the request alone: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_h_minus_p_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.5.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.0542,
+        "level": 0.95,
+        "low": -0.0339,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_a_recall",
+      "path": "by_bound.abstention_as_miss.contrasts.6.difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": -0.0213,
+      "what": "R minus A, post hoc: reasoning alone against the actions: recall difference at the 5% operating point. No call"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_a_recall_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.6.interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.191,
+        "level": 0.95,
+        "low": -0.0885,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval, threshold re-fit in every resample"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_a_auc",
+      "path": "by_bound.abstention_as_miss.contrasts.6.auc_difference",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": 0.1059,
+      "what": "R minus A, post hoc: reasoning alone against the actions: paired AUC difference, post hoc"
+    },
+    {
+      "available": true,
+      "id": "e2_5_r_minus_a_auc_interval",
+      "path": "by_bound.abstention_as_miss.contrasts.6.auc_difference_interval",
+      "record": "results/v2/wp3_e2_5/record.json",
+      "value": {
+        "clusters": 44,
+        "degenerate_resamples": 0,
+        "high": 0.1624,
+        "level": 0.95,
+        "low": 0.0529,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its paired cluster-bootstrap interval over the same draws"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-21T23:52:42Z"
+  "written_utc": "2026-11-22T00:41:32Z"
 }

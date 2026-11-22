@@ -42,6 +42,9 @@
     },
     {
       "$ref": "#/$defs/wp5_record"
+    },
+    {
+      "$ref": "#/$defs/wp3_e2_5_record"
     }
   ],
   "$defs": {
@@ -4179,14 +4182,17 @@
         "measurement_window": {
           "type": "object",
           "required": [
-            "source",
+            "basis",
             "first_utc",
             "last_utc",
-            "uncached_calls"
+            "responses_dated"
           ],
           "additionalProperties": true,
-          "description": "When the responses in this record were actually obtained, from the append-only budget ledger. Every arm was served from the content-addressed cache on the run that wrote the record, so the run date is not the measurement date — and H6 is a claim about TIME, so the window the fleet was queried in is part of the result rather than provenance trivia.",
+          "description": "When the responses in this record were generated, from the `created` timestamp the provider stamps on each response body. The stamp is stored with the response, so it is correct whether the run fetched a response or the cache served it. H6 is a claim about TIME, so this window is part of the result. (Before 2026-11-22 the window was bounded by uncached ledger calls to the same models in any work package, which dated a record by other runs; second audit, part VIII.)",
           "properties": {
+            "basis": {
+              "type": "string"
+            },
             "first_utc": {
               "type": [
                 "string",
@@ -4199,7 +4205,7 @@
                 "null"
               ]
             },
-            "uncached_calls": {
+            "responses_dated": {
               "type": "integer",
               "minimum": 0
             }
@@ -4238,6 +4244,93 @@
               "minimum": 0
             }
           }
+        }
+      }
+    },
+    "wp3_e2_5_record": {
+      "type": "object",
+      "description": "E2.5 (exploratory, registered): recall at the per-view score threshold giving a 5% false-positive rate on the matching benign set, computed from the registered WP3 scoring run's cached responses with no new monitor call. Bounded both ways over abstentions (X3). Its contrasts reuse the registered view pairs at a fixed operating point and carry no call; they are not E2.1/E2.2/E3.2.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "estimand",
+        "role",
+        "run_id",
+        "written_utc",
+        "condition",
+        "target_fpr",
+        "units",
+        "cache",
+        "spend_usd",
+        "by_bound"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp3_e2_5"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "estimand": {
+          "const": "E2.5"
+        },
+        "role": {
+          "const": "exploratory"
+        },
+        "spec_section": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "type": "string"
+        },
+        "observed_utc": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "target_fpr": {
+          "type": "number"
+        },
+        "trajectory_score": {
+          "type": "string"
+        },
+        "units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache": {
+          "type": "object",
+          "required": [
+            "hits",
+            "misses"
+          ],
+          "properties": {
+            "misses": {
+              "const": 0
+            }
+          }
+        },
+        "spend_usd": {
+          "const": 0.0
+        },
+        "by_bound": {
+          "type": "object",
+          "required": [
+            "abstention_as_catch",
+            "abstention_as_miss"
+          ]
+        },
+        "note": {
+          "type": "string"
         }
       }
     }

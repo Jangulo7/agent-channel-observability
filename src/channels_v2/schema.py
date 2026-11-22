@@ -54,6 +54,7 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # promoting it to confirmatory is then refused by the schema instead of
     # being caught in review.
     "wp3_transplant/record.json",
+    "wp3_e2_5/record.json",
     # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.
@@ -65,9 +66,7 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp4/selection.json",
     # WP5 (H6): v1's two contrasts re-probed eight weeks on.
     "wp5/record.json",
-    # "wp5_v1_parameters/record.json" joins this list when its run lands:
-    # the first attempt (2026-11-22) failed on an expired OpenRouter key.
-    # DEVIATIONS.md B-4.
+    "wp5_v1_parameters/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by

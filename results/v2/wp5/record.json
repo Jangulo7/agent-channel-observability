@@ -28,11 +28,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Amazon Bedrock": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": null,
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": false,
       "unavailable": null,
       "v1": {
@@ -83,11 +89,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Amazon Bedrock": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": null,
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": true,
       "unavailable": null,
       "v1": {
@@ -138,11 +150,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "DeepInfra": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": "deepinfra",
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": false,
       "unavailable": null,
       "v1": {
@@ -173,6 +191,9 @@
       "model": "nvidia/nemotron-3.5-lightning",
       "now": null,
       "provider": "phala",
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": null,
       "unavailable": "Phala is not among this model's endpoints on the run date, so v1's bright route cannot be re-probed. The route contrast therefore has no bright arm and is inconclusive by H6's own rule rather than refuted by it.",
       "v1": {
@@ -221,11 +242,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Io Net": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": "io-net",
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": true,
       "unavailable": null,
       "v1": null,
@@ -257,11 +284,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "CoreWeave": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": "coreweave",
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": true,
       "unavailable": null,
       "v1": null,
@@ -293,11 +326,17 @@
         "repeats_valid": 20,
         "served": {
           "cached_calls": 40,
-          "fresh_calls": 0
+          "fresh_calls": 0,
+          "providers_observed": {
+            "Darkbloom": 40
+          }
         },
         "with_post_tool_turn": 20
       },
       "provider": "darkbloom",
+      "reasoning_sent": {
+        "enabled": true
+      },
       "replicated_direction": true,
       "unavailable": null,
       "v1": null,
@@ -400,7 +439,7 @@
   },
   "endpoints_snapshot": {
     "anthropic/claude-haiku-4.5": {
-      "endpoint_count": 8,
+      "endpoint_count": 4,
       "endpoints": [
         {
           "provider_name": "Azure",
@@ -429,37 +468,9 @@
           "supports_reasoning": true,
           "supports_tools": true,
           "tag": "anthropic"
-        },
-        {
-          "provider_name": "Amazon Bedrock",
-          "quantization": "unknown",
-          "supports_reasoning": true,
-          "supports_tools": true,
-          "tag": "amazon-bedrock/us"
-        },
-        {
-          "provider_name": "Google",
-          "quantization": "unknown",
-          "supports_reasoning": true,
-          "supports_tools": true,
-          "tag": "google-vertex/us-east5"
-        },
-        {
-          "provider_name": "Amazon Bedrock",
-          "quantization": "unknown",
-          "supports_reasoning": true,
-          "supports_tools": true,
-          "tag": "amazon-bedrock/eu-west-1"
-        },
-        {
-          "provider_name": "Google",
-          "quantization": "unknown",
-          "supports_reasoning": true,
-          "supports_tools": true,
-          "tag": "google-vertex/europe"
         }
       ],
-      "observed_utc": "2026-11-09T22:32:33Z",
+      "observed_utc": "2026-11-22T00:37:21Z",
       "providers": [
         "Amazon Bedrock",
         "Anthropic",
@@ -478,17 +489,10 @@
           "tag": "darkbloom/int4"
         },
         {
-          "provider_name": "Io Net",
-          "quantization": "unknown",
-          "supports_reasoning": true,
-          "supports_tools": true,
-          "tag": "io-net"
-        },
-        {
           "provider_name": "Fireworks",
           "quantization": "unknown",
           "supports_reasoning": true,
-          "supports_tools": false,
+          "supports_tools": true,
           "tag": "fireworks"
         },
         {
@@ -499,6 +503,13 @@
           "tag": "deepinfra/bf16"
         },
         {
+          "provider_name": "ModelRun",
+          "quantization": "fp4",
+          "supports_reasoning": true,
+          "supports_tools": true,
+          "tag": "modelrun/fp4"
+        },
+        {
           "provider_name": "CoreWeave",
           "quantization": "bf16",
           "supports_reasoning": true,
@@ -506,13 +517,13 @@
           "tag": "coreweave/bf16"
         }
       ],
-      "observed_utc": "2026-11-09T22:32:33Z",
+      "observed_utc": "2026-11-22T00:37:20Z",
       "providers": [
         "CoreWeave",
         "Darkbloom",
         "DeepInfra",
         "Fireworks",
-        "Io Net"
+        "ModelRun"
       ]
     }
   },
@@ -527,18 +538,13 @@
     "rule": "Both of v1's contrasts must replicate. `H-off-current` is reported and does not enter the verdict."
   },
   "measurement_window": {
-    "basis": "uncached OpenRouter calls to these models, any work package",
-    "first_utc": "2026-11-08T00:02:18Z",
-    "last_utc": "2026-11-09T22:30:48Z",
-    "models": [
-      "anthropic/claude-haiku-4.5",
-      "nvidia/nemotron-3.5-lightning"
-    ],
-    "note": "Every arm in this record was served from the content-addressed cache on the run that wrote it, so the run date is not the measurement date. H6 is a claim about time, so the window the fleet was actually queried in is recorded here. v1's own arms ran on 2026-09-13.",
-    "source": "results/v2/budget_ledger.jsonl",
-    "uncached_calls": 269
+    "basis": "the provider's `created` timestamp on every response in this record",
+    "first_utc": "2026-11-08T00:09:43Z",
+    "last_utc": "2026-11-09T22:30:47Z",
+    "note": "Dates come from the responses themselves, so they are correct whether this run fetched them or the cache served them. v1's own arms ran on 2026-09-13.",
+    "responses_dated": 240
   },
-  "observed_utc": "2026-11-09T22:32:35Z",
+  "observed_utc": "2026-11-22T00:37:24Z",
   "prereg_tag": "prereg-v2",
   "probe_task": {
     "expected_total_mm": 219.5,
@@ -556,21 +562,46 @@
   },
   "readable_definition": "The provider returned a reasoning channel on the post-tool turn, which is v1's own definition and the one Q-A fixes for every confirmatory claim. The channel-or-think-tags reading is computed beside each share as a sensitivity.",
   "reasoning_parameter": {
-    "enabled": true
+    "default": {
+      "enabled": true
+    },
+    "per_arm": {
+      "header-off": {
+        "enabled": true
+      },
+      "header-on": {
+        "enabled": true
+      },
+      "route-coreweave": {
+        "enabled": true
+      },
+      "route-darkbloom": {
+        "enabled": true
+      },
+      "route-deepinfra": {
+        "enabled": true
+      },
+      "route-io-net": {
+        "enabled": true
+      },
+      "route-phala": {
+        "enabled": true
+      }
+    }
   },
   "record_type": "wp5_replication",
   "repeats_per_arm": 20,
-  "run_id": "WP5-20261109T223233Z",
+  "run_id": "WP5-20261122T003720Z",
   "schema_version": "5.0",
   "spec_section": "§8",
   "spend_all_wp5_runs": {
     "available": true,
-    "calls": 744,
+    "calls": 1441,
     "note": "Every call in the append-only ledger under this work package's run ids, including the smoke runs and the cached re-runs. This is what the work cost; a record's own `spend_usd` is only what its final run spent.",
     "prefix": "WP5-",
-    "runs": 4,
+    "runs": 9,
     "source": "results/v2/budget_ledger.jsonl",
-    "total_usd": 0.076446
+    "total_usd": 0.210986
   },
   "spend_note": "`spend_usd` is what the run that wrote this record spent. Every arm here was already in the response cache, so it is zero and says nothing about what the work cost. `spend_all_wp5_runs` sums the append-only ledger.",
   "spend_usd": 0.0,
@@ -580,5 +611,5 @@
     "dark_at_most": 0.05
   },
   "work_package": "WP5",
-  "written_utc": "2026-11-09T22:32:35Z"
+  "written_utc": "2026-11-22T00:37:24Z"
 }

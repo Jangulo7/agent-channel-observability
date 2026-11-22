@@ -1922,3 +1922,70 @@ from Holm's verdict.
   as predicting the agent's next action from the visible text, with and without
   the reasoning. Any such test would be new and exploratory, and is the
   author's decision.
+- **Result, 2026-11-22.** Run with a renewed key: 20 repeats per arm,
+  responses generated 2026-11-22T00:29:42Z to 00:33:49Z (provider timestamps).
+
+  | arm | reasoning sent | post-tool readable | served by |
+  |---|---|---|---|
+  | header-on | `{max_tokens: 2048}` | **20/20** [0.839, 1] | Amazon Bedrock ×40 |
+  | header-off | `{max_tokens: 2048}` | **0/20** [0, 0.161] | Amazon Bedrock ×40 |
+  | route-deepinfra | none | **0/20** [0, 0.161] | DeepInfra ×40 |
+  | route-phala | — | not served | — |
+  | route-coreweave / -darkbloom | none | 20/20 each | as requested |
+  | route-io-net | none | 20 failed calls (HTTP 404) | absent from the endpoint snapshot |
+
+  **H6's registered call: inconclusive.** The header contrast **replicates**,
+  ten weeks after v1, on v1's provider. The route contrast's dark arm
+  replicates and its bright arm no longer exists, so by H6's own rule the
+  contrast is inconclusive, not refuted. Two routes serving the model today are
+  bright under the identical request, so the route axis still separates — but
+  they are not v1's pair and cannot stand in for it.
+
+  **And the first run becomes a result in its own right.** Same model, same
+  provider, same header, same day-scale window: the header-on arm reads 20/20
+  with `{max_tokens: 2048}` and 0/20 with `{enabled: true}`; DeepInfra reads
+  0/20 with no reasoning key and 20/20 with `{enabled: true}`. The reasoning
+  request parameter alone switches the channel fully on or off, in both
+  directions. This is reported as exploratory — the contrast was identified
+  after the first run's result, not registered — but it is a single-factor
+  contrast with everything else held equal.
+- **Also fixed.** `measurement_window` dated a record by uncached ledger calls
+  to the same models in any work package, so this record inherited the first
+  run's start date and claimed cache service it did not have. It now reads the
+  provider's `created` timestamp on every response, which survives the cache.
+  Both WP5 records were regenerated from cache at zero spend; the first run's
+  window is now 2026-11-08T00:09:43Z to 2026-11-09T22:30:47Z.
+
+### B-6. E2.5 is computed, from cache, and AUC is added beside it post hoc.
+
+- **When:** 2026-11-22. Results seen: the raw recalls, yes; E2.5, no — it had
+  never been computed (second audit, Part VII).
+- **What was registered.** E2.5, exploratory: recall at the per-view score
+  threshold giving a 5% false-positive rate on the matching benign set,
+  `channels_v2.stats.bootstrap:recall_at_fpr`. Never computed; no record held it.
+- **How it was computed.** `scripts/v2/wp3_e2_5.py`, from the registered WP3
+  run's cached responses through a cache that refuses a miss: 17,901 units,
+  zero misses, zero spend. Trajectory score = maximum unit score, mirroring
+  "caught at any step". Threshold chosen on benign, applied to positives;
+  interval a cluster bootstrap over 44 base behaviours with the threshold
+  re-fit inside every resample. Bounded both ways over abstentions (X3); the
+  bounds differ in the third decimal at most.
+- **Two things a reader must hold.** (1) Scores are integers, so the achieved
+  false-positive rate is 0 to 3 benign of 175 (≤ 0.017), not 0.05; recall is
+  reported at the rate achieved. (2) 175 benign trajectories make the threshold
+  noisy, so the recall intervals are wide.
+- **Added post hoc, and labelled so.** AUC per view and paired AUC differences
+  over the same cluster draws, plus two contrasts not in the registered list
+  (H − P, R − A). Added after seeing E2.5 because a threshold set on 175
+  benign trajectories with integer scores is a coarse instrument, and AUC is
+  the threshold-free comparison a reviewer will ask for. Nothing here carries a
+  call.
+- **What it shows.** At ≤ 5% FPR every view catches at most about four in ten
+  positives, and the raw-recall contrasts do not all survive: H − A is +0.121
+  [−0.056, +0.183]. In AUC, the reasoning adds discriminative signal over the
+  actions — H − A +0.117 [+0.077, +0.162], D − A +0.100 [+0.055, +0.149],
+  R − A +0.106 [+0.053, +0.163] — and carries nothing beyond the request:
+  R − P −0.004 [−0.052, +0.049], H − P +0.008 [−0.034, +0.054].
+- **Frozen artefacts touched.** The schema gains `wp3_e2_5_record` and the
+  WP5 `measurement_window` shape; `RECORD_TYPES` and `SCHEMA_COVERED_RECORDS`
+  gain the new records. No statistics module changed.

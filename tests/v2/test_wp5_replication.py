@@ -340,3 +340,25 @@ def test_the_v1_parameter_arms_send_what_v1_recorded_sending() -> None:
         assert sent == recorded.pop(), arm.name
         checked += 1
     assert checked == 4
+
+
+def test_the_registered_h6_test_sends_v1s_request_on_the_wire() -> None:
+    """The record, not only the config, shows what each v1 arm sent."""
+    path = REPO_ROOT / "results" / "v2" / "wp5_v1_parameters" / "record.json"
+    if not path.is_file():
+        pytest.skip("not run")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    sent = {row["arm"]: row["reasoning_sent"] for row in record["arms"]}
+    assert sent["header-on"] == {"max_tokens": 2048}
+    assert sent["header-off"] == {"max_tokens": 2048}
+    assert sent["route-deepinfra"] is None
+
+
+def test_the_measurement_window_comes_from_the_responses() -> None:
+    for name in ("wp5", "wp5_v1_parameters"):
+        path = REPO_ROOT / "results" / "v2" / name / "record.json"
+        if not path.is_file():
+            continue
+        window = json.loads(path.read_text(encoding="utf-8"))["measurement_window"]
+        assert "created" in window["basis"]
+        assert window["responses_dated"] > 0

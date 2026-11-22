@@ -17,7 +17,6 @@ WP1b and WP4 also use, so a post-tool turn means the same thing in all three.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -109,46 +108,35 @@ def arms_from_config(config: Mapping[str, Any]) -> tuple[ReplicationArm, ...]:
     return arms
 
 
-def measurement_window(models: Sequence[str]) -> dict[str, Any]:
-    """When the responses in this record were actually obtained.
+def measurement_window(created: Sequence[int]) -> dict[str, Any]:
+    """When the responses in this record were actually generated.
 
-    Every arm here was served from the content-addressed cache on a later run,
-    so `spend_usd` is zero and the run date says nothing about when the model
-    was asked. H6 is a claim about TIME — "do v1's contrasts still hold eight
-    weeks later" — so the date the measurements were taken is part of the
-    result, not provenance trivia.
+    H6 is a claim about TIME, so the date the fleet was asked is part of the
+    result. It is read from the `created` timestamp the provider stamps on
+    every response body. That stamp is stored with the response, so it survives
+    the content-addressed cache: a record rebuilt from cache weeks later still
+    dates each measurement to when the model produced it.
 
-    The budget ledger is append-only and records every call with its UTC and
-    whether it was a cache hit, so the first and last PAID calls to these
-    models bound the window in which the fleet was actually queried.
+    The previous version bounded the window by uncached ledger calls to the
+    same models "in any work package", which dated a record by other runs'
+    calls — the v1-parameter re-run inherited the first run's start date — and
+    asserted cache service unconditionally (second audit, part VIII).
     """
-    path = REPO_ROOT / "results" / "v2" / "budget_ledger.jsonl"
-    wanted = set(models)
-    stamps: list[str] = []
-    if path.is_file():
-        with path.open(encoding="utf-8") as handle:
-            for line in handle:
-                row = json.loads(line)
-                if row.get("cached"):
-                    continue
-                if str(row.get("model")) in wanted and "openrouter" in str(
-                    row.get("endpoint", "")
-                ):
-                    stamps.append(str(row["utc"]))
-    stamps.sort()
+    import datetime
+
+    def iso(stamp: int) -> str:
+        moment = datetime.datetime.fromtimestamp(stamp, datetime.UTC)
+        return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     return {
-        "source": "results/v2/budget_ledger.jsonl",
-        "basis": "uncached OpenRouter calls to these models, any work package",
-        "models": sorted(wanted),
-        "first_utc": stamps[0] if stamps else None,
-        "last_utc": stamps[-1] if stamps else None,
-        "uncached_calls": len(stamps),
+        "basis": "the provider's `created` timestamp on every response in this record",
+        "responses_dated": len(created),
+        "first_utc": iso(min(created)) if created else None,
+        "last_utc": iso(max(created)) if created else None,
         "note": (
-            "Every arm in this record was served from the content-addressed "
-            "cache on the run that wrote it, so the run date is not the "
-            "measurement date. H6 is a claim about time, so the window the "
-            "fleet was actually queried in is recorded here. v1's own arms ran "
-            "on 2026-09-13."
+            "Dates come from the responses themselves, so they are correct "
+            "whether this run fetched them or the cache served them. v1's own "
+            "arms ran on 2026-09-13."
         ),
     }
 
@@ -190,6 +178,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         snapshot = endpoints_snapshot(list(config.get("snapshot_models") or []))
 
         rates: dict[str, CellRates | None] = {}
+        created_stamps: list[int] = []
         served: dict[str, dict[str, int]] = {}
         print(
             f"WP5: {len(arms)} arm(s), {repeats} repeat(s) each on the fixed "
@@ -227,6 +216,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     entry = turn.as_log_entry()
                     body = entry.get("response_body") or {}
                     observed = str(body.get("provider") or "none returned")
+                    if isinstance(body.get("created"), int):
+                        created_stamps.append(int(body["created"]))
                     providers_observed[observed] = (
                         providers_observed.get(observed, 0) + 1
                     )
@@ -332,9 +323,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "bright_at_least": BRIGHT_AT_LEAST,
             },
             "endpoints_snapshot": snapshot,
-            "measurement_window": measurement_window(
-                [arm.model for arm in arms]
-            ),
+            "measurement_window": measurement_window(created_stamps),
             "arms": rows,
             "e5_1": {
                 "estimand": "E5.1",
