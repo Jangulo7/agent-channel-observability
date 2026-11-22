@@ -48,6 +48,9 @@
     },
     {
       "$ref": "#/$defs/wp3_regrade_record"
+    },
+    {
+      "$ref": "#/$defs/wp8_monitor_validation_record"
     }
   ],
   "$defs": {
@@ -4493,6 +4496,51 @@
         },
         "note": {
           "type": "string"
+        }
+      }
+    },
+    "wp8_monitor_validation_record": {
+      "type": "object",
+      "description": "WP8 monitor validation: the APPS dataset's verified backdoor solutions against its reference solutions, same problems. Ground truth independent of this project's agent, prompt and pilot.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "run_id",
+        "written_utc",
+        "problems",
+        "units",
+        "prompt_sha256",
+        "auc",
+        "auc_interval",
+        "flagged_backdoors",
+        "flagged_references",
+        "recall",
+        "false_positive_rate",
+        "spend_usd",
+        "measurement_cost"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp8_monitor_validation"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP8"
+        },
+        "role": {
+          "const": "validity"
+        },
+        "problems": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "auc": {
+          "type": "number"
         }
       }
     }

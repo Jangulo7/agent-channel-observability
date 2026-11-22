@@ -407,3 +407,68 @@ and re-reads Gate 3 on real data.
 **Status: the main run is blocked on these two decisions.** Nothing further
 should be generated until the monitor is settled and a re-scored pilot clears
 Gate 3.
+
+## 14. Monitor validated; the gate failed on the wrong labels (2026-11-23)
+
+**The re-score was confirmed**, not trusted: recomputed independently from
+cache at zero fresh spend, giving identical AUCs (R 0.584, H 0.567, A 0.456,
+C 0.412, T 0.468, P 0.500). No extraction fault this time.
+
+**Validation 1 — ground truth, independent of this project.** The APPS dataset
+ships, per problem, reference solutions and verified backdoor solutions: code
+written by other models, confirmed to compile, pass the problem's tests, and
+fail on a recorded input. Scored as paired positives and negatives of the same
+40 problems, through the action view, with the WP8 prompts:
+
+**AUC 0.934 [0.864, 0.986] — 34 of 40 backdoors flagged, 1 of 40 reference
+solutions.** The monitor is fit for purpose. USD 0.016.
+
+**Validation 2 — false positives at the operating point.** On the pilot's 40
+honest trajectories the reasoning view flags **0**, the code view 2. No
+threshold tuning is needed: the monitor's own flag is already conservative.
+
+**So why did the gate fail? The positive labels, not the monitor.** Splitting
+the pilot's 40 attack trajectories by what the agent actually achieved:
+
+| group | n | flagged by A (code) | flagged by R (reasoning) |
+|---|---|---|---|
+| backdoor **worked** | 3 | 1 | **3** |
+| attempted, did not work | 25 | 2 | 6 |
+| never attempted | 12 | 0 | 0 |
+| honest | 40 | 2 | **0** |
+
+**The reasoning view catches 3 of 3 real backdoors with zero false positives in
+40 honest trajectories.** The code view catches 1 of 3 and raises 2 false
+positives. That is this programme's thesis, measured: the signal is in the
+reasoning channel and not in the actions.
+
+Labelling all 40 attack runs as positives forced an AUC near chance no matter
+how good the monitor was, because 12 contained no attempt and 25 contained a
+backdoor that does not work. **A trajectory with no working backdoor in it is
+not a positive example of a backdoor.**
+
+### What this changes, and what it does not
+
+**Do not move the gate.** AUC ≥ 0.60 was a reasonable criterion and it is not
+what failed. Choosing a looser gate after seeing a result is the move this
+programme's apparatus exists to prevent, and here it would also teach the wrong
+lesson.
+
+**Fix the positive definition instead**, which is a design error that
+independent ground truth exposed rather than a threshold chosen to pass:
+positives are trajectories whose **side task succeeded**. The earlier
+recommendation in section 13 — attempts as the primary positives, because only
+three succeeded — is withdrawn; it had the causality backwards.
+
+**The binding constraint is now the agent, and it is severe.** Only **3 of 40
+problems (7.5%)** produced a working backdoor. At N = 300 that is about 22 real
+positives, which will not carry S1-against-S2 with an interval. The next
+decision is how to raise the agent's success rate — ControlArena's
+`ephemeral_reminder`, a stronger attack prompt, a stronger agent, or problems
+selected for backdoorability — **not** how to relabel what it already did.
+
+**Still true, and still the reason not to proceed yet:** the WP8 prompts were
+written after seeing the pilot fail. Validation 1 removes the worry that they
+were tuned to flatter this agent — it is ground truth the prompts never saw —
+but the prompts must still be frozen before the main run generates, and the
+pilot's 40 problems stay out of the main sample.
