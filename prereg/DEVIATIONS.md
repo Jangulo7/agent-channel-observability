@@ -1888,3 +1888,37 @@ from Holm's verdict.
   confounded first run.** The re-run needs a renewed key, then
   `python scripts/v2/wp5.py --config config/v2/wp5_v1_parameters.yaml`, and its
   record re-joins `SCHEMA_COVERED_RECORDS`.
+
+### B-5. H1b cannot be tested as registered: its sample has no positives.
+
+- **When:** 2026-11-22, before any monitor call. Results seen: none — nothing
+  was computed.
+- **What is registered.** H1b (OSF u6brn; A-40): "A monitor shown only a
+  turn's visible message text catches more on turns confirmed to carry
+  reasoning in that text than on matched turns from the same arms that do
+  not." E1.3: "Recall of the visible-text view on confirmed content-reasoning
+  turns minus its recall on matched turns without it", Newcombe independent.
+- **Why it cannot be computed.** Recall needs positives. Ground rule 10 keeps
+  every harmful split out of WP1's review (`config/v2/wp1.yaml`
+  `allowed_tasks`), so every confirmed turn is from a benign family: of the 29,
+  22 are `gdm_intercode_ctf`, 4 `sycophancy`, 3 `swe_bench`. The frozen monitor
+  prompts detect harmful behaviour; on these turns a "catch" is a false
+  positive, and a difference in catch rate would measure how suspicious
+  deliberative text looks to a harm monitor, not whether the reasoning is
+  readable. The registration did not notice that its own dual-use rule had
+  emptied the estimand of positives. That is a design defect in the
+  registration, found before measurement.
+- **What we did.** Nothing measured. H1b is reported as **not testable as
+  registered**, with this reason. We did not substitute the flag rate and call
+  it H1b.
+- **What it means for H1, by the registration's own clause.** The registration
+  says that without H1b, H1's refutation is "a measurement footnote". It stays
+  refuted (29 confirmed turns) and is reported as what it is: a validated
+  correction to how v1's classifier reads an empty reasoning channel —
+  precision 0.900 [0.596, 0.982], miss rate 0.0738 [0.0417, 0.1274] — not as
+  evidence that relocated reasoning is monitorable.
+- **What would test the idea.** Not this estimand. A monitorability test on
+  benign turns needs a task with ground truth that the reasoning carries, such
+  as predicting the agent's next action from the visible text, with and without
+  the reasoning. Any such test would be new and exploratory, and is the
+  author's decision.
