@@ -316,3 +316,31 @@ this project's record of a killed run. What it measured before dying:
 **Next action, unchanged:** re-run `--stage pilot` to completion, under a
 process that outlives the session, then read the gates with `wp8_check.py
 --stage pilot --monitor`.
+
+### Stage 1, second attempt: blocked on Docker (2026-11-22)
+
+Relaunched detached (`setsid nohup`, its own session, so a session teardown
+cannot reach it). vLLM came up — weights in 17 s, 22.5 GB — the driver reached
+`=== S1-honest: 40 problem(s)`, and inspect then refused:
+
+    ERROR: Docker sandbox environments require a working Docker Engine
+    docker exited with return code 1 when executing: docker version --format json
+
+**Docker Desktop had stopped between the smoke runs and this one.** In this WSL
+distro `docker` is a shim injected by Docker Desktop's WSL integration; with
+Desktop down it reports "could not be found in this WSL 2 distro", there is no
+`/var/run/docker.sock`, no native `dockerd`, and no podman. So the Apps setting
+cannot score — it runs submitted code in a `python:3.4` container — and nothing
+can be done about it from inside the distro.
+
+**An operational dependency worth recording for the main run:** a 20-to-30-hour
+GPU job depends on a Windows-side application staying up for its whole
+duration. If Docker Desktop stops mid-run, every cell after that point fails.
+The main run should either check Docker at the start of every cell and stop
+cleanly with a partial record, or run cell by cell so a mid-run loss costs one
+cell rather than the remainder.
+
+**The failure path is verified, which is the one good thing here.** The driver
+caught it, finalised the manifest `failed`, wrote `generation.json` with zero
+cells, and shut the server down with no orphaned GPU memory. The empty run
+directory was removed; this entry is its record.
