@@ -55,6 +55,7 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # being caught in review.
     "wp3_transplant/record.json",
     "wp3_e2_5/record.json",
+    "wp3_regrade/record.json",
     # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.
