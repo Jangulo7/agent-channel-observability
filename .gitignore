@@ -122,3 +122,8 @@ data/raw/
 # part of the artifact, and the decision it records lives in
 # prereg/DEVIATIONS.md A-46 and .paper/audit/audit.md.
 /ZENODO_TODO.md
+
+# Manuscript working files: audits, venue notes, literature check, the paper
+# prompt. Kept local by author decision (2026-11-22). Two audit files were
+# tracked before this rule; they were removed from the index, not deleted.
+/.paper/
