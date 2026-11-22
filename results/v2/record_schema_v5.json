@@ -208,6 +208,13 @@
         "reasoning_tokens": {
           "type": "integer",
           "minimum": 0
+        },
+        "cost_if_uncached_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "On a cache hit, what the stored response would have cost, re-priced from its own usage block; null when it could not be priced. Absent on fresh calls (DEVIATIONS.md B-7)."
         }
       }
     },

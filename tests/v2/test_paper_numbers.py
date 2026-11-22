@@ -214,7 +214,8 @@ def test_every_view_rate_lands_on_the_view_its_id_names() -> None:
         element = _addressed(identifier, record_name, path)
         if not isinstance(element, dict) or "view" not in element:
             continue
-        wanted = identifier[len(prefix) :].upper()
+        # A `_clustered_interval` companion addresses the same row as its rate.
+        wanted = identifier[len(prefix) :].removesuffix("_clustered_interval").upper()
         assert element["view"] == wanted, (
             f"{identifier} addresses view {element['view']!r}, not {wanted!r}: "
             "the list it indexes has changed order or length"

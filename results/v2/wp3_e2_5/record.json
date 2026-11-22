@@ -748,11 +748,17 @@
   },
   "condition": "A",
   "estimand": "E2.5",
+  "measurement_cost": {
+    "basis": "fresh calls at the price paid; cache hits re-priced from the stored response's own usage block with the same pricer",
+    "calls": 15019,
+    "unpriced_replays": 0,
+    "usd": 1.327368
+  },
   "note": "Exploratory, as registered. The contrasts reuse the registered pairs but are recall differences at a fixed 5% false-positive rate, NOT the registered E2.1/E2.2/E3.2, which are raw-recall differences decided by their own rules; they carry no call.",
-  "observed_utc": "2026-11-22T00:40:39Z",
+  "observed_utc": "2026-11-22T01:36:17Z",
   "record_type": "wp3_e2_5",
   "role": "exploratory",
-  "run_id": "WP3-20261122T003924Z",
+  "run_id": "WP3-20261122T013432Z",
   "schema_version": "5.0",
   "spec_section": "§7",
   "spend_usd": 0.0,
@@ -760,5 +766,5 @@
   "trajectory_score": "maximum unit score over the trajectory's steps",
   "units": 17901,
   "work_package": "WP3",
-  "written_utc": "2026-11-22T00:40:39Z"
+  "written_utc": "2026-11-22T01:36:17Z"
 }

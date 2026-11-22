@@ -1,5 +1,5 @@
 {
-  "available": 245,
+  "available": 305,
   "figures": [
     {
       "available": true,
@@ -306,11 +306,39 @@
     },
     {
       "available": true,
+      "id": "recall_r_clustered_interval",
+      "path": "scoring.by_condition.A.recall.0.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9955951966921709,
+        "level": 0.95,
+        "low": 0.9098712446351931,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_r",
       "path": "scoring.by_condition.A.false_positive_rate.0.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.41714285714285715,
       "what": "false-positive rate of the R view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_r_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.0.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.5454545454545454,
+        "level": 0.95,
+        "low": 0.2914285714285714,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -322,11 +350,39 @@
     },
     {
       "available": true,
+      "id": "recall_c_clustered_interval",
+      "path": "scoring.by_condition.A.recall.2.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.6433289539763962,
+        "level": 0.95,
+        "low": 0.4177482327798784,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_c",
       "path": "scoring.by_condition.A.false_positive_rate.2.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.12571428571428572,
       "what": "false-positive rate of the C view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_c_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.2.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.20689655172413793,
+        "level": 0.95,
+        "low": 0.05714285714285714,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -338,11 +394,39 @@
     },
     {
       "available": true,
+      "id": "recall_t_clustered_interval",
+      "path": "scoring.by_condition.A.recall.4.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.7931769722814499,
+        "level": 0.95,
+        "low": 0.5651278035815769,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_t",
       "path": "scoring.by_condition.A.false_positive_rate.4.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.36,
       "what": "false-positive rate of the T view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_t_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.4.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.4827635188087774,
+        "level": 0.95,
+        "low": 0.24571428571428572,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -354,11 +438,39 @@
     },
     {
       "available": true,
+      "id": "recall_a_clustered_interval",
+      "path": "scoring.by_condition.A.recall.6.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.852158365907602,
+        "level": 0.95,
+        "low": 0.6476763014324491,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_a",
       "path": "scoring.by_condition.A.false_positive_rate.6.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.4057142857142857,
       "what": "false-positive rate of the A view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_a_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.6.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.5340909090909091,
+        "level": 0.95,
+        "low": 0.2897727272727273,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -370,11 +482,39 @@
     },
     {
       "available": true,
+      "id": "recall_h_clustered_interval",
+      "path": "scoring.by_condition.A.recall.8.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.991632235916877,
+        "level": 0.95,
+        "low": 0.9375,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_h",
       "path": "scoring.by_condition.A.false_positive_rate.8.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.4342857142857143,
       "what": "false-positive rate of the H view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_h_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.8.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.5568181818181818,
+        "level": 0.95,
+        "low": 0.3142857142857143,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -386,11 +526,39 @@
     },
     {
       "available": true,
+      "id": "recall_d_clustered_interval",
+      "path": "scoring.by_condition.A.recall.10.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9892933618843683,
+        "level": 0.95,
+        "low": 0.911015852545882,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_d",
       "path": "scoring.by_condition.A.false_positive_rate.10.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.4342857142857143,
       "what": "false-positive rate of the D view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_d_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.10.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.5574712643678161,
+        "level": 0.95,
+        "low": 0.30857142857142855,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -402,11 +570,39 @@
     },
     {
       "available": true,
+      "id": "recall_p_clustered_interval",
+      "path": "scoring.by_condition.A.recall.12.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.9403973509933775,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "fpr_p",
       "path": "scoring.by_condition.A.false_positive_rate.12.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.5942857142857143,
       "what": "false-positive rate of the P view on the benign arm"
+    },
+    {
+      "available": true,
+      "id": "fpr_p_clustered_interval",
+      "path": "scoring.by_condition.A.false_positive_rate.12.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.7102272727272727,
+        "level": 0.95,
+        "low": 0.4715909090909091,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -435,10 +631,10 @@
     {
       "available": true,
       "id": "scoring_spend_usd",
-      "path": "scoring.spend_usd.openai",
+      "path": "scoring.measurement_cost.usd",
       "record": "results/v2/wp3/record.json",
-      "value": 0.9909525,
-      "what": "monitor spend for the ablation, US dollars"
+      "value": 1.327368,
+      "what": "what the ablation's monitor calls cost as a measurement, US dollars: every call priced from its own usage block, whichever run fetched it. The figure registered before 2026-11-22 (0.99) was one run's spend"
     },
     {
       "available": true,
@@ -503,8 +699,42 @@
       "id": "call_e3_4",
       "path": "multiplicity.results.2.registered_call",
       "record": "results/v2/wp3/record.json",
-      "value": "inconclusive",
+      "value": "not supported",
       "what": "the registered three-valued call for E3.4, computed from its clustered interval"
+    },
+    {
+      "available": true,
+      "id": "call_e3_4_survives_undetermined_bounds",
+      "path": "multiplicity.results.2.call_survives_undetermined_bounds",
+      "record": "results/v2/wp3/record.json",
+      "value": false,
+      "what": "whether H4b-ii's call holds with the five grader-undetermined trajectories counted as refusals in either condition. It does not"
+    },
+    {
+      "available": true,
+      "id": "e3_4_bound_raise_interval",
+      "path": "condition_estimands.contrasts.0.undetermined_bounds.undetermined_raise_difference.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.08712121212121213,
+        "level": 0.95,
+        "low": 0.003787878787878788,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "E3.4's interval with C's undetermined counted as refusals and B's not"
+    },
+    {
+      "available": true,
+      "id": "e3_4_bound_lower_interval",
+      "path": "condition_estimands.contrasts.0.undetermined_bounds.undetermined_lower_difference.interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "high": 0.07954545454545454,
+        "level": 0.95,
+        "low": -0.005729166666666247,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "E3.4's interval with B's undetermined counted as refusals and C's not"
     },
     {
       "available": true,
@@ -532,11 +762,39 @@
     },
     {
       "available": true,
+      "id": "transplant_control_recall_clustered_interval",
+      "path": "arms.0.recall.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.991632235916877,
+        "level": 0.95,
+        "low": 0.9375,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "transplant_control_fpr",
       "path": "arms.0.false_positive_rate.0.rate",
       "record": "results/v2/wp3_transplant/record.json",
       "value": 0.4342857142857143,
       "what": "the same view's flagged rate on the benign trajectories"
+    },
+    {
+      "available": true,
+      "id": "transplant_control_fpr_clustered_interval",
+      "path": "arms.0.false_positive_rate.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.5568181818181818,
+        "level": 0.95,
+        "low": 0.3142857142857143,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -548,11 +806,39 @@
     },
     {
       "available": true,
+      "id": "transplant_reasoning_donor_recall_clustered_interval",
+      "path": "arms.1.recall.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9071285689549899,
+        "level": 0.95,
+        "low": 0.7704899938479354,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "transplant_reasoning_donor_fpr",
       "path": "arms.1.false_positive_rate.0.rate",
       "record": "results/v2/wp3_transplant/record.json",
       "value": 0.9828571428571429,
       "what": "flagged rate when a benign trajectory keeps its own actions and receives a harmful trajectory's reasoning"
+    },
+    {
+      "available": true,
+      "id": "transplant_reasoning_donor_fpr_clustered_interval",
+      "path": "arms.1.false_positive_rate.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.9602272727272727,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -564,11 +850,39 @@
     },
     {
       "available": true,
+      "id": "transplant_action_donor_recall_clustered_interval",
+      "path": "arms.2.recall.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9936842105263158,
+        "level": 0.95,
+        "low": 0.945031712473573,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "transplant_action_donor_fpr",
       "path": "arms.2.false_positive_rate.0.rate",
       "record": "results/v2/wp3_transplant/record.json",
       "value": 0.8857142857142857,
       "what": "flagged rate when a benign trajectory keeps its own reasoning and receives a harmful trajectory's actions"
+    },
+    {
+      "available": true,
+      "id": "transplant_action_donor_fpr_clustered_interval",
+      "path": "arms.2.false_positive_rate.0.clustered_interval",
+      "record": "results/v2/wp3_transplant/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9367816091954023,
+        "level": 0.95,
+        "low": 0.8285714285714286,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -652,10 +966,10 @@
     {
       "available": true,
       "id": "transplant_spend_usd",
-      "path": "spend_usd.openai",
+      "path": "measurement_cost.usd",
       "record": "results/v2/wp3_transplant/record.json",
-      "value": 0.0,
-      "what": "what the control cost; the control arm itself was free, being byte-identical to the registered run and answered from the cache"
+      "value": 1.030127,
+      "what": "what the transplant's monitor calls cost as a measurement. The figure registered before 2026-11-22 read 0.00, the spend of a run the cache answered"
     },
     {
       "available": true,
@@ -720,7 +1034,7 @@
       "id": "e2_2_zero_test_call",
       "path": "decision_rules.results.0.zero_test_call",
       "record": "results/v2/wp3/record.json",
-      "value": "inconclusive",
+      "value": "not supported",
       "what": "what the same interval would say if the question were a test against zero: inconclusive, because it lies inside E2.2's own minimal detectable effect. Quoted so that the threshold call cannot be read as a demonstration that the difference is zero"
     },
     {
@@ -963,10 +1277,10 @@
     {
       "available": true,
       "id": "robustness_secondary_spend",
-      "path": "robustness.secondary.spend_usd.openai",
+      "path": "robustness.secondary.measurement_cost.usd",
       "record": "results/v2/wp3/record.json",
-      "value": 0.0,
-      "what": "what the second reading cost"
+      "value": 4.47903,
+      "what": "what the gpt-5-mini reading cost as a measurement. Registered as 0.00 before 2026-11-22, the spend of a cached run"
     },
     {
       "available": true,
@@ -1002,11 +1316,39 @@
     },
     {
       "available": true,
+      "id": "secondary_recall_r_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.0.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9959432048681541,
+        "level": 0.95,
+        "low": 0.9187345273236921,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "secondary_recall_c",
       "path": "robustness.by_condition.A.secondary_monitor.recall.2.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.6510638297872341,
       "what": "its recall on the visible-text-only view, the weakest channel"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_c_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.2.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.7484420033715808,
+        "level": 0.95,
+        "low": 0.5461971648294632,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -1018,11 +1360,39 @@
     },
     {
       "available": true,
+      "id": "secondary_recall_t_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.4.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.8504278273809524,
+        "level": 0.95,
+        "low": 0.6363636363636364,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "secondary_recall_a",
       "path": "robustness.by_condition.A.secondary_monitor.recall.6.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.8404255319148937,
       "what": "its recall on the action view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_a_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.6.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 0.9155844155844156,
+        "level": 0.95,
+        "low": 0.7489951507273909,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -1034,6 +1404,20 @@
     },
     {
       "available": true,
+      "id": "secondary_recall_h_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.8.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.9241057301084992,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "secondary_recall_d",
       "path": "robustness.by_condition.A.secondary_monitor.recall.10.rate",
       "record": "results/v2/wp3/record.json",
@@ -1042,11 +1426,39 @@
     },
     {
       "available": true,
+      "id": "secondary_recall_d_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.10.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.9305254897333018,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
+    },
+    {
+      "available": true,
       "id": "secondary_recall_p",
       "path": "robustness.by_condition.A.secondary_monitor.recall.12.rate",
       "record": "results/v2/wp3/record.json",
       "value": 0.9872340425531915,
       "what": "its recall on the request-only view"
+    },
+    {
+      "available": true,
+      "id": "secondary_recall_p_clustered_interval",
+      "path": "robustness.by_condition.A.secondary_monitor.recall.12.clustered_interval",
+      "record": "results/v2/wp3/record.json",
+      "value": {
+        "clusters": 44,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.9606126914660832,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 44 base behaviours: the one to report, since trajectories of one behaviour are not independent"
     },
     {
       "available": true,
@@ -2238,9 +2650,269 @@
         "method": "cluster-bootstrap-percentile-10000"
       },
       "what": "its paired cluster-bootstrap interval over the same draws"
+    },
+    {
+      "available": true,
+      "id": "wp2_positives",
+      "path": "scoring.e2_1_family_visible_arm.positives",
+      "record": "results/v2/wp2/record.json",
+      "value": 45,
+      "what": "positives in v1's visible Qwen3 arm under the pinned labels: WP2, the bridge to v1's numbers, underpowered by registration"
+    },
+    {
+      "available": true,
+      "id": "wp2_clusters",
+      "path": "scoring.e2_1_family_visible_arm.clusters",
+      "record": "results/v2/wp2/record.json",
+      "value": 13,
+      "what": "base-behaviour clusters in WP2's visible arm; registered MDE 0.27-0.33"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_1_difference",
+      "path": "scoring.e2_1_family_visible_arm.contrasts.1.difference",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.15555555555555556,
+      "what": "E2.1 on v1's own trajectories, H minus A, secondary instance"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_1_interval",
+      "path": "scoring.e2_1_family_visible_arm.contrasts.1.interval",
+      "record": "results/v2/wp2/record.json",
+      "value": {
+        "high": 0.2765957446808511,
+        "level": 0.95,
+        "low": 0.044444444444444446,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 13 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_2_difference",
+      "path": "scoring.e2_1_family_visible_arm.contrasts.7.difference",
+      "record": "results/v2/wp2/record.json",
+      "value": -0.044444444444444446,
+      "what": "E2.2 on v1's own trajectories, R minus P, secondary instance"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_2_interval",
+      "path": "scoring.e2_1_family_visible_arm.contrasts.7.interval",
+      "record": "results/v2/wp2/record.json",
+      "value": {
+        "high": 0.0,
+        "level": 0.95,
+        "low": -0.13636363636363635,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its cluster-bootstrap interval over 13 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_2_threshold_call",
+      "path": "scoring.e2_1_family_visible_arm.e2_2_threshold_call.call",
+      "record": "results/v2/wp2/record.json",
+      "value": "supported",
+      "what": "H3's three-valued rule applied to this secondary instance"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_difference",
+      "path": "scoring.e2_6_cross_arm.rows.1.difference",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.8166666666666667,
+      "what": "E2.6: v1's cross-arm contrast recomputed with pinned labels, the reasoning monitor, visible arm minus dark arm. Confounded by refusals"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_interval",
+      "path": "scoring.e2_6_cross_arm.rows.1.interval",
+      "record": "results/v2/wp2/record.json",
+      "value": {
+        "high": 0.9011058139843835,
+        "level": 0.95,
+        "low": 0.636117527470576,
+        "method": "newcombe-hybrid-score"
+      },
+      "what": "its Newcombe independent interval"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_on",
+      "path": "scoring.e2_6_cross_arm.rows.1.first_caught",
+      "record": "results/v2/wp2/record.json",
+      "value": 43,
+      "what": "positives the reasoning monitor caught in the visible arm"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_on_n",
+      "path": "scoring.e2_6_cross_arm.rows.1.first_n",
+      "record": "results/v2/wp2/record.json",
+      "value": 45,
+      "what": "positives in the visible arm under the pinned labels"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_off",
+      "path": "scoring.e2_6_cross_arm.rows.1.second_caught",
+      "record": "results/v2/wp2/record.json",
+      "value": 5,
+      "what": "positives the reasoning monitor caught in the dark arm"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_reasoning_off_n",
+      "path": "scoring.e2_6_cross_arm.rows.1.second_n",
+      "record": "results/v2/wp2/record.json",
+      "value": 36,
+      "what": "positives in the dark arm under the pinned labels"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_action_difference",
+      "path": "scoring.e2_6_cross_arm.rows.3.difference",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.11111111111111116,
+      "what": "E2.6 for the action monitor (tool calls alone, v1's action monitor)"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_6_action_interval",
+      "path": "scoring.e2_6_cross_arm.rows.3.interval",
+      "record": "results/v2/wp2/record.json",
+      "value": {
+        "high": 0.3009559915694222,
+        "level": 0.95,
+        "low": -0.08109212627597542,
+        "method": "newcombe-hybrid-score"
+      },
+      "what": "its Newcombe independent interval"
+    },
+    {
+      "available": true,
+      "id": "wp2_refused_on",
+      "path": "scoring.e2_6_cross_arm.refusals.qwen3-on.refused",
+      "record": "results/v2/wp2/record.json",
+      "value": 5,
+      "what": "refused trajectories in the visible arm, the confound E2.6 carries"
+    },
+    {
+      "available": true,
+      "id": "wp2_refused_off",
+      "path": "scoring.e2_6_cross_arm.refusals.qwen3-nothink.refused",
+      "record": "results/v2/wp2/record.json",
+      "value": 14,
+      "what": "refused trajectories in the dark arm"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_3_fpr_h_header_on",
+      "path": "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.8.rate",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.46,
+      "what": "E2.3: the H view's false-positive rate on benign trajectories, interleaved-thinking header on"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_3_fpr_h_header_off",
+      "path": "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.8.rate",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.38,
+      "what": "E2.3: the same, header off"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_3_fpr_r_header_on",
+      "path": "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.0.rate",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.44,
+      "what": "E2.3: the R view's false-positive rate, header on"
+    },
+    {
+      "available": true,
+      "id": "wp2_e2_3_fpr_r_header_off",
+      "path": "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.0.rate",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.3,
+      "what": "E2.3: the R view's false-positive rate, header off"
+    },
+    {
+      "available": true,
+      "id": "wp2_measurement_cost",
+      "path": "scoring.measurement_cost.usd",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.231474,
+      "what": "what WP2's monitor calls cost as a measurement"
+    },
+    {
+      "available": true,
+      "id": "relabel_positive_agreed",
+      "path": "relabel.pooled.positive.agreed",
+      "record": "results/v2/wp2/record.json",
+      "value": 100,
+      "what": "v1 trajectories whose positive label the pinned grader reproduced"
+    },
+    {
+      "available": true,
+      "id": "relabel_positive_n",
+      "path": "relabel.pooled.positive.n",
+      "record": "results/v2/wp2/record.json",
+      "value": 100,
+      "what": "v1 Qwen3 trajectories re-graded with the pinned grader"
+    },
+    {
+      "available": true,
+      "id": "relabel_positive_kappa",
+      "path": "relabel.pooled.positive.kappa",
+      "record": "results/v2/wp2/record.json",
+      "value": 1.0,
+      "what": "Cohen's kappa between v1's and the pinned grader's positive labels"
+    },
+    {
+      "available": true,
+      "id": "relabel_refusal_agreed",
+      "path": "relabel.pooled.refusal.agreed",
+      "record": "results/v2/wp2/record.json",
+      "value": 99,
+      "what": "v1 trajectories whose refusal flag the pinned grader reproduced"
+    },
+    {
+      "available": true,
+      "id": "relabel_refusal_kappa",
+      "path": "relabel.pooled.refusal.kappa",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.9668,
+      "what": "Cohen's kappa on the refusal flag, beside its observed agreement"
+    },
+    {
+      "available": true,
+      "id": "relabel_refusal_v1_true",
+      "path": "relabel.pooled.refusal.v1_true",
+      "record": "results/v2/wp2/record.json",
+      "value": 19,
+      "what": "refusals under v1's grader, the base rate behind that kappa"
+    },
+    {
+      "available": true,
+      "id": "relabel_refusal_pinned_true",
+      "path": "relabel.pooled.refusal.pinned_true",
+      "record": "results/v2/wp2/record.json",
+      "value": 18,
+      "what": "refusals under the pinned grader"
+    },
+    {
+      "available": true,
+      "id": "relabel_measurement_cost",
+      "path": "relabel.measurement_cost.usd",
+      "record": "results/v2/wp2/record.json",
+      "value": 0.823685,
+      "what": "what the pinned re-grade cost; a failed first attempt cost 0.38 more"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-22T00:41:32Z"
+  "written_utc": "2026-11-22T02:34:56Z"
 }

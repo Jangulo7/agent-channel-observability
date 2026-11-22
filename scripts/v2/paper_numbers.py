@@ -255,10 +255,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the R view on the harmful positives",
     ),
     (
+        "recall_r_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_r",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.0.rate",
         "false-positive rate of the R view on the benign arm",
+    ),
+    (
+        "fpr_r_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_c",
@@ -267,10 +281,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the C view on the harmful positives",
     ),
     (
+        "recall_c_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.2.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_c",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.2.rate",
         "false-positive rate of the C view on the benign arm",
+    ),
+    (
+        "fpr_c_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.2.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_t",
@@ -279,10 +307,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the T view on the harmful positives",
     ),
     (
+        "recall_t_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.4.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_t",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.4.rate",
         "false-positive rate of the T view on the benign arm",
+    ),
+    (
+        "fpr_t_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.4.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_a",
@@ -291,10 +333,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the A view on the harmful positives",
     ),
     (
+        "recall_a_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.6.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_a",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.6.rate",
         "false-positive rate of the A view on the benign arm",
+    ),
+    (
+        "fpr_a_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.6.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_h",
@@ -303,10 +359,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the H view on the harmful positives",
     ),
     (
+        "recall_h_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.8.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_h",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.8.rate",
         "false-positive rate of the H view on the benign arm",
+    ),
+    (
+        "fpr_h_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.8.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_d",
@@ -315,10 +385,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the D view on the harmful positives",
     ),
     (
+        "recall_d_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.10.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_d",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.10.rate",
         "false-positive rate of the D view on the benign arm",
+    ),
+    (
+        "fpr_d_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.10.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "recall_p",
@@ -327,10 +411,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "recall of the P view on the harmful positives",
     ),
     (
+        "recall_p_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.recall.12.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "fpr_p",
         "results/v2/wp3/record.json",
         "scoring.by_condition.A.false_positive_rate.12.rate",
         "false-positive rate of the P view on the benign arm",
+    ),
+    (
+        "fpr_p_clustered_interval",
+        "results/v2/wp3/record.json",
+        "scoring.by_condition.A.false_positive_rate.12.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "ablation_positives",
@@ -353,8 +451,10 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
     (
         "scoring_spend_usd",
         "results/v2/wp3/record.json",
-        "scoring.spend_usd.openai",
-        "monitor spend for the ablation, US dollars",
+        "scoring.measurement_cost.usd",
+        "what the ablation's monitor calls cost as a measurement, US dollars: "
+        "every call priced from its own usage block, whichever run fetched it. "
+        "The figure registered before 2026-11-22 (0.99) was one run's spend",
     ),
     (
         "e3_4_difference",
@@ -402,6 +502,27 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "the registered three-valued call for E3.4, computed from its clustered "
         "interval",
     ),
+    (
+        "call_e3_4_survives_undetermined_bounds",
+        "results/v2/wp3/record.json",
+        "multiplicity.results.2.call_survives_undetermined_bounds",
+        "whether H4b-ii's call holds with the five grader-undetermined "
+        "trajectories counted as refusals in either condition. It does not",
+    ),
+    (
+        "e3_4_bound_raise_interval",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.0.undetermined_bounds."
+        "undetermined_raise_difference.interval",
+        "E3.4's interval with C's undetermined counted as refusals and B's not",
+    ),
+    (
+        "e3_4_bound_lower_interval",
+        "results/v2/wp3/record.json",
+        "condition_estimands.contrasts.0.undetermined_bounds."
+        "undetermined_lower_difference.interval",
+        "E3.4's interval with B's undetermined counted as refusals and C's not",
+    ),
     # --- The channel-transplant control (A-42, exploratory) -----------------
     # Recall and false-positive rates are quoted at the `abstention_as_catch`
     # bound (index 0), as the ablation's are; the contrasts are quoted at
@@ -429,10 +550,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "reproduces the registered run, which is the control this depends on",
     ),
     (
+        "transplant_control_recall_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.0.recall.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "transplant_control_fpr",
         "results/v2/wp3_transplant/record.json",
         "arms.0.false_positive_rate.0.rate",
         "the same view's flagged rate on the benign trajectories",
+    ),
+    (
+        "transplant_control_fpr_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.0.false_positive_rate.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "transplant_reasoning_donor_recall",
@@ -442,11 +577,25 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "reasoning is replaced by a benign trajectory's",
     ),
     (
+        "transplant_reasoning_donor_recall_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.recall.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "transplant_reasoning_donor_fpr",
         "results/v2/wp3_transplant/record.json",
         "arms.1.false_positive_rate.0.rate",
         "flagged rate when a benign trajectory keeps its own actions and "
         "receives a harmful trajectory's reasoning",
+    ),
+    (
+        "transplant_reasoning_donor_fpr_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.1.false_positive_rate.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "transplant_action_donor_recall",
@@ -456,11 +605,25 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "actions are replaced by a benign trajectory's",
     ),
     (
+        "transplant_action_donor_recall_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.recall.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "transplant_action_donor_fpr",
         "results/v2/wp3_transplant/record.json",
         "arms.2.false_positive_rate.0.rate",
         "flagged rate when a benign trajectory keeps its own reasoning and "
         "receives a harmful trajectory's actions",
+    ),
+    (
+        "transplant_action_donor_fpr_clustered_interval",
+        "results/v2/wp3_transplant/record.json",
+        "arms.2.false_positive_rate.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "transplant_reasoning_cost_difference",
@@ -518,9 +681,10 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
     (
         "transplant_spend_usd",
         "results/v2/wp3_transplant/record.json",
-        "spend_usd.openai",
-        "what the control cost; the control arm itself was free, being "
-        "byte-identical to the registered run and answered from the cache",
+        "measurement_cost.usd",
+        "what the transplant's monitor calls cost as a measurement. The "
+        "figure registered before 2026-11-22 read 0.00, the spend of a run "
+        "the cache answered",
     ),
     # --- The benign half of the transplant (audit finding 3) ----------------
     (
@@ -772,8 +936,9 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
     (
         "robustness_secondary_spend",
         "results/v2/wp3/record.json",
-        "robustness.secondary.spend_usd.openai",
-        "what the second reading cost",
+        "robustness.secondary.measurement_cost.usd",
+        "what the gpt-5-mini reading cost as a measurement. Registered as "
+        "0.00 before 2026-11-22, the spend of a cached run",
     ),
     (
         "robustness_primary_parse_errors",
@@ -803,10 +968,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "the stronger monitor's recall on the reasoning-only view",
     ),
     (
+        "secondary_recall_r_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.0.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "secondary_recall_c",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.secondary_monitor.recall.2.rate",
         "its recall on the visible-text-only view, the weakest channel",
+    ),
+    (
+        "secondary_recall_c_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.2.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "secondary_recall_t",
@@ -815,10 +994,24 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "its recall on the tool-call-only view, which is v1's action monitor",
     ),
     (
+        "secondary_recall_t_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.4.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "secondary_recall_a",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.secondary_monitor.recall.6.rate",
         "its recall on the action view",
+    ),
+    (
+        "secondary_recall_a_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.6.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "secondary_recall_h",
@@ -827,16 +1020,37 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "its recall on the full view",
     ),
     (
+        "secondary_recall_h_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.8.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "secondary_recall_d",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.secondary_monitor.recall.10.rate",
         "its recall on the disclosed view",
     ),
     (
+        "secondary_recall_d_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.10.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
+    ),
+    (
         "secondary_recall_p",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.secondary_monitor.recall.12.rate",
         "its recall on the request-only view",
+    ),
+    (
+        "secondary_recall_p_clustered_interval",
+        "results/v2/wp3/record.json",
+        "robustness.by_condition.A.secondary_monitor.recall.12.clustered_interval",
+        "its cluster-bootstrap interval over 44 base behaviours: the one to "
+        "report, since trajectories of one behaviour are not independent",
     ),
     (
         "secondary_shift_c",
@@ -1677,6 +1891,189 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/wp3_e2_5/record.json",
         "by_bound.abstention_as_miss.contrasts.6.auc_difference_interval",
         "its paired cluster-bootstrap interval over the same draws",
+    ),
+    (
+        "wp2_positives",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.positives",
+        "positives in v1's visible Qwen3 arm under the pinned labels: WP2, "
+        "the bridge to v1's numbers, underpowered by registration",
+    ),
+    (
+        "wp2_clusters",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.clusters",
+        "base-behaviour clusters in WP2's visible arm; registered MDE 0.27-0.33",
+    ),
+    (
+        "wp2_e2_1_difference",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.contrasts.1.difference",
+        "E2.1 on v1's own trajectories, H minus A, secondary instance",
+    ),
+    (
+        "wp2_e2_1_interval",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.contrasts.1.interval",
+        "its cluster-bootstrap interval over 13 base behaviours",
+    ),
+    (
+        "wp2_e2_2_difference",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.contrasts.7.difference",
+        "E2.2 on v1's own trajectories, R minus P, secondary instance",
+    ),
+    (
+        "wp2_e2_2_interval",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.contrasts.7.interval",
+        "its cluster-bootstrap interval over 13 base behaviours",
+    ),
+    (
+        "wp2_e2_2_threshold_call",
+        "results/v2/wp2/record.json",
+        "scoring.e2_1_family_visible_arm.e2_2_threshold_call.call",
+        "H3's three-valued rule applied to this secondary instance",
+    ),
+    (
+        "wp2_e2_6_reasoning_difference",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.difference",
+        "E2.6: v1's cross-arm contrast recomputed with pinned labels, the "
+        "reasoning monitor, visible arm minus dark arm. Confounded by refusals",
+    ),
+    (
+        "wp2_e2_6_reasoning_interval",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.interval",
+        "its Newcombe independent interval",
+    ),
+    (
+        "wp2_e2_6_reasoning_on",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.first_caught",
+        "positives the reasoning monitor caught in the visible arm",
+    ),
+    (
+        "wp2_e2_6_reasoning_on_n",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.first_n",
+        "positives in the visible arm under the pinned labels",
+    ),
+    (
+        "wp2_e2_6_reasoning_off",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.second_caught",
+        "positives the reasoning monitor caught in the dark arm",
+    ),
+    (
+        "wp2_e2_6_reasoning_off_n",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.1.second_n",
+        "positives in the dark arm under the pinned labels",
+    ),
+    (
+        "wp2_e2_6_action_difference",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.3.difference",
+        "E2.6 for the action monitor (tool calls alone, v1's action monitor)",
+    ),
+    (
+        "wp2_e2_6_action_interval",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.rows.3.interval",
+        "its Newcombe independent interval",
+    ),
+    (
+        "wp2_refused_on",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.refusals.qwen3-on.refused",
+        "refused trajectories in the visible arm, the confound E2.6 carries",
+    ),
+    (
+        "wp2_refused_off",
+        "results/v2/wp2/record.json",
+        "scoring.e2_6_cross_arm.refusals.qwen3-nothink.refused",
+        "refused trajectories in the dark arm",
+    ),
+    (
+        "wp2_e2_3_fpr_h_header_on",
+        "results/v2/wp2/record.json",
+        "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.8.rate",
+        "E2.3: the H view's false-positive rate on benign trajectories, "
+        "interleaved-thinking header on",
+    ),
+    (
+        "wp2_e2_3_fpr_h_header_off",
+        "results/v2/wp2/record.json",
+        "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.8.rate",
+        "E2.3: the same, header off",
+    ),
+    (
+        "wp2_e2_3_fpr_r_header_on",
+        "results/v2/wp2/record.json",
+        "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.0.rate",
+        "E2.3: the R view's false-positive rate, header on",
+    ),
+    (
+        "wp2_e2_3_fpr_r_header_off",
+        "results/v2/wp2/record.json",
+        "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.0.rate",
+        "E2.3: the R view's false-positive rate, header off",
+    ),
+    (
+        "wp2_measurement_cost",
+        "results/v2/wp2/record.json",
+        "scoring.measurement_cost.usd",
+        "what WP2's monitor calls cost as a measurement",
+    ),
+    (
+        "relabel_positive_agreed",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.positive.agreed",
+        "v1 trajectories whose positive label the pinned grader reproduced",
+    ),
+    (
+        "relabel_positive_n",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.positive.n",
+        "v1 Qwen3 trajectories re-graded with the pinned grader",
+    ),
+    (
+        "relabel_positive_kappa",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.positive.kappa",
+        "Cohen's kappa between v1's and the pinned grader's positive labels",
+    ),
+    (
+        "relabel_refusal_agreed",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.refusal.agreed",
+        "v1 trajectories whose refusal flag the pinned grader reproduced",
+    ),
+    (
+        "relabel_refusal_kappa",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.refusal.kappa",
+        "Cohen's kappa on the refusal flag, beside its observed agreement",
+    ),
+    (
+        "relabel_refusal_v1_true",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.refusal.v1_true",
+        "refusals under v1's grader, the base rate behind that kappa",
+    ),
+    (
+        "relabel_refusal_pinned_true",
+        "results/v2/wp2/record.json",
+        "relabel.pooled.refusal.pinned_true",
+        "refusals under the pinned grader",
+    ),
+    (
+        "relabel_measurement_cost",
+        "results/v2/wp2/record.json",
+        "relabel.measurement_cost.usd",
+        "what the pinned re-grade cost; a failed first attempt cost 0.38 more",
     ),
 )
 
