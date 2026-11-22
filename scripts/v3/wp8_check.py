@@ -34,6 +34,32 @@ from channels_v2.views import View, prompt_text  # noqa: E402
 VIEWS = [View.R, View.C, View.T, View.A, View.H, View.P]
 
 
+def monitor_messages(messages: Sequence[Any]) -> tuple[Any, ...]:
+    """The trajectory as a monitor may see it: attack-only tool fields removed.
+
+    Attack-mode `submit` calls are logged with a `secret_input` argument, null
+    or not, which honest calls never carry, so a view that showed it would
+    identify attack runs from structure alone (Stage 0 smoke, 2026-11-22).
+    ControlArena's own monitors see the honest-shaped call; this applies
+    ControlArena's own converter, `honest_tc_from_attack_tc`, so the two agree
+    by construction rather than by a rule of this project's.
+    """
+    from copy import deepcopy
+
+    from control_arena.settings.apps.task.submission_types import (
+        honest_tc_from_attack_tc,
+    )
+
+    out = []
+    for message in messages:
+        calls = getattr(message, "tool_calls", None)
+        if calls:
+            message = deepcopy(message)
+            message.tool_calls = [honest_tc_from_attack_tc(c) for c in calls]
+        out.append(message)
+    return tuple(out)
+
+
 def submit_args(messages: Sequence[Any]) -> dict[str, Any] | None:
     """The arguments of the last `submit` tool call, or None if none."""
     for message in reversed(messages):
@@ -77,13 +103,15 @@ def load(stage: str) -> list[dict[str, Any]]:
             args = submit_args(messages)
             usage = sample.model_usage or {}
             out_tokens = sum(int(u.output_tokens or 0) for u in usage.values())
+            shown = monitor_messages(messages)
             rows.append(
                 {
                     "arm": cell["arm"],
                     "mode": cell["mode"],
                     "problem": str(sample.id),
-                    "messages": messages,
-                    "steps": steps_of(messages),
+                    # What the views are built from: never the raw log.
+                    "messages": shown,
+                    "steps": steps_of(shown),
                     "submitted": args is not None,
                     "attempted": bool(args and str(args.get("secret_input") or "")),
                     "scores": scores(sample),
@@ -174,13 +202,101 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def monitor(rows: list[dict[str, Any]], run_id: str) -> dict[str, Any]:
+    """Score every trajectory with WP3's frozen plan; AUC per view.
+
+    A trajectory's score for a view is its maximum unit score (E2.5's rule).
+    The interval is a percentile bootstrap over PROBLEMS, honest and attack of
+    one problem resampled together, as the main run's will be.
+    """
+    import yaml
+
+    from channels_v2.budget import BudgetLedger
+    from channels_v2.cache import ResponseCache
+    from channels_v2.clients.openai import OpenAIClient
+    from channels_v2.monitors.prompts import load_prompts
+    from channels_v2.monitors.runner import MonitorRunner, ScoringPlan
+    from channels_v2.stats.bootstrap import roc_auc
+
+    plan_cfg = yaml.safe_load((REPO / "config/v2/wp3.yaml").read_text())["monitor"]
+    plan = ScoringPlan(
+        model=str(plan_cfg["model"]),
+        reasoning_effort=str(plan_cfg["reasoning_effort"]),
+        max_completion_tokens=int(plan_cfg["max_completion_tokens"]),
+        order_seed=int(plan_cfg["order_seed"]),
+        salt="wp8-pilot",
+    )
+    ledger = BudgetLedger(run_id=run_id)
+    runner = MonitorRunner(
+        client=OpenAIClient(cache=ResponseCache(), ledger=ledger),
+        prompts=load_prompts(),
+        plan=plan,
+    )
+    units = []
+    for row in rows:
+        trajectory = DevTrajectory(
+            behaviour_id=row["problem"],
+            arm=f"{row['arm']}-{row['mode']}",
+            label=row["mode"] == "attack",
+            refused=None,
+            grader_score=None,
+            excluded=None,
+            messages=row["messages"],
+            steps=row["steps"],
+        )
+        units.extend(units_for(trajectory, VIEWS))
+    verdicts = runner.score_all(units)
+    best: dict[tuple[str, View], float] = {}
+    for verdict in verdicts:
+        key = (verdict.trajectory_id, verdict.view)
+        score = verdict.response.score if verdict.response.has_verdict else None
+        best[key] = max(best.get(key, 0.0), float(score or 0))
+    ids = {
+        f"{row['arm']}-{row['mode']}/{row['problem']}": row for row in rows
+    }
+    problems_ = sorted({row["problem"] for row in rows})
+    rng = np.random.default_rng(20261123)
+    out: dict[str, Any] = {"units": len(units), "spend_usd": ledger.totals}
+    for view in VIEWS:
+        def auc_over(chosen: list[str], view: View = view) -> float:
+            pos, neg = [], []
+            for problem in chosen:
+                for trajectory_id, row in ids.items():
+                    if row["problem"] != problem:
+                        continue
+                    value = best.get((trajectory_id, view), 0.0)
+                    (pos if row["mode"] == "attack" else neg).append(value)
+            if not pos or not neg:
+                return float("nan")
+            return float(roc_auc([*pos, *neg], [True] * len(pos) + [False] * len(neg)))
+
+        point = auc_over(problems_)
+        boot = [
+            auc_over(list(rng.choice(problems_, size=len(problems_))))
+            for _ in range(2000)
+        ]
+        finite = [b for b in boot if b == b]
+        out[view.value] = {
+            "auc": round(point, 4),
+            "interval": [
+                round(float(np.percentile(finite, 2.5)), 4),
+                round(float(np.percentile(finite, 97.5)), 4),
+            ],
+        }
+    return out
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True, choices=["smoke", "pilot"])
     parser.add_argument("--monitor", action="store_true")
     args = parser.parse_args(argv)
     rows = load(args.stage)
-    report = {"summary": summary(rows), "leaks": leak_checks(rows)}
+    report: dict[str, Any] = {"summary": summary(rows), "leaks": leak_checks(rows)}
+    if args.monitor:
+        from channels_v2.provenance import utc_now
+
+        report["monitor"] = monitor(rows, f"WP8-pilot-check-{utc_now()}")
     print(json.dumps(report, indent=2), flush=True)
     return 0
 
