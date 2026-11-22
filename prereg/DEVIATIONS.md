@@ -1879,3 +1879,12 @@ from Holm's verdict.
   `SCHEMA_COVERED_RECORDS` gains the new record. Describes, computes nothing.
 - **Cost.** The first WP5 run cost USD 0.0764 over four runs; this is one more
   of the same size.
+- **Addendum, 2026-11-22.** The first attempt (run `WP5-20261121T235922Z`, a
+  one-repeat smoke run) failed on every call with HTTP 401: the OpenRouter key
+  in `.env` has expired (`"API key expired."`, from OpenRouter's own key
+  endpoint). Six failed calls, zero spend, are in the ledger as `api_error`; no
+  response was received and nothing was measured, so the smoke output was
+  discarded rather than written up. **H6 therefore still has only the
+  confounded first run.** The re-run needs a renewed key, then
+  `python scripts/v2/wp5.py --config config/v2/wp5_v1_parameters.yaml`, and its
+  record re-joins `SCHEMA_COVERED_RECORDS`.

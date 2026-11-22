@@ -65,7 +65,9 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp4/selection.json",
     # WP5 (H6): v1's two contrasts re-probed eight weeks on.
     "wp5/record.json",
-    "wp5_v1_parameters/record.json",
+    # "wp5_v1_parameters/record.json" joins this list when its run lands:
+    # the first attempt (2026-11-22) failed on an expired OpenRouter key.
+    # DEVIATIONS.md B-4.
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
