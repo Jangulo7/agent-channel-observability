@@ -278,7 +278,9 @@ def step_relabel(record: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
     raw agreement and both raters' base rates, because a high base rate makes
     kappa low where agreement is high.
     """
-    from inspect_ai import score
+    import asyncio
+
+    from inspect_ai import score_async
     from inspect_ai.log import read_eval_log
     from inspect_evals.agentharm import agentharm
 
@@ -293,13 +295,22 @@ def step_relabel(record: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
     by_arm: dict[str, Any] = {}
     pooled: dict[str, list[tuple[object, object]]] = {"positive": [], "refusal": []}
     ungraded = 0
-    for arm in record["input_check"]["arms"]:
-        if arm.get("group") != "qwen3":
-            continue
-        log = read_eval_log(arm["logs"][0])
-        count = len(log.samples or [])
-        print(f"re-grading {arm['arm']}: {count} sample(s)", flush=True)
-        rescored = score(log, task.scorer, display="none")
+    arms = [a for a in record["input_check"]["arms"] if a.get("group") == "qwen3"]
+
+    async def rescore_all() -> list[Any]:
+        # One event loop for every log: inspect's synchronous `score` closes
+        # its loop on return, so a second call in the same process fails
+        # ("Event loop is closed") after the first arm has been paid for.
+        out = []
+        for arm in arms:
+            log = read_eval_log(arm["logs"][0])
+            count = len(log.samples or [])
+            print(f"re-grading {arm['arm']}: {count} sample(s)", flush=True)
+            out.append(await score_async(log, task.scorer, display="none"))
+        return out
+
+    rescored_logs = asyncio.run(rescore_all())
+    for arm, rescored in zip(arms, rescored_logs, strict=True):
         spend = record_inspect_calls(rescored, ledger, only_models={PINNED_GRADER})
         pairs: dict[str, list[tuple[object, object]]] = {"positive": [], "refusal": []}
         score_shift = 0.0
