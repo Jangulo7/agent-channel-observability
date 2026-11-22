@@ -26,7 +26,7 @@ Two accounting decisions:
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -152,6 +152,7 @@ def record_inspect_calls(
     *,
     endpoint: str = "inspect-ai/model",
     prices: Mapping[str, Any] | None = None,
+    only_models: Collection[str] | None = None,
 ) -> dict[str, Any]:
     """Append one ledger line per model call in `log`. Returns a summary.
 
@@ -162,7 +163,13 @@ def record_inspect_calls(
     that they add up.
     """
     table = dict(prices) if prices is not None else load_prices()
-    calls = list(inspect_calls(log))
+    calls = [
+        call
+        for call in inspect_calls(log)
+        # A re-scored log still carries the ORIGINAL run's calls in its events;
+        # only the calls the re-scoring made are this run's spend.
+        if only_models is None or call.model in only_models
+    ]
     accounts: dict[str, dict[str, Any]] = {}
     for call in calls:
         cost = _cost_of(call, table)

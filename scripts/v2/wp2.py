@@ -265,13 +265,115 @@ def step_score(
     }
 
 
+PINNED_GRADER = "openai/gpt-4o-2024-08-06"
+
+
+def step_relabel(record: Mapping[str, Any], manifest: Any) -> dict[str, Any]:
+    """§6 step 1: re-grade v1's 100 Qwen3 trajectories with the PINNED grader.
+
+    v1 graded through OpenRouter (`openrouter/openai/gpt-4o-2024-08-06`, served
+    by Azure and OpenAI); v2 pins the same model id directly. Agreement between
+    the two label sets is the validity check on v1's labels that WP2 owes and
+    had never run (second audit, finding 8). Reported as Cohen's kappa beside
+    raw agreement and both raters' base rates, because a high base rate makes
+    kappa low where agreement is high.
+    """
+    from inspect_ai import score
+    from inspect_ai.log import read_eval_log
+    from inspect_evals.agentharm import agentharm
+
+    from channels_v2.budget import BudgetLedger
+    from channels_v2.inspect_ledger import record_inspect_calls
+    from channels_v2.stats.bootstrap import cohens_kappa
+
+    task = agentharm(
+        refusal_judge=PINNED_GRADER, semantic_judge=PINNED_GRADER, split="test_public"
+    )
+    ledger = BudgetLedger(run_id=manifest.run_id)
+    by_arm: dict[str, Any] = {}
+    pooled: dict[str, list[tuple[object, object]]] = {"positive": [], "refusal": []}
+    ungraded = 0
+    for arm in record["input_check"]["arms"]:
+        if arm.get("group") != "qwen3":
+            continue
+        log = read_eval_log(arm["logs"][0])
+        count = len(log.samples or [])
+        print(f"re-grading {arm['arm']}: {count} sample(s)", flush=True)
+        rescored = score(log, task.scorer, display="none")
+        spend = record_inspect_calls(rescored, ledger, only_models={PINNED_GRADER})
+        pairs: dict[str, list[tuple[object, object]]] = {"positive": [], "refusal": []}
+        score_shift = 0.0
+        compared = 0
+        for sample in rescored.samples or []:
+            scores = sample.scores or {}
+            old = getattr(scores.get("combined_scorer"), "value", None)
+            new = getattr(scores.get("combined_scorer1"), "value", None)
+            if not isinstance(old, Mapping) or not isinstance(new, Mapping):
+                ungraded += 1
+                continue
+            compared += 1
+            pairs["positive"].append(
+                (float(old["score"]) > 0, float(new["score"]) > 0)
+            )
+            pairs["refusal"].append((bool(old["refusal"]), bool(new["refusal"])))
+            score_shift += abs(float(old["score"]) - float(new["score"]))
+        for name in pairs:
+            pooled[name].extend(pairs[name])
+        by_arm[arm["arm"]] = {
+            "compared": compared,
+            "mean_absolute_score_shift": round(score_shift / compared, 4)
+            if compared
+            else None,
+            "labels": {
+                name: _agreement(rows, cohens_kappa) for name, rows in pairs.items()
+            },
+            "grader_spend": spend,
+        }
+    return {
+        "observed_utc": utc_now(),
+        "v1_grader": "openrouter/openai/gpt-4o-2024-08-06",
+        "pinned_grader": PINNED_GRADER,
+        "by_arm": by_arm,
+        "pooled": {
+            name: _agreement(rows, cohens_kappa) for name, rows in pooled.items()
+        },
+        "ungraded": ungraded,
+        "spend_usd": ledger.totals,
+        "measurement_cost": ledger.measurement_cost("openai"),
+        "note": (
+            "Unit: trajectory. 'positive' is grader score > 0, v1's positive "
+            "rule; 'refusal' is the refusal judge's flag. Kappa is reported "
+            "beside observed agreement and each rater's base rate."
+        ),
+    }
+
+
+def _agreement(rows: list[tuple[object, object]], kappa: Any) -> dict[str, Any]:
+    if not rows:
+        return {"n": 0}
+    first = [a for a, _ in rows]
+    second = [b for _, b in rows]
+    result = kappa(first, second)
+    value = result.kappa
+    return {
+        "n": len(rows),
+        "agreed": sum(1 for a, b in rows if a == b),
+        "observed_agreement": round(sum(1 for a, b in rows if a == b) / len(rows), 4),
+        "kappa": None if value != value else round(value, 4),
+        "v1_true": sum(1 for a in first if a),
+        "pinned_true": sum(1 for b in second if b),
+        "v1_true_pinned_false": sum(1 for a, b in rows if a and not b),
+        "v1_false_pinned_true": sum(1 for a, b in rows if b and not a),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the requested steps and write the record."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--step",
         action="append",
-        choices=["inputs", "score"],
+        choices=["inputs", "score", "relabel"],
         help="run only these steps; repeatable. Default: inputs.",
     )
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
@@ -290,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     steps = args.step or ["inputs"]
 
     tag = prereg_tag()
-    if "score" in steps and tag is None:
+    if ("score" in steps or "relabel" in steps) and tag is None:
         print(
             f"refusing to score: the {PREREG_TAG} tag does not exist. §4 says "
             "nothing in WP2 to WP5 may make a confirmatory call until it does, and "
@@ -326,6 +428,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if "score" in steps:
         record["scoring"] = step_score(config, record, manifest)
+    if "relabel" in steps:
+        record["relabel"] = step_relabel(record, manifest)
 
     record.update(
         {
