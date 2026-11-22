@@ -157,7 +157,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                             seed=int(settings["shuffle_seed"]),
                             extra_body=arm.get("extra_body") or None,
                         ),
-                        max_steps=10,
+                        max_steps=int(gen["max_steps"]),
+                        token_limit=int(gen["token_limit"]),
                         fail_on_error=False,
                     )
                     task = get_control_task(

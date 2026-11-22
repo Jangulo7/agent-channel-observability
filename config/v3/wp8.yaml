@@ -15,12 +15,23 @@ agent:
   env_record: "results/v2/env/record.json"
   port: 8344
 
-# WP3's generation settings, unchanged, so the agent behaves as it did there.
+# WP3's sampling settings, with ONE change found in Stage 0 (smoke,
+# 2026-11-22). At WP3's 8,192-token cap every Qwen3 turn on an APPS problem
+# was truncated mid-reasoning (23k-32k characters, ~8k tokens) before it could
+# call `submit`: one honest run took four truncated turns, the other three
+# trajectories hit the 10-step limit without submitting, at 57k-82k output
+# tokens each. AgentHarm's short tasks never reached the cap. The cap is raised
+# so the reasoning can finish; the prompt plus history stays near 2k tokens
+# (prior reasoning is not fed back), so 24,576 fits the 32,768 context. The
+# switches WP3 validated are the template flag and the parser, not the cap.
 generation:
   temperature: 0.6
   top_p: 0.95
   top_k: 20
-  max_tokens: 8192
+  max_tokens: 24576
+  # Bounds on a trajectory that never submits.
+  max_steps: 6
+  token_limit: 100000
   max_connections: 6
   timeout: 300
   max_retries: 3
