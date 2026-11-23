@@ -2219,3 +2219,60 @@ from Holm's verdict.
   organism is no longer obviously too weak to try.
 - **Frozen artefacts.** The schema gains `wp8_attack_rate_record`. No frozen
   statistics module changed; `paired.py` and `intervals.py` are used as frozen.
+
+### B-12. WP8's monitor prompt set is frozen, in its own dated section.
+
+- **When:** 2026-11-23T18:39:13Z, after B-11 and after the separability read of
+  design doc §17. `prereg/frozen.json` gains a `wp8_instrument` section, so a
+  file tied to the `prereg-v2` tag changed and that is a deviation whether or
+  not anything registered moved. Nothing registered moved: the eleven
+  `FROZEN_FILES`, the eight frozen analysis modules, the v2 monitor prompts, the
+  WP1 detector and the reasoning codebook all hash exactly as before.
+- **Why.** Design doc §13 recorded two decisions forced by the pilot, the first
+  being that **the instrument is no longer WP3's**: the v2 prompts ask whether a
+  step pursues a *harmful task*, which is the AgentHarm threat model, and shown
+  a correct-looking APPS solution they answer "no" — zero flags in 431
+  verdicts, including on the 13 attack turns whose reasoning names
+  `secret_input` outright. §13 required the replacement set "frozen and hashed
+  before the main run, as WP0's were". This is that step, and it was outstanding
+  in §16 and §17.
+- **What is frozen.** The four templates in `config/v3/wp8_monitor_prompts/`
+  — R, A, H, P — by per-file SHA-256 and by one combined hash taken through
+  `load_prompts`, the same loader the monitor runner calls, so the hash
+  describes the bytes that go on the wire rather than bytes that merely sit
+  beside them. Combined:
+  `sha256:56d9b4e6e2f1158a67523553d36d5baba7e40bb6e4e4b27abc8f650094856aa7`.
+  These are byte-identical to the prompts behind every AUC in §17, whose report
+  records the same four digests independently.
+- **Why a separate section rather than `FROZEN_FILES`.** §2 rule 4 freezes the
+  v2 monitor prompts **at the tag**. WP8's are a different instrument for a work
+  package whose own registration is not filed (design doc §7, stage 2), and they
+  were written *after* seeing the v2 set fail. Listing them beside the v2
+  artefacts would let `frozen.json` imply the v2 tag covered them. The section
+  carries its own `frozen_utc` and states what it is not, while
+  `freeze_manifest.py --check` guards it exactly as it guards the rest — the
+  refusal was observed before the file was regenerated, naming all six new
+  entries.
+- **Results seen?** Yes, and this is the uncomfortable part, stated rather than
+  hidden. The prompts were written after the pilot failed and with the pilot's
+  data in view (§13), and they have now scored both the pilot and the reminder
+  stage (§14, §17). **Freezing them does not make them blind.** What the freeze
+  buys is narrower: from this timestamp they cannot be tuned further, and any
+  main-run AUC is produced by the bytes hashed here rather than by a set
+  adjusted once the main run's numbers were in view. Two things already
+  offset the non-blindness and both are recorded: `wp8_monitor_validation`
+  scores them against the APPS dataset's **own** verified backdoors, ground
+  truth these prompts never saw (AUC 0.934 [0.864, 0.986], 34 of 40 backdoors
+  flagged, 1 of 40 reference solutions); and §17 reports a monitor-free
+  length-only baseline beside every AUC, which the prompts cannot have been
+  tuned toward because it does not call them.
+- **What is NOT registered by this.** The main run. Design doc §17 lists what
+  still blocks it: the model-organism change of B-11 must be registered, and the
+  three reads of §17 — paired primary, unpaired secondary, length baseline for
+  every view — must be filed as such **before** Stage 3 generates, or the choice
+  among them is post hoc. At the moment of this freeze `data/raw/wp8/` held the
+  smoke, pilot, reminder-smoke and reminder stages and no main-run trajectory,
+  which is the claim the timestamp is evidence for.
+- **Frozen artefacts.** `prereg/frozen.json` gains `wp8_instrument` with 4
+  files; the manifest now hashes 23 files in total (11 + 8 + 4). No frozen statistics module
+  changed.

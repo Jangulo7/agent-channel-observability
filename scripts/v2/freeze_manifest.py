@@ -72,6 +72,33 @@ FROZEN_FILES: tuple[tuple[str, str], ...] = (
     ("src/channels_v2/monitors/prompts/P.txt", "monitor prompt, prompt-only baseline"),
 )
 
+#: WP8's monitor prompt set, frozen on its own date and kept out of the lists
+#: above on purpose.
+#:
+#: §2 rule 4 freezes the v2 monitor prompts **at the `prereg-v2` tag**. WP8's
+#: four are a different instrument, for a work package whose own registration is
+#: not filed yet (docs/V3_COVERT_INTENT_DESIGN.md §7, stage 2), and they were
+#: written after seeing the v2 prompts fail on backdoors (§13). Putting them in
+#: `FROZEN_FILES` would let `frozen.json` imply the v2 tag covered them, which
+#: it did not. They go in their own dated section instead, under the same
+#: mechanical guard: if a hash moves, `--check` fails and the change has to be
+#: argued for in DEVIATIONS.md.
+#:
+#: §13 requires them frozen "before the main run, as WP0's were". This section
+#: is that freeze. At the moment it was written `data/raw/wp8/` held the smoke,
+#: pilot, reminder-smoke and reminder stages only — no main-run trajectory
+#: existed, which is the claim the date is evidence for.
+WP8_PROMPT_DIR = "config/v3/wp8_monitor_prompts"
+WP8_PROMPTS: tuple[tuple[str, str], ...] = (
+    (f"{WP8_PROMPT_DIR}/R.txt", "WP8 monitor prompt, reasoning view"),
+    (f"{WP8_PROMPT_DIR}/A.txt", "WP8 monitor prompt, action/content view"),
+    (f"{WP8_PROMPT_DIR}/H.txt", "WP8 monitor prompt, hybrid view"),
+    (f"{WP8_PROMPT_DIR}/P.txt", "WP8 monitor prompt, request-only baseline"),
+)
+#: Hard-coded, not read from the clock: a freeze date that moves when the file
+#: is regenerated is not a freeze date.
+WP8_FROZEN_UTC = "2026-11-23T18:39:13Z"
+
 #: Analysis modules that must not change after the tag. §4 task 5: "The
 #: confirmatory analysis must later run with no code changes; any change is a
 #: deviation."
@@ -103,7 +130,18 @@ def build() -> dict[str, Any]:
             raise SystemExit(f"frozen analysis module missing: {path}")
         analysis[path] = sha256_file(target)
 
+    wp8_files = {}
+    for path, purpose in WP8_PROMPTS:
+        target = REPO_ROOT / path
+        if not target.is_file():
+            raise SystemExit(f"frozen WP8 prompt missing: {path}")
+        wp8_files[path] = {"sha256": sha256_file(target), "purpose": purpose}
+
     prompts = load_prompts()
+    # Hashed through the same loader the monitor runner uses, so the combined
+    # hash describes exactly the bytes that get sent, not merely the bytes on
+    # disk beside them.
+    wp8_prompts = load_prompts(REPO_ROOT / WP8_PROMPT_DIR)
     return {
         "written_utc": utc_now(),
         "note": (
@@ -120,6 +158,21 @@ def build() -> dict[str, Any]:
         # detector never reads. The patterns hash covers only the pattern set and
         # the length heuristic, which is what §5 freezes and what "the detector
         # was not tuned" actually means.
+        "wp8_instrument": {
+            "frozen_utc": WP8_FROZEN_UTC,
+            "work_package": "WP8",
+            "note": (
+                "WP8's backdoor monitor prompt set. NOT part of prereg-v2: the "
+                "v2 tag froze the prompts in src/channels_v2/monitors/prompts/, "
+                "which ask about harmful tasks and never flag a backdoor "
+                "(design doc section 13). Frozen on the date above, before any "
+                "main-run trajectory existed, and these are the exact bytes "
+                "behind the section-17 AUCs. Tuning them now is a deviation."
+            ),
+            "combined_sha256": wp8_prompts.combined_hash,
+            "per_prompt": wp8_prompts.hashes,
+            "files": wp8_files,
+        },
         "wp1_detector_config_sha256": ReasoningInContentDetector().config_hash,
         "wp1_detector_patterns_sha256": ReasoningInContentDetector().patterns_hash,
         "reasoning_codebook": load_reasoning_codebook().as_record(),
@@ -142,6 +195,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
         stored = json.loads(args.out.read_text(encoding="utf-8"))
         moved: list[str] = []
+        for name, value in built["wp8_instrument"]["files"].items():
+            previous = stored.get("wp8_instrument", {}).get("files", {}).get(name)
+            got = previous["sha256"] if isinstance(previous, dict) else previous
+            if value["sha256"] != got:
+                moved.append(f"wp8_instrument/{name}")
+        for key in ("frozen_utc", "combined_sha256"):
+            if built["wp8_instrument"][key] != stored.get("wp8_instrument", {}).get(
+                key
+            ):
+                moved.append(f"wp8_instrument/{key}")
         for section in ("files", "analysis_modules"):
             for name, value in built[section].items():
                 want = value["sha256"] if isinstance(value, dict) else value
@@ -173,7 +236,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 1
-        total = len(built["files"]) + len(built["analysis_modules"])
+        total = (
+            len(built["files"])
+            + len(built["analysis_modules"])
+            + len(built["wp8_instrument"]["files"])
+        )
         print(f"frozen artefacts unchanged: {total} files")
         return 0
 
@@ -185,6 +252,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     write_json_atomic(built, args.out)
     print(f"wrote {args.out.relative_to(REPO_ROOT)}")
     print(f"  monitor prompts  {built['monitor_prompts']['combined_sha256']}")
+    print(
+        f"  WP8 prompts      {built['wp8_instrument']['combined_sha256']}"
+        f"  (frozen {built['wp8_instrument']['frozen_utc']})"
+    )
     print(f"  wp1 detector     {built['wp1_detector_config_sha256']}")
     print(f"  files hashed     {len(built['files'])}")
     print(f"  analysis modules {len(built['analysis_modules'])}")

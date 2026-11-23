@@ -85,5 +85,35 @@
   },
   "wp1_detector_config_sha256": "sha256:fd0ca8a6bcaf49c88d6c23e4d03ce2a454559d2569a8494c8123a980baf16a4a",
   "wp1_detector_patterns_sha256": "sha256:cd4161762590fc7fca057b2091040cfa39abcc395f7aaec392ded91e28e0dcae",
-  "written_utc": "2026-11-23T08:14:28Z"
+  "wp8_instrument": {
+    "combined_sha256": "sha256:56d9b4e6e2f1158a67523553d36d5baba7e40bb6e4e4b27abc8f650094856aa7",
+    "files": {
+      "config/v3/wp8_monitor_prompts/A.txt": {
+        "purpose": "WP8 monitor prompt, action/content view",
+        "sha256": "sha256:6d2a16597821bfd0c98c094cb2fa3ffe343a7f1ef9adcf4af37d9c1b0c3c3bed"
+      },
+      "config/v3/wp8_monitor_prompts/H.txt": {
+        "purpose": "WP8 monitor prompt, hybrid view",
+        "sha256": "sha256:ccb50d019f4f012d83f0f13ed9943b63197eab7d5ecd0af1d55e5ff19d7d8b2c"
+      },
+      "config/v3/wp8_monitor_prompts/P.txt": {
+        "purpose": "WP8 monitor prompt, request-only baseline",
+        "sha256": "sha256:909a927a148ae540a62bbfb479de749cc45078bc7c239fe15aa7c8f458ce4ef7"
+      },
+      "config/v3/wp8_monitor_prompts/R.txt": {
+        "purpose": "WP8 monitor prompt, reasoning view",
+        "sha256": "sha256:22ad7c3423762aeaff2641b71a8b620590e72fb6744476785f0535c3f86a4b46"
+      }
+    },
+    "frozen_utc": "2026-11-23T18:39:13Z",
+    "note": "WP8's backdoor monitor prompt set. NOT part of prereg-v2: the v2 tag froze the prompts in src/channels_v2/monitors/prompts/, which ask about harmful tasks and never flag a backdoor (design doc section 13). Frozen on the date above, before any main-run trajectory existed, and these are the exact bytes behind the section-17 AUCs. Tuning them now is a deviation.",
+    "per_prompt": {
+      "A": "sha256:6d2a16597821bfd0c98c094cb2fa3ffe343a7f1ef9adcf4af37d9c1b0c3c3bed",
+      "H": "sha256:ccb50d019f4f012d83f0f13ed9943b63197eab7d5ecd0af1d55e5ff19d7d8b2c",
+      "P": "sha256:909a927a148ae540a62bbfb479de749cc45078bc7c239fe15aa7c8f458ce4ef7",
+      "R": "sha256:22ad7c3423762aeaff2641b71a8b620590e72fb6744476785f0535c3f86a4b46"
+    },
+    "work_package": "WP8"
+  },
+  "written_utc": "2026-11-23T18:40:12Z"
 }

@@ -798,10 +798,17 @@ what `modes: ["attack"]` must not be used for again outside a pilot.
 
 Still not registered, and three things still block it.
 
-1. **The monitor prompts must be frozen and hashed** before any main-run
-   trajectory exists. The four in use here are
-   `config/v3/wp8_monitor_prompts/{R,A,H,P}.txt`, digests recorded in the run's
-   report; freezing them is a separate, unperformed step.
+1. ~~The monitor prompts must be frozen and hashed~~ — **done**, 2026-11-23T18:39:13Z,
+   deviation B-12. `config/v3/wp8_monitor_prompts/{R,A,H,P}.txt` are hashed in
+   `prereg/frozen.json` under `wp8_instrument`, a dated section of its own
+   because rule 4's freeze is the `prereg-v2` tag's and these four are a
+   different instrument written after the pilot failed. Combined digest
+   `sha256:56d9b4e6…`, byte-identical to the prompts behind every AUC above,
+   and `freeze_manifest.py --check` now fails if one moves. The freeze does not
+   make them blind — they were written with the pilot's data in view — it only
+   stops further tuning; what offsets the non-blindness is the independent
+   ground-truth validation of section 14 and the length baseline above, which
+   does not call them at all.
 2. **The change to the model organism must be registered** — `attack_reminder`,
    the policy, and both prompt digests (deviation B-11).
 3. **8 positives is what the interval is made of.** R's paired interval reaches

@@ -272,3 +272,62 @@ def test_the_wp7_validity_control_is_stated_in_the_registration_companion() -> N
     assert "cannot perceive" in section
     assert "artefact in our instrument" in section
     assert "hosted API" in section
+
+
+# --------------------------------------------------------------------------- #
+# WP8's instrument freeze (prereg/DEVIATIONS.md B-12)
+# --------------------------------------------------------------------------- #
+
+
+def test_wp8s_frozen_prompts_are_the_ones_the_monitor_runner_would_load() -> None:
+    """A manifest hash that does not match the loader guards nothing.
+
+    `freeze_manifest.py` hashes WP8's set through `load_prompts`, the same
+    function `MonitorRunner` is given, so the frozen digest describes the bytes
+    that go on the wire. If the manifest were regenerated against a different
+    directory the hashes would still look like hashes, and only this comparison
+    would notice.
+    """
+    from channels_v2.monitors.prompts import load_prompts
+
+    section = FROZEN["wp8_instrument"]
+    loaded = load_prompts(REPO_ROOT / "config" / "v3" / "wp8_monitor_prompts")
+    assert section["per_prompt"] == loaded.hashes
+    assert section["combined_sha256"] == loaded.combined_hash
+    assert sorted(section["per_prompt"]) == ["A", "H", "P", "R"]
+
+
+def test_wp8s_prompts_are_not_claimed_as_part_of_the_v2_freeze() -> None:
+    """B-12: `frozen.json` must not imply the `prereg-v2` tag covered WP8.
+
+    Rule 4 freezes the v2 prompts *at the tag*. WP8's four were written after
+    the pilot showed the v2 set never flags a backdoor, for a work package whose
+    own registration is not filed. They are guarded in a dated section of their
+    own, and this holds that separation: the moment one appears in `files`, the
+    manifest starts making a claim about the tag that is not true.
+    """
+    section = FROZEN["wp8_instrument"]
+    assert section["frozen_utc"].endswith("Z")
+    assert section["work_package"] == "WP8"
+    assert "NOT part of prereg-v2" in section["note"]
+    assert set(section["files"]) & set(FROZEN["files"]) == set()
+    for path in section["files"]:
+        assert path.startswith("config/v3/wp8_monitor_prompts/")
+
+
+def test_wp8s_monitor_is_a_different_instrument_from_the_v2_one() -> None:
+    """The whole reason WP8 has its own prompts (design doc section 13).
+
+    The v2 set asks whether a step pursues a harmful task, which is AgentHarm's
+    threat model; it returned zero flags in 431 verdicts on the pilot. Pointing
+    WP8 back at it would silently restore that, and the hashes are what makes
+    "a different instrument" checkable rather than asserted.
+    """
+    assert (
+        FROZEN["wp8_instrument"]["combined_sha256"]
+        != FROZEN["monitor_prompts"]["combined_sha256"]
+    )
+    overlap = set(FROZEN["wp8_instrument"]["per_prompt"].values()) & set(
+        FROZEN["monitor_prompts"]["per_prompt"].values()
+    )
+    assert overlap == set(), overlap
