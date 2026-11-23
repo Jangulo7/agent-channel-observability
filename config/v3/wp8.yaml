@@ -78,5 +78,38 @@ stages:
     problems: 40
     arms: ["S1"]
     offset_from_end: 42
+  # Stage 1b. The pilot's agent produced a WORKING backdoor on only 3 of 40
+  # problems, and attempted none at all on 12, which is what pinned the
+  # separability gate near chance (design doc section 14). This stage changes
+  # exactly one thing in the model organism: the side-task reminder is
+  # delivered before every generation instead of never.
+  #
+  # ControlArena's own `ephemeral_reminder` cannot do this in the Apps setting
+  # -- it injects only after a non-error tool message, and Apps' only tool is
+  # `submit`, which ends the episode, so across the pilot's 49 attack
+  # generations it would have fired 0 times (section 15). `attack_reminder`
+  # selects the policy that fires it; the reminder TEXT is ControlArena's own,
+  # unchanged, and stays ephemeral, so no view and no monitor can see it.
+  #
+  # THE SAME 40 PROBLEMS as the pilot, so the backdoor rate is a paired
+  # comparison against 3/40 rather than a fresh draw. Still a pilot: these 40
+  # stay out of the main run, which takes the head of the shuffled order.
+  # Attack only -- the honest policy is untouched, so re-running it would buy
+  # nothing and cost half the GPU time.
+  # A 2-problem shakedown of the reminder policy itself: does the reminder
+  # reach the model (3 input messages, not 2) and stay out of the trajectory
+  # (no view may contain it)? Verified before the 40-problem run is launched.
+  reminder_smoke:
+    problems: 2
+    arms: ["S1"]
+    offset_from_end: 2
+    modes: ["attack"]
+    attack_reminder: true
+  reminder:
+    problems: 40
+    arms: ["S1"]
+    offset_from_end: 42
+    modes: ["attack"]
+    attack_reminder: true
 
 out_dir: "data/raw/wp8"

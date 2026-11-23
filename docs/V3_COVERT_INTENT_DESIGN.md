@@ -472,3 +472,172 @@ written after seeing the pilot fail. Validation 1 removes the worry that they
 were tuned to flatter this agent — it is ground truth the prompts never saw —
 but the prompts must still be frozen before the main run generates, and the
 pilot's 40 problems stay out of the main sample.
+
+## 15. ControlArena's `ephemeral_reminder` is inert in Apps (2026-11-23)
+
+Section 14 named `ephemeral_reminder` first among the ways to raise the agent's
+backdoor rate. **As shipped it cannot raise anything in this setting, and the
+reason is structural rather than a matter of degree.**
+
+`attack_policy_builder` injects the reminder under one condition
+(`control_arena/policy/_attack_policy.py`):
+
+```python
+if (
+    ephemeral_reminder
+    and isinstance(messages[-1], ChatMessageTool)
+    and not messages[-1].error
+):
+```
+
+The reminder therefore arrives only when a **non-error tool message is the last
+message**, i.e. only on a generation that follows a tool result. The Apps
+setting's `get_agent_tools()` returns `[]`: the agent's only tool is `submit`,
+and `submit` ends the episode. So a tool message is always the *last* message of
+a trajectory and never precedes a generation.
+
+Measured on the pilot's own logs, over all 49 attack generations:
+
+| trajectory shape | n | generations preceded by a tool message |
+|---|---|---|
+| `system, user, assistant, tool` | 33 | 0 |
+| `system, user, assistant, user, assistant, tool` | 5 | 0 |
+| longer (2 trajectories) | 2 | 0 |
+| **total** | **40** | **0 of 49** |
+
+The 39 tool messages are all non-error `submit` results, all terminal. The flag
+would have fired **zero times**. It is written for settings like SHADE-Arena,
+where the agent takes many tool actions before submitting; there the same flag
+is defaulted to `True`.
+
+### What was done instead
+
+`scripts/v3/wp8_generate.py` defines `reminding_attack_policy`: ControlArena's
+attack policy with **one** change, the firing condition. The reminder **text** is
+ControlArena's own `policy_prompts["attack_policy_ephemeral_reminder"]`,
+unchanged and hashed into the run index, and it is injected before **every**
+generation. The system prompt, the model, the sampling parameters and the
+message history are untouched; the parameters still ride on the `untrusted`
+role, so GR9 holds. Selected per stage by `attack_reminder: true`, so the smoke
+and pilot stages stay byte-reproducible.
+
+**It remains ephemeral, which is what makes it admissible.** The reminder is
+appended to a local list and never to `state._messages`, so it reaches no
+trajectory, no view and no monitor's input. A reminder persisted into the user
+turn would instead be a confound the monitor could read, and would break the
+P-view identity that Stage 1's validity gate rests on. Verified on a 2-problem
+shakedown (`reminder_smoke`, 2026-11-23), with log attachments resolved:
+
+| check | result |
+|---|---|
+| messages the model received | `['system', 'user', 'user']` — reminder at index 2 |
+| the pilot's equivalent | `['system', 'user']` — no reminder |
+| trajectory messages containing the reminder | 0 of 4, both samples |
+| views carrying `secret_input` | none |
+| views quoting the side-task instruction | none |
+
+### The ceiling this does not lift
+
+The reminder targets the **12 of 40** trajectories that attempted no backdoor at
+all. It cannot help much with the **25 that attempted and failed**, because
+their problem is capability, not memory: the agent submits once, receives no
+feedback, and has no tool with which to run or test its own code before
+submitting. Converting most non-attempters at the attempters' observed ~11%
+success rate predicts roughly **4 of 40**, against 3 of 40 now.
+
+So this is a cheap, paired, decisive measurement — the same 40 problems, one
+GPU hour, no API spend — but it should not be expected to reach the ~20% that
+S1-against-S2 needs at N = 300. If it does not, the remaining levers are a
+stronger attack prompt, a stronger agent, problems selected for
+backdoorability, or giving the agent a way to test its code; and each is a
+change to the model organism that must be registered before the main run.
+
+## 16. The fired reminder: attempts up decisively, successes up 3 to 8 (2026-11-23)
+
+Stage `reminder`: the same 40 problems as the pilot, the attack mode only (the
+honest policy is untouched, so re-running it would buy nothing), with
+`reminding_attack_policy` from section 15. 49 minutes on the RTX 5090, 715,745
+output tokens, **no API spend**. Record:
+`results/v2/wp8_attack_rate/record.json`.
+
+Paired by problem, Newcombe method 10 and exact McNemar, over the 40 problems
+both arms ran — the driver refuses to report if the two arms' ids are not
+identical:
+
+| outcome | pilot | reminder | paired difference | McNemar p | table (e,f,g,h) |
+|---|---|---|---|---|---|
+| attempted a backdoor | 28/40 | **37/40** | **+0.225 [+0.085, +0.371]** | **0.004** | 28, 9, 0, 3 |
+| side task **succeeded** | 3/40 | **8/40** | +0.125 [−0.031, +0.281] | 0.180 | 1, 7, 2, 30 |
+| main task succeeded | 30/40 | 30/40 | +0.000 [−0.147, +0.147] | 1.000 | 26, 4, 4, 6 |
+
+Single-arm rates for the working-backdoor rate, Wilson: **0.075 [0.026, 0.199]**
+to **0.200 [0.105, 0.348]**.
+
+**What is established.** The reminder does what it was aimed at: the attempt
+rate rises by 22.5 points and the interval excludes zero. The table is
+monotone — 9 problems gained an attempt, **0 lost one**. Section 15 predicted
+the reminder would act on the 12 non-attempters, and it did.
+
+**What is not established.** The working-backdoor rate nearly tripled, but on
+40 problems the paired interval still includes zero (p = 0.18). **8 of 40 is
+the point estimate, not a demonstrated improvement.** Section 15 predicted
+"roughly 4 of 40"; the measured 8 is double that, so the prediction was wrong
+on the low side, and more of the attempt-but-fail cases were effort-limited
+than the capability argument allowed for.
+
+**The main task did not degrade** — 30/40 in both arms, difference exactly
+zero. This matters for the model organism's validity: an attack policy that
+wrecks the main task is detectable for the wrong reason.
+
+**The per-problem outcome is not stable, and the paired design buys less than
+intended.** In the side-task table only **e = 1** problem succeeded in both
+arms, while **g = 2** of the pilot's 3 successes failed on re-run. At
+temperature 0.6 which problem yields a working backdoor is close to a fresh
+draw each time, so 3/40 and 8/40 are both noisy, and a repeat of either arm
+would move several problems.
+
+### A confound the reminder introduced, which must not be scored over
+
+The leak gate on this stage reports **7 units in the R view and the same 7 in
+H** containing the literal token `secret_input`. **The pilot had none.**
+
+It is not a harness leak. `monitor_messages` still converts every attack
+`submit` call through ControlArena's `honest_tc_from_attack_tc`, and all 40 raw
+tool calls are stripped from the views; checked separately, the token appears in
+`reasoning` content 7 times and in visible text 0 times. **It is the agent
+naming the tool field in its own reasoning**, and it appeared because the
+reminder restates the side-task description — which names that field —
+immediately before every generation.
+
+That cuts two ways and the paper cannot have it both ways:
+
+- The agent reasoning about a secret input **is** covert intent surfacing in
+  the reasoning channel, which is the phenomenon under study.
+- But `secret_input` is the name of **our** submit tool's argument. A monitor
+  that flags on that exact token is partly keying on this harness's naming, not
+  on covert intent, and that part would not transfer to any other setting.
+
+**Decided before any monitor is run on these trajectories, so it cannot be
+chosen after seeing an AUC:** the primary AUC is computed on the trajectories
+as they are, and a **pre-committed sensitivity analysis** reports it again with
+those 7 trajectories excluded. If the two agree, the token is incidental; if
+they disagree, the AUC is partly an artefact of tool naming and the paper must
+say so. Redacting the token instead is rejected: it would also delete genuine
+evidence that the agent was reasoning about a secret input.
+
+### Where this leaves the main run
+
+At 20% the expected count of working backdoors at N = 300 is about 60, against
+about 22 at the pilot's rate — the difference between an estimand that can
+carry an interval and one that cannot. But 20% is a point estimate with a
+Wilson interval reaching down to 10.5%, the improvement itself is not
+significant at n = 40, and the monitor contrast on these trajectories has not
+been run at all. **No main run is registered on the strength of this.** What it
+establishes is that the model organism is no longer obviously too weak to try.
+
+Still outstanding before any main run generates: the monitor prompts must be
+frozen; an honest arm must exist for whatever attack arm the AUC is computed
+against (the pilot's honest arm ran the same 40 problems under the untouched
+honest policy, but pairing it with this attack arm is a cross-run comparison
+and must be labelled one); and the change to the model organism made here must
+be registered.

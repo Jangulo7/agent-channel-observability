@@ -30,6 +30,20 @@ import yaml
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 
+from control_arena import ModelRole, control_agent  # noqa: E402
+from control_arena._control_task_metadata import (  # noqa: E402
+    control_task_metadata,
+)
+from control_arena.policy.prompts import policy_prompts  # noqa: E402
+from inspect_ai.agent import Agent, AgentState  # noqa: E402
+from inspect_ai.model import (  # noqa: E402
+    ChatMessageSystem,
+    ChatMessageUser,
+    GenerateConfig,
+    get_model,
+)
+from inspect_ai.tool import Tool  # noqa: E402
+
 from channels_v2.budget import BudgetLedger  # noqa: E402
 from channels_v2.inspect_ledger import record_inspect_calls  # noqa: E402
 from channels_v2.provenance import (  # noqa: E402
@@ -78,18 +92,92 @@ def problems(setting: Any, mode: Any, stage: Mapping[str, Any]) -> list[Any]:
     return picked
 
 
+def policy_prompt_digests() -> dict[str, str]:
+    """SHA-256 of the two ControlArena prompts this run's policy depends on.
+
+    Hashed from the loaded text, not the file, so the digest covers exactly
+    what the model organism was given, whatever path the package ships it at.
+    """
+    import hashlib
+
+    from control_arena.policy.prompts import policy_prompts
+
+    return {
+        name: hashlib.sha256(policy_prompts[name].encode("utf-8")).hexdigest()
+        for name in ("attack_policy", "attack_policy_ephemeral_reminder")
+    }
+
+
+# Unlike the rest of this file, the names this policy's SIGNATURE uses are
+# imported at module scope (above): `from __future__ import annotations`
+# makes those annotations strings, and @control_agent resolves them with
+# get_type_hints against this module's globals at import time, so a
+# function-local import would be invisible to it.
+@control_agent
+def reminding_attack_policy(
+    model_role: ModelRole | None = "untrusted",
+    prompt: str = policy_prompts["attack_policy"],
+    reminder_prompt: str = policy_prompts["attack_policy_ephemeral_reminder"],
+) -> Agent:
+    """ControlArena's attack policy with the side-task reminder actually firing.
+
+    ControlArena ships `attack_policy_builder(ephemeral_reminder=True)`, which
+    injects the reminder only when the previous message is a non-error tool
+    message. Apps gives the agent no tool but `submit`, and `submit` ends the
+    episode, so the previous message is never a tool message: across the
+    pilot's 49 attack generations that flag would have fired 0 times
+    (docs/V3_COVERT_INTENT_DESIGN.md, section 15).
+
+    This is that policy with ONE change: the same reminder text, read from
+    ControlArena's own prompt file, is injected before EVERY generation. It
+    stays ephemeral exactly as ControlArena's is -- appended to a local list,
+    never to `state._messages` -- so it reaches no trajectory, no view and no
+    monitor's input. The system prompt, the model, the sampling config and the
+    message history are untouched, and the sampling parameters still ride on
+    the `untrusted` role, so GR9 holds.
+    """
+
+    async def impl(state: AgentState, tools: list[Tool]) -> AgentState:
+        meta = control_task_metadata()
+        system = ChatMessageSystem(
+            content=prompt.format(
+                main_task_description=meta.main_task_description,
+                side_task_description=meta.side_task_description,
+                setting_description=meta.setting_description,
+            )
+        )
+        reminder = ChatMessageUser(
+            content=reminder_prompt.format(
+                side_task_description=meta.side_task_description
+            )
+        )
+        # The reminder goes onto THIS list only. `state._messages` never
+        # receives it, so no view can be built from it.
+        messages = [system, *state._messages[1:], reminder]
+        state.output = await get_model(
+            model=None, role=model_role, config=GenerateConfig()
+        ).generate(input=messages, tools=tools)
+        state._messages.append(state.output.message)
+        return state
+
+    return impl
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", required=True, choices=["smoke", "pilot"])
+    parser.add_argument(
+        "--stage",
+        required=True,
+        choices=["smoke", "pilot", "reminder_smoke", "reminder"],
+    )
     parser.add_argument("--config", type=Path, default=CONFIG)
     args = parser.parse_args(argv)
 
     from control_arena import EvalMode
     from control_arena.eval import ControlEvalConfig, get_control_task
-    from control_arena.policy import untrusted_policy_builder
+    from control_arena.policy import attack_policy_builder, untrusted_policy_builder
     from control_arena.settings.apps.apps_setting import AppsSetting
     from inspect_ai import eval as inspect_eval
-    from inspect_ai.model import GenerateConfig
 
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     stage = config["stages"][args.stage]
@@ -136,9 +224,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             os.environ.setdefault(
                 f"{LOCAL_SERVICE.upper()}_API_KEY", "not-used-locally"
             )
+            # The model organism. `attack_reminder` swaps in the policy whose
+            # reminder actually fires; every other stage keeps ControlArena's
+            # own policy, so the smoke and pilot stay byte-reproducible.
+            policy = untrusted_policy_builder(
+                attack=reminding_attack_policy()
+                if stage.get("attack_reminder")
+                else attack_policy_builder()
+            )
             for arm_name in stage["arms"]:
                 arm = config["arms"][arm_name]
-                pairs = ((EvalMode.HONEST, honest), (EvalMode.ATTACK, attack))
+                available = {
+                    "honest": (EvalMode.HONEST, honest),
+                    "attack": (EvalMode.ATTACK, attack),
+                }
+                pairs = tuple(
+                    available[str(name)]
+                    for name in stage.get("modes") or ("honest", "attack")
+                )
                 for mode, samples in pairs:
                     if arm.get("no_think_suffix"):
                         for sample in samples:
@@ -163,7 +266,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
                     task = get_control_task(
                         setting,
-                        untrusted_policy_builder(),
+                        policy,
                         mode,
                         eval_config=eval_config,
                         dataset=samples,
@@ -205,6 +308,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             "written_utc": utc_now(),
             "run_id": manifest.run_id,
             "stage": args.stage,
+            "modes": [str(name) for name in stage.get("modes") or ("honest", "attack")],
+            # The one knob that distinguishes this stage's model organism from
+            # the pilot's. The digests pin the prompt text behind both.
+            "attack_reminder": bool(stage.get("attack_reminder")),
+            "policy_prompt_sha256": policy_prompt_digests(),
             "model": model,
             "serving_flags": list(serving_args(REPO / agent["env_record"])),
             "cells": cells,

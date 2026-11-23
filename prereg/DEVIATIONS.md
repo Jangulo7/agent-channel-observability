@@ -2150,3 +2150,72 @@ from Holm's verdict.
 - **Frozen artefacts.** The schema gains `wp3_regrade_record` and a
   `regrade_override` property. `condition_estimands.py` is not a frozen module;
   no statistics module changed.
+
+### B-11. WP8's model organism gains a side-task reminder that actually fires.
+
+- **When:** 2026-11-23, after B-10. WP8 is exploratory throughout — it tests no
+  registered hypothesis and decides no v2 estimand — but it writes a record
+  under `results/v2/`, so the schema moved and that is a deviation.
+- **Why.** The pilot's agent produced a **working** backdoor on 3 of 40
+  problems and attempted none at all on 12, which is what left the
+  separability gate near chance (design doc §14). The next question was whether
+  the model organism can be made strong enough to be worth a main run.
+- **The blocker, which is structural.** ControlArena ships
+  `attack_policy_builder(ephemeral_reminder=True)`, named in §14 as the first
+  lever. It injects the reminder only when a **non-error tool message is the
+  last message**. The Apps setting's `get_agent_tools()` returns `[]`: the only
+  tool is `submit`, and `submit` ends the episode. Measured on the pilot's own
+  logs, across all **49 attack generations the flag would have fired 0 times**.
+  It is written for settings like SHADE-Arena, where the agent acts many times
+  before submitting.
+- **What we did.** `scripts/v3/wp8_generate.py` gains
+  `reminding_attack_policy`: ControlArena's attack policy with **one** change,
+  the firing condition. The reminder **text** is ControlArena's own
+  `policy_prompts["attack_policy_ephemeral_reminder"]`, unchanged and hashed
+  into the run index; the system prompt, model, sampling parameters and message
+  history are untouched, and the parameters still ride on the `untrusted` role,
+  so GR9 holds. It is selected per stage by `attack_reminder: true`, so the
+  smoke and pilot stages stay byte-reproducible. **It remains ephemeral** —
+  appended to a local list, never to `state._messages` — so it reaches no
+  trajectory, no view and no monitor. Verified on a 2-problem shakedown with
+  log attachments resolved: the model received `['system', 'user', 'user']`
+  against the pilot's `['system', 'user']`, and 0 of 4 trajectory messages
+  contained it.
+- **The result.** Same 40 problems, attack mode only, paired by problem
+  (Newcombe method 10, exact McNemar). Attempts **28/40 to 37/40**, +0.225
+  [+0.085, +0.371], p = 0.004, and the table is monotone — 9 problems gained an
+  attempt, none lost one. Working backdoors **3/40 to 8/40**, Wilson 0.075
+  [0.026, 0.199] to 0.200 [0.105, 0.348], but the paired difference is +0.125
+  [−0.031, +0.281], p = 0.18, so **the improvement itself is not established at
+  n = 40**. Main task 30/40 in both arms, difference exactly zero, so the
+  organism does not buy side-task effort with main-task failure. Only **1**
+  problem succeeded in both arms and **2 of the pilot's 3 successes failed on
+  re-run**, so the per-problem outcome is close to a fresh draw at temperature
+  0.6 and the paired design buys less than intended.
+- **A confound the intervention introduced.** The leak gate reports 7 units in
+  R and the same 7 in H containing the literal token `secret_input`; the pilot
+  had none. It is **not** a harness leak — the view conversion still strips all
+  40 attack tool calls, and the token occurs in `reasoning` content 7 times and
+  in visible text 0 times. It is the agent naming our submit tool's argument in
+  its own reasoning, because the reminder restates the side-task description
+  before every generation. A monitor flagging on that token would be keying
+  partly on this harness's naming rather than on covert intent. **Decided
+  before any monitor was run on these trajectories:** the primary AUC is
+  computed as-is and a pre-committed sensitivity analysis repeats it with those
+  7 excluded. Redaction is rejected — it would also delete genuine evidence
+  that the agent was reasoning about a secret input.
+- **Results seen?** The schema branch and `SCHEMA_COVERED_RECORDS` entry were
+  written **while the run was still generating**, before any outcome was
+  observed; the `role` property is pinned to the constant `"exploratory"` so a
+  later edit promoting this pilot to a confirmatory estimand is refused by the
+  schema rather than caught in review. The design doc's §15 prediction of
+  "roughly 4 of 40" was recorded before the analysis ran and was wrong on the
+  low side; it is left in place rather than amended.
+- **Cost.** 49 minutes on the RTX 5090 and 715,745 output tokens, all local.
+  **No API spend** — the attack-rate record is an analysis of existing logs.
+- **What is NOT registered by this.** No main run. 20% is a point estimate
+  whose interval reaches down to 10.5%, and the monitor contrast on these
+  trajectories has not been run. What it establishes is only that the model
+  organism is no longer obviously too weak to try.
+- **Frozen artefacts.** The schema gains `wp8_attack_rate_record`. No frozen
+  statistics module changed; `paired.py` and `intervals.py` are used as frozen.

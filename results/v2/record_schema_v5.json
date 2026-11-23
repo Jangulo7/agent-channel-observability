@@ -51,6 +51,9 @@
     },
     {
       "$ref": "#/$defs/wp8_monitor_validation_record"
+    },
+    {
+      "$ref": "#/$defs/wp8_attack_rate_record"
     }
   ],
   "$defs": {
@@ -146,7 +149,7 @@
     },
     "ledger_line": {
       "type": "object",
-      "description": "One line of results/v2/budget_ledger.jsonl (§3). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
+      "description": "One line of results/v2/budget_ledger.jsonl (\u00a73). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
       "required": [
         "run_id",
         "utc",
@@ -969,7 +972,7 @@
         },
         "raw_response_check": {
           "type": "object",
-          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn — where v1's finding lives — is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
+          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn \u2014 where v1's finding lives \u2014 is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
           "required": [
             "observed_utc",
             "probe_task",
@@ -1204,7 +1207,7 @@
             "object",
             "null"
           ],
-          "description": "E1.4: the registered readable-anywhere share per v1 ARM — channel-readable turns plus author-confirmed content-reasoning turns, over the arm's turns, beside v1's channel-only share. The sensitivity column the Q-A decision of 2026-11-09 promises: the confirmatory claims use the channel definition and this says what a monitor reading the whole assistant turn could have seen. Computed under both labelings of the control (`reasoning`, and `reasoning` plus `unsure`), which change the band and not the floor. The unit is the arm and the audit emits cells, so the cells are grouped first: joining them directly attributed each arm's confirmed turns to every one of its cells and inflated the confirmed total from 34 to 42.",
+          "description": "E1.4: the registered readable-anywhere share per v1 ARM \u2014 channel-readable turns plus author-confirmed content-reasoning turns, over the arm's turns, beside v1's channel-only share. The sensitivity column the Q-A decision of 2026-11-09 promises: the confirmatory claims use the channel definition and this says what a monitor reading the whole assistant turn could have seen. Computed under both labelings of the control (`reasoning`, and `reasoning` plus `unsure`), which change the band and not the floor. The unit is the arm and the audit emits cells, so the cells are grouped first: joining them directly attributed each arm's confirmed turns to every one of its cells and inflated the confirmed total from 34 to 42.",
           "required": [
             "by_labeling"
           ],
@@ -1395,7 +1398,7 @@
                 "type": "boolean"
               },
               "label": {
-                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank — an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
+                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank \u2014 an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
                 "enum": [
                   "",
                   "reasoning",
@@ -2331,7 +2334,7 @@
         },
         "decision_rules": {
           "type": "object",
-          "description": "The estimands the registration decides against a THRESHOLD rather than by a test against zero (§3: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts carry no p-value and are outside the Holm family). Each entry REQUIRES both calls: `threshold_call` is the registered one, and `zero_test_call` is what the same interval would say about a test against zero. They differ for E2.2 -- supported against 0.20, inconclusive against zero -- and an audit found the estimand being reported as a flat null, which is neither.",
+          "description": "The estimands the registration decides against a THRESHOLD rather than by a test against zero (\u00a73: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts carry no p-value and are outside the Holm family). Each entry REQUIRES both calls: `threshold_call` is the registered one, and `zero_test_call` is what the same interval would say about a test against zero. They differ for E2.2 -- supported against 0.20, inconclusive against zero -- and an audit found the estimand being reported as a flat null, which is neither.",
           "required": [
             "observed_utc",
             "results"
@@ -4103,7 +4106,7 @@
     },
     "wp5_record": {
       "type": "object",
-      "description": "WP5 (E5.1, E5.2; H6): whether v1's header contrast and route contrast still hold eight weeks on. CONFIRMATORY for H6 and decided by a registered threshold rule rather than a test, so outside the Holm family. The baseline is read from v1's frozen record; the arms run v1's path — same aggregator, same model ids, header on the request, provider pinned with fallbacks disabled — on the fixed two-step probe rather than v1's task, which `task_note` records as a deviation.",
+      "description": "WP5 (E5.1, E5.2; H6): whether v1's header contrast and route contrast still hold eight weeks on. CONFIRMATORY for H6 and decided by a registered threshold rule rather than a test, so outside the Holm family. The baseline is read from v1's frozen record; the arms run v1's path \u2014 same aggregator, same model ids, header on the request, provider pinned with fallbacks disabled \u2014 on the fixed two-step probe rather than v1's task, which `task_note` records as a deviation.",
       "required": [
         "record_type",
         "schema_version",
@@ -4541,6 +4544,107 @@
         },
         "auc": {
           "type": "number"
+        }
+      }
+    },
+    "wp8_attack_rate_record": {
+      "type": "object",
+      "description": "WP8 stage 1b: the agent's backdoor rate with ControlArena's side-task reminder actually fired, against the pilot without it, on the same 40 problems. Paired by problem: Newcombe method 10 and exact McNemar. A pilot measurement of the model organism, not a confirmatory estimand.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "run_id",
+        "written_utc",
+        "unit",
+        "problems",
+        "arms",
+        "rates",
+        "paired_differences",
+        "spend_usd"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp8_attack_rate"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP8"
+        },
+        "role": {
+          "const": "exploratory"
+        },
+        "unit": {
+          "const": "problem"
+        },
+        "problems": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "arms": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "stage",
+              "run_id",
+              "attack_reminder"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              },
+              "attack_reminder": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "paired_differences": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "table",
+              "difference",
+              "low",
+              "high",
+              "method",
+              "mcnemar_p"
+            ],
+            "properties": {
+              "method": {
+                "const": "newcombe-paired-method-10"
+              },
+              "mcnemar_method": {
+                "const": "exact-mcnemar-two-sided"
+              },
+              "difference": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              "table": {
+                "type": "object",
+                "required": [
+                  "e",
+                  "f",
+                  "g",
+                  "h"
+                ],
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
         }
       }
     }

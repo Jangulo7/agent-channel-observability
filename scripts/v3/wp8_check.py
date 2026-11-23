@@ -315,7 +315,11 @@ def monitor(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", required=True, choices=["smoke", "pilot"])
+    parser.add_argument(
+        "--stage",
+        required=True,
+        choices=["smoke", "pilot", "reminder_smoke", "reminder"],
+    )
     parser.add_argument("--monitor", action="store_true")
     parser.add_argument(
         "--prompts",

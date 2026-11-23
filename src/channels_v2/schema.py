@@ -57,6 +57,12 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp3_e2_5/record.json",
     "wp3_regrade/record.json",
     "wp8_monitor_validation/record.json",
+    # WP8 stage 1b: the agent's backdoor rate with the side-task reminder
+    # fired against without it, same 40 problems. `role` is pinned to the
+    # constant "exploratory" in its branch, as the transplant's is, so a later
+    # edit promoting a model-organism pilot to a confirmatory estimand is
+    # refused by the schema rather than caught in review.
+    "wp8_attack_rate/record.json",
     # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.

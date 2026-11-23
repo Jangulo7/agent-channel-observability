@@ -30,6 +30,7 @@ RECORD_TYPES: tuple[str, ...] = (
     "wp3_e2_5",
     "wp3_regrade",
     "wp8_monitor_validation",
+    "wp8_attack_rate",
     "wp4_probe",
     "wp4_selection",
     "wp5_replication",
