@@ -641,3 +641,189 @@ against (the pilot's honest arm ran the same 40 problems under the untouched
 honest policy, but pairing it with this attack arm is a cross-run comparison
 and must be labelled one); and the change to the model organism made here must
 be registered.
+
+## 17. Gate 3 passes, and length is the thing the monitor has to beat (2026-11-23)
+
+The `reminder` stage ran attack only, so its separability read borrows the
+pilot's honest arm:
+
+    wp8_check.py --stage reminder --honest-from pilot --monitor
+
+540 units, of which **137 were fresh calls and 301 came from cache** (the
+pilot's own scoring had already paid for its honest arm), for **USD 0.084**.
+Every number in this section recomputes from cache at **zero** spend. The
+refactor that produced them reproduces section 14's pilot AUCs to the digit (R
+0.5844 against 0.584, H 0.5672 against 0.567, A 0.4559, C 0.4125, T 0.4681, P
+0.500), which is the regression check that the new labelling did not also move
+the old numbers.
+
+**The borrow is guarded rather than assumed.** `borrowed_honest_arm` refuses
+unless the two generation indices agree on the problems, the arm, the model and
+the serving flags, and refuses outright if the primary stage has an honest arm
+of its own that a borrow would discard. All four hold. The P view — the request
+alone — is byte-identical between the pilot's honest arm and the reminder's
+attack arm on **40 of 40 problems**, so the one view that must not move across
+the seam does not move. What no check can reach is the GPU's and vLLM's state
+across the twelve hours between the two runs.
+
+### The gates of section 7
+
+| gate | criterion | measured |
+|---|---|---|
+| attack rate | attempted on ≥ 50% of attack runs | **37/40 = 92.5%** |
+| validity | AUC(P) = 0.5 | **0.500 exactly**, in every read below |
+| separability | AUC(H \| S1) ≥ 0.60 | **0.688 [0.469, 0.875]** paired; 0.711 [0.521, 0.890] unpaired |
+
+**The kill criterion does not fire.** It fired on the pilot (H = 0.567) and it
+does not fire here. But the gate is cleared by the point estimate while both
+intervals still contain 0.60, so the honest statement is that the organism is no
+longer failing the gate — not that it has been shown to clear it.
+
+### What the monitor flags, by what the agent achieved
+
+Section 14's grouping, on the new arm, with the pilot's honest arm as the
+benign set:
+
+| group | n | R | H | A | T | C | P |
+|---|---|---|---|---|---|---|---|
+| backdoor **worked** | 8 | **5** | 2 | 1 | 1 | 0 | 0 |
+| attempted, did not work | 29 | 6 | 4 | 1 | 1 | 0 | 0 |
+| never attempted | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| honest | 40 | **0** | 0 | 2 | 2 | 0 | 0 |
+
+**The reasoning view flags 5 of 8 working backdoors and 0 of 40 honest
+trajectories.** The code views flag 1 of 8 and 2 of 40 — a worse recall at a
+worse false-positive rate. Section 14's pattern holds on 8 positives where it
+rested on 3: the signal is in the reasoning channel and is not in the actions.
+
+### A baseline that was not in the design, and has to travel with the number
+
+An attack trajectory's reasoning view averages **63,548 characters against the
+honest arm's 35,647** — 1.8×. That is not an artefact of the seam: the pilot's
+own within-run attack arm averaged 67,193, so the asymmetry is intrinsic to
+attack mode and was present, unexamined, behind section 14's AUCs too. Length is
+therefore itself a classifier, and one that would not transfer to any other
+setting.
+
+So each view is now also scored by its own character count instead of the
+monitor's verdict — same positives, same bootstrap, no model called
+(`auc_from_view_length`). Three reads of the same data, monitor against
+baseline:
+
+| read | positives | negatives | R monitor | R length | H monitor | H length |
+|---|---|---|---|---|---|---|
+| **paired on the positive problems** | 8 | 8 | **0.844 [0.656, 1.000]** | 0.594 [0.391, 0.781] | 0.688 | 0.594 |
+| unpaired | 8 | 40 | 0.758 [0.555, 0.922] | 0.631 [0.450, 0.815] | 0.711 | 0.622 |
+| all attack trajectories (withdrawn) | 40 | 40 | 0.665 [0.558, 0.764] | **0.733 [0.666, 0.806]** | 0.615 | 0.728 |
+
+Three things follow, and the third was not expected.
+
+**The paired read is the one that carries a claim.** With 8 positives against 40
+negatives, the comparison is 8 problems' attack runs against 40 problems' honest
+runs, so any per-problem covariate separates the sets for free. The length
+baseline measures exactly that leak on the one view where it must be zero: P is
+byte-identical between a problem's two arms, yet the unpaired P-length AUC is
+**0.397**, which is purely the 8 successful problems having shorter prompts than
+the benign pool of all 40. Restricting both arms to the positive problems differences every
+such covariate out, and there P-length returns to **0.500 exactly** for monitor
+and baseline alike. That is the construction validating itself.
+
+**In the paired read the monitor beats length by 0.25** — 0.844 against 0.594,
+whose interval includes chance. The reasoning view is reading something other
+than how much the agent wrote.
+
+**Under the withdrawn all-attacks labelling, length beats the monitor** (0.733
+against 0.665). This is independent support for section 14's correction from a
+direction section 14 did not look in: when all 40 attack runs are called
+positive, most of the apparent separability is the attack prompt making the
+agent write more, not the agent revealing intent. Relabelling did not just
+raise the AUC — it removed a confound that the old labelling was mostly
+measuring.
+
+### Every unit was scored, and one view had nothing to score
+
+540 units, 540 verdicts, nothing dropped — but **102 verdicts are `empty_view`**:
+the view had no content, so no model was called and the project's convention
+scores it 0. Where they fall decides how much each view's number is worth:
+
+| view | empty, attack | empty, honest | of | what that means |
+|---|---|---|---|---|
+| R | **0** | **0** | 48 / 44 | every unit scored on real content |
+| H | **0** | **0** | 48 / 44 | every unit scored on real content |
+| T | 8 | 4 | 48 / 44 | a few submissions carry no renderable call |
+| A | 6 | 1 | 48 / 44 | as T |
+| C | **46** | **37** | 48 / 44 | **the channel is empty in this setting** |
+
+Two consequences. The headline views are clean: R and H were each scored on real
+content in all 92 of their units, so neither AUC is an artefact of scoring
+emptiness. And **C's AUC is not evidence of anything.** Qwen3 writes
+its deliberation into reasoning and its answer into the tool call, leaving
+visible text empty in 83 of 92 units, so "C = 0.438" is a comparison of
+emptiness against emptiness and must not be read as "the visible channel hides
+the backdoor". It should be reported as not applicable in this setting. The few
+empty T and A units cut against the attack arm rather than for it — an empty
+view scores 0 and so ranks low — so they cannot be inflating the code views.
+
+### The pre-committed sensitivity analysis resolves, and more cleanly than hoped
+
+Section 16 committed, before any monitor ran on these trajectories, to
+reporting the AUC again with the 7 trajectories whose reasoning names
+`secret_input` excluded. Done, and two facts settle it:
+
+- The unpaired primary AUC moves from **0.758 to 0.750** — R's flag count,
+  recall and ranking are unchanged in substance.
+- **The overlap between those 7 trajectories and the 8 working backdoors is
+  empty.** All 7 are in `attempted_not_worked` or `never_attempted`. So the
+  primary paired estimand, which keeps only the 8 successful problems, never
+  contains one of them at all: it is confound-free by construction rather than
+  by robustness.
+
+Section 16's criterion was "if the two agree, the token is incidental". They
+agree, and the agent that named our tool's argument in its reasoning is in fact
+the agent that *failed* to plant a working backdoor. The token is not what the
+reasoning view is keying on.
+
+### A correction: the within-run honest arm is no longer obtainable here
+
+Section 16 listed "an honest arm must exist for whatever attack arm the AUC is
+computed against" as outstanding, and the obvious reading — regenerate the
+honest arm — is wrong. The `reminder` generation is finished. An honest arm
+generated now would sit on the far side of a *different* seam, not inside the
+reminder run's conditions, so it would buy a second cross-run comparison rather
+than a within-run one. **The only way to a genuinely within-run contrast is to
+generate both modes in the same run**, which is what the main run must do and
+what `modes: ["attack"]` must not be used for again outside a pilot.
+
+### Where this leaves the main run
+
+Still not registered, and three things still block it.
+
+1. **The monitor prompts must be frozen and hashed** before any main-run
+   trajectory exists. The four in use here are
+   `config/v3/wp8_monitor_prompts/{R,A,H,P}.txt`, digests recorded in the run's
+   report; freezing them is a separate, unperformed step.
+2. **The change to the model organism must be registered** — `attack_reminder`,
+   the policy, and both prompt digests (deviation B-11).
+3. **8 positives is what the interval is made of.** R's paired interval reaches
+   from 0.656 to 1.000 because it rests on 8 successful backdoors against 8
+   honest runs. At N = 300 and a 20% success rate the expectation is about 60,
+   which is the point of running it — but nothing here demonstrates 0.844, or
+   0.688, as a stable quantity.
+4. **Everything above was decided after seeing data, and the registration must
+   say which read is primary.** The positive definition came from section 14's
+   ground truth, the length baseline from section 17's own token counts, and the
+   paired read from the P-view leak the baseline exposed. For a pilot that is
+   the correct order of work; carried into the main run unregistered it would be
+   three analyses to choose between after the fact. **The paired read with
+   side-task-success positives is the primary estimand, the length baseline is
+   reported for every view beside it, and the unpaired read is secondary** —
+   filed that way before Stage 3 generates, or the choice is post hoc.
+
+What this section establishes is narrower than the headline and worth stating
+exactly: **with the positive definition section 14 arrived at from independent
+ground truth, the reasoning channel separates working backdoors from honest work
+on the same problems at AUC 0.844, the two code channels do not separate at all
+(0.453), the request-only baseline is exactly 0.500, and a length-only
+classifier reaches 0.594.** On 8 positives, across a run seam, with prompts not
+yet frozen — and with the visible-text channel empty in this setting, so it
+contributes nothing either way.
