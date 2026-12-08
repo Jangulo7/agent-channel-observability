@@ -9,7 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # Full history, not the default depth-1: the Croissant gate reads the
+      # bytes its checksums describe out of the published commit
+      # (`git show REF:path`), which a shallow checkout cannot resolve.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v3
@@ -61,6 +66,13 @@ jobs:
       # for in prereg/DEVIATIONS.md.
       - name: Pre-registered artefacts are still frozen
         run: uv run python scripts/v2/freeze_manifest.py --check
+
+      # The Croissant file is generated from the records, and from the bytes
+      # the published commit serves, so it drifts silently on any republish
+      # that touches a described file. NeurIPS E&D treats a missing or stale
+      # one as grounds for rejection, which makes it a gate, not a nicety.
+      - name: Croissant metadata
+        run: uv run python scripts/v2/croissant.py --check
 
       # The shipped monitor prompts are byte-identical to the last logged
       # iteration's directory, every iteration states a reason, no view exceeds

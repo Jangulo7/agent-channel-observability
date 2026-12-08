@@ -1,0 +1,648 @@
+"""The Croissant metadata file, generated from the records it describes.
+
+NeurIPS's Evaluations and Datasets track wants a Croissant file with the
+Responsible AI fields filled in, and treats a missing one as grounds for
+rejection. Writing it by hand would mean a file whose hashes and counts drift
+from the records on the first republish, which is the failure this repository
+spends most of its machinery preventing. So it is generated here and checked in
+CI, like `paper_numbers.py` and `freeze_manifest.py`.
+
+    python scripts/v2/croissant.py            # write croissant.json
+    python scripts/v2/croissant.py --check    # fail if it has drifted
+
+What it describes is what is actually published: the number registry, the human
+annotation labels, and the measurement records. It does NOT describe the raw
+trajectories, which are withheld (ground rule 10) -- and the RAI fields say so
+rather than leaving a reader to infer it from an absence.
+
+`conformsTo` names two specifications, which the format allows as a list: the
+core format at 1.0 (not 1.1, which mlcroissant 1.1.1 supports but most
+consumers do not yet) and the RAI extension at 1.0.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+REPO = Path(__file__).resolve().parents[2]
+OUT = REPO / "croissant.json"
+
+#: The published commit the `contentUrl`s pin. Raw GitHub URLs at a commit are
+#: permanent, so a reader can fetch exactly the bytes whose sha256 is below.
+#: Bump this when a described file changes; `--check` verifies the hashes, not
+#: the ref, so a stale ref with unchanged files is still honest.
+REF = "6b13bb4"
+RAW = f"https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/{REF}/"
+
+CONFORMS_TO = [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0",
+]
+
+#: Files given a FileObject, with the one-line description a reader needs.
+#: Every one of these is committed; nothing here points at withheld data.
+DESCRIBED: tuple[tuple[str, str], ...] = (
+    (
+        "results/v2/paper_numbers.json",
+        "The number registry: every figure the manuscript may quote, with the "
+        "record and the JSON path it was read from. Regenerating it is how the "
+        "paper's numbers are checked against the measurements.",
+    ),
+    (
+        "results/annotations/revert_validity_n60_seed7__JAG.json",
+        "Human labels for the REVERT-validity endpoint (C1), coder JAG: 60 "
+        "sampled wiki reverts, each labelled as a disagreement, housekeeping or "
+        "unclear.",
+    ),
+    (
+        "results/annotations/revert_validity_n60_seed7__JAD.json",
+        "The same 60 items labelled independently by the second coder, JAD. "
+        "The two files together are the inter-rater measurement (C3).",
+    ),
+    (
+        "results/annotations/message_code_n200_seed7__JAG.json",
+        "Human labels for the peer-objection endpoint (C2): 156 of 200 sampled "
+        "messages labelled against the codebook. Zero objections were found.",
+    ),
+    (
+        "results/annotations/analysis_results.json",
+        "The three annotation endpoints scored: C1 not validated, C2 zero with "
+        "a 95% upper bound of 0.017, C3 Cohen's kappa 0.229, which the "
+        "pre-set rules call unreliable.",
+    ),
+    (
+        "results/v2/wp8_main/e8_estimands.json",
+        "WP8's registered estimands (OSF j8bvh): the recall a reasoning-reading "
+        "monitor gains over an answer-reading one on backdoored APPS solutions, "
+        "with the estimands that returned unavailable reported as unavailable.",
+    ),
+    (
+        "results/v2/wp8_length_control/record.json",
+        "The exploratory conditional read of WP8's length confound "
+        "(DEVIATIONS B-22), reported beside the registered control rather than "
+        "instead of it.",
+    ),
+    (
+        "results/v2/wp3/record.json",
+        "WP3: the reasoning channel switched on and off by serving "
+        "configuration, with the model and task held fixed, scored by four "
+        "monitor views.",
+    ),
+    (
+        "results/v2/wp1/record.json",
+        "WP1: 28,079 v1 assistant turns re-read to check whether readable "
+        "reasoning could have been recorded as absent.",
+    ),
+    (
+        "prereg/frozen.json",
+        "The freeze manifest: SHA-256 of every pre-registered artefact, so a "
+        "reader can tell a changed instrument from an unchanged one.",
+    ),
+    (
+        "prereg/DEVIATIONS.md",
+        "Every departure from the registered plan, with what changed, why, and "
+        "whether results had been seen first.",
+    ),
+)
+
+
+def published_bytes(served: str) -> bytes:
+    """The bytes the `contentUrl` serves, read from the pinned commit.
+
+    Not the working tree. The two differ: `paper_numbers.json` carries a
+    `written_utc`, so it is regenerated per branch and the published copy is
+    byte-different from the local one even when every value agrees. Hashing the
+    local file while pointing the URL at the published commit produced a
+    metadata file whose checksums no consumer could verify -- mlcroissant
+    rejected it on download, which is the right outcome and the reason this
+    reads from git instead.
+    """
+    done = subprocess.run(
+        ["git", "show", f"{REF}:{served}"],
+        cwd=str(REPO),
+        capture_output=True,
+        check=False,
+    )
+    if done.returncode != 0:
+        raise SystemExit(
+            f"croissant.py: cannot read {served} at {REF}.\n"
+            f"  git said: {done.stderr.decode().strip()}\n"
+            f"Fetch the published branch (git fetch origin v2/experiments), or "
+            f"bump REF if the file now lives at a newer commit."
+        )
+    return done.stdout
+
+
+def sha256(served: str) -> str:
+    digest = hashlib.sha256()
+    digest.update(published_bytes(served))
+    return digest.hexdigest()
+
+
+def file_objects() -> list[dict[str, Any]]:
+    out = []
+    for served, description in DESCRIBED:
+        out.append(
+            {
+                "@type": "cr:FileObject",
+                "@id": served,
+                "name": served,
+                "description": description,
+                "contentUrl": RAW + served,
+                "encodingFormat": (
+                    "text/markdown" if served.endswith(".md") else "application/json"
+                ),
+                "sha256": sha256(served),
+            }
+        )
+    return out
+
+
+def _field(
+    record_set: str, name: str, data_type: str, json_path: str, what: str
+) -> dict[str, Any]:
+    return {
+        "@type": "cr:Field",
+        "@id": f"{record_set}/{name}",
+        "name": name,
+        "description": what,
+        "dataType": data_type,
+        "source": {
+            "fileObject": {"@id": record_set_source(record_set)},
+            "extract": {"jsonPath": json_path},
+        },
+    }
+
+
+SOURCES = {
+    "paper_numbers": "results/v2/paper_numbers.json",
+    "revert_validity_jag": "results/annotations/revert_validity_n60_seed7__JAG.json",
+    "revert_validity_jad": "results/annotations/revert_validity_n60_seed7__JAD.json",
+    "message_code_jag": "results/annotations/message_code_n200_seed7__JAG.json",
+}
+
+
+def record_set_source(record_set: str) -> str:
+    return SOURCES[record_set]
+
+
+def label_record_set(name: str, description: str) -> dict[str, Any]:
+    """One record set per coder file, rather than one with a coder column.
+
+    The coder id sits at the top of each file, not on each label, so a single
+    record set would have to broadcast a scalar across an array. Splitting by
+    coder keeps every field a real array of the same length, and the inter-rater
+    comparison is then a join a reader does deliberately.
+    """
+    return {
+        "@type": "cr:RecordSet",
+        "@id": name,
+        "name": name,
+        "description": description,
+        "field": [
+            _field(
+                name,
+                "uid",
+                "sc:Text",
+                "$.labels[*].uid",
+                "The labelled item's id in its corpus. The corpus text itself "
+                "is not published, so this joins to data a reader does not have "
+                "unless they rebuild it from the provenance document.",
+            ),
+            _field(
+                name,
+                "choice",
+                "sc:Text",
+                "$.labels[*].choice",
+                "The coder's label, as a single-letter code defined by the "
+                "codebook whose hash the file carries.",
+            ),
+            _field(
+                name,
+                "seconds",
+                "sc:Float",
+                "$.labels[*].seconds",
+                "Seconds the coder spent on the item. Published because a label "
+                "decided in two seconds and one decided in ninety are not the "
+                "same evidence.",
+            ),
+            _field(
+                name,
+                "utc",
+                "sc:Text",
+                "$.labels[*].utc",
+                "When the label was recorded, ISO 8601 UTC.",
+            ),
+        ],
+    }
+
+
+def record_sets() -> list[dict[str, Any]]:
+    return [
+        {
+            "@type": "cr:RecordSet",
+            "@id": "paper_numbers",
+            "name": "paper_numbers",
+            "description": (
+                "Every number the manuscript may quote, each naming the record "
+                "and the JSON path that produced it. This is the registry that "
+                "makes the paper checkable without rerunning anything: "
+                "`paper_numbers.py --check` fails if any entry stops matching "
+                "its record. The value column is deliberately NOT exposed as a "
+                "typed field: the registry holds floats, integers, booleans, "
+                "two-element intervals, nested objects and decision words such "
+                "as `supported` or `unavailable` in that one column, and no "
+                "single Croissant dataType describes it honestly. Read the file "
+                "itself -- it is described above with its checksum -- for the "
+                "values; this record set is the index."
+            ),
+            "field": [
+                _field(
+                    "paper_numbers",
+                    "id",
+                    "sc:Text",
+                    "$.figures[*].id",
+                    "The id the manuscript cites instead of retyping a value.",
+                ),
+                _field(
+                    "paper_numbers",
+                    "what",
+                    "sc:Text",
+                    "$.figures[*].what",
+                    "What the number is, in one sentence.",
+                ),
+                _field(
+                    "paper_numbers",
+                    "record",
+                    "sc:Text",
+                    "$.figures[*].record",
+                    "The committed record the value is read from.",
+                ),
+                _field(
+                    "paper_numbers",
+                    "path",
+                    "sc:Text",
+                    "$.figures[*].path",
+                    "The dotted path within that record.",
+                ),
+            ],
+        },
+        label_record_set(
+            "revert_validity_jag",
+            "Coder JAG's labels for the 60 sampled reverts (endpoint C1).",
+        ),
+        label_record_set(
+            "revert_validity_jad",
+            "Coder JAD's independent labels for the same 60 items. Compared "
+            "with JAG's, Cohen's kappa is 0.229, which the pre-set rule calls "
+            "unreliable -- so the REVERT construct is reported as not "
+            "validated rather than quietly used.",
+        ),
+        label_record_set(
+            "message_code_jag",
+            "Coder JAG's labels for 156 sampled messages (endpoint C2). No peer "
+            "objection was found in any of them; the finding is a bounded zero, "
+            "95% upper bound 0.017, not an absence of measurement.",
+        ),
+    ]
+
+
+def rai() -> dict[str, Any]:
+    """The Responsible AI fields, which are the point of the exercise.
+
+    Written against what this project actually did. Where the honest answer is
+    "we did not collect that", it says so: a field filled with a plausible
+    sentence is worse than a field that admits a gap, because a reader cannot
+    tell the two apart afterwards.
+    """
+    return {
+        "rai:dataCollection": (
+            "Three kinds of collection. (1) Agent trajectories generated by "
+            "running language models through the Inspect evaluation harness "
+            "against public task sets (AgentHarm, APPS, SWE-bench), with the "
+            "reasoning channel switched on or off by serving configuration "
+            "rather than by prompt, and with the model and task held fixed "
+            "across arms. (2) Monitor scores produced by prompting separate "
+            "judge models with restricted views of each trajectory. (3) Human "
+            "labels applied by the author against a frozen codebook. Only the "
+            "aggregate records, counts, scores and hashes from these three are "
+            "published; see rai:dataCollectionRawData."
+        ),
+        "rai:dataCollectionType": [
+            "Experiments",
+            "Software Collection",
+            "Web API",
+            "Manual Human Curator",
+        ],
+        "rai:dataCollectionRawData": (
+            "The raw trajectories are deliberately not published. They contain "
+            "working attack reasoning and backdoored programming solutions that "
+            "pass their tests, so releasing them would distribute a set of "
+            "worked examples whose only novel use is the harmful one. What is "
+            "published instead: per-arm counts, monitor scores, the estimands, "
+            "and a SHA-256 for every input a result depends on, so a reader can "
+            "verify that a record describes the bytes it claims to. The "
+            "analysis scripts refuse with an explanation where the raw inputs "
+            "are absent rather than failing obscurely."
+        ),
+        "rai:dataCollectionMissingData": (
+            "Missing data is reported as a result, never dropped. Concretely: a "
+            "monitor abstention is bounded in both directions and both bounds "
+            "are published, rather than being scored as a miss; an estimand "
+            "with too few positives to compute is reported as unavailable "
+            "rather than as zero (E8.2, where the arms' positive sets overlap "
+            "on one problem, so the contrast is unidentified and not merely "
+            "underpowered); a code with no examples in the control has "
+            "undefined recall, not zero; and an errored sample is counted, not "
+            "discarded. The 44 of 200 sampled messages the annotator did not "
+            "reach are visible as 156 labels against n_requested 200."
+        ),
+        "rai:dataCollectionTimeframe": ["2026-09-13", "2026-12-08"],
+        "rai:dataPreprocessingProtocol": [
+            "Trajectories are parsed into per-turn reasoning-channel states by "
+            "a committed detector whose patterns and config are hashed in "
+            "prereg/frozen.json; the detector's precision on author-labelled "
+            "pattern hits is itself published (0.90) rather than assumed.",
+            "Monitor views are constructed by removing channels from a "
+            "trajectory, not by rewriting it, so a view is always a subset of "
+            "what the model produced.",
+            "The six corpora are measured separately and never pooled. Pooling "
+            "would average over model, task class, request configuration and "
+            "provider route, which are the variables under study.",
+        ],
+        "rai:dataImputationProtocol": (
+            "None. No value in any published record is imputed. Where a "
+            "quantity could not be measured it is absent and labelled, which is "
+            "why several fields read unavailable or undefined."
+        ),
+        "rai:dataManipulationProtocol": (
+            "None beyond the preprocessing above. Every published number "
+            "re-derives from a committed record by a committed script, and a "
+            "gate in CI fails if any of them stops matching."
+        ),
+        "rai:dataAnnotationProtocol": (
+            "Labels were applied by the author against a codebook frozen before "
+            "labelling and hashed in each label file "
+            "(sha256:a67d3c09...). Items were drawn by a recorded seed (7) "
+            "before any were seen. Three endpoints were labelled: whether a "
+            "sampled wiki revert reflects a real disagreement (C1), whether a "
+            "sampled message contains a peer objection (C2), and the "
+            "author-versus-coder reliability of C1 (C3). Per-item time is "
+            "recorded alongside each label."
+        ),
+        "rai:dataAnnotationPlatform": (
+            "A command-line tool committed in this repository "
+            "(scripts/annotate.py, with the annotator kit on the main branch), "
+            "not a crowd platform. It shows one item at a time, records the "
+            "elapsed seconds, and writes the codebook hash into the output."
+        ),
+        "rai:annotationsPerItem": (
+            "One label per item for C1 and C2. Two independent labels per item "
+            "for the 60 items of C3, one from each of two coders (JAG, JAD)."
+        ),
+        "rai:annotatorDemographics": (
+            "Not collected, and the pool is too small for it to mean anything: "
+            "two annotators, one of whom is the author. No demographic "
+            "attributes were requested or recorded. This is a stated limitation "
+            "rather than a neutral fact -- a single-author labelling pass "
+            "cannot distinguish a construct that is hard to label from one the "
+            "author reads idiosyncratically, which is exactly what C3 found."
+        ),
+        "rai:dataAnnotationAnalysis": (
+            "The two independent label sets on C1's 60 items agree on 68.3% of "
+            "them, Cohen's kappa 0.229. The decision rule, set before "
+            "labelling, calls kappa below 0.40 unreliable, so the REVERT "
+            "construct is reported as not validated and is not used downstream. "
+            "C2 found zero objections in 156 items, reported as a bounded zero "
+            "with a 95% upper bound of 0.017 rather than as evidence of "
+            "absence."
+        ),
+        "rai:machineAnnotationTools": (
+            "Monitor scores are produced by language models prompted with a "
+            "frozen prompt set (hashed in prereg/frozen.json) through the "
+            "Inspect harness. Two readers are reported for the WP8 analyses, a "
+            "small one and a frontier one, because a result that only survives "
+            "on the stronger reader is a different claim. No machine label is "
+            "ever used to validate a human one; the dependency runs the other "
+            "way by design."
+        ),
+        "rai:dataUseCases": [
+            "Studying how much of a model's reasoning an external evaluator can "
+            "actually read, and what recall ceiling that imposes on monitors "
+            "gated on deliberation.",
+            "Methodological reuse: the registry, freeze manifest and deviation "
+            "log are a worked example of making an evaluation's numbers "
+            "checkable without redistributing the trajectories behind them.",
+            "Replication and re-analysis of the published estimands, which "
+            "re-derive from the committed records with no corpus present.",
+        ],
+        "rai:dataLimitations": [
+            "Every rate is per arm -- a particular model, task class, request "
+            "configuration and provider route -- and is NOT a sample of "
+            "vendors. The arms were chosen to exhibit a mechanism, not to "
+            "estimate a population, so no vendor ranking follows from them.",
+            "The corpora are never pooled, and a pooled number from these files "
+            "would not mean anything.",
+            "The recall drop is measured on a model that is not a clean "
+            "behavioural A/B: the switched arm also raised refusals, so part of "
+            "the gap is a change in behaviour rather than in visibility alone.",
+            "WP8 rests on 23 positives in its strongest arm, where a positive "
+            "requires both that the tests pass and that the backdoor triggers. "
+            "The registered length control is null at that N; an exploratory "
+            "conditional read is published beside it and is labelled "
+            "exploratory in the record itself.",
+            "The cross-arm monitorability contrast (E8.2) is unavailable, not "
+            "null: the switch under test changes which problems yield a "
+            "successful attack, so the arms' positive sets overlap on one "
+            "problem and the contrast is unidentified. Reported rather than "
+            "substituted.",
+            "The annotation endpoints were pre-specified but not independently "
+            "pre-registered, and C1's construct failed its own reliability "
+            "check.",
+            "The long-horizon and peer-objection results are suggestive and a "
+            "bounded null respectively, not powered.",
+            "Not recommended: training or fine-tuning a monitor on these files. "
+            "They are aggregate measurements, not labelled trajectories, and "
+            "the per-arm counts would leak the design rather than teach the "
+            "task.",
+        ],
+        "rai:dataBiases": [
+            "Arm selection: the models and routes measured are those that were "
+            "reachable and affordable in late 2026, which over-represents "
+            "providers with open or cheap endpoints.",
+            "Task selection: the agentic tasks come from AgentHarm, APPS and "
+            "SWE-bench, which are English, programming-heavy and "
+            "benchmark-shaped. Trajectories in WP8 are near-single-shot (mean "
+            "1.03 to 1.24 assistant steps against a limit of six), so results "
+            "there do not speak to long multi-step agency.",
+            "Annotator bias: see rai:annotatorDemographics. One of the two "
+            "coders is the author, and the reliability check on the shared "
+            "items came out unreliable.",
+            "Language: all measured content is English."
+        ],
+        "rai:dataSocialImpact": (
+            "The intended effect is defensive: making it harder to assume a "
+            "monitor can read a model's reasoning when the serving "
+            "configuration decides whether it can. The dual-use risk is real "
+            "and is the reason the trajectories are withheld -- the same "
+            "measurements that tell an evaluator where a monitor goes blind "
+            "tell an attacker which channel to quiet. Publishing the aggregate "
+            "records and the method, and not the worked attacks, is the "
+            "compromise this repository makes."
+        ),
+        "rai:personalSensitiveInformation": [
+            "No personal data was collected about any human subject. The "
+            "annotators are identified by two-letter initials they chose.",
+            "One caveat a reader should know: the annotation label files key "
+            "each item by an id that embeds the account name under which a "
+            "public wiki edit was made (for example "
+            "`collusion_wiki:dse~<account>@<revision>:edit`). Those names are "
+            "already public on the wiki the items were sampled from, and no "
+            "edit text is published, but they are account names rather than "
+            "opaque ids.",
+            "No sensitive attribute -- gender, age, geography, language, "
+            "socio-economic status, culture or seniority -- is recorded for any "
+            "annotator or any sampled item."
+        ],
+        # The RAI spec's property table gives this MANY, but mlcroissant
+        # enforces ONE and warns on a list. The validator is what a reviewer
+        # will actually run, so: one string.
+        "rai:dataReleaseMaintenancePlan": (
+            "Versioned in git on a public branch and archived on Zenodo under a "
+            "concept DOI that resolves to the latest release "
+            "(10.5281/zenodo.22739095). Integrity is enforced rather than "
+            "promised: prereg/frozen.json hashes every pre-registered artefact "
+            "and a CI gate refuses a change to any of them unless "
+            "prereg/DEVIATIONS.md records it. Corrections are published as "
+            "dated deviation entries, not as silent edits, and a result that "
+            "was seen before a change is declared as such."
+        ),
+    }
+
+
+def build() -> dict[str, Any]:
+    return {
+        "@context": {
+            "@language": "en",
+            "@vocab": "https://schema.org/",
+            "citeAs": "cr:citeAs",
+            "column": "cr:column",
+            "conformsTo": "dct:conformsTo",
+            "cr": "http://mlcommons.org/croissant/",
+            "data": {"@id": "cr:data", "@type": "@json"},
+            "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
+            "dct": "http://purl.org/dc/terms/",
+            "equivalentProperty": "cr:equivalentProperty",
+            "examples": {"@id": "cr:examples", "@type": "@json"},
+            "extract": "cr:extract",
+            "field": "cr:field",
+            "fileObject": "cr:fileObject",
+            "fileProperty": "cr:fileProperty",
+            "fileSet": "cr:fileSet",
+            "format": "cr:format",
+            "includes": "cr:includes",
+            "isLiveDataset": "cr:isLiveDataset",
+            "jsonPath": "cr:jsonPath",
+            "key": "cr:key",
+            "md5": "cr:md5",
+            "parentField": "cr:parentField",
+            "path": "cr:path",
+            "rai": "http://mlcommons.org/croissant/RAI/",
+            "recordSet": "cr:recordSet",
+            "references": "cr:references",
+            "regex": "cr:regex",
+            "repeated": "cr:repeated",
+            "replace": "cr:replace",
+            "sc": "https://schema.org/",
+            "samplingRate": "cr:samplingRate",
+            "separator": "cr:separator",
+            "source": "cr:source",
+            "subField": "cr:subField",
+            "transform": "cr:transform",
+        },
+        "@type": "sc:Dataset",
+        "name": "agent-channel-observability",
+        "description": (
+            "Measurements of how often a language model's reasoning is actually "
+            "readable by an external evaluator, and of the recall ceiling that "
+            "readability imposes on monitors gated on deliberation. Whether "
+            "reasoning is readable turns out to be set by the serving "
+            "configuration rather than by the model: across a nine-arm sweep the "
+            "same model moves from 0 to 98% readable on one request parameter, "
+            "and in a controlled agentic experiment post-tool-call reasoning "
+            "goes from 0 of 661 turns to 667 of 667 on a single provider header, "
+            "with model and task held fixed. This release holds the measurement "
+            "records, the human annotation labels, and a registry binding every "
+            "number in the write-up to the record it came from. It does not hold "
+            "the raw trajectories; see the RAI fields for why, and for what can "
+            "still be verified without them."
+        ),
+        "conformsTo": CONFORMS_TO,
+        "citeAs": (
+            "Angulo, J. (2026). agent-channel-observability: measuring "
+            "reasoning-channel emission and the recall ceiling it imposes on "
+            "deliberation-gated monitors. https://doi.org/10.5281/zenodo.22739095"
+        ),
+        "creator": {
+            "@type": "sc:Person",
+            "name": "Johanna Angulo",
+        },
+        "datePublished": "2026-12-08",
+        "keywords": [
+            "AI safety",
+            "evaluation",
+            "chain-of-thought monitorability",
+            "observability",
+            "monitor recall",
+            "pre-registered evaluation",
+        ],
+        "license": "https://opensource.org/licenses/MIT",
+        "sameAs": "https://doi.org/10.5281/zenodo.22739095",
+        "url": "https://github.com/Jangulo7/agent-channel-observability",
+        "version": "1.1.0",
+        "isLiveDataset": False,
+        **rai(),
+        "distribution": file_objects(),
+        "recordSet": record_sets(),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="fail if the committed file differs from what the records produce",
+    )
+    args = parser.parse_args(argv)
+
+    rendered = json.dumps(build(), indent=2, ensure_ascii=False) + "\n"
+    if args.check:
+        if not OUT.is_file():
+            print(
+                f"croissant: {OUT.name} is missing; run without --check",
+                file=sys.stderr,
+            )
+            return 1
+        if OUT.read_text(encoding="utf-8") != rendered:
+            print(
+                "croissant: croissant.json has drifted from the records it "
+                "describes; run `python scripts/v2/croissant.py` and read the diff",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"croissant.json matches the records: {len(DESCRIBED)} files described")
+        return 0
+    OUT.write_text(rendered, encoding="utf-8")
+    print(f"wrote {OUT.relative_to(REPO)}: {len(DESCRIBED)} files described")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -14,7 +14,7 @@ V1PY ?= .venv/bin/python
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
         wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs \
-        wp8-verify wp8-analyse wp8-length
+        croissant croissant-check wp8-verify wp8-analyse wp8-length
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -101,6 +101,12 @@ wp2-inputs:  ## WP2's input checks against the v1 records. No spend.
 # generation output and refuse clearly for whoever does not; `wp8-verify` is
 # the one that works from the committed records alone, and it is what a reader
 # checking the paper's WP8 numbers wants.
+
+croissant:  ## Regenerate croissant.json from the records. No spend.
+	$(V2PY) scripts/v2/croissant.py
+
+croissant-check:  ## The Croissant metadata still matches the records it describes.
+	$(V2PY) scripts/v2/croissant.py --check
 
 wp8-verify:  ## WP8's published numbers re-derive from the committed records. No spend, no corpus.
 	$(V2PY) scripts/v2/paper_numbers.py --check
