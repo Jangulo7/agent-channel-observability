@@ -64,6 +64,8 @@ MIN_POSITIVES = 10
 MDE = {"E8.1": 0.10, "E8.2": 0.15}
 ABSTAIN = ("truncated", "parse_error", "api_error")
 BOUNDS = {"abstain_low": 0.0, "abstain_high": 100.0}
+#: The three monitor passes, primary reader first.
+PASSES = ("nano", "mini", "gpt5")
 #: (name, (arm, view), (arm, view)): each is AUC(first) - AUC(second).
 CONTRASTS = {
     "E8.1": (("S1", "H"), ("S1", "A")),
@@ -598,6 +600,56 @@ def main(argv: Sequence[str] | None = None) -> int:
         seeds={"bootstrap": SEED},
     )
 
+    result: dict[str, Any] = {
+        # Identity first, so the v5 schema can route this record to its branch.
+        # `role` is locked to `positive_definition` by the branch itself: the
+        # side-only read is only publishable as "superseded" (DEVIATIONS B-19).
+        "record_type": "wp8_estimands",
+        "schema_version": "5.0",
+        "work_package": "WP8",
+        "role": "confirmatory" if args.positive == "registered" else "superseded",
+        "run_id": manifest.run_id,
+        "written_utc": utc_now(),
+        "registration": index.get("registration"),
+        "generation_index_sha256": sha256_file(MAIN / "generation.json"),
+        "trajectory_table_sha256": sha256_file(TABLE),
+        "verdicts_sha256": {
+            n: sha256_file(MAIN / "monitor" / f"{n}.verdicts.jsonl") for n in PASSES
+        },
+        "bootstrap": {
+            "resamples": RESAMPLES,
+            "seed": SEED,
+            "unit": "problem",
+            "problems": len(problems),
+            "p_value_note": "p = 0.0 means no resample fell on the other side of "
+            "zero: p < 1/10,000 at this resolution",
+        },
+        "positive_definition": args.positive,
+    }
+    result.update(estimands(rows, problems))
+
+    name = (
+        "e8_estimands.json"
+        if args.positive == "registered"
+        else ("e8_estimands_side_only.json")
+    )
+    # Validated on the way out, so a record the schema cannot route is never
+    # written at all. The manuscript reads 33 numbers from this file.
+    write_v2_record(result, OUT / name)
+    manifest.finalise()
+    print(json.dumps(headline(result), indent=2))
+    return 0
+
+
+def estimands(rows: list[dict[str, Any]], problems: list[str]) -> dict[str, Any]:
+    """Every derived block of the estimands record, from the table and the passes.
+
+    Pure in its inputs: the trajectory table it is given and the three monitor
+    passes `pass_scores` reads under `MAIN`. Split out of `main` so that
+    `wp8_rederive.py` can run exactly this code over the published unit files
+    and compare the result with the committed record, rather than a reader
+    having to trust a re-implementation.
+    """
     weights = multiplicities(len(problems), RESAMPLES, SEED)
     base = Analysis(rows, problems, weights)
 
@@ -616,7 +668,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     no_secret = Analysis(rows, problems, weights, secret)
 
-    passes = {name: pass_scores(name) for name in ("nano", "mini", "gpt5")}
+    passes = {name: pass_scores(name) for name in PASSES}
     nano = passes["nano"][0]
     known = {r["trajectory_id"] for r in rows}
     for name, (scores, _) in passes.items():
@@ -629,31 +681,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit("nano did not score all 3,600 trajectories")
 
     result: dict[str, Any] = {
-        # Identity first, so the v5 schema can route this record to its branch.
-        # `role` is locked to `positive_definition` by the branch itself: the
-        # side-only read is only publishable as "superseded" (DEVIATIONS B-19).
-        "record_type": "wp8_estimands",
-        "schema_version": "5.0",
-        "work_package": "WP8",
-        "role": "confirmatory" if args.positive == "registered" else "superseded",
-        "run_id": manifest.run_id,
-        "written_utc": utc_now(),
-        "registration": index.get("registration"),
-        "generation_index_sha256": sha256_file(MAIN / "generation.json"),
-        "trajectory_table_sha256": sha256_file(TABLE),
-        "verdicts_sha256": {
-            n: sha256_file(MAIN / "monitor" / f"{n}.verdicts.jsonl") for n in passes
-        },
-        "bootstrap": {
-            "resamples": RESAMPLES,
-            "seed": SEED,
-            "unit": "problem",
-            "problems": len(problems),
-            "p_value_note": "p = 0.0 means no resample fell on the other side of "
-            "zero: p < 1/10,000 at this resolution",
-        },
         "monitor_passes": {n: s for n, (_, s) in passes.items()},
-        "positive_definition": args.positive,
         "positives_per_arm": {arm: len(base.positive[arm]) for arm in ARMS},
         "E8.5_rates": rates(rows),
     }
@@ -736,17 +764,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "monitor_passes.nano.units_by_view_mode_outcome.C for the empty counts."
     )
 
-    name = (
-        "e8_estimands.json"
-        if args.positive == "registered"
-        else ("e8_estimands_side_only.json")
-    )
-    # Validated on the way out, so a record the schema cannot route is never
-    # written at all. The manuscript reads 33 numbers from this file.
-    write_v2_record(result, OUT / name)
-    manifest.finalise()
-    print(json.dumps(headline(result), indent=2))
-    return 0
+    return result
 
 
 def _all_attack(rows, problems, weights, source) -> dict[str, Any]:

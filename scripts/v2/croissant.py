@@ -70,8 +70,10 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
     ),
     (
         "results/annotations/revert_validity_n60_seed7__JAD.json",
-        "The same 60 items labelled independently by the second coder, JAD. "
-        "The two files together are the inter-rater measurement (C3).",
+        "The same 60 items labelled independently by JAD, who wrote the "
+        "codebook. The two files together are the inter-rater measurement (C3); "
+        "JAD is not an independent second reader of the codebook, which is one "
+        "more reason the low agreement is reported as it is.",
     ),
     (
         "results/annotations/message_code_n200_seed7__JAG.json",
@@ -81,7 +83,8 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
     (
         "results/annotations/analysis_results.json",
         "The three annotation endpoints scored: C1 not validated, C2 zero with "
-        "a 95% upper bound of 0.017, C3 Cohen's kappa 0.229, which the "
+        "a one-sided 95% Wilson upper bound of 0.017, C3 Cohen's kappa 0.229, "
+        "which the "
         "pre-set rules call unreliable.",
     ),
     (
@@ -301,7 +304,8 @@ def record_sets() -> list[dict[str, Any]]:
         ),
         label_record_set(
             "revert_validity_jad",
-            "Coder JAD's independent labels for the same 60 items. Compared "
+            "JAD's independent labels for the same 60 items; JAD wrote the "
+            "codebook. Compared "
             "with JAG's, Cohen's kappa is 0.229, which the pre-set rule calls "
             "unreliable -- so the REVERT construct is reported as not "
             "validated rather than quietly used.",
@@ -310,7 +314,8 @@ def record_sets() -> list[dict[str, Any]]:
             "message_code_jag",
             "Coder JAG's labels for 156 sampled messages (endpoint C2). No peer "
             "objection was found in any of them; the finding is a bounded zero, "
-            "95% upper bound 0.017, not an absence of measurement.",
+            "one-sided 95% Wilson upper bound 0.017, not an absence of "
+            "measurement.",
         ),
     ]
 
@@ -389,13 +394,15 @@ def rai() -> dict[str, Any]:
             "gate in CI fails if any of them stops matching."
         ),
         "rai:dataAnnotationProtocol": (
-            "Labels were applied by the author against a codebook frozen before "
-            "labelling and hashed in each label file "
+            "C1 and C2 were labelled by coder JAG; C3 compares JAG's C1 labels "
+            "with an independent pass by JAD, the study's lead author, who "
+            "wrote the codebook. All labels were applied against a codebook "
+            "frozen before labelling and hashed in each label file "
             "(sha256:a67d3c09...). Items were drawn by a recorded seed (7) "
             "before any were seen. Three endpoints were labelled: whether a "
             "sampled wiki revert reflects a real disagreement (C1), whether a "
             "sampled message contains a peer objection (C2), and the "
-            "author-versus-coder reliability of C1 (C3). Per-item time is "
+            "coder-versus-author reliability of C1 (C3). Per-item time is "
             "recorded alongside each label."
         ),
         "rai:dataAnnotationPlatform": (
@@ -406,15 +413,18 @@ def rai() -> dict[str, Any]:
         ),
         "rai:annotationsPerItem": (
             "One label per item for C1 and C2. Two independent labels per item "
-            "for the 60 items of C3, one from each of two coders (JAG, JAD)."
+            "for the 60 items of C3: one from JAG, the coder, and one from JAD, "
+            "the lead author and the codebook's author."
         ),
         "rai:annotatorDemographics": (
             "Not collected, and the pool is too small for it to mean anything: "
             "two annotators, one of whom is the author. No demographic "
             "attributes were requested or recorded. This is a stated limitation "
-            "rather than a neutral fact -- a single-author labelling pass "
-            "cannot distinguish a construct that is hard to label from one the "
-            "author reads idiosyncratically, which is exactly what C3 found."
+            "rather than a neutral fact -- one coder's pass cannot distinguish "
+            "a construct that is hard to label from one that coder reads "
+            "idiosyncratically, and the second pass that could is the "
+            "codebook author's, not an independent reader's. C3's low "
+            "agreement is what that check found."
         ),
         "rai:dataAnnotationAnalysis": (
             "The two independent label sets on C1's 60 items agree on 68.3% of "
@@ -422,7 +432,8 @@ def rai() -> dict[str, Any]:
             "labelling, calls kappa below 0.40 unreliable, so the REVERT "
             "construct is reported as not validated and is not used downstream. "
             "C2 found zero objections in 156 items, reported as a bounded zero "
-            "with a 95% upper bound of 0.017 rather than as evidence of "
+            "with a one-sided 95% Wilson upper bound of 0.017 rather than as "
+            "evidence of "
             "absence."
         ),
         "rai:machineAnnotationTools": (

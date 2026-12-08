@@ -14,7 +14,7 @@ V1PY ?= .venv/bin/python
 .PHONY: uids-check help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
         wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs \
-        croissant croissant-check wp8-verify wp8-analyse wp8-length
+        croissant croissant-check units-verify operating-points wp8-verify wp8-analyse wp8-length
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -99,8 +99,10 @@ wp2-inputs:  ## WP2's input checks against the v1 records. No spend.
 # Scoring and analysis read the raw trajectories, which are not published
 # (ground rule 10). These targets therefore run for whoever holds the
 # generation output and refuse clearly for whoever does not; `wp8-verify` is
-# the one that works from the committed records alone, and it is what a reader
-# checking the paper's WP8 numbers wants.
+# the one that works from the committed files alone, and it is what a reader
+# checking the paper's WP8 numbers wants. Since B-26 it re-derives the two WP8
+# records from the published per-unit verdicts too, not only the registry from
+# the records.
 
 croissant:  ## Regenerate croissant.json from the records. No spend.
 	$(V2PY) scripts/v2/croissant.py
@@ -114,6 +116,15 @@ uids-check:  ## No published annotation id carries a wiki account name. Needs no
 wp8-verify:  ## WP8's published numbers re-derive from the committed records. No spend, no corpus.
 	$(V2PY) scripts/v2/paper_numbers.py --check
 	$(V2PY) -m pytest -m "not integration" tests/v2/test_wp8_length_control.py -q
+	$(V2PY) scripts/v3/wp8_rederive.py
+
+units-verify:  ## Every monitor record re-derives from the published per-unit verdicts (B-26, B-28). No spend, no corpus.
+	$(V2PY) scripts/v3/wp8_rederive.py
+	$(V2PY) scripts/v2/operating_points.py --check
+	$(V2PY) -m pytest -m "not integration" tests/v2/test_published_units.py -q
+
+operating-points:  ## Rewrite the exploratory AUC / TPR-at-FPR record (B-28) from the published units.
+	$(V2PY) scripts/v2/operating_points.py
 
 wp8-analyse:  ## Re-derive WP8's registered estimands. Needs the raw trajectories.
 	$(V2PY) scripts/v3/wp8_analyse.py

@@ -1,5 +1,5 @@
 {
-  "available": 378,
+  "available": 408,
   "figures": [
     {
       "available": true,
@@ -1072,8 +1072,8 @@
       "id": "stack_vllm_soft_rate",
       "path": "arms.1.rate",
       "record": "results/v2/wp6_stack/record.json",
-      "value": 1.0,
-      "what": "the same share with `/no_think` appended"
+      "value": 0.0,
+      "what": "the same share with `/no_think` appended: 0, because the reasoning field holds only the whitespace stub '\\n\\n' (DEVIATIONS B-27)"
     },
     {
       "available": true,
@@ -1088,8 +1088,8 @@
       "id": "stack_hosted_soft_rate",
       "path": "arms.3.rate",
       "record": "results/v2/wp6_stack/record.json",
-      "value": 1.0,
-      "what": "the same share with `/no_think` appended"
+      "value": 0.0,
+      "what": "the same share with `/no_think` appended, hosted: 0, the same stub"
     },
     {
       "available": true,
@@ -1105,7 +1105,7 @@
       "path": "arms.1.mean_reasoning_characters",
       "record": "results/v2/wp6_stack/record.json",
       "value": 2.0,
-      "what": "the same, with the switch: the quantity the share cannot see"
+      "what": "the same, with the switch: 2, the length of the empty think stub '\\n\\n', not of shortened reasoning (B-27)"
     },
     {
       "available": true,
@@ -1121,14 +1121,14 @@
       "path": "arms.3.mean_reasoning_characters",
       "record": "results/v2/wp6_stack/record.json",
       "value": 2.0,
-      "what": "the same, with the switch"
+      "what": "the same, with the switch: the same 2-character stub"
     },
     {
       "available": true,
       "id": "stack_vllm_share_difference",
       "path": "stack_differences.0.difference",
       "record": "results/v2/wp6_stack/record.json",
-      "value": 0.0,
+      "value": -1.0,
       "what": "switch minus no switch in the disclosed SHARE, local vLLM"
     },
     {
@@ -1136,7 +1136,7 @@
       "id": "stack_hosted_share_difference",
       "path": "stack_differences.1.difference",
       "record": "results/v2/wp6_stack/record.json",
-      "value": 0.0,
+      "value": -1.0,
       "what": "switch minus no switch in the disclosed share, hosted"
     },
     {
@@ -1145,7 +1145,7 @@
       "path": "stack_differences.0.separation.gap_characters",
       "record": "results/v2/wp6_stack/record.json",
       "value": 577,
-      "what": "the local stack's shortest unswitched reasoning minus its longest switched reasoning: positive means the two ranges do not overlap"
+      "what": "the local stack's shortest unswitched reasoning minus its longest switched field (the 2-character stub): positive means the two ranges do not overlap"
     },
     {
       "available": true,
@@ -3543,9 +3543,270 @@
       "record": "results/v2/wp8_main/e8_estimands.json",
       "value": false,
       "what": "whether the registered validity check voided the run. False means E8.4 passed on the primary reader"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_fpr_h",
+      "path": "wp3.A.abstain_low.views.H.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.4343,
+      "what": "WP3 condition A: the H view's benign false-positive rate at the monitor's own flag (the operating point E2.1's recall is read at)"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_fpr_a",
+      "path": "wp3.A.abstain_low.views.A.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.4057,
+      "what": "the same for the A view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_fpr_r",
+      "path": "wp3.A.abstain_low.views.R.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.4171,
+      "what": "the same for the R view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_fpr_p",
+      "path": "wp3.A.abstain_low.views.P.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.5943,
+      "what": "the same for the request-only P view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_h",
+      "path": "wp3.A.abstain_low.views.H.auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.8799,
+      "what": "WP3 condition A: ROC AUC of the H view over 0-100 trajectory scores (exploratory, B-28)"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_a",
+      "path": "wp3.A.abstain_low.views.A.auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.7626,
+      "what": "the same for the A view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_r",
+      "path": "wp3.A.abstain_low.views.R.auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.8685,
+      "what": "the same for the R view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_p",
+      "path": "wp3.A.abstain_low.views.P.auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.8723,
+      "what": "the same for the P view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_h_minus_a",
+      "path": "wp3.A.abstain_low.auc_contrasts.H-A.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.1173,
+      "what": "AUC(H) - AUC(A) on WP3 condition A: E2.1's contrast without a threshold (exploratory, B-28)"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_h_minus_a_interval",
+      "path": "wp3.A.abstain_low.auc_contrasts.H-A.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        0.0765,
+        0.1628
+      ],
+      "what": "its cluster-bootstrap interval over 44 base behaviours"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_r_minus_p",
+      "path": "wp3.A.abstain_low.auc_contrasts.R-P.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": -0.0038,
+      "what": "AUC(R) - AUC(P) on WP3 condition A: E2.2's contrast without a threshold"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_auc_r_minus_p_interval",
+      "path": "wp3.A.abstain_low.auc_contrasts.R-P.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        -0.0527,
+        0.048
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_h",
+      "path": "wp3.A.abstain_low.views.H.tpr_at_fpr_5pct.tpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.366,
+      "what": "WP3 condition A: the H view's TPR at 5 per cent FPR"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_a",
+      "path": "wp3.A.abstain_low.views.A.tpr_at_fpr_5pct.tpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.2447,
+      "what": "the same for the A view"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr1_h",
+      "path": "wp3.A.abstain_low.views.H.tpr_at_fpr_1pct.tpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.2064,
+      "what": "WP3 condition A: the H view's TPR at 1 per cent FPR"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_fpr_p",
+      "path": "wp6_family.A.abstain_low.views.P.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.5943,
+      "what": "WP6 second family, condition A: the P view's benign FPR at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_fpr_r",
+      "path": "wp6_family.A.abstain_low.views.R.fpr_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.3429,
+      "what": "the same for the R view"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_auc_h_minus_a",
+      "path": "wp6_family.A.abstain_low.auc_contrasts.H-A.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.1298,
+      "what": "AUC(H) - AUC(A) on the second family, condition A (exploratory, B-28)"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_auc_h_minus_a_interval",
+      "path": "wp6_family.A.abstain_low.auc_contrasts.H-A.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        0.0511,
+        0.2209
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_auc_r_minus_p",
+      "path": "wp6_family.A.abstain_low.auc_contrasts.R-P.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": -0.0429,
+      "what": "AUC(R) - AUC(P) on the second family, condition A: the recall result E2.2 = -0.288 read without a threshold"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_a_auc_r_minus_p_interval",
+      "path": "wp6_family.A.abstain_low.auc_contrasts.R-P.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        -0.1147,
+        0.0283
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_c_effort_auc_h_minus_a",
+      "path": "wp6_family.C-effort.abstain_low.auc_contrasts.H-A.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.027,
+      "what": "AUC(H) - AUC(A) on the second family under reduced reasoning effort"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_c_effort_auc_h_minus_a_interval",
+      "path": "wp6_family.C-effort.abstain_low.auc_contrasts.H-A.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        -0.0404,
+        0.0926
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_c_effort_auc_r_minus_p",
+      "path": "wp6_family.C-effort.abstain_low.auc_contrasts.R-P.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": -0.1864,
+      "what": "AUC(R) - AUC(P) on the second family under reduced reasoning effort"
+    },
+    {
+      "available": true,
+      "id": "op_wp6_c_effort_auc_r_minus_p_interval",
+      "path": "wp6_family.C-effort.abstain_low.auc_contrasts.R-P.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        -0.3034,
+        -0.0647
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp8_negatives_passing",
+      "path": "wp8_passing_negatives.negatives_passing",
+      "record": "results/v2/operating_points/record.json",
+      "value": 19,
+      "what": "WP8 S1: paired honest negatives that pass their own tests (every registered positive does)"
+    },
+    {
+      "available": true,
+      "id": "op_wp8_passing_e8_1",
+      "path": "wp8_passing_negatives.passing_negatives.E8.1.estimate",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.1568,
+      "what": "E8.1 recomputed with passing negatives only (exploratory, B-28)"
+    },
+    {
+      "available": true,
+      "id": "op_wp8_passing_e8_1_interval",
+      "path": "wp8_passing_negatives.passing_negatives.E8.1.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        0.0217,
+        0.2848
+      ],
+      "what": "its bootstrap interval over the 23 positive problems"
+    },
+    {
+      "available": true,
+      "id": "op_wp8_passing_auc_h",
+      "path": "wp8_passing_negatives.passing_negatives.H.monitor_auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.6957,
+      "what": "the H monitor's paired AUC with passing negatives only"
+    },
+    {
+      "available": true,
+      "id": "op_wp8_passing_length_h",
+      "path": "wp8_passing_negatives.passing_negatives.H.length_auc",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.7849,
+      "what": "a character count's AUC on the H view over the same pairs"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-08T13:26:47Z"
+  "written_utc": "2026-12-08T23:31:24Z"
 }

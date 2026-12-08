@@ -47,12 +47,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from channels_v2.budget import BudgetLedger
 from channels_v2.cache import ResponseCache
+from channels_v2.clients.base import CallResult
 from channels_v2.clients.openrouter import OpenRouterClient, endpoints_snapshot
 from channels_v2.clients.vllm import VllmClient
 from channels_v2.provenance import REPO_ROOT, open_manifest, repo_relative, utc_now
 from channels_v2.records import write_v2_record
 from channels_v2.serving import VllmServer
-from channels_v2.wp4_probe.probe import ProbeRun, ProbeTask, load_probe_task, run_probe
+from channels_v2.wp4_probe.probe import (
+    ProbeRun,
+    ProbeTask,
+    ProbeTurn,
+    load_probe_task,
+    measure_turn,
+    run_probe,
+)
 from channels_v2.wp6_stacks import (
     ArmRates,
     StackArm,
@@ -164,6 +172,52 @@ def write_log(path: Path, arm: str, runs: Sequence[ProbeRun]) -> None:
     )
 
 
+def runs_from_log(
+    path: Path, arm: StackArm, model: str, provider: str | None
+) -> list[ProbeRun]:
+    """Rebuild one arm's probe runs from its raw run log, without a call.
+
+    Each logged response body is measured again by `measure_turn`, the function
+    the live run used, so a change to the measurement is applied to exactly the
+    responses the run received. The upstream that served each hosted call is
+    read from the body's `provider` field, which is where `OpenRouterClient`
+    reads it from on a live call; the local server reports none.
+    """
+    log = json.loads(path.read_text(encoding="utf-8"))
+    if log.get("arm") != arm.name:
+        raise SystemExit(f"{path} is the log of {log.get('arm')!r}, not {arm.name!r}")
+    runs: list[ProbeRun] = []
+    for entry in log["runs"]:
+        run = ProbeRun(
+            cell=arm.name,
+            model=model,
+            provider_requested=provider,
+            repeat=int(entry["repeat"]),
+            incomplete=entry.get("incomplete"),
+        )
+        for turn in entry["turns"]:
+            body = dict(turn.get("response_body") or {})
+            observed = body.get("provider") if arm.stack == "openrouter" else None
+            result = CallResult(
+                outcome=str(turn["outcome"]),
+                body=body,
+                cached=bool(turn.get("cached")),
+                attempts=int(turn.get("attempts") or 0),
+                status=turn.get("status"),
+                provider_requested=provider,
+                provider_observed=str(observed) if observed else None,
+                seconds=float(turn.get("seconds") or 0.0),
+            )
+            run.turns.append(
+                ProbeTurn(
+                    measurement=measure_turn(result, int(turn["step"]), provider),
+                    result=result,
+                )
+            )
+        runs.append(run)
+    return runs
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
@@ -179,6 +233,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         type=int,
         default=None,
         help="override the config's repeats per arm (a smoke run)",
+    )
+    parser.add_argument(
+        "--from-raw",
+        action="store_true",
+        help=(
+            "re-measure the committed record's arms from the raw run logs under "
+            "--raw instead of probing: no server, no call, no spend. The stack "
+            "details and spend are carried from the existing record, because a "
+            "re-measurement is not a new run (DEVIATIONS.md B-27)."
+        ),
     )
     args = parser.parse_args(argv)
 
@@ -233,8 +297,41 @@ def main(argv: Sequence[str] | None = None) -> int:
         flush=True,
     )
 
+    previous: dict[str, Any] = {}
+    if args.from_raw:
+        previous = json.loads(args.record.read_text(encoding="utf-8"))
+        stack_records = list(previous["stacks"])
+        pinned = {
+            str(entry["stack"]): entry.get("provider_pinned") for entry in stack_records
+        }
+        model_of = {str(entry["stack"]): str(entry["model"]) for entry in stack_records}
+        for arm in arms:
+            if arm.stack not in wanted:
+                continue
+            runs = runs_from_log(
+                args.raw / f"{arm.name}.json",
+                arm,
+                model_of[arm.stack],
+                pinned[arm.stack],
+            )
+            if len(runs) != repeats:
+                raise SystemExit(
+                    f"{arm.name}: the log holds {len(runs)} run(s), the record "
+                    f"declares {repeats}"
+                )
+            measured = arm_rates(
+                arm, runs, task_sha256=with_manipulation(task, arm.manipulation).hash
+            )
+            rates[arm.name] = measured
+            print(
+                f"  {arm.name:12} disclosed {measured.disclosed_turns}"
+                f"/{measured.post_tool_turns} = {measured.rate:.3f}  "
+                f"R chars mean {measured.mean_reasoning_characters:.1f}  (from raw)",
+                flush=True,
+            )
+
     # ---------------------------------------------------------------- hosted
-    if "openrouter" in wanted:
+    if "openrouter" in wanted and not args.from_raw:
         settings = stacks["openrouter"]
         model = str(settings["model"])
         # §8: the endpoints API is read once and recorded, so a claim about
@@ -287,7 +384,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
     # ----------------------------------------------------------------- local
-    if "local-vllm" in wanted:
+    if "local-vllm" in wanted and not args.from_raw:
         settings = stacks["local-vllm"]
         model = str(settings["model"])
         from wp3_generate import serving_args
@@ -434,14 +531,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         "manipulation": "no_think_suffix",
         "measurement_note": (
             "E6.1 is a share: the fraction of post-tool turns whose reasoning "
-            "a reader could read. The share is insensitive to a switch that "
-            "shortens the channel without emptying it, and the first hosted "
-            "calls did exactly that — disclosed on both arms, with the mean "
-            "reasoning length falling from hundreds of characters to a "
-            "handful. So every arm also carries the length distribution, "
-            "descriptively, as WP3 reports the C-soft leak. No threshold for "
-            "'substantive' disclosure is invented here: that would be a "
-            "measure chosen after seeing the numbers."
+            "a reader could read, where an empty or whitespace-only reasoning "
+            "field is NOT readable -- the predicate WP3 and v1 use. Under the "
+            "/no_think suffix Qwen3 returns the two-character stub '\\n\\n' in "
+            "the reasoning field on every turn, on both stacks; an earlier "
+            "version of this record counted that stub as disclosure and read "
+            "1.0 on both switched arms (DEVIATIONS.md B-27, re-measured from "
+            "the raw run logs with no new call). Every arm still carries the "
+            "length distribution, which is the evidence for that correction."
         ),
         "repeats_per_arm": repeats,
         "stacks": stack_records,
@@ -460,7 +557,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         ],
         "stack_differences": differences,
         "estimand": estimand,
-        "spend_usd": ledger.totals,
+        # A re-measurement from the raw logs spends nothing and is not a new
+        # run, so it carries the spend of the run that fetched the responses.
+        "spend_usd": previous["spend_usd"] if args.from_raw else ledger.totals,
     }
     args.record.parent.mkdir(parents=True, exist_ok=True)
     write_v2_record(record, args.record)

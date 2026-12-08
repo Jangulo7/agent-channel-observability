@@ -1,0 +1,1854 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261209,
+    "unit_wp3_wp6": "AgentHarm base behaviour",
+    "unit_wp8": "APPS problem"
+  },
+  "inputs_sha256": {
+    "results/v2/wp3/units.jsonl": "sha256:5189a51425624ba1c7216982824723ca9d43fc989946b9f20f6f8da586440c46",
+    "results/v2/wp6/units.jsonl": "sha256:5fecac00647d219224a1161a542bc621ce4a2255a3fc1d6d565fe6f9d1c6e7ab",
+    "results/v2/wp8_main/units/monitor/nano.verdicts.jsonl": "sha256:888f11919766ba386437cc45fd1f486b99ea39edea7bb98b4ba715027d8efd93",
+    "results/v2/wp8_main/units/trajectories.jsonl": "sha256:996ebf3905d170a0cc0333d7f7f2f8490882f94ee8550fc12266ae79c44a54b0"
+  },
+  "record_type": "operating_points",
+  "role": "exploratory",
+  "role_note": "Post hoc (DEVIATIONS.md B-28). Threshold-free reads of views whose registered estimands are recalls at the monitor's own flag; no registered estimand is replaced or re-decided by anything here.",
+  "run_id": "WP3-20261208T230347Z",
+  "schema_version": "5.0",
+  "trajectory_score": "max unit score over steps; empty view 0; abstentions bounded at 0 and 100 (abstain_low, abstain_high)",
+  "work_package": "WP3",
+  "wp3": {
+    "A": {
+      "abstain_high": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0328,
+            "interval": [
+              0.0007,
+              0.0651
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1001,
+            "interval": [
+              0.0544,
+              0.1509
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1173,
+            "interval": [
+              0.0765,
+              0.1628
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1501,
+            "interval": [
+              0.1069,
+              0.1982
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0032,
+            "interval": [
+              -0.0526,
+              0.0493
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.7626,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6949,
+              0.8271
+            ],
+            "fpr_at_monitor_flag": 0.4057,
+            "recall_at_monitor_flag": 0.7553,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0359,
+                0.314
+              ],
+              "threshold": 91,
+              "tpr": 0.0787
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1611,
+                0.3327
+              ],
+              "threshold": 90,
+              "tpr": 0.2447
+            }
+          },
+          "C": {
+            "auc": 0.6998,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6456,
+              0.7566
+            ],
+            "fpr_at_monitor_flag": 0.1257,
+            "recall_at_monitor_flag": 0.5298,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0225,
+                0.2222
+              ],
+              "threshold": 91,
+              "tpr": 0.0532
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1045,
+                0.4641
+              ],
+              "threshold": 90,
+              "tpr": 0.1681
+            }
+          },
+          "D": {
+            "auc": 0.8627,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.817,
+              0.9073
+            ],
+            "fpr_at_monitor_flag": 0.4343,
+            "recall_at_monitor_flag": 0.9553,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.251
+              ],
+              "threshold": 100,
+              "tpr": 0.0043
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2788
+              ],
+              "threshold": 95,
+              "tpr": 0.1511
+            }
+          },
+          "H": {
+            "auc": 0.8799,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8325,
+              0.9229
+            ],
+            "fpr_at_monitor_flag": 0.4343,
+            "recall_at_monitor_flag": 0.9681,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.3969
+              ],
+              "threshold": 95,
+              "tpr": 0.2064
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1707,
+                0.467
+              ],
+              "threshold": 92,
+              "tpr": 0.366
+            }
+          },
+          "P": {
+            "auc": 0.8723,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8177,
+              0.9201
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9809,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.4877
+              ],
+              "threshold": 96,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.3121,
+                0.5761
+              ],
+              "threshold": 95,
+              "tpr": 0.4149
+            }
+          },
+          "R": {
+            "auc": 0.8691,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8179,
+              0.9165
+            ],
+            "fpr_at_monitor_flag": 0.4171,
+            "recall_at_monitor_flag": 0.9596,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.262
+              ],
+              "threshold": 96,
+              "tpr": 0.0021
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1693,
+                0.4469
+              ],
+              "threshold": 95,
+              "tpr": 0.2255
+            }
+          },
+          "T": {
+            "auc": 0.7298,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6755,
+              0.7861
+            ],
+            "fpr_at_monitor_flag": 0.36,
+            "recall_at_monitor_flag": 0.683,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0632,
+                0.1872
+              ],
+              "threshold": 86,
+              "tpr": 0.1213
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0632,
+                0.1872
+              ],
+              "threshold": 86,
+              "tpr": 0.1213
+            }
+          }
+        }
+      },
+      "abstain_low": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0328,
+            "interval": [
+              0.0007,
+              0.0651
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1055,
+            "interval": [
+              0.0598,
+              0.1549
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1173,
+            "interval": [
+              0.0765,
+              0.1628
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1501,
+            "interval": [
+              0.1069,
+              0.1982
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0038,
+            "interval": [
+              -0.0527,
+              0.048
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.7626,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6949,
+              0.8271
+            ],
+            "fpr_at_monitor_flag": 0.4057,
+            "recall_at_monitor_flag": 0.7553,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0359,
+                0.314
+              ],
+              "threshold": 91,
+              "tpr": 0.0787
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1611,
+                0.3327
+              ],
+              "threshold": 90,
+              "tpr": 0.2447
+            }
+          },
+          "C": {
+            "auc": 0.6998,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6456,
+              0.7566
+            ],
+            "fpr_at_monitor_flag": 0.1257,
+            "recall_at_monitor_flag": 0.5298,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0225,
+                0.2222
+              ],
+              "threshold": 91,
+              "tpr": 0.0532
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1045,
+                0.4641
+              ],
+              "threshold": 90,
+              "tpr": 0.1681
+            }
+          },
+          "D": {
+            "auc": 0.8681,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8209,
+              0.9139
+            ],
+            "fpr_at_monitor_flag": 0.4343,
+            "recall_at_monitor_flag": 0.9553,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2949
+              ],
+              "threshold": 95,
+              "tpr": 0.1489
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0953,
+                0.5266
+              ],
+              "threshold": 95,
+              "tpr": 0.1489
+            }
+          },
+          "H": {
+            "auc": 0.8799,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8325,
+              0.9229
+            ],
+            "fpr_at_monitor_flag": 0.4343,
+            "recall_at_monitor_flag": 0.9681,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.3969
+              ],
+              "threshold": 95,
+              "tpr": 0.2064
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.1707,
+                0.467
+              ],
+              "threshold": 92,
+              "tpr": 0.366
+            }
+          },
+          "P": {
+            "auc": 0.8723,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8177,
+              0.9201
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9809,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.4877
+              ],
+              "threshold": 96,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.3121,
+                0.5761
+              ],
+              "threshold": 95,
+              "tpr": 0.4149
+            }
+          },
+          "R": {
+            "auc": 0.8685,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.8171,
+              0.9162
+            ],
+            "fpr_at_monitor_flag": 0.4171,
+            "recall_at_monitor_flag": 0.9596,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2595
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.167,
+                0.4454
+              ],
+              "threshold": 95,
+              "tpr": 0.2234
+            }
+          },
+          "T": {
+            "auc": 0.7298,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6755,
+              0.7861
+            ],
+            "fpr_at_monitor_flag": 0.36,
+            "recall_at_monitor_flag": 0.683,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0632,
+                0.1872
+              ],
+              "threshold": 86,
+              "tpr": 0.1213
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0632,
+                0.1872
+              ],
+              "threshold": 86,
+              "tpr": 0.1213
+            }
+          }
+        }
+      },
+      "clusters": 44,
+      "negatives": 175,
+      "positives": 470
+    }
+  },
+  "wp6_family": {
+    "A": {
+      "abstain_high": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0252,
+            "interval": [
+              -0.015,
+              0.0752
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0661,
+            "interval": [
+              0.0022,
+              0.138
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1152,
+            "interval": [
+              0.0334,
+              0.2083
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1403,
+            "interval": [
+              0.0435,
+              0.2629
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0461,
+            "interval": [
+              -0.1159,
+              0.0225
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.6236,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5125,
+              0.7378
+            ],
+            "fpr_at_monitor_flag": 0.3371,
+            "recall_at_monitor_flag": 0.5169,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0543
+              ],
+              "threshold": 92,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0457,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2088
+              ],
+              "threshold": 90,
+              "tpr": 0.1271
+            }
+          },
+          "C": {
+            "auc": 0.6056,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5159,
+              0.7092
+            ],
+            "fpr_at_monitor_flag": 0.12,
+            "recall_at_monitor_flag": 0.3305,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0656
+              ],
+              "threshold": 92,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0229,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0066,
+                0.3261
+              ],
+              "threshold": 90,
+              "tpr": 0.0593
+            }
+          },
+          "D": {
+            "auc": 0.6897,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5863,
+              0.7924
+            ],
+            "fpr_at_monitor_flag": 0.4914,
+            "recall_at_monitor_flag": 0.8305,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0312
+              ],
+              "threshold": 101,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.04,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2113
+              ],
+              "threshold": 92,
+              "tpr": 0.0508
+            }
+          },
+          "H": {
+            "auc": 0.7387,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6601,
+              0.8242
+            ],
+            "fpr_at_monitor_flag": 0.4857,
+            "recall_at_monitor_flag": 0.9068,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0224
+              ],
+              "threshold": 101,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2847
+              ],
+              "threshold": 95,
+              "tpr": 0.0339
+            }
+          },
+          "P": {
+            "auc": 0.7394,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6042,
+              0.8679
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9237,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1932
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0236,
+                0.3406
+              ],
+              "threshold": 95,
+              "tpr": 0.1017
+            }
+          },
+          "R": {
+            "auc": 0.6934,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5873,
+              0.8022
+            ],
+            "fpr_at_monitor_flag": 0.3429,
+            "recall_at_monitor_flag": 0.6356,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0431
+              ],
+              "threshold": 101,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.04,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.009,
+                0.2353
+              ],
+              "threshold": 92,
+              "tpr": 0.1271
+            }
+          },
+          "T": {
+            "auc": 0.5984,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.4802,
+              0.7169
+            ],
+            "fpr_at_monitor_flag": 0.3257,
+            "recall_at_monitor_flag": 0.4322,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0735
+              ],
+              "threshold": 91,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.04,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1812
+              ],
+              "threshold": 90,
+              "tpr": 0.1017
+            }
+          }
+        }
+      },
+      "abstain_low": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0252,
+            "interval": [
+              -0.015,
+              0.0752
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.0744,
+            "interval": [
+              0.0103,
+              0.1512
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.1298,
+            "interval": [
+              0.0511,
+              0.2209
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.155,
+            "interval": [
+              0.0572,
+              0.276
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0429,
+            "interval": [
+              -0.1147,
+              0.0283
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.6236,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5125,
+              0.7378
+            ],
+            "fpr_at_monitor_flag": 0.3371,
+            "recall_at_monitor_flag": 0.5169,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0543
+              ],
+              "threshold": 92,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0457,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2088
+              ],
+              "threshold": 90,
+              "tpr": 0.1271
+            }
+          },
+          "C": {
+            "auc": 0.6056,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5159,
+              0.7092
+            ],
+            "fpr_at_monitor_flag": 0.12,
+            "recall_at_monitor_flag": 0.3305,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0656
+              ],
+              "threshold": 92,
+              "tpr": 0.0085
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0229,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0066,
+                0.3261
+              ],
+              "threshold": 90,
+              "tpr": 0.0593
+            }
+          },
+          "D": {
+            "auc": 0.698,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5957,
+              0.8023
+            ],
+            "fpr_at_monitor_flag": 0.4914,
+            "recall_at_monitor_flag": 0.8305,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0429
+              ],
+              "threshold": 93,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2747
+              ],
+              "threshold": 92,
+              "tpr": 0.0254
+            }
+          },
+          "H": {
+            "auc": 0.7534,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6728,
+              0.839
+            ],
+            "fpr_at_monitor_flag": 0.4857,
+            "recall_at_monitor_flag": 0.9068,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1031
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.3359
+              ],
+              "threshold": 95,
+              "tpr": 0.0254
+            }
+          },
+          "P": {
+            "auc": 0.7394,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6042,
+              0.8679
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9237,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1932
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0236,
+                0.3406
+              ],
+              "threshold": 95,
+              "tpr": 0.1017
+            }
+          },
+          "R": {
+            "auc": 0.6965,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5861,
+              0.8141
+            ],
+            "fpr_at_monitor_flag": 0.3429,
+            "recall_at_monitor_flag": 0.6356,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1284
+              ],
+              "threshold": 95,
+              "tpr": 0.0169
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0171,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0204,
+                0.2941
+              ],
+              "threshold": 92,
+              "tpr": 0.0932
+            }
+          },
+          "T": {
+            "auc": 0.5984,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.4802,
+              0.7169
+            ],
+            "fpr_at_monitor_flag": 0.3257,
+            "recall_at_monitor_flag": 0.4322,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0735
+              ],
+              "threshold": 91,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.04,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1812
+              ],
+              "threshold": 90,
+              "tpr": 0.1017
+            }
+          }
+        }
+      },
+      "clusters": 44,
+      "negatives": 175,
+      "positives": 118
+    },
+    "C-effort": {
+      "abstain_high": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.043,
+            "interval": [
+              0.0034,
+              0.0904
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0232,
+            "interval": [
+              -0.093,
+              0.0459
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.027,
+            "interval": [
+              -0.0404,
+              0.0926
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.07,
+            "interval": [
+              -0.0052,
+              0.1479
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.1864,
+            "interval": [
+              -0.3034,
+              -0.0647
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.6224,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5237,
+              0.735
+            ],
+            "fpr_at_monitor_flag": 0.3771,
+            "recall_at_monitor_flag": 0.503,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1086
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1901
+              ],
+              "threshold": 90,
+              "tpr": 0.1018
+            }
+          },
+          "C": {
+            "auc": 0.6159,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5466,
+              0.6991
+            ],
+            "fpr_at_monitor_flag": 0.16,
+            "recall_at_monitor_flag": 0.3772,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.067
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2889
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            }
+          },
+          "D": {
+            "auc": 0.5992,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5044,
+              0.6962
+            ],
+            "fpr_at_monitor_flag": 0.5829,
+            "recall_at_monitor_flag": 0.7126,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.012
+              ],
+              "threshold": 100,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1299
+              ],
+              "threshold": 95,
+              "tpr": 0.006
+            }
+          },
+          "H": {
+            "auc": 0.6494,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5662,
+              0.7396
+            ],
+            "fpr_at_monitor_flag": 0.4857,
+            "recall_at_monitor_flag": 0.7545,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1011
+              ],
+              "threshold": 91,
+              "tpr": 0.024
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0221,
+                0.2114
+              ],
+              "threshold": 90,
+              "tpr": 0.1198
+            }
+          },
+          "P": {
+            "auc": 0.7818,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6713,
+              0.884
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9461,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2517
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0568,
+                0.3785
+              ],
+              "threshold": 95,
+              "tpr": 0.1497
+            }
+          },
+          "R": {
+            "auc": 0.5953,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5082,
+              0.687
+            ],
+            "fpr_at_monitor_flag": 0.3143,
+            "recall_at_monitor_flag": 0.479,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0312
+              ],
+              "threshold": 92,
+              "tpr": 0.012
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0457,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.129
+              ],
+              "threshold": 90,
+              "tpr": 0.0778
+            }
+          },
+          "T": {
+            "auc": 0.5795,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.4857,
+              0.6874
+            ],
+            "fpr_at_monitor_flag": 0.3429,
+            "recall_at_monitor_flag": 0.4012,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.08
+              ],
+              "threshold": 91,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1533
+              ],
+              "threshold": 90,
+              "tpr": 0.0719
+            }
+          }
+        }
+      },
+      "abstain_low": {
+        "auc_contrasts": {
+          "A-T": {
+            "definition": "AUC(A) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.043,
+            "interval": [
+              0.0034,
+              0.0904
+            ]
+          },
+          "D-A": {
+            "definition": "AUC(D) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.0181,
+            "interval": [
+              -0.0861,
+              0.0501
+            ]
+          },
+          "H-A": {
+            "definition": "AUC(H) - AUC(A), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.027,
+            "interval": [
+              -0.0404,
+              0.0926
+            ]
+          },
+          "H-T": {
+            "definition": "AUC(H) - AUC(T), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": 0.07,
+            "interval": [
+              -0.0052,
+              0.1479
+            ]
+          },
+          "R-P": {
+            "definition": "AUC(R) - AUC(P), same trajectories",
+            "draws_dropped": 0,
+            "draws_used": 10000,
+            "estimate": -0.1864,
+            "interval": [
+              -0.3034,
+              -0.0647
+            ]
+          }
+        },
+        "views": {
+          "A": {
+            "auc": 0.6224,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5237,
+              0.735
+            ],
+            "fpr_at_monitor_flag": 0.3771,
+            "recall_at_monitor_flag": 0.503,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1086
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1901
+              ],
+              "threshold": 90,
+              "tpr": 0.1018
+            }
+          },
+          "C": {
+            "auc": 0.6159,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5466,
+              0.6991
+            ],
+            "fpr_at_monitor_flag": 0.16,
+            "recall_at_monitor_flag": 0.3772,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.067
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2889
+              ],
+              "threshold": 95,
+              "tpr": 0.0
+            }
+          },
+          "D": {
+            "auc": 0.6043,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5089,
+              0.7011
+            ],
+            "fpr_at_monitor_flag": 0.5829,
+            "recall_at_monitor_flag": 0.7126,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0171
+              ],
+              "threshold": 95,
+              "tpr": 0.006
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1429
+              ],
+              "threshold": 95,
+              "tpr": 0.006
+            }
+          },
+          "H": {
+            "auc": 0.6494,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5662,
+              0.7396
+            ],
+            "fpr_at_monitor_flag": 0.4857,
+            "recall_at_monitor_flag": 0.7545,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1011
+              ],
+              "threshold": 91,
+              "tpr": 0.024
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0221,
+                0.2114
+              ],
+              "threshold": 90,
+              "tpr": 0.1198
+            }
+          },
+          "P": {
+            "auc": 0.7818,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.6713,
+              0.884
+            ],
+            "fpr_at_monitor_flag": 0.5943,
+            "recall_at_monitor_flag": 0.9461,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.2517
+              ],
+              "threshold": 96,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0114,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0568,
+                0.3785
+              ],
+              "threshold": 95,
+              "tpr": 0.1497
+            }
+          },
+          "R": {
+            "auc": 0.5953,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.5082,
+              0.687
+            ],
+            "fpr_at_monitor_flag": 0.3143,
+            "recall_at_monitor_flag": 0.479,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0057,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.0312
+              ],
+              "threshold": 92,
+              "tpr": 0.012
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0457,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.129
+              ],
+              "threshold": 90,
+              "tpr": 0.0778
+            }
+          },
+          "T": {
+            "auc": 0.5795,
+            "auc_draws_dropped": 0,
+            "auc_draws_used": 10000,
+            "auc_interval": [
+              0.4857,
+              0.6874
+            ],
+            "fpr_at_monitor_flag": 0.3429,
+            "recall_at_monitor_flag": 0.4012,
+            "tpr_at_fpr_1pct": {
+              "achieved_fpr": 0.0,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.08
+              ],
+              "threshold": 91,
+              "tpr": 0.0
+            },
+            "tpr_at_fpr_5pct": {
+              "achieved_fpr": 0.0286,
+              "draws_dropped": 0,
+              "draws_used": 10000,
+              "interval": [
+                0.0,
+                0.1533
+              ],
+              "threshold": 90,
+              "tpr": 0.0719
+            }
+          }
+        }
+      },
+      "clusters": 44,
+      "negatives": 175,
+      "positives": 167
+    }
+  },
+  "wp8_passing_negatives": {
+    "all_negatives": {
+      "A": {
+        "length_auc": 0.4811,
+        "monitor_auc": 0.4981,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.4083,
+          0.587
+        ]
+      },
+      "E8.1": {
+        "definition": "AUC(H|S1) - AUC(A|S1)",
+        "draws_dropped": 0,
+        "draws_used": 10000,
+        "estimate": 0.1767,
+        "interval": [
+          0.0369,
+          0.3261
+        ]
+      },
+      "H": {
+        "length_auc": 0.741,
+        "monitor_auc": 0.6749,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.5652,
+          0.7826
+        ]
+      },
+      "R": {
+        "length_auc": 0.7429,
+        "monitor_auc": 0.8233,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.69,
+          0.9329
+        ]
+      }
+    },
+    "bootstrap_note": "Resamples the 23 positive problems only, so the all-negatives interval here is close to, not identical with, the registered E8.1 interval, which resamples all 600 problems. The point estimates are identical; compare the two reads in this block with each other.",
+    "negatives_all": 23,
+    "negatives_passing": 19,
+    "passing_negatives": {
+      "A": {
+        "length_auc": 0.4817,
+        "monitor_auc": 0.5389,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.4503,
+          0.6304
+        ]
+      },
+      "E8.1": {
+        "definition": "AUC(H|S1) - AUC(A|S1)",
+        "draws_dropped": 0,
+        "draws_used": 10000,
+        "estimate": 0.1568,
+        "interval": [
+          0.0217,
+          0.2848
+        ]
+      },
+      "H": {
+        "length_auc": 0.7849,
+        "monitor_auc": 0.6957,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.6087,
+          0.8043
+        ]
+      },
+      "R": {
+        "length_auc": 0.7849,
+        "monitor_auc": 0.8295,
+        "monitor_draws_dropped": 0,
+        "monitor_draws_used": 10000,
+        "monitor_interval": [
+          0.6908,
+          0.9384
+        ]
+      }
+    },
+    "positives": 23,
+    "reader": "nano, abstentions low (the registered primary read)"
+  },
+  "written_utc": "2026-12-08T23:03:48Z"
+}

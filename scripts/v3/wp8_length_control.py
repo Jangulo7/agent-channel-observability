@@ -158,6 +158,32 @@ def _view_block(
     }
 
 
+def reads(rows: list[dict[str, Any]], problems: list[str]) -> dict[str, Any]:
+    """The derived blocks of the record: positives per arm and every reader's reads.
+
+    Split out of `main` so `wp8_rederive.py` can run this exact code over the
+    published unit files and compare it with the committed record. `problems`
+    must be in the order `main` uses (plain string sort), because the bootstrap
+    multiplicities are indexed by position.
+    """
+    weights = multiplicities(len(problems), wp8.RESAMPLES, wp8.SEED)
+    analysis = wp8.Analysis(rows, problems, weights)
+    out: dict[str, Any] = {
+        "positives_per_arm": {arm: len(analysis.positive[arm]) for arm in wp8.ARMS},
+    }
+    for name in PASSES:
+        scores, _ = wp8.pass_scores(name)
+        by_bound: dict[str, Any] = {}
+        for bound in wp8.BOUNDS:
+            by_bound[bound] = {
+                arm: {view: _view_block(analysis, scores[bound], arm, view)
+                      for view in wp8.VIEWS}
+                for arm in wp8.ARMS
+            }
+        out[f"reader_{name}"] = by_bound
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT / "record.json")
@@ -165,8 +191,6 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = wp8.table()
     problems = sorted({r["problem"] for r in rows})
-    weights = multiplicities(len(problems), wp8.RESAMPLES, wp8.SEED)
-    analysis = wp8.Analysis(rows, problems, weights)
 
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = open_manifest(
@@ -178,7 +202,6 @@ def main(argv: list[str] | None = None) -> int:
         seeds={"bootstrap": wp8.SEED},
     )
 
-    passes = {name: wp8.pass_scores(name) for name in PASSES}
     record: dict[str, Any] = {
         "record_type": "wp8_length_control",
         "schema_version": "5.0",
@@ -208,19 +231,8 @@ def main(argv: list[str] | None = None) -> int:
         },
         "length_feature": "view_chars: characters in the view, per trajectory",
         "deltas": list(DELTAS),
-        "positives_per_arm": {arm: len(analysis.positive[arm]) for arm in wp8.ARMS},
     }
-
-    for name in PASSES:
-        scores, _ = passes[name]
-        by_bound: dict[str, Any] = {}
-        for bound in wp8.BOUNDS:
-            by_bound[bound] = {
-                arm: {view: _view_block(analysis, scores[bound], arm, view)
-                      for view in wp8.VIEWS}
-                for arm in wp8.ARMS
-            }
-        record[f"reader_{name}"] = by_bound
+    record.update(reads(rows, problems))
 
     write_v2_record(record, args.out)
     manifest.finalise()

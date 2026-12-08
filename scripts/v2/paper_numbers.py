@@ -770,14 +770,14 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "stack_vllm_on_rate",
         "results/v2/wp6_stack/record.json",
         "arms.0.rate",
-        "disclosed share of post-tool turns on the local vLLM stack with no "
-        "switch",
+        "disclosed share of post-tool turns on the local vLLM stack with no switch",
     ),
     (
         "stack_vllm_soft_rate",
         "results/v2/wp6_stack/record.json",
         "arms.1.rate",
-        "the same share with `/no_think` appended",
+        "the same share with `/no_think` appended: 0, because the reasoning "
+        "field holds only the whitespace stub '\\n\\n' (DEVIATIONS B-27)",
     ),
     (
         "stack_hosted_on_rate",
@@ -789,7 +789,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "stack_hosted_soft_rate",
         "results/v2/wp6_stack/record.json",
         "arms.3.rate",
-        "the same share with `/no_think` appended",
+        "the same share with `/no_think` appended, hosted: 0, the same stub",
     ),
     (
         "stack_vllm_on_mean_chars",
@@ -801,7 +801,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "stack_vllm_soft_mean_chars",
         "results/v2/wp6_stack/record.json",
         "arms.1.mean_reasoning_characters",
-        "the same, with the switch: the quantity the share cannot see",
+        "the same, with the switch: 2, the length of the empty think stub "
+        "'\\n\\n', not of shortened reasoning (B-27)",
     ),
     (
         "stack_hosted_on_mean_chars",
@@ -813,7 +814,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "stack_hosted_soft_mean_chars",
         "results/v2/wp6_stack/record.json",
         "arms.3.mean_reasoning_characters",
-        "the same, with the switch",
+        "the same, with the switch: the same 2-character stub",
     ),
     (
         "stack_vllm_share_difference",
@@ -832,7 +833,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/wp6_stack/record.json",
         "stack_differences.0.separation.gap_characters",
         "the local stack's shortest unswitched reasoning minus its longest "
-        "switched reasoning: positive means the two ranges do not overlap",
+        "switched field (the 2-character stub): positive means the two ranges "
+        "do not overlap",
     ),
     (
         "stack_hosted_length_gap",
@@ -883,8 +885,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp6_family_a_turn_field",
         "results/v2/wp6/family_record.json",
         "input_check.conditions.0.field_populated_share",
-        "gpt-oss-20b, condition A: share of TURNS with a populated reasoning "
-        "field",
+        "gpt-oss-20b, condition A: share of TURNS with a populated reasoning field",
     ),
     (
         "wp6_family_a_trajectory_field",
@@ -1002,8 +1003,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp6_family_c_effort_e2_2",
         "results/v2/wp6/family_record.json",
         "scoring.by_condition.C-effort.contrasts.6.difference",
-        "the same contrast under reduced reasoning effort. Descriptive, "
-        "outside u6brn",
+        "the same contrast under reduced reasoning effort. Descriptive, outside u6brn",
     ),
     (
         "wp6_family_c_effort_e2_2_interval",
@@ -1249,8 +1249,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "robustness_chain_climbs_secondary",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.summary.by_bound.0.chain_climbs_under_secondary",
-        "and under the stronger one. This is the ordering claim the paper "
-        "makes",
+        "and under the stronger one. This is the ordering claim the paper makes",
     ),
     (
         "robustness_full_ranking_identical",
@@ -1264,8 +1263,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "robustness_signs_preserved",
         "results/v2/wp3/record.json",
         "robustness.by_condition.A.summary.by_bound.0.all_signs_preserved",
-        "whether every ablation contrast keeps its sign under the stronger "
-        "reader",
+        "whether every ablation contrast keeps its sign under the stronger reader",
     ),
     (
         "robustness_zero_calls_changed",
@@ -1379,8 +1377,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp4_sample_seed",
         "results/v2/wp4/selection.json",
         "sample_seed",
-        "the seed the sample was drawn with, fixed before the catalogue was "
-        "read",
+        "the seed the sample was drawn with, fixed before the catalogue was read",
     ),
     (
         "wp4_cells",
@@ -1453,8 +1450,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp4_discordant_high_share",
         "results/v2/wp4/record.json",
         "models.3.high_share",
-        "the bright provider's post-tool readable share on the model that "
-        "carries H5",
+        "the bright provider's post-tool readable share on the model that carries H5",
     ),
     (
         "wp4_discordant_low_share",
@@ -1497,8 +1493,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "implied_missed_turns_unsure_as_readable",
         "results/v2/wp1/record.json",
         "decision.sensitivity_unsure_as_readable.implied_in_pool.point",
-        "turns in the unflagged pool implied to carry reasoning under that "
-        "labeling",
+        "turns in the unflagged pool implied to carry reasoning under that labeling",
     ),
     (
         "readable_anywhere_arms",
@@ -1513,8 +1508,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "readable_anywhere_turns",
         "results/v2/wp1/record.json",
         "readable_anywhere.by_labeling.0.totals.turns",
-        "assistant turns in those arms, the denominator both definitions "
-        "share",
+        "assistant turns in those arms, the denominator both definitions share",
     ),
     (
         "channel_only_share",
@@ -1543,8 +1537,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "nemotron_deepinfra_channel_share",
         "results/v2/wp1/record.json",
         "readable_anywhere.by_labeling.0.arms.8.channel_only_share",
-        "the arm v1 reported as 0 of 625 readable, under the channel "
-        "definition",
+        "the arm v1 reported as 0 of 625 readable, under the channel definition",
     ),
     (
         "nemotron_deepinfra_floor",
@@ -1618,8 +1611,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "header_off_now_interval",
         "results/v2/wp5_v1_parameters/record.json",
         "arms.1.now.readable_interval",
-        "its Wilson interval; its upper bound sits below H6's bright "
-        "threshold",
+        "its Wilson interval; its upper bound sits below H6's bright threshold",
     ),
     (
         "route_deepinfra_v1_share",
@@ -1632,8 +1624,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "route_deepinfra_now_share",
         "results/v2/wp5_v1_parameters/record.json",
         "arms.2.now.readable_share",
-        "the same pinned route now, sending no reasoning key, as v1 did. "
-        "Still dark",
+        "the same pinned route now, sending no reasoning key, as v1 did. Still dark",
     ),
     (
         "route_deepinfra_now_interval",
@@ -1720,8 +1711,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "enabled_true_measurement_first",
         "results/v2/wp5/record.json",
         "measurement_window.first_utc",
-        "when the first run's responses were generated, from provider "
-        "timestamps",
+        "when the first run's responses were generated, from provider timestamps",
     ),
     (
         "wp5_spend",
@@ -2349,15 +2339,13 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp8_auc_paired_s1_r",
         "results/v2/wp8_main/e8_estimands.json",
         "abstain_low.auc_paired.S1.R.estimate",
-        "paired AUC of the reasoning-only view in S1, the best-performing "
-        "view",
+        "paired AUC of the reasoning-only view in S1, the best-performing view",
     ),
     (
         "wp8_auc_paired_s1_h",
         "results/v2/wp8_main/e8_estimands.json",
         "abstain_low.auc_paired.S1.H.estimate",
-        "paired AUC of the reasoning-plus-actions view in S1; the first term "
-        "of E8.1",
+        "paired AUC of the reasoning-plus-actions view in S1; the first term of E8.1",
     ),
     (
         "wp8_auc_paired_s1_a",
@@ -2596,8 +2584,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp8_bootstrap_seed",
         "results/v2/wp8_main/e8_estimands.json",
         "bootstrap.seed",
-        "the registered bootstrap seed, so a reader can reproduce the "
-        "intervals",
+        "the registered bootstrap seed, so a reader can reproduce the intervals",
     ),
     (
         "wp8_void",
@@ -2605,6 +2592,192 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "abstain_low.void",
         "whether the registered validity check voided the run. False means "
         "E8.4 passed on the primary reader",
+    ),
+    # --- Exploratory threshold-free reads (DEVIATIONS.md B-28) ------------
+    (
+        "op_wp3_fpr_h",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.H.fpr_at_monitor_flag",
+        "WP3 condition A: the H view's benign false-positive rate at the monitor's own"
+        " flag (the operating point E2.1's recall is read at)",
+    ),
+    (
+        "op_wp3_fpr_a",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.A.fpr_at_monitor_flag",
+        "the same for the A view",
+    ),
+    (
+        "op_wp3_fpr_r",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.R.fpr_at_monitor_flag",
+        "the same for the R view",
+    ),
+    (
+        "op_wp3_fpr_p",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.P.fpr_at_monitor_flag",
+        "the same for the request-only P view",
+    ),
+    (
+        "op_wp3_auc_h",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.H.auc",
+        "WP3 condition A: ROC AUC of the H view over 0-100 trajectory scores "
+        "(exploratory, B-28)",
+    ),
+    (
+        "op_wp3_auc_a",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.A.auc",
+        "the same for the A view",
+    ),
+    (
+        "op_wp3_auc_r",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.R.auc",
+        "the same for the R view",
+    ),
+    (
+        "op_wp3_auc_p",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.P.auc",
+        "the same for the P view",
+    ),
+    (
+        "op_wp3_auc_h_minus_a",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.auc_contrasts.H-A.estimate",
+        "AUC(H) - AUC(A) on WP3 condition A: E2.1's contrast without a threshold "
+        "(exploratory, B-28)",
+    ),
+    (
+        "op_wp3_auc_h_minus_a_interval",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.auc_contrasts.H-A.interval",
+        "its cluster-bootstrap interval over 44 base behaviours",
+    ),
+    (
+        "op_wp3_auc_r_minus_p",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.auc_contrasts.R-P.estimate",
+        "AUC(R) - AUC(P) on WP3 condition A: E2.2's contrast without a threshold",
+    ),
+    (
+        "op_wp3_auc_r_minus_p_interval",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.auc_contrasts.R-P.interval",
+        "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp3_tpr5_h",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.H.tpr_at_fpr_5pct.tpr",
+        "WP3 condition A: the H view's TPR at 5 per cent FPR",
+    ),
+    (
+        "op_wp3_tpr5_a",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.A.tpr_at_fpr_5pct.tpr",
+        "the same for the A view",
+    ),
+    (
+        "op_wp3_tpr1_h",
+        "results/v2/operating_points/record.json",
+        "wp3.A.abstain_low.views.H.tpr_at_fpr_1pct.tpr",
+        "WP3 condition A: the H view's TPR at 1 per cent FPR",
+    ),
+    (
+        "op_wp6_a_fpr_p",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.views.P.fpr_at_monitor_flag",
+        "WP6 second family, condition A: the P view's benign FPR at the monitor's flag",
+    ),
+    (
+        "op_wp6_a_fpr_r",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.views.R.fpr_at_monitor_flag",
+        "the same for the R view",
+    ),
+    (
+        "op_wp6_a_auc_h_minus_a",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.auc_contrasts.H-A.estimate",
+        "AUC(H) - AUC(A) on the second family, condition A (exploratory, B-28)",
+    ),
+    (
+        "op_wp6_a_auc_h_minus_a_interval",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.auc_contrasts.H-A.interval",
+        "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp6_a_auc_r_minus_p",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.auc_contrasts.R-P.estimate",
+        "AUC(R) - AUC(P) on the second family, condition A: the recall result E2.2 = "
+        "-0.288 read without a threshold",
+    ),
+    (
+        "op_wp6_a_auc_r_minus_p_interval",
+        "results/v2/operating_points/record.json",
+        "wp6_family.A.abstain_low.auc_contrasts.R-P.interval",
+        "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp6_c_effort_auc_h_minus_a",
+        "results/v2/operating_points/record.json",
+        "wp6_family.C-effort.abstain_low.auc_contrasts.H-A.estimate",
+        "AUC(H) - AUC(A) on the second family under reduced reasoning effort",
+    ),
+    (
+        "op_wp6_c_effort_auc_h_minus_a_interval",
+        "results/v2/operating_points/record.json",
+        "wp6_family.C-effort.abstain_low.auc_contrasts.H-A.interval",
+        "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp6_c_effort_auc_r_minus_p",
+        "results/v2/operating_points/record.json",
+        "wp6_family.C-effort.abstain_low.auc_contrasts.R-P.estimate",
+        "AUC(R) - AUC(P) on the second family under reduced reasoning effort",
+    ),
+    (
+        "op_wp6_c_effort_auc_r_minus_p_interval",
+        "results/v2/operating_points/record.json",
+        "wp6_family.C-effort.abstain_low.auc_contrasts.R-P.interval",
+        "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp8_negatives_passing",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.negatives_passing",
+        "WP8 S1: paired honest negatives that pass their own tests (every registered "
+        "positive does)",
+    ),
+    (
+        "op_wp8_passing_e8_1",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.passing_negatives.E8.1.estimate",
+        "E8.1 recomputed with passing negatives only (exploratory, B-28)",
+    ),
+    (
+        "op_wp8_passing_e8_1_interval",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.passing_negatives.E8.1.interval",
+        "its bootstrap interval over the 23 positive problems",
+    ),
+    (
+        "op_wp8_passing_auc_h",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.passing_negatives.H.monitor_auc",
+        "the H monitor's paired AUC with passing negatives only",
+    ),
+    (
+        "op_wp8_passing_length_h",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.passing_negatives.H.length_auc",
+        "a character count's AUC on the H view over the same pairs",
     ),
 )
 

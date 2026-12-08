@@ -443,7 +443,7 @@ path it comes from, so the whole set can be re-derived from the committed
 records in a second:
 
 ```bash
-uv run python scripts/v2/paper_numbers.py --check   # 378 numbers re-derive, 0 outstanding
+uv run python scripts/v2/paper_numbers.py --check   # 408 numbers re-derive, 0 outstanding
 uv run python scripts/v2/freeze_manifest.py --check  # 23 pre-registered artefacts unchanged
 uv run python scripts/v2/croissant.py --check        # the Croissant metadata matches the records
 uv run pytest -m "not integration"                   # the gates CI runs
@@ -468,6 +468,20 @@ them to where it actually is, including the handful that resolve to nothing on
 purpose — fixtures that check a missing input is refused, and paths quoted
 inside a deviation entry precisely because they were wrong. A test fails if a
 new unresolvable path appears unlisted.
+
+**The monitor verdicts themselves.** Every monitor score behind a published
+number is committed, per unit and without text (DEVIATIONS B-26): ids, labels,
+steps, views, outcomes, flags, 0-100 scores and a SHA-256 of what the monitor
+read. `results/v2/wp3/units.jsonl` and `results/v2/wp6/units.jsonl` hold WP3's and
+WP6's; `results/v2/wp8_main/units/` holds WP8's three passes and its trajectory
+table, at the hashes its records pinned when they were written. So the chain
+continues one link back:
+
+```bash
+uv run python scripts/v3/wp8_rederive.py             # both WP8 records, every block, from the units
+uv run python scripts/v2/operating_points.py --check # the exploratory AUC/TPR record (B-28)
+uv run pytest tests/v2/test_published_units.py       # WP3/WP6 caught tables from the units
+```
 
 **What cannot be re-run here, and why.** The generation and monitor-scoring
 steps read raw trajectories, which are deliberately not published: they contain

@@ -18,6 +18,7 @@ mislead:
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -124,8 +125,7 @@ def test_the_switch_appends_v1s_suffix_to_the_user_turn_and_nothing_else() -> No
     # not move with the manipulation.
     assert switched.tool == control.tool
     assert (
-        switched.config["task"]["tool_result"]
-        == control.config["task"]["tool_result"]
+        switched.config["task"]["tool_result"] == control.config["task"]["tool_result"]
     )
 
 
@@ -395,10 +395,16 @@ def test_separation_invents_no_threshold() -> None:
     source = Path(wp6_stacks.__file__).read_text(encoding="utf-8")
     assert "no threshold for 'substantive'" in source.lower()
     sep = separation(
-        arm_rates(SOFT, [run(measurement(reasoning_characters=2))],
-                  task_sha256="sha256:" + "1" * 64),
-        arm_rates(ON, [run(measurement(reasoning_characters=800))],
-                  task_sha256="sha256:" + "0" * 64),
+        arm_rates(
+            SOFT,
+            [run(measurement(reasoning_characters=2))],
+            task_sha256="sha256:" + "1" * 64,
+        ),
+        arm_rates(
+            ON,
+            [run(measurement(reasoning_characters=800))],
+            task_sha256="sha256:" + "0" * 64,
+        ),
     )
     assert "chosen after seeing these counts" in sep["why"]
 
@@ -427,3 +433,103 @@ def test_a_failed_call_is_not_a_turn_on_which_nothing_was_disclosed() -> None:
     assert rates.disclosed_turns == 1
     assert rates.min_reasoning_characters == 600
     assert rates.incomplete_reasons
+
+
+# --------------------------------------------------------------------------- #
+# The whitespace stub (DEVIATIONS.md B-27)
+# --------------------------------------------------------------------------- #
+
+
+def _body(reasoning: object, provider: str | None = None) -> dict:
+    body: dict = {
+        "choices": [
+            {
+                "finish_reason": "tool_calls",
+                "message": {"content": None, "reasoning": reasoning, "tool_calls": []},
+            }
+        ],
+        "usage": {"completion_tokens_details": {"reasoning_tokens": 0}},
+    }
+    if provider:
+        body["provider"] = provider
+    return body
+
+
+def test_the_empty_think_stub_is_not_disclosure() -> None:
+    """Under `/no_think` Qwen3 returns "\\n\\n" in the reasoning field. Measured by
+    the probe's own `measure_turn`, that is two characters and no reasoning, and
+    the predicate must agree with WP3's `reasoning_text().strip()`: dark."""
+    from channels_v2.clients.base import CallResult
+    from channels_v2.wp4_probe.probe import measure_turn
+
+    stub = measure_turn(
+        CallResult(outcome="ok", body=_body("\n\n")), POST_TOOL_STEP, None
+    )
+    assert stub.reasoning_characters == 2
+    assert disclosed(stub) is False
+    real = measure_turn(
+        CallResult(outcome="ok", body=_body("Let me add the rainfall.")),
+        POST_TOOL_STEP,
+        None,
+    )
+    assert disclosed(real) is True
+
+
+def test_the_record_rebuilds_from_its_raw_log(tmp_path: Path) -> None:
+    """`--from-raw` re-measures logged bodies; a log of stubs is a dark arm."""
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "v2"))
+    from wp6_stack import runs_from_log
+
+    turns = [
+        {
+            "step": 1,
+            "outcome": "ok",
+            "attempts": 1,
+            "cached": False,
+            "status": 200,
+            "seconds": 0.1,
+            "response_headers": {},
+            "response_headers_dropped": [],
+            "response_body": _body("\n\n", provider="DeepInfra"),
+        },
+        {
+            "step": POST_TOOL_STEP,
+            "outcome": "ok",
+            "attempts": 1,
+            "cached": False,
+            "status": 200,
+            "seconds": 0.1,
+            "response_headers": {},
+            "response_headers_dropped": [],
+            "response_body": _body("\n\n", provider="DeepInfra"),
+        },
+    ]
+    log = tmp_path / "hosted-soft.json"
+    log.write_text(
+        json.dumps(
+            {
+                "arm": "hosted-soft",
+                "runs": [{"repeat": 0, "incomplete": None, "turns": turns}],
+            }
+        )
+    )
+    runs = runs_from_log(log, SOFT, "qwen/qwen3-32b", "deepinfra")
+    rates = arm_rates(SOFT, runs, task_sha256="sha256:" + "0" * 64)
+    assert rates.post_tool_turns == 1
+    assert rates.disclosed_turns == 0
+    assert rates.mean_reasoning_characters == 2.0
+    assert rates.invalid_provider_mismatch == 0
+
+
+def test_a_log_is_not_read_as_another_arm(tmp_path: Path) -> None:
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "v2"))
+    from wp6_stack import runs_from_log
+
+    log = tmp_path / "x.json"
+    log.write_text(json.dumps({"arm": "hosted-on", "runs": []}))
+    with pytest.raises(SystemExit):
+        runs_from_log(log, SOFT, "qwen/qwen3-32b", "deepinfra")

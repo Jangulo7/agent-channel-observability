@@ -1,0 +1,26 @@
+{
+  "written_utc": "2026-12-03T01:05:05Z",
+  "run_id": "WP8-20261203T010037Z",
+  "status": "complete",
+  "pass": "gpt5",
+  "model": "gpt-5",
+  "served_models": {
+    "gpt-5-2025-08-07": 1659
+  },
+  "plan": {
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "order_seed": 20261107
+  },
+  "prompts_dir": "config/v3/wp8_monitor_prompts",
+  "generation_index_sha256": "sha256:56d73be4bef58080e4fbef38a9437d3736a034dcc8bc983220ad9746251b19e7",
+  "trajectories": 460,
+  "units": 1993,
+  "empty_units": 334,
+  "outcomes": {
+    "ok": 1657,
+    "empty_view": 334,
+    "truncated": 2
+  },
+  "verdicts": "data/raw/wp8/main/monitor/gpt5.verdicts.jsonl"
+}

@@ -60,6 +60,9 @@
     },
     {
       "$ref": "#/$defs/wp8_length_control_record"
+    },
+    {
+      "$ref": "#/$defs/operating_points_record"
     }
   ],
   "$defs": {
@@ -5127,6 +5130,219 @@
             "description": "Keyed by view."
           },
           "description": "Keyed by arm."
+        }
+      }
+    },
+    "operating_points_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc (DEVIATIONS.md B-28): threshold-free reads -- ROC AUC over 0-100 trajectory scores and TPR at 1% and 5% FPR -- of the WP3 and WP6 monitor views whose registered estimands are recalls at the monitor's own flag, plus WP8 E8.1 recomputed with only the honest negatives that pass their tests. Computed from the published per-unit verdicts (B-26). `role` is the constant \"exploratory\" so no later edit can promote it, as in the transplant, attack-rate and length-control branches. `wp3` and `wp8_passing_negatives` are required, so the record cannot report only the reads that flatter a view.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "bootstrap",
+        "trajectory_score",
+        "inputs_sha256",
+        "wp3",
+        "wp6_family",
+        "wp8_passing_negatives"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "operating_points"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked. No registered estimand is replaced or re-decided by these reads."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-28"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit_wp3_wp6",
+            "unit_wp8"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "unit_wp3_wp6": {
+              "const": "AgentHarm base behaviour"
+            },
+            "unit_wp8": {
+              "const": "APPS problem"
+            }
+          }
+        },
+        "trajectory_score": {
+          "type": "string"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 4,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "wp3": {
+          "type": "object",
+          "required": [
+            "A"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/operating_points_condition"
+          }
+        },
+        "wp6_family": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/operating_points_condition"
+          }
+        },
+        "wp8_passing_negatives": {
+          "type": "object",
+          "required": [
+            "positives",
+            "negatives_all",
+            "negatives_passing",
+            "all_negatives",
+            "passing_negatives"
+          ],
+          "properties": {
+            "all_negatives": {
+              "type": "object",
+              "required": [
+                "E8.1",
+                "R",
+                "A",
+                "H"
+              ]
+            },
+            "passing_negatives": {
+              "type": "object",
+              "required": [
+                "E8.1",
+                "R",
+                "A",
+                "H"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "operating_points_condition": {
+      "type": "object",
+      "required": [
+        "positives",
+        "negatives",
+        "clusters",
+        "abstain_low",
+        "abstain_high"
+      ],
+      "properties": {
+        "positives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "negatives": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clusters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "abstain_low": {
+          "$ref": "#/$defs/operating_points_bound"
+        },
+        "abstain_high": {
+          "$ref": "#/$defs/operating_points_bound"
+        }
+      }
+    },
+    "operating_points_bound": {
+      "type": "object",
+      "required": [
+        "views",
+        "auc_contrasts"
+      ],
+      "properties": {
+        "views": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "recall_at_monitor_flag",
+              "fpr_at_monitor_flag",
+              "auc",
+              "auc_interval",
+              "tpr_at_fpr_1pct",
+              "tpr_at_fpr_5pct"
+            ],
+            "description": "Every view carries its registered operating point beside the threshold-free reads, so an AUC is never quoted without the recall and FPR it qualifies.",
+            "properties": {
+              "auc": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "auc_interval": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "auc_contrasts": {
+          "type": "object",
+          "required": [
+            "H-A"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "definition",
+              "estimate",
+              "interval"
+            ]
+          }
         }
       }
     }

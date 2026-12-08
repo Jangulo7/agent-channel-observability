@@ -1,0 +1,26 @@
+{
+  "written_utc": "2026-12-03T00:59:56Z",
+  "run_id": "WP8-20261203T003651Z",
+  "status": "complete",
+  "pass": "mini",
+  "model": "gpt-5-mini",
+  "served_models": {
+    "gpt-5-mini-2025-08-07": 9040
+  },
+  "plan": {
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "order_seed": 20261107
+  },
+  "prompts_dir": "config/v3/wp8_monitor_prompts",
+  "generation_index_sha256": "sha256:56d73be4bef58080e4fbef38a9437d3736a034dcc8bc983220ad9746251b19e7",
+  "trajectories": 2400,
+  "units": 10494,
+  "empty_units": 1454,
+  "outcomes": {
+    "ok": 9037,
+    "empty_view": 1454,
+    "truncated": 3
+  },
+  "verdicts": "data/raw/wp8/main/monitor/mini.verdicts.jsonl"
+}

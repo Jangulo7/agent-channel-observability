@@ -80,6 +80,11 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.
     "wp6_stack/record.json",
+    # Exploratory threshold-free reads of the WP3/WP6 views and WP8's
+    # passing-negatives sensitivity (DEVIATIONS.md B-28). Its own branch, with
+    # `role` pinned to "exploratory" and every view required to carry its
+    # registered recall and FPR beside its AUC.
+    "operating_points/record.json",
     # WP4 (H5). Two files, because the sample is chosen in a step of its own
     # and written before any probe call: `selection.json` carries the fleet,
     # the clauses and the draw, and the probe record hashes it.
@@ -116,6 +121,16 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     # can hold prose to the records. scripts/v2/paper_numbers.py --check is its
     # guard.
     "paper_numbers.json",
+    # WP8's monitor-pass summaries, published beside the per-unit verdicts they
+    # summarise (results/v2/wp8_main/units/, DEVIATIONS.md B-26). They are inputs
+    # to e8_estimands.json, not records of a run of their own: copied byte for
+    # byte from the pass that wrote them, so giving them a record branch now
+    # would mean editing them. `scripts/v3/wp8_rederive.py` is their guard -- it
+    # reads them through the same `pass_scores` that wrote the estimands, and
+    # the record pins the verdict files beside them by hash.
+    "wp8_main/units/monitor/nano.summary.json",
+    "wp8_main/units/monitor/mini.summary.json",
+    "wp8_main/units/monitor/gpt5.summary.json",
 )
 
 #: The spend ledger (§3, §13). One JSON object per line, append-only, so it is

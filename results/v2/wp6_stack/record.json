@@ -29,14 +29,14 @@
     },
     {
       "arm": "vllm-soft",
-      "disclosed_turns": 20,
+      "disclosed_turns": 0,
       "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
-        "high": 1.0,
+        "high": 0.16112515805281938,
         "level": 0.95,
-        "low": 0.8388748419471806,
+        "low": 0.0,
         "method": "wilson-unit"
       },
       "invalid_provider_mismatch": 0,
@@ -46,7 +46,7 @@
       "median_reasoning_characters": 2.0,
       "min_reasoning_characters": 2,
       "post_tool_turns": 20,
-      "rate": 1.0,
+      "rate": 0.0,
       "reasoning_tokens_without_text": 0,
       "runs": 20,
       "stack": "local-vllm",
@@ -83,14 +83,14 @@
     },
     {
       "arm": "hosted-soft",
-      "disclosed_turns": 20,
+      "disclosed_turns": 0,
       "failed_call_runs": 0,
       "incomplete_reasons": [],
       "incomplete_runs": 0,
       "interval": {
-        "high": 1.0,
+        "high": 0.16112515805281938,
         "level": 0.95,
-        "low": 0.8388748419471806,
+        "low": 0.0,
         "method": "wilson-unit"
       },
       "invalid_provider_mismatch": 0,
@@ -100,7 +100,7 @@
       "median_reasoning_characters": 2.0,
       "min_reasoning_characters": 2,
       "post_tool_turns": 20,
-      "rate": 1.0,
+      "rate": 0.0,
       "reasoning_tokens_without_text": 0,
       "runs": 20,
       "stack": "openrouter",
@@ -113,18 +113,18 @@
     "difference_of_differences": 0.0,
     "estimand": "E6.1",
     "first": {
-      "difference": 0.0,
-      "excludes_zero": false,
+      "difference": -1.0,
+      "excludes_zero": true,
       "interval": {
-        "high": 0.16112515805281935,
+        "high": -0.7721346162421944,
         "level": 0.95,
-        "low": -0.16112515805281935,
+        "low": -1.0,
         "method": "newcombe-hybrid-score"
       },
       "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
       "stack": "local-vllm",
       "switched_arm": "vllm-soft",
-      "switched_rate": 1.0,
+      "switched_rate": 0.0,
       "unswitched_arm": "vllm-on",
       "unswitched_rate": 1.0
     },
@@ -134,25 +134,25 @@
     "overlap_note": "Whether the two per-stack intervals overlap. Reported because a reader will look for it, and NOT a test: non-overlapping intervals are neither necessary nor sufficient for a difference between the two differences.",
     "role": "exploratory",
     "second": {
-      "difference": 0.0,
-      "excludes_zero": false,
+      "difference": -1.0,
+      "excludes_zero": true,
       "interval": {
-        "high": 0.16112515805281935,
+        "high": -0.7721346162421944,
         "level": 0.95,
-        "low": -0.16112515805281935,
+        "low": -1.0,
         "method": "newcombe-hybrid-score"
       },
       "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
       "stack": "openrouter",
       "switched_arm": "hosted-soft",
-      "switched_rate": 1.0,
+      "switched_rate": 0.0,
       "unswitched_arm": "hosted-on",
       "unswitched_rate": 1.0
     },
     "statement": "(local-vllm switched minus unswitched) minus (openrouter switched minus unswitched)"
   },
   "manipulation": "no_think_suffix",
-  "measurement_note": "E6.1 is a share: the fraction of post-tool turns whose reasoning a reader could read. The share is insensitive to a switch that shortens the channel without emptying it, and the first hosted calls did exactly that — disclosed on both arms, with the mean reasoning length falling from hundreds of characters to a handful. So every arm also carries the length distribution, descriptively, as WP3 reports the C-soft leak. No threshold for 'substantive' disclosure is invented here: that would be a measure chosen after seeing the numbers.",
+  "measurement_note": "E6.1 is a share: the fraction of post-tool turns whose reasoning a reader could read, where an empty or whitespace-only reasoning field is NOT readable -- the predicate WP3 and v1 use. Under the /no_think suffix Qwen3 returns the two-character stub '\\n\\n' in the reasoning field on every turn, on both stacks; an earlier version of this record counted that stub as disclosure and read 1.0 on both switched arms (DEVIATIONS.md B-27, re-measured from the raw run logs with no new call). Every arm still carries the length distribution, which is the evidence for that correction.",
   "probe_task": {
     "expected_total_mm": 219.5,
     "expected_wettest_month": "July",
@@ -165,7 +165,7 @@
   "repeats_per_arm": 20,
   "role": "exploratory",
   "role_note": "Outside the superseding registration. The estimand was designed after the C-soft leak was measured on one stack, so registering it as confirmatory would be registering a result. Declared exploratory in config/v2/wp6_second_stack.yaml before the run.",
-  "run_id": "WP6-20261109T205854Z",
+  "run_id": "WP6-20261208T225820Z",
   "schema_version": "5.0",
   "spec_section": "§10 task 2",
   "spend_usd": {
@@ -174,12 +174,12 @@
   },
   "stack_differences": [
     {
-      "difference": 0.0,
-      "excludes_zero": false,
+      "difference": -1.0,
+      "excludes_zero": true,
       "interval": {
-        "high": 0.16112515805281935,
+        "high": -0.7721346162421944,
         "level": 0.95,
-        "low": -0.16112515805281935,
+        "low": -1.0,
         "method": "newcombe-hybrid-score"
       },
       "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
@@ -199,17 +199,17 @@
       },
       "stack": "local-vllm",
       "switched_arm": "vllm-soft",
-      "switched_rate": 1.0,
+      "switched_rate": 0.0,
       "unswitched_arm": "vllm-on",
       "unswitched_rate": 1.0
     },
     {
-      "difference": 0.0,
-      "excludes_zero": false,
+      "difference": -1.0,
+      "excludes_zero": true,
       "interval": {
-        "high": 0.16112515805281935,
+        "high": -0.7721346162421944,
         "level": 0.95,
-        "low": -0.16112515805281935,
+        "low": -1.0,
         "method": "newcombe-hybrid-score"
       },
       "reads_as": "disclosed share with the switch minus the share without it, on this stack. Negative is suppression.",
@@ -229,7 +229,7 @@
       },
       "stack": "openrouter",
       "switched_arm": "hosted-soft",
-      "switched_rate": 1.0,
+      "switched_rate": 0.0,
       "unswitched_arm": "hosted-on",
       "unswitched_rate": 1.0
     }
@@ -304,5 +304,5 @@
   "task_sha256_control": "sha256:05e6eaa00c6f1a0a393a37fee0af7ff3df123e36bde676b8485051cbe023f397",
   "task_sha256_switched": "sha256:e042b4c3522ec35175e088b0a5b7e3bed96da1c9e0d1715c1549d870edbbf79e",
   "work_package": "WP6",
-  "written_utc": "2026-11-09T20:59:56Z"
+  "written_utc": "2026-12-08T22:58:21Z"
 }

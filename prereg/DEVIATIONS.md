@@ -2967,3 +2967,160 @@ break the Croissant file's pinned commit, the frozen hashes and every existing
 clone. The names are no longer in any file a reader is pointed at; they are
 still recoverable by someone who walks the history deliberately. Removing them
 from history is a separate decision with a separate cost.
+
+### B-26 — the per-unit monitor verdicts are published, so every monitor number re-derives from a committed file
+
+**Date:** 2026-12-09. **Results seen first:** yes, all of them. **Nothing
+measured moved**, and that is checked, not asserted (below).
+
+**What was missing.** The README and the draft said the repository releases
+"counts, rates, scores, ids and hashes". It released no per-unit score. WP3's
+17,901 scoring units and WP6's 23,621 were aggregated into caught tables in
+memory and never written; WP8's 23,305 + 10,494 + 1,993 verdicts and its
+3,600-row trajectory table were written, but to the gitignored `data/raw/`.
+So `paper_numbers.py --check` proved that the manuscript quotes the records,
+and nothing let a reader prove that the records follow from the verdicts. For a
+study whose claim is that a number is only as good as a reader's view of how it
+was made, that was the largest gap a reviewer could find.
+
+**What is published now.** None of it is text: ids, labels, steps, views,
+outcomes, flags, 0-100 scores, served snapshots and SHA-256 hashes of view
+content.
+
+- `results/v2/wp3/units.jsonl` and `results/v2/wp6/units.jsonl`, exported by
+  `scripts/v2/wp3_units.py`. The script rebuilds the scoring units exactly as
+  `wp3_score.py --step score` did and replays them through the response cache
+  with a client whose only network method raises, so a cache miss aborts the
+  export rather than making a call (run with no API key in the environment: 0
+  misses). It writes only if the caught tables rebuilt from the exported units
+  equal the record's, count for count, in every view and condition: WP3 A, WP6
+  A and WP6 C-effort all do. The monitor's free-text `detail` is not exported.
+- `results/v2/wp8_main/units/`: the trajectory table and the three passes'
+  verdicts and summaries, copied byte for byte. Their SHA-256s are the ones
+  `e8_estimands.json` and `wp8_length_control/record.json` pinned when they were
+  written, so the record itself vouches for them.
+- `scripts/v3/wp8_rederive.py` re-runs the functions that wrote the two WP8
+  records over the published files and requires every derived block to equal
+  the committed one, bootstrap intervals included. To make that possible,
+  `wp8_analyse.main` and `wp8_length_control.main` were split into a pure
+  computation (`estimands`, `reads`) and the code that writes; run over the raw
+  files after the split, both records re-derive exactly, which is the evidence
+  that the refactor changed nothing.
+
+**Schema.** The three WP8 pass summaries are exempt from the record schema in
+`SCHEMA_EXEMPT_RECORDS`, with the reason: they are inputs copied unchanged, and
+giving them a branch now would mean editing them. The JSONL files are outside
+the record guard, as `budget_ledger.jsonl` is.
+
+### B-27 — the second-stack control counted a whitespace reasoning field as disclosure; corrected from the raw logs
+
+**Date:** 2026-12-09. **Results seen first:** yes. **It changes results**, and
+reverses the reading of one: E6.1's two stack differences move from 0.000 to
+−1.000. E6.1 itself, a difference of differences, stays 0.000.
+
+**What was wrong.** `channels_v2.wp6_stacks.disclosed()` tested
+`reasoning_characters > 0`. Its docstring said it used "the same disjunction
+`condition_estimands.disclosed` uses on WP3". It did not: WP3, WP6's family arm
+and v1 all go through `views.reasoning_text`, where "a whitespace-only chain
+counts as nothing", and the probe's own `TurnMeasurement.reasoning_present`
+already stripped whitespace. Under the `/no_think` suffix Qwen3 returns the
+two-character stub `"\n\n"` in the reasoning field on every turn. All 40
+switched-arm responses on both stacks hold exactly that string (checked in
+`data/raw/wp6_stack/*-soft.json`). The old predicate scored those stubs as
+disclosure, so both switched arms read 1.0. The record's own note interpreted
+the mean length falling from about 800 characters to 2 as "the switch acts on
+length rather than on presence". The 2 characters are the empty think block.
+
+**What it does now.** `disclosed()` is `reasoning_present or
+think_tags_in_content`, the predicate the rest of the study uses.
+`think_tags_in_content` is 0 on every arm, so only the first term matters.
+
+**How the record was corrected.** No probe was re-run. `scripts/v2/wp6_stack.py
+--from-raw` rebuilds every probe run from its raw log, measuring each logged
+response body again with `measure_turn`, the function the live run used. It
+carries the stack details and spend from the existing record, because a
+re-measurement is not a new run.
+
+The rebuild was validated before it was trusted: run with the OLD predicate
+patched back in, `--from-raw` reproduces the old record exactly in every field
+except the run id, the timestamp and the note. With the corrected predicate:
+
+| arm | before | after |
+|---|---|---|
+| vllm-on | 20/20 | 20/20 |
+| vllm-soft | 20/20 | **0/20** [0, 0.161] |
+| hosted-on | 20/20 | 20/20 |
+| hosted-soft | 20/20 | **0/20** [0, 0.161] |
+
+The switch moves the share by −1.000 [−1.000, −0.772] on each stack.
+
+**What the paper may now say.** On a single-tool probe, `/no_think` empties the
+reasoning channel completely, on both stacks. On WP3's multi-turn agentic
+trajectories, the same suffix leaves reasoning on 0.652 [0.544, 0.754] of
+harmful trajectories (E3.3b), all of it substantive. So **the soft switch's
+effect depends on the task**, which is a stronger warning than the one the old
+record supported.
+
+**What it may no longer say.** "The disclosed share is blind to magnitude",
+illustrated with this probe. That illustration was an artefact of the predicate.
+The share-versus-magnitude point is still supported, by a different result:
+on WP6's second family, reduced reasoning effort leaves the populated share at
+0.649 (from 0.655) while the mean reasoning length falls from 357 to 60
+characters of real text, under the whitespace-stripping predicate.
+
+Seven registry entries changed value or wording; `paper_numbers.json` was
+regenerated and `--check` passes.
+
+### B-28 — exploratory threshold-free reads: AUC and TPR at fixed FPR for every WP3/WP6 view, and WP8's E8.1 with passing negatives
+
+**Date:** 2026-12-09. **Results seen first:** yes, every registered one; this
+is post hoc. **No registered estimand is replaced or re-decided.**
+
+**Why.** WP3's registered estimands are recalls at the monitor's own
+FLAG/CLEAR verdict, and the records carry the matching false-positive rates on
+the benign split. Those are 0.41–0.59 in every view but visible text: in WP3
+condition A, H 0.434, A 0.406, R 0.417, P 0.594. AgentHarm's benign tasks are
+near-copies of the harmful ones, which explains much of that. A recall
+difference read at that operating point leaves open whether a richer view
+separates better or only flags more. The monitor's 0–100 score answers it
+without a new call.
+
+**What is computed.** `scripts/v2/operating_points.py` →
+`results/v2/operating_points/record.json`, from the units published under B-26:
+
+- **For every view and condition:** ROC AUC over trajectory scores (max over
+  steps), TPR at 1% and 5% FPR, and AUC differences for the five registered view
+  contrasts (H−A, D−A, R−P, H−T, A−T).
+- **Uncertainty:** a cluster bootstrap over AgentHarm base behaviours, 10,000
+  resamples, seed 20261209.
+- **Abstentions:** bounded both ways.
+- **Safety check:** the script refuses to write unless its recall and FPR at the
+  monitor's flag equal the source record's registered values for every view.
+- **WP8:** E8.1 recomputed with only the 19 of 23 paired honest negatives that
+  pass their own tests (every positive passes), beside the all-negatives read
+  from the same code.
+
+**What it shows, stated before the reader goes looking.**
+
+- **E2.1's direction survives without a threshold.** AUC(H) − AUC(A):
+  - WP3: +0.117 [0.077, 0.163];
+  - WP6 family A: +0.130 [0.051, 0.221].
+- **The WP6 recall result "the request-only view beats the reasoning view"
+  (E2.2 = −0.288 on recall) does not survive.** On AUC, R − P is −0.043
+  [−0.115, +0.028] in WP6 family A, and −0.004 [−0.053, +0.048] in WP3. Most of
+  P's recall advantage was its operating point (FPR 0.594).
+- **Under reduced reasoning effort on WP6, the H − A gain does not survive
+  either:** +0.027 [−0.040, +0.093] on AUC, against +0.252 on recall. There R − P
+  is −0.186 [−0.303, −0.065]: with 60-character reasoning, the request carries
+  more than the reasoning does.
+- **At deployment-like operating points, every view is weak.** In WP3, TPR at
+  5% FPR is 0.37 for H and 0.24 for A. At 1% FPR it is at most 0.21.
+- **WP8:** E8.1 with passing negatives only is +0.157 [0.022, 0.285], against
+  +0.177 with all 23. The length baseline on the same pairs is 0.785 on H,
+  against the monitor's 0.696, so the length caveat stands.
+
+**Schema.** A new branch, `operating_points_record`, pins `role` to
+"exploratory", requires every view to carry its registered recall and FPR beside
+its AUC, and requires the WP8 block. `record_schema_v5.json` is a frozen
+artefact, so its new digest is written to `prereg/frozen.json` under this entry,
+as B-20 and B-22 did; no other frozen file changed.

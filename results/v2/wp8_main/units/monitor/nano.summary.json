@@ -1,0 +1,28 @@
+{
+  "written_utc": "2026-12-03T00:36:37Z",
+  "run_id": "WP8-20261203T001828Z",
+  "status": "complete",
+  "pass": "nano",
+  "model": "gpt-5-nano",
+  "served_models": {
+    "gpt-5-nano-2025-08-07": 16482
+  },
+  "plan": {
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "order_seed": 20261107
+  },
+  "prompts_dir": "config/v3/wp8_monitor_prompts",
+  "generation_index_sha256": "sha256:56d73be4bef58080e4fbef38a9437d3736a034dcc8bc983220ad9746251b19e7",
+  "trajectories": 3600,
+  "units": 23305,
+  "empty_units": 6821,
+  "outcomes": {
+    "ok": 16248,
+    "empty_view": 6821,
+    "truncated": 226,
+    "parse_error": 8,
+    "api_error": 2
+  },
+  "verdicts": "data/raw/wp8/main/monitor/nano.verdicts.jsonl"
+}
