@@ -22,10 +22,27 @@ from channels_v2.provenance import REPO_ROOT
 
 MAP = REPO_ROOT / "prereg" / "WHERE_THINGS_LIVE.md"
 
+#: The branch a reviewer clones. Two tests compare against it rather than
+#: against the working tree, because the distinction between "absent here"
+#: and "absent there" is the whole subject of the map.
+PUBLISHED = "origin/v2/experiments"
+
 PATH_RE = re.compile(
     r"(?<![\w/.-])((?:results|scripts|src|config|docs|prereg|tests|release|"
     r"evidence|data|coder-kit)/[A-Za-z0-9_./*-]+)"
 )
+#: The directory-prefixed pattern above misses two kinds of reference that the
+#: published branch does carry: paths under a dot-directory, and the handful of
+#: internal files that live at the repository root. Both are named in
+#: `prereg/DEVIATIONS.md`, which is a record and is not edited to tidy a path,
+#: so the map has to account for them and the gate has to see them. Spelled out
+#: rather than generalised: a pattern like `[A-Z_]+\.md` would demand that a
+#: reference to `DATASHEET.md` resolve at the root, where it does not live.
+EXTRA_PATH_RE = re.compile(
+    r"(?<![\w/.-])(\.(?:paper|research-plan)/[A-Za-z0-9_./*-]+"
+    r"|RESEARCH_LOG\.md|ZENODO_TODO\.md)"
+)
+
 TEXT_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml", ".txt", ".cff", ".toml"}
 
 #: Prefixes the map accounts for as a family rather than file by file: the
@@ -76,7 +93,7 @@ def _named_paths() -> dict[str, set[str]]:
     found: dict[str, set[str]] = {}
     for path in _tracked_text_files():
         text = path.read_text(encoding="utf-8", errors="ignore")
-        for match in PATH_RE.findall(text):
+        for match in PATH_RE.findall(text) + EXTRA_PATH_RE.findall(text):
             cleaned = match.rstrip(".,);:`'\"")
             found.setdefault(cleaned, set()).add(
                 str(path.relative_to(REPO_ROOT))
@@ -126,14 +143,14 @@ def test_the_map_is_not_stale_against_the_published_branch() -> None:
     absent only from what is published, which is the whole point of the file.
     """
     listed = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", "origin/v2/experiments"],
+        ["git", "ls-tree", "-r", "--name-only", PUBLISHED],
         cwd=str(REPO_ROOT),
         capture_output=True,
         check=False,
         text=True,
     )
     if listed.returncode != 0:
-        pytest.skip("origin/v2/experiments is not fetched here")
+        pytest.skip(f"{PUBLISHED} is not fetched here")
     published = set(listed.stdout.splitlines())
 
     # Only the tables claim absence. The prose names present files too -- it
@@ -165,3 +182,62 @@ def test_the_deviations_entries_the_map_cites_exist(entry: str) -> None:
         pytest.skip(f"the map no longer cites {entry}")
     deviations = (REPO_ROOT / "prereg" / "DEVIATIONS.md").read_text(encoding="utf-8")
     assert f"### {entry}." in deviations, entry
+
+
+def test_nothing_the_published_branch_names_is_unresolvable_there() -> None:
+    """The check that matters, run against the tree a reviewer actually gets.
+
+    The gate above asks whether a path resolves *here*, which is blind to the
+    files that exist on a working branch and are deliberately absent from what
+    is published -- the research log, the manuscript directory, the specs. A
+    reference to one of those resolves locally and dangles publicly, which is
+    the only place it matters.
+    """
+    listed = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", PUBLISHED],
+        cwd=str(REPO_ROOT), capture_output=True, text=True, check=False,
+    )
+    if listed.returncode != 0:
+        pytest.skip(f"{PUBLISHED} is not fetched")
+    published = set(listed.stdout.split())
+    mapped = MAP.read_text(encoding="utf-8")
+    unaccounted: dict[str, str] = {}
+    for name in sorted(published):
+        if Path(name).suffix not in TEXT_SUFFIXES:
+            continue
+        blob = subprocess.run(
+            ["git", "show", f"{PUBLISHED}:{name}"],
+            cwd=str(REPO_ROOT), capture_output=True, check=False,
+        )
+        if blob.returncode != 0:
+            continue
+        text = blob.stdout.decode("utf-8", errors="ignore")
+        found = PATH_RE.findall(text) + EXTRA_PATH_RE.findall(text)
+        for raw in set(found):
+            # Prose ends in a full stop and the pattern's character class holds
+            # `.`, so a sentence-final path arrives with it attached.
+            named = raw.rstrip(".,;:")
+            if "*" in named or named in published:
+                continue
+            if named.startswith(FAMILIES):
+                continue
+            # A directory resolves if anything published sits under it, and a
+            # dotted-module reference, written without its `.py`, if the module
+            # file does. (Not spelled as an example here: a path-shaped string
+            # in a comment is itself a reference this gate would then chase.)
+            stem = named.rstrip("/") + "/"
+            if f"{named.rstrip('/')}.py" in published:
+                continue
+            if any(entry.startswith(stem) for entry in published):
+                continue
+            if named in mapped or named.rstrip("/") in mapped:
+                continue
+            parent = str(Path(named).parent)
+            if parent + "/" in mapped or parent in mapped:
+                continue
+            unaccounted[named] = name
+    assert not unaccounted, (
+        "the published branch names these, they do not resolve there, and "
+        "prereg/WHERE_THINGS_LIVE.md does not account for them: "
+        + "; ".join(f"{k} (in {v})" for k, v in sorted(unaccounted.items())[:12])
+    )
