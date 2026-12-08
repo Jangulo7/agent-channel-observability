@@ -11,7 +11,7 @@
 V2PY ?= .venv-v2/bin/python
 V1PY ?= .venv/bin/python
 
-.PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
+.PHONY: uids-check help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
         wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs \
         croissant croissant-check wp8-verify wp8-analyse wp8-length
@@ -107,6 +107,9 @@ croissant:  ## Regenerate croissant.json from the records. No spend.
 
 croissant-check:  ## The Croissant metadata still matches the records it describes.
 	$(V2PY) scripts/v2/croissant.py --check
+
+uids-check:  ## No published annotation id carries a wiki account name. Needs no salt.
+	$(V2PY) scripts/v2/anonymise_annotation_uids.py --check
 
 wp8-verify:  ## WP8's published numbers re-derive from the committed records. No spend, no corpus.
 	$(V2PY) scripts/v2/paper_numbers.py --check

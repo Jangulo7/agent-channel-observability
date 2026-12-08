@@ -74,6 +74,12 @@ jobs:
       - name: Croissant metadata
         run: uv run python scripts/v2/croissant.py --check
 
+      # No published annotation id carries the wiki account name it was sampled
+      # from (DEVIATIONS B-25). A shape check, not a re-hash, so it needs no
+      # salt and gives CI the same answer a reviewer gets on a clone.
+      - name: Annotation ids carry no account names
+        run: uv run python scripts/v2/anonymise_annotation_uids.py --check
+
       # The shipped monitor prompts are byte-identical to the last logged
       # iteration's directory, every iteration states a reason, no view exceeds
       # the three-iteration budget, and the committed record carries no

@@ -11,7 +11,7 @@ names rather than opaque ids, and publishing a sample of 111 of them says which
 accounts a safety study looked at. So they are replaced.
 
     python scripts/v2/anonymise_annotation_uids.py          # rewrite, write the map
-    python scripts/v2/anonymise_annotation_uids.py --check   # fail if any name remains
+    python scripts/v2/anonymise_annotation_uids.py --check   # verify, needs no salt
 
 **Salted, not plain.** A bare SHA-256 of an account name is reversible by
 anybody who can list the wiki's accounts, which is anybody: hash the list, match
@@ -78,6 +78,13 @@ UID = re.compile(
 
 TOKEN_CHARS = 12
 
+#: What an anonymised id must look like. `--check` uses this and not the salt:
+#: a reviewer on a clone has no salt and should still be able to establish that
+#: nothing published carries a name, which is the claim they care about.
+HASHED = re.compile(
+    r"^[a-z_]+:[a-z]+~a[0-9a-f]{12}@r[0-9a-f]{12}:\w+$"
+)
+
 
 def salt() -> bytes:
     if not SALT.is_file():
@@ -114,7 +121,43 @@ def anonymise(key: bytes, uid: str) -> str:
     )
 
 
-def rewrite(check: bool) -> int:
+def verify() -> int:
+    """Establish from the published files alone that no name survives.
+
+    Needs neither the salt nor the map, so it answers the same on a clone as it
+    does here. Re-hashing to compare would have needed the salt and would have
+    told a reviewer only that this machine agrees with itself.
+    """
+    offenders: dict[str, list[str]] = {}
+    for name in LABEL_FILES:
+        path = REPO / name
+        loaded: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        bad = [
+            str(label["uid"])
+            for label in loaded["labels"]
+            if not HASHED.match(str(label["uid"]))
+        ]
+        if bad:
+            offenders[name] = bad
+    if offenders:
+        for name, bad in offenders.items():
+            print(
+                f"{name}: {len(bad)} ids are not anonymised, e.g. {bad[0]!r}",
+                file=sys.stderr,
+            )
+        return 1
+    total = sum(
+        len(json.loads((REPO / name).read_text(encoding="utf-8"))["labels"])
+        for name in LABEL_FILES
+    )
+    print(
+        f"no account names: all {total} ids across {len(LABEL_FILES)} label "
+        "files are salted hashes"
+    )
+    return 0
+
+
+def rewrite() -> int:
     key = salt()
     mapping: dict[str, str] = {}
     changed: list[str] = []
@@ -134,22 +177,10 @@ def rewrite(check: bool) -> int:
                 touched = True
         if touched:
             changed.append(name)
-            if not check:
-                path.write_text(
-                    json.dumps(loaded, indent=2, ensure_ascii=False) + "\n",
-                    encoding="utf-8",
-                )
-
-    if check:
-        if changed:
-            print(
-                "anonymise: these still carry account names: "
-                + ", ".join(changed),
-                file=sys.stderr,
+            path.write_text(
+                json.dumps(loaded, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
             )
-            return 1
-        print(f"no account names in the {len(LABEL_FILES)} label files")
-        return 0
 
     if mapping:
         existing: dict[str, str] = {}
@@ -173,10 +204,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="fail if any published file still carries an account name",
+        help="fail if any published id is not a salted hash; needs no salt",
     )
     args = parser.parse_args(argv)
-    return rewrite(check=args.check)
+    return verify() if args.check else rewrite()
 
 
 if __name__ == "__main__":

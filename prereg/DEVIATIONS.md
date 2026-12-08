@@ -2911,7 +2911,7 @@ evidence below.
 **What the ids were.** Each annotated item was keyed by
 `collusion_wiki:<site>~<account>@<revision>:<kind>`, where `<account>` is the
 name of an account that made an edit on the public wiki the C1-C3 sample was
-drawn from. 216 ids across the three label files, 114 distinct accounts. No edit
+drawn from. 276 labelled rows keyed by 216 distinct ids across the three label files (the two revert files key the same 60 items), 114 distinct accounts. No edit
 text was ever published and none is published now; the exposure was the names
 themselves, and the fact that a published sample says which accounts a safety
 study looked at.
