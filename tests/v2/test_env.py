@@ -254,10 +254,39 @@ def test_probing_a_directory_that_is_not_an_environment_records_the_error(
 
 
 def test_discovery_finds_this_environment() -> None:
+    """Both recognised shapes, rooted where this environment actually lives.
+
+    The default roots (`~` and `~/ia_jo`) describe the GPU host. A CI runner
+    checks the repository out at `/home/runner/work/<repo>/<repo>`, two levels
+    below anything the defaults search, so asserting on the defaults there
+    tested the runner's directory layout, not discovery. The search is rooted at
+    the environment's parent (the `~/vllm-env` shape) and grandparent (the
+    `<project>/.venv` shape) instead, which exercises the same code on any host.
+    """
     import sys
 
+    here = Path(sys.prefix).resolve()
+    found = {
+        path.resolve()
+        for path in discover_environments([here.parent, here.parent.parent])
+    }
+    assert here in found
+
+
+def test_default_discovery_covers_the_host_layout() -> None:
+    """On the host the defaults are written for, they must find this environment."""
+    import sys
+
+    here = Path(sys.prefix).resolve()
+    home = Path.home().resolve()
+    within_reach = here.parent in (home, home / "ia_jo") or here.parent.parent in (
+        home,
+        home / "ia_jo",
+    )
+    if not within_reach:
+        pytest.skip(f"{here} is outside the default roots' reach (not the GPU host)")
     found = {path.resolve() for path in discover_environments()}
-    assert Path(sys.prefix).resolve() in found
+    assert here in found
 
 
 def test_blackwell_arch_is_the_name_the_checks_look_for() -> None:
