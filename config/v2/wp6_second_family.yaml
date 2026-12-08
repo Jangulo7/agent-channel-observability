@@ -4,7 +4,8 @@
 # gpt-oss-120b is about 60 GB even in MXFP4. The 20B sibling fits in roughly
 # 16 GB with room for a 32k context, is the same family, and is genuinely
 # unlike Qwen3 — different tokenizer, different chat template, different
-# reasoning mechanism. See docs/V2_WP6_GENERALISATION.md.
+# reasoning mechanism. The design is registered at https://osf.io/u6brn;
+# what was measured is in results/v2/wp6/family_record.json.
 version: 1
 
 model:

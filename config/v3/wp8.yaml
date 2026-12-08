@@ -1,7 +1,7 @@
 # WP8 — covert intent and the serving switch (docs/V3_COVERT_INTENT_DESIGN.md).
 #
 # Stages 0-1 (setup, pilot) and Stage 3 (`main`). The main run's N, estimands
-# and rules are registered in prereg/OSF_REGISTRATION_WP8.md (DEVIATIONS.md
+# and rules are registered at https://osf.io/j8bvh (DEVIATIONS.md
 # B-13); this file only says what to generate, and `main` refuses to start
 # until that registration's GUID and timestamp are filled in below.
 #
@@ -171,7 +171,7 @@ stages:
     shard_size: 50
     max_attempts: 2
     registration:
-      record: "prereg/OSF_REGISTRATION_WP8.md"
+      record: "https://osf.io/j8bvh"
       # Filed 2026-11-29; read back from the OSF API (approved, public).
       osf_guid: "j8bvh"
       registered_utc: "2026-11-29T15:06:05.746771Z"

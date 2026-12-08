@@ -207,24 +207,6 @@
       "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/wp1/record.json",
       "encodingFormat": "application/json",
       "sha256": "858957412f9def34729a11bfaaac198d30a5584015231f60eef4c37f450dc5ee"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "prereg/frozen.json",
-      "name": "prereg/frozen.json",
-      "description": "The freeze manifest: SHA-256 of every pre-registered artefact, so a reader can tell a changed instrument from an unchanged one.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/prereg/frozen.json",
-      "encodingFormat": "application/json",
-      "sha256": "9ab9f3455b34d0108c4581dce8f4f4ae197884b84ec46bdcdeb1fdb6460ce9ee"
-    },
-    {
-      "@type": "cr:FileObject",
-      "@id": "prereg/DEVIATIONS.md",
-      "name": "prereg/DEVIATIONS.md",
-      "description": "Every departure from the registered plan, with what changed, why, and whether results had been seen first.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/prereg/DEVIATIONS.md",
-      "encodingFormat": "text/markdown",
-      "sha256": "7b9722547906f8b96464d82a51bdb62f3fde509cc4779b521fa7fc31a5e952ad"
     }
   ],
   "recordSet": [

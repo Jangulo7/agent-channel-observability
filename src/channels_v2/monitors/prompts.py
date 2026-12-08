@@ -7,9 +7,9 @@ each iteration logged.
 
 So the prompts are FILES, not strings in code, and `PromptSet.hashes` is what a
 record pins. A prompt edited after the tag moves its hash, the hash no longer
-matches the pre-registration, and `scripts/v2/check_prompts.py` fails — which is
-the point: the freeze has to be mechanical, because "we did not change it" is
-not evidence.
+matches the pre-registration, and `scripts/v2/freeze_manifest.py --check`
+fails — which is the point: the freeze has to be mechanical, because "we did not
+change it" is not evidence.
 
 H-stripped and R-stripped reuse the A and R prompts respectively. They are not
 different instructions, they are the same monitor shown less, and giving them

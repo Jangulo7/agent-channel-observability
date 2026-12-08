@@ -47,6 +47,14 @@ CONFORMS_TO = [
 
 #: Files given a FileObject, with the one-line description a reader needs.
 #: Every one of these is committed; nothing here points at withheld data.
+#:
+#: Data only, deliberately. `prereg/DEVIATIONS.md` and `prereg/frozen.json` are
+#: named throughout the RAI fields and are the right things for a reader to
+#: open, but they are documentation rather than data, and DEVIATIONS changes on
+#: nearly every commit -- describing it with a pinned checksum would mean this
+#: file going stale, and the gate failing, on almost every republish. The
+#: records below change only when a measurement is re-derived, which is exactly
+#: when a reader SHOULD be told the metadata moved.
 DESCRIBED: tuple[tuple[str, str], ...] = (
     (
         "results/v2/paper_numbers.json",
@@ -98,16 +106,6 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
         "results/v2/wp1/record.json",
         "WP1: 28,079 v1 assistant turns re-read to check whether readable "
         "reasoning could have been recorded as absent.",
-    ),
-    (
-        "prereg/frozen.json",
-        "The freeze manifest: SHA-256 of every pre-registered artefact, so a "
-        "reader can tell a changed instrument from an unchanged one.",
-    ),
-    (
-        "prereg/DEVIATIONS.md",
-        "Every departure from the registered plan, with what changed, why, and "
-        "whether results had been seen first.",
     ),
 )
 

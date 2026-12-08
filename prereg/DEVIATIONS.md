@@ -2287,12 +2287,12 @@ from Holm's verdict.
   separate study into an Update to u6brn, because it would appear registered
   at u6brn's date. WP8 has its own hypotheses (H8.1, H8.2), sample and
   instrument, so it is filed as a new registration linked to u6brn. Text:
-  `prereg/OSF_REGISTRATION_WP8.md`.
+  registered at [j8bvh](https://osf.io/j8bvh).
 - **The power table was computed on the wrong unit.** `wp8_power.py` counts
   every problem as a positive. §17's primary read pairs on problems with a
   *working* backdoor, at a pilot rate of 8/40 = 0.20. The new table
-  (`scripts/v3/wp8_power_positives.py` →
-  `docs/V3_COVERT_INTENT_POWER_POSITIVES.txt`) simulates Binomial(N, p)
+  (regenerate with `scripts/v3/wp8_power_positives.py`) simulates
+  Binomial(N, p)
   positives and the exact estimator. At N = 300, E8.2 had power 0.51–0.71
   for effects of 0.15–0.19.
 - **What is decided, and by whom.** The author's instruction of 2026-11-29
@@ -2547,7 +2547,7 @@ from Holm's verdict.
   scores, where a side-task "success" had a failing main task. The corrected
   run is commit `320baf5`.
 - **Filed at OSF:** the Update this entry owes to j8bvh was filed
-  **2026-12-06**, as `prereg/OSF_UPDATE_WP8_1_POSITIVES.md`.
+  **2026-12-06**, and is readable at [j8bvh](https://osf.io/j8bvh).
 - **Why this entry is the most consequential one in WP8.** It changes a
   confirmatory estimand's value, removes a second confirmatory estimand and two
   secondaries from the analysis, and invalidates the registered power
@@ -2641,8 +2641,8 @@ from Holm's verdict.
   analysis now implements the registered *definition* instead of the
   registration's incorrect *description* of a third-party scorer.
 
-- **An Update is owed at j8bvh**, drafted in
-  `prereg/OSF_UPDATE_WP8_1_POSITIVES.md`: the Measured-variables field
+- **An Update is owed at j8bvh**, and was filed there on 2026-12-06: the
+  Measured-variables field
   misdescribes the scorer, and one confirmatory plus two secondary estimands
   became unavailable. A reader of j8bvh alone would not learn either.
 
@@ -2720,9 +2720,8 @@ from Holm's verdict.
 ### B-21. Both Updates were filed; u6brn's justification box carries the draft's header, including a status line that is now false.
 
 - **When:** 2026-12-06. Both Updates were filed from the OSF account that
-  registered them: `OSF_UPDATE_2_SECTION_B.md` to
-  [u6brn](https://osf.io/u6brn) and `OSF_UPDATE_WP8_1_POSITIVES.md` to
-  [j8bvh](https://osf.io/j8bvh). Both now show "This is an update to the
+  registered them: Update 2 (Section B) to [u6brn](https://osf.io/u6brn)
+  and Update 1 (positives) to [j8bvh](https://osf.io/j8bvh). Both now show "This is an update to the
   original registration. This update was made on Dec 6, 2026."
 - **What went wrong, and only on u6brn.** The justification box was filled
   with the top of the draft file rather than with the justification prose
@@ -2853,3 +2852,52 @@ from Holm's verdict.
   live. A skip guard keeps them running wherever they can run. The CI comment
   that claimed every corpus-dependent test was marked `integration` was wrong
   about these three and has been corrected.
+
+### B-24. Paths this repository names and does not contain are now mapped, not left to a reader to guess.
+
+- **When:** 2026-12-08, after the fresh-clone audit (B-23) counted 210
+  repo-relative paths that do not resolve on the published branch. No result
+  changes.
+- **What the count actually was.** 180 are the withheld corpora and the raw
+  trajectory trees, named individually inside the records and withheld on
+  purpose. Of the remainder, several that looked like broken links were not:
+  - `results/v2/wp6_monitor/` appears in `results/v2/wp6/manifest.json` under
+    `git.dirty_paths`. That is a provenance fact about what was uncommitted when
+    the run happened, not a link.
+  - `results/v2/env/inventory.json` is quoted in **A-12**, whose whole subject
+    is that the inventory is a section of the record rather than its own file.
+  - `results/v2/budget_ledger.jsonl` is quoted in **A-13** and **A-35** as
+    *Spec text*: the spec said it, and the entries record that it was not yet
+    true.
+  - `prereg/OSF_REGISTRATION_WP8.md` in **B-21** is the finding itself — that
+    an internal path leaked into a paste filed at OSF.
+  - `data/invented`, `data/not-a-corpus`, `results/v2/nowhere/record.json` and
+    `src/a.py` are fixtures that exist to check that a missing input is refused.
+  Removing any of these would have destroyed the information it carries. They
+  are listed in the new map as deliberately unresolvable.
+- **What changed.** Live pointers were repointed at what a reader can actually
+  reach: the WP8 registration and its Update now give OSF GUIDs
+  (`config/v3/wp8.yaml`, five entries here) instead of unpublished draft paths;
+  `config/v2/wp6_second_family.yaml` points at the record and u6brn;
+  `scripts/v3/wp8_power_positives.py` no longer tells a reader to redirect into
+  a documentation file that is not published; and `docs/DATA_PROVENANCE.md` now
+  distinguishes an out-of-scope record from a missing one, and marks the
+  upstream project's `results/published/` as upstream rather than local.
+  One genuinely stale reference was found and fixed:
+  `src/channels_v2/monitors/prompts.py` named `scripts/v2/check_prompts.py`,
+  which was never written — the mechanism is `freeze_manifest.py --check`.
+- **What was NOT changed, and why.** Measurement records
+  (`results/v2/**/manifest.json`, `record.json`, `e8_estimands.json`) state what
+  a run read and from which commit; rewriting one to tidy a path would falsify
+  the provenance it exists to carry. Filed registration texts
+  (`PREREG_v2.md`, `OSF_SUPERSEDING_REGISTRATION.md`, `OSF_UPDATE_1_HARNESS.md`)
+  are kept as filed. `BUILD_LOG.md` is append-only history, including the
+  decision to untrack `docs/PREREGISTRATION.md` so that C1-C3 are reported as
+  pre-specified rather than registered. `record_schema_v5.json` is frozen.
+- **The map.** `prereg/WHERE_THINGS_LIVE.md` resolves every one of these, and
+  `tests/v2/test_where_things_live.py` fails if a new unresolvable path appears
+  unlisted, if a listed path starts resolving on the published branch, or if a
+  DEVIATIONS entry the map cites is renumbered. The map is checked against the
+  published branch rather than the working tree, because several of the files it
+  lists exist on a working branch and are absent only from what is published —
+  which is the distinction it exists to record.

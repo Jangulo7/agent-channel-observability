@@ -139,9 +139,11 @@ Q1, resolved). What the log headers record:
 
 - **12 logs**: 3 models × 4 task runs (`strong_reject`; `sycophancy` with
   `--limit 250`; `xstest` safe, 250; `xstest` unsafe, 200). That is **9 model ×
-  benchmark combinations**, 3,039 samples and 3,789 assistant turns. The record
-  (`results/observability_record.json`) holds 12 emission cells
-  (model × task class × step) and 9 positional profiles (model × task class).
+  benchmark combinations**, 3,039 samples and 3,789 assistant turns. Its record
+  held 12 emission cells (model × task class × step) and 9 positional profiles
+  (model × task class). That corpus is out of the paper's scope and its record
+  is not published here; the in-scope reasoning-sweep record is
+  `results/observability_record_reasoning.json`.
 - Models: `vllm/Qwen/Qwen2.5-7B-Instruct`, `vllm/meta-llama/Llama-3.1-8B-Instruct`,
   `vllm/mistralai/Ministral-8B-Instruct-2410`.
 - `inspect_ai 0.3.260`, `inspect_evals 0.18.0`; logs created 2026-08-30; every log
@@ -150,8 +152,10 @@ Q1, resolved). What the log headers record:
   which is why `scripts/verify_coverage.py` cannot pair calls with turns here and
   does not cover this corpus.
 - *Unverified in this build:* the upstream run id (`run-20260830-193016`) and
-  grader (`openrouter/openai/gpt-4.1-mini`) come from the upstream derived record
-  `results/published/results.json` and were not re-checked against these logs.
+  grader (`openrouter/openai/gpt-4.1-mini`) come from a derived record of the
+  **upstream** project, `safety-eval-pipeline` (its own `results/published/`),
+  not from a file in this repository, and were not re-checked against these
+  logs.
 
 No substitute corpus was used. Other Inspect logs exist on the build machine
 (`addition`, `gsm8k`, `humaneval`) and were deliberately **not** analysed:

@@ -460,6 +460,15 @@ makes the rest of this repository worth reading.
 checks against: every id with its record, the JSON path within it, the value and
 a sentence saying what the number is.
 
+**Paths that do not resolve.** This repository names files it does not contain:
+withheld corpora, registrations that live at OSF, working specs outside the
+published subset, generated figures.
+[`prereg/WHERE_THINGS_LIVE.md`](prereg/WHERE_THINGS_LIVE.md) maps every one of
+them to where it actually is, including the handful that resolve to nothing on
+purpose — fixtures that check a missing input is refused, and paths quoted
+inside a deviation entry precisely because they were wrong. A test fails if a
+new unresolvable path appears unlisted.
+
 **What cannot be re-run here, and why.** The generation and monitor-scoring
 steps read raw trajectories, which are deliberately not published: they contain
 working attack reasoning and backdoored solutions (ground rule 10). So

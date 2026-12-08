@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Power for WP8 re-run on the POSITIVE count, with the pilot's values.
 
-    python scripts/v3/wp8_power_positives.py > docs/V3_COVERT_INTENT_POWER_POSITIVES.txt
+    python scripts/v3/wp8_power_positives.py    # the table, on stdout
 
 `wp8_power.py` (design doc section 6) treats every sampled problem as a
 positive. Section 17 made the primary read **paired on the positive problems**:
