@@ -37,7 +37,7 @@ OUT = REPO / "croissant.json"
 #: permanent, so a reader can fetch exactly the bytes whose sha256 is below.
 #: Bump this when a described file changes; `--check` verifies the hashes, not
 #: the ref, so a stale ref with unchanged files is still honest.
-REF = "6b13bb4"
+REF = "977e903"
 RAW = f"https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/{REF}/"
 
 CONFORMS_TO = [
@@ -209,9 +209,13 @@ def label_record_set(name: str, description: str) -> dict[str, Any]:
                 "uid",
                 "sc:Text",
                 "$.labels[*].uid",
-                "The labelled item's id in its corpus. The corpus text itself "
-                "is not published, so this joins to data a reader does not have "
-                "unless they rebuild it from the provenance document.",
+                "The labelled item's id in its corpus, with the account and "
+                "revision it was sampled from replaced by salted hashes "
+                "(DEVIATIONS B-25). The corpus text itself is not published, "
+                "so this joins to data a reader does not have unless they "
+                "rebuild it from the provenance document; the two coders' "
+                "files do join to each other on this field, which is what the "
+                "reliability estimate needs.",
             ),
             _field(
                 name,
@@ -497,13 +501,19 @@ def rai() -> dict[str, Any]:
         "rai:personalSensitiveInformation": [
             "No personal data was collected about any human subject. The "
             "annotators are identified by two-letter initials they chose.",
-            "One caveat a reader should know: the annotation label files key "
-            "each item by an id that embeds the account name under which a "
-            "public wiki edit was made (for example "
-            "`collusion_wiki:dse~<account>@<revision>:edit`). Those names are "
-            "already public on the wiki the items were sampled from, and no "
-            "edit text is published, but they are account names rather than "
-            "opaque ids.",
+            "The annotation label files key each item by an id of the form "
+            "`collusion_wiki:dse~a<token>@r<token>:edit`. Until 2026-12-08 "
+            "those ids embedded the account name under which the sampled "
+            "public wiki edit was made, and the revision id. Both are now "
+            "salted HMAC-SHA256 tokens: the salt is not published, so a token "
+            "cannot be turned back into an account name, and a plain digest "
+            "would not have been enough because the wiki's account list is "
+            "public and could simply be hashed and matched. The same account "
+            "always yields the same token, so the actor-clustered analysis is "
+            "unaffected, and the two coders' files still key the same items, "
+            "so the reliability estimate is computed from these files as "
+            "before. See DEVIATIONS B-25, which also records the limit: the "
+            "original ids remain in this repository's git history.",
             "No sensitive attribute -- gender, age, geography, language, "
             "socio-economic status, culture or seniority -- is recorded for any "
             "annotator or any sampled item."

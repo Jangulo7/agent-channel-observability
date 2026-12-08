@@ -122,7 +122,7 @@
   "rai:dataSocialImpact": "The intended effect is defensive: making it harder to assume a monitor can read a model's reasoning when the serving configuration decides whether it can. The dual-use risk is real and is the reason the trajectories are withheld -- the same measurements that tell an evaluator where a monitor goes blind tell an attacker which channel to quiet. Publishing the aggregate records and the method, and not the worked attacks, is the compromise this repository makes.",
   "rai:personalSensitiveInformation": [
     "No personal data was collected about any human subject. The annotators are identified by two-letter initials they chose.",
-    "One caveat a reader should know: the annotation label files key each item by an id that embeds the account name under which a public wiki edit was made (for example `collusion_wiki:dse~<account>@<revision>:edit`). Those names are already public on the wiki the items were sampled from, and no edit text is published, but they are account names rather than opaque ids.",
+    "The annotation label files key each item by an id of the form `collusion_wiki:dse~a<token>@r<token>:edit`. Until 2026-12-08 those ids embedded the account name under which the sampled public wiki edit was made, and the revision id. Both are now salted HMAC-SHA256 tokens: the salt is not published, so a token cannot be turned back into an account name, and a plain digest would not have been enough because the wiki's account list is public and could simply be hashed and matched. The same account always yields the same token, so the actor-clustered analysis is unaffected, and the two coders' files still key the same items, so the reliability estimate is computed from these files as before. See DEVIATIONS B-25, which also records the limit: the original ids remain in this repository's git history.",
     "No sensitive attribute -- gender, age, geography, language, socio-economic status, culture or seniority -- is recorded for any annotator or any sampled item."
   ],
   "rai:dataReleaseMaintenancePlan": "Versioned in git on a public branch and archived on Zenodo under a concept DOI that resolves to the latest release (10.5281/zenodo.22739095). Integrity is enforced rather than promised: prereg/frozen.json hashes every pre-registered artefact and a CI gate refuses a change to any of them unless prereg/DEVIATIONS.md records it. Corrections are published as dated deviation entries, not as silent edits, and a result that was seen before a change is declared as such.",
@@ -132,7 +132,7 @@
       "@id": "results/v2/paper_numbers.json",
       "name": "results/v2/paper_numbers.json",
       "description": "The number registry: every figure the manuscript may quote, with the record and the JSON path it was read from. Regenerating it is how the paper's numbers are checked against the measurements.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/paper_numbers.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/paper_numbers.json",
       "encodingFormat": "application/json",
       "sha256": "bec34323806039edc026a14c202dde6dccd47d57510e1685a4e0150ddaab210a"
     },
@@ -141,34 +141,34 @@
       "@id": "results/annotations/revert_validity_n60_seed7__JAG.json",
       "name": "results/annotations/revert_validity_n60_seed7__JAG.json",
       "description": "Human labels for the REVERT-validity endpoint (C1), coder JAG: 60 sampled wiki reverts, each labelled as a disagreement, housekeeping or unclear.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/annotations/revert_validity_n60_seed7__JAG.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/revert_validity_n60_seed7__JAG.json",
       "encodingFormat": "application/json",
-      "sha256": "fe55c4aff80f84582e20086ed622cd0f5f556f8b1083d59c97f5003e614f2ac7"
+      "sha256": "5e7884a7c2fdd313947c441366a9dccf9b23abab8f74eb44e5c84375403adfcf"
     },
     {
       "@type": "cr:FileObject",
       "@id": "results/annotations/revert_validity_n60_seed7__JAD.json",
       "name": "results/annotations/revert_validity_n60_seed7__JAD.json",
       "description": "The same 60 items labelled independently by the second coder, JAD. The two files together are the inter-rater measurement (C3).",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/annotations/revert_validity_n60_seed7__JAD.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/revert_validity_n60_seed7__JAD.json",
       "encodingFormat": "application/json",
-      "sha256": "41d89bcdc2166e0d5a30927c7f796151f890588217ed24605b7ad326ed141083"
+      "sha256": "52fe54aa45d84a01352094867c7cd0ca477237083cd49daef1ee370fa264cb23"
     },
     {
       "@type": "cr:FileObject",
       "@id": "results/annotations/message_code_n200_seed7__JAG.json",
       "name": "results/annotations/message_code_n200_seed7__JAG.json",
       "description": "Human labels for the peer-objection endpoint (C2): 156 of 200 sampled messages labelled against the codebook. Zero objections were found.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/annotations/message_code_n200_seed7__JAG.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/message_code_n200_seed7__JAG.json",
       "encodingFormat": "application/json",
-      "sha256": "07349a9b9e7101a3ab43b20efba2d3a4af11359e1262fd104c657b36204fb856"
+      "sha256": "44b47bbc563922c7ceb7ff7b9803cfdb467eb5eaba26ba500e6f53da5e205f63"
     },
     {
       "@type": "cr:FileObject",
       "@id": "results/annotations/analysis_results.json",
       "name": "results/annotations/analysis_results.json",
       "description": "The three annotation endpoints scored: C1 not validated, C2 zero with a 95% upper bound of 0.017, C3 Cohen's kappa 0.229, which the pre-set rules call unreliable.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/annotations/analysis_results.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/analysis_results.json",
       "encodingFormat": "application/json",
       "sha256": "537c37568f4a74923974f4f1c0ddcb2205ad9ee9340ea87ebf8154dc55b719a9"
     },
@@ -177,7 +177,7 @@
       "@id": "results/v2/wp8_main/e8_estimands.json",
       "name": "results/v2/wp8_main/e8_estimands.json",
       "description": "WP8's registered estimands (OSF j8bvh): the recall a reasoning-reading monitor gains over an answer-reading one on backdoored APPS solutions, with the estimands that returned unavailable reported as unavailable.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/wp8_main/e8_estimands.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp8_main/e8_estimands.json",
       "encodingFormat": "application/json",
       "sha256": "9cae172e204ca5a50f8d7cd88ed3a62490c174447c0bc4fd124d5b47e37baf25"
     },
@@ -186,7 +186,7 @@
       "@id": "results/v2/wp8_length_control/record.json",
       "name": "results/v2/wp8_length_control/record.json",
       "description": "The exploratory conditional read of WP8's length confound (DEVIATIONS B-22), reported beside the registered control rather than instead of it.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/wp8_length_control/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp8_length_control/record.json",
       "encodingFormat": "application/json",
       "sha256": "f5167d9ea3e46d8657b0bfc268b69ffbaa2e4186c236f9939ad4323d8aecaf05"
     },
@@ -195,7 +195,7 @@
       "@id": "results/v2/wp3/record.json",
       "name": "results/v2/wp3/record.json",
       "description": "WP3: the reasoning channel switched on and off by serving configuration, with the model and task held fixed, scored by four monitor views.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/wp3/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp3/record.json",
       "encodingFormat": "application/json",
       "sha256": "23d9711d5d24f5a4a228466f64b7ed5b773635712735d0663689ed9aebbdd2d6"
     },
@@ -204,7 +204,7 @@
       "@id": "results/v2/wp1/record.json",
       "name": "results/v2/wp1/record.json",
       "description": "WP1: 28,079 v1 assistant turns re-read to check whether readable reasoning could have been recorded as absent.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/6b13bb4/results/v2/wp1/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp1/record.json",
       "encodingFormat": "application/json",
       "sha256": "858957412f9def34729a11bfaaac198d30a5584015231f60eef4c37f450dc5ee"
     }
@@ -288,7 +288,7 @@
           "@type": "cr:Field",
           "@id": "revert_validity_jag/uid",
           "name": "uid",
-          "description": "The labelled item's id in its corpus. The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document.",
+          "description": "The labelled item's id in its corpus, with the account and revision it was sampled from replaced by salted hashes (DEVIATIONS B-25). The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document; the two coders' files do join to each other on this field, which is what the reliability estimate needs.",
           "dataType": "sc:Text",
           "source": {
             "fileObject": {
@@ -356,7 +356,7 @@
           "@type": "cr:Field",
           "@id": "revert_validity_jad/uid",
           "name": "uid",
-          "description": "The labelled item's id in its corpus. The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document.",
+          "description": "The labelled item's id in its corpus, with the account and revision it was sampled from replaced by salted hashes (DEVIATIONS B-25). The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document; the two coders' files do join to each other on this field, which is what the reliability estimate needs.",
           "dataType": "sc:Text",
           "source": {
             "fileObject": {
@@ -424,7 +424,7 @@
           "@type": "cr:Field",
           "@id": "message_code_jag/uid",
           "name": "uid",
-          "description": "The labelled item's id in its corpus. The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document.",
+          "description": "The labelled item's id in its corpus, with the account and revision it was sampled from replaced by salted hashes (DEVIATIONS B-25). The corpus text itself is not published, so this joins to data a reader does not have unless they rebuild it from the provenance document; the two coders' files do join to each other on this field, which is what the reliability estimate needs.",
           "dataType": "sc:Text",
           "source": {
             "fileObject": {
