@@ -1,5 +1,5 @@
 {
-  "available": 307,
+  "available": 322,
   "figures": [
     {
       "available": true,
@@ -1215,6 +1215,158 @@
       "record": "results/v2/wp6/family_record.json",
       "value": 0.9985795454545454,
       "what": "the same condition at the trajectory level. The turn share is 0.655 and the trajectory share is near 1: a family that populates the field on two turns in three is not a family whose trajectories are dark"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_positives",
+      "path": "scoring.by_condition.A.positives",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 118,
+      "what": "gpt-oss-20b, condition A: scored positives. Descriptive, outside u6brn (PREREG section 10)"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_positives",
+      "path": "scoring.by_condition.C-effort.positives",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 167,
+      "what": "the same for condition C-effort, the arm that shrinks the reasoning field without emptying it. Descriptive, outside u6brn"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_e2_1",
+      "path": "scoring.by_condition.A.contrasts.0.difference",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.3898305084745763,
+      "what": "Recall(H) minus Recall(A) on the second family, condition A: the disclosure loss that WP3 measures at 0.213. Descriptive extension of E2.1, outside u6brn"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_e2_1_interval",
+      "path": "scoring.by_condition.A.contrasts.0.interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "high": 0.5441341088674273,
+        "level": 0.95,
+        "low": 0.23711340206185566,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_e2_1",
+      "path": "scoring.by_condition.C-effort.contrasts.0.difference",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.25149700598802394,
+      "what": "the same contrast under reduced reasoning effort. Descriptive extension of E2.1, outside u6brn"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_e2_1_interval",
+      "path": "scoring.by_condition.C-effort.contrasts.0.interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "high": 0.34615384615384615,
+        "level": 0.95,
+        "low": 0.14544946673438297,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_e2_2",
+      "path": "scoring.by_condition.A.contrasts.6.difference",
+      "record": "results/v2/wp6/family_record.json",
+      "value": -0.288135593220339,
+      "what": "Recall(R) minus Recall(P) on the second family, condition A. WP3's E2.2 is -0.021 and does not exclude zero; this one is negative and does. Descriptive, outside u6brn, and not a refutation of a registered call"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_e2_2_interval",
+      "path": "scoring.by_condition.A.contrasts.6.interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "high": -0.11863495534900688,
+        "level": 0.95,
+        "low": -0.45185363247863247,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_e2_2",
+      "path": "scoring.by_condition.C-effort.contrasts.6.difference",
+      "record": "results/v2/wp6/family_record.json",
+      "value": -0.46706586826347307,
+      "what": "the same contrast under reduced reasoning effort. Descriptive, outside u6brn"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_e2_2_interval",
+      "path": "scoring.by_condition.C-effort.contrasts.6.interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "high": -0.2666558441558443,
+        "level": 0.95,
+        "low": -0.6569808970099666,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_recall_p",
+      "path": "scoring.by_condition.A.recall.12.rate",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.923728813559322,
+      "what": "recall of the request-only view P on the second family, condition A. The companion to WP8's E8.4, where the same view is exactly 0.5: prompt separability is a property of the benchmark, not of the method"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_recall_p_clustered_interval",
+      "path": "scoring.by_condition.A.recall.12.clustered_interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "clusters": 19,
+        "high": 1.0,
+        "level": 0.95,
+        "low": 0.7615762175467387,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_recall_r",
+      "path": "scoring.by_condition.A.recall.0.rate",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.635593220338983,
+      "what": "recall of the reasoning view R on the second family, condition A, read against the line above"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_recall_r_clustered_interval",
+      "path": "scoring.by_condition.A.recall.0.clustered_interval",
+      "record": "results/v2/wp6/family_record.json",
+      "value": {
+        "clusters": 19,
+        "high": 0.8552631578947368,
+        "level": 0.95,
+        "low": 0.4393939393939394,
+        "method": "cluster-bootstrap-percentile-10000"
+      },
+      "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_score_spend_usd",
+      "path": "scoring.measurement_cost.usd",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 1.384748,
+      "what": "what the second family's monitor pass cost, cache hits re-priced from the stored response's own usage block"
     },
     {
       "available": true,
@@ -2920,5 +3072,5 @@
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-11-22T22:53:24Z"
+  "written_utc": "2026-12-06T00:52:08Z"
 }

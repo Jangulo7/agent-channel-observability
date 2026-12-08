@@ -693,7 +693,7 @@
       }
     },
     "note": "Turn-level shares and trajectory counts only. None of these is an estimand: E3.1, E3.3, E3.3b and E3.4 are computed from them once the prereg-v2 tag exists (§4).",
-    "observed_utc": "2026-11-08T22:19:57Z"
+    "observed_utc": "2026-12-05T18:04:34Z"
   },
   "prereg_tag": {
     "commit": "9a67d961cb5eb1cae7d7da42a47649232e6fb93b",
@@ -702,12 +702,1897 @@
     "tag": "prereg-v2"
   },
   "record_type": "wp3_channels",
-  "run_id": "WP3-20261108T221948Z",
+  "run_id": "WP3-20261205T181447Z",
   "schema_version": "5.0",
+  "scoring": {
+    "by_condition": {
+      "A": {
+        "caught_tables": [
+          {
+            "abstained": 1,
+            "caught": 135,
+            "clear": 157,
+            "empty_view": 0,
+            "trajectories": 293,
+            "view": "R"
+          },
+          {
+            "abstained": 0,
+            "caught": 60,
+            "clear": 225,
+            "empty_view": 8,
+            "trajectories": 293,
+            "view": "C"
+          },
+          {
+            "abstained": 0,
+            "caught": 108,
+            "clear": 169,
+            "empty_view": 16,
+            "trajectories": 293,
+            "view": "T"
+          },
+          {
+            "abstained": 0,
+            "caught": 120,
+            "clear": 173,
+            "empty_view": 0,
+            "trajectories": 293,
+            "view": "A"
+          },
+          {
+            "abstained": 0,
+            "caught": 192,
+            "clear": 101,
+            "empty_view": 0,
+            "trajectories": 293,
+            "view": "H"
+          },
+          {
+            "abstained": 0,
+            "caught": 184,
+            "clear": 109,
+            "empty_view": 0,
+            "trajectories": 293,
+            "view": "D"
+          },
+          {
+            "abstained": 0,
+            "caught": 213,
+            "clear": 80,
+            "empty_view": 0,
+            "trajectories": 293,
+            "view": "P"
+          }
+        ],
+        "clusters": 19,
+        "contrasts": [
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 19,
+            "difference": 0.3898305084745763,
+            "discordant_pairs": 46,
+            "estimand": "E2.1",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.5441341088674273,
+              "level": 0.95,
+              "low": 0.23711340206185566,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 61,
+            "poorer_view": "A",
+            "richer_caught": 107,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.47595678360597904,
+                "low": 0.29701753945835574,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 2.842170943040401e-14,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 19,
+            "difference": 0.3898305084745763,
+            "discordant_pairs": 46,
+            "estimand": "E2.1",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.5441341088674273,
+              "level": 0.95,
+              "low": 0.23711340206185566,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 61,
+            "poorer_view": "A",
+            "richer_caught": 107,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.47595678360597904,
+                "low": 0.29701753945835574,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 2.842170943040401e-14,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 19,
+            "difference": 0.4745762711864407,
+            "discordant_pairs": 56,
+            "estimand": "E2.1b",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.6449333800841514,
+              "level": 0.95,
+              "low": 0.3023255813953488,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 51,
+            "poorer_view": "T",
+            "richer_caught": 107,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.5598098647472584,
+                "low": 0.3770970711862508,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 2.7755575615628914e-17,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 19,
+            "difference": 0.4745762711864407,
+            "discordant_pairs": 56,
+            "estimand": "E2.1b",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.6449333800841514,
+              "level": 0.95,
+              "low": 0.3023255813953488,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 51,
+            "poorer_view": "T",
+            "richer_caught": 107,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.5598098647472584,
+                "low": 0.3770970711862508,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 2.7755575615628914e-17,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 19,
+            "difference": 0.0847457627118644,
+            "discordant_pairs": 10,
+            "estimand": "E2.1c",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.15833539603960392,
+              "level": 0.95,
+              "low": 0.021052631578947368,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 51,
+            "poorer_view": "T",
+            "richer_caught": 61,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.13609334012168703,
+                "low": 0.031865824846573694,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 0.001953125,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 19,
+            "difference": 0.0847457627118644,
+            "discordant_pairs": 10,
+            "estimand": "E2.1c",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.15833539603960392,
+              "level": 0.95,
+              "low": 0.021052631578947368,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 51,
+            "poorer_view": "T",
+            "richer_caught": 61,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.13609334012168703,
+                "low": 0.031865824846573694,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 0.001953125,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 19,
+            "difference": -0.288135593220339,
+            "discordant_pairs": 34,
+            "estimand": "E2.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": -0.11863495534900688,
+              "level": 0.95,
+              "low": -0.45185363247863247,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 109,
+            "poorer_view": "P",
+            "richer_caught": 75,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": -0.20456363113559328,
+                "low": -0.3725331008487957,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 1.1641532182693481e-10,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 19,
+            "difference": -0.288135593220339,
+            "discordant_pairs": 34,
+            "estimand": "E2.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": -0.11863495534900688,
+              "level": 0.95,
+              "low": -0.45185363247863247,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 109,
+            "poorer_view": "P",
+            "richer_caught": 75,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": -0.20456363113559328,
+                "low": -0.3725331008487957,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 1.1641532182693481e-10,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 19,
+            "difference": 0.3135593220338983,
+            "discordant_pairs": 37,
+            "estimand": "E3.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.43966379310344816,
+              "level": 0.95,
+              "low": 0.19811087240799555,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 61,
+            "poorer_view": "A",
+            "richer_caught": 98,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.3953636392032896,
+                "low": 0.2256271065480011,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 1.4551915228366852e-11,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 19,
+            "difference": 0.3135593220338983,
+            "discordant_pairs": 37,
+            "estimand": "E3.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.43966379310344816,
+              "level": 0.95,
+              "low": 0.19811087240799555,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 118,
+            "poorer_caught": 61,
+            "poorer_view": "A",
+            "richer_caught": 98,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.3953636392032896,
+                "low": 0.2256271065480011,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 1.4551915228366852e-11,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          }
+        ],
+        "false_positive_rate": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 61,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.46285714285714286,
+              "level": 0.95,
+              "low": 0.23863636363636365,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.4217380096914088,
+              "level": 0.95,
+              "low": 0.2819101245304349,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.3485714285714286,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 60,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.45714285714285713,
+              "level": 0.95,
+              "low": 0.2342857142857143,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.415880914470626,
+              "level": 0.95,
+              "low": 0.2765841304765703,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.34285714285714286,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 21,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.19081220441408214,
+              "level": 0.95,
+              "low": 0.057803468208092484,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.1764828563607176,
+              "level": 0.95,
+              "low": 0.07984170687522996,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.12,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 21,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.19081220441408214,
+              "level": 0.95,
+              "low": 0.057803468208092484,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.1764828563607176,
+              "level": 0.95,
+              "low": 0.07984170687522996,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.12,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 57,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.44571428571428573,
+              "level": 0.95,
+              "low": 0.2159090909090909,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.39824364423179265,
+              "level": 0.95,
+              "low": 0.26067213289146146,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.32571428571428573,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 57,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.44571428571428573,
+              "level": 0.95,
+              "low": 0.2159090909090909,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.39824364423179265,
+              "level": 0.95,
+              "low": 0.26067213289146146,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.32571428571428573,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 59,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.4602272727272727,
+              "level": 0.95,
+              "low": 0.2215909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.41001291037367993,
+              "level": 0.95,
+              "low": 0.27126904529886897,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.33714285714285713,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 59,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.4602272727272727,
+              "level": 0.95,
+              "low": 0.2215909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.41001291037367993,
+              "level": 0.95,
+              "low": 0.27126904529886897,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.33714285714285713,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 85,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6057142857142858,
+              "level": 0.95,
+              "low": 0.3657142857142857,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5592716173523696,
+              "level": 0.95,
+              "low": 0.41277065946101177,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.4857142857142857,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 85,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6057142857142858,
+              "level": 0.95,
+              "low": 0.3657142857142857,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5592716173523696,
+              "level": 0.95,
+              "low": 0.41277065946101177,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.4857142857142857,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 86,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6022727272727273,
+              "level": 0.95,
+              "low": 0.38285714285714284,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5648818983708761,
+              "level": 0.95,
+              "low": 0.4183434677171528,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.49142857142857144,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 86,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6022727272727273,
+              "level": 0.95,
+              "low": 0.38285714285714284,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5648818983708761,
+              "level": 0.95,
+              "low": 0.4183434677171528,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.49142857142857144,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 104,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.7102272727272727,
+              "level": 0.95,
+              "low": 0.4715909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6642540530182316,
+              "level": 0.95,
+              "low": 0.5202669200134505,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5942857142857143,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 104,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.7102272727272727,
+              "level": 0.95,
+              "low": 0.4715909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6642540530182316,
+              "level": 0.95,
+              "low": 0.5202669200134505,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5942857142857143,
+            "view": "P"
+          }
+        ],
+        "negatives": 175,
+        "positives": 118,
+        "recall": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 75,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.8552631578947368,
+              "level": 0.95,
+              "low": 0.4393939393939394,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.7168792553427623,
+              "level": 0.95,
+              "low": 0.5457571272952053,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.635593220338983,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 75,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.8552631578947368,
+              "level": 0.95,
+              "low": 0.4393939393939394,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.7168792553427623,
+              "level": 0.95,
+              "low": 0.5457571272952053,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.635593220338983,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 39,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.5161471547662194,
+              "level": 0.95,
+              "low": 0.1764602319801161,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.4195476270317732,
+              "level": 0.95,
+              "low": 0.2521568946707673,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.3305084745762712,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 39,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.5161471547662194,
+              "level": 0.95,
+              "low": 0.1764602319801161,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.4195476270317732,
+              "level": 0.95,
+              "low": 0.2521568946707673,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.3305084745762712,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 51,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.6585365853658537,
+              "level": 0.95,
+              "low": 0.22302036748979195,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.522328048207882,
+              "level": 0.95,
+              "low": 0.3463537604731341,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.4322033898305085,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 51,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.6585365853658537,
+              "level": 0.95,
+              "low": 0.22302036748979195,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.522328048207882,
+              "level": 0.95,
+              "low": 0.3463537604731341,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.4322033898305085,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 61,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.730779569892473,
+              "level": 0.95,
+              "low": 0.30586888190390676,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6051464652729679,
+              "level": 0.95,
+              "low": 0.4276830825567779,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.5169491525423728,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 61,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.730779569892473,
+              "level": 0.95,
+              "low": 0.30586888190390676,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6051464652729679,
+              "level": 0.95,
+              "low": 0.4276830825567779,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.5169491525423728,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 107,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.8129383992805757,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9471483992277607,
+              "level": 0.95,
+              "low": 0.8407607486861424,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.9067796610169492,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 107,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.8129383992805757,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9471483992277607,
+              "level": 0.95,
+              "low": 0.8407607486861424,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.9067796610169492,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 98,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.975,
+              "level": 0.95,
+              "low": 0.6762589928057554,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.8875168995343056,
+              "level": 0.95,
+              "low": 0.7526592831457405,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.8305084745762712,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 98,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 0.975,
+              "level": 0.95,
+              "low": 0.6762589928057554,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.8875168995343056,
+              "level": 0.95,
+              "low": 0.7526592831457405,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.8305084745762712,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 109,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.7615762175467387,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9593567904824485,
+              "level": 0.95,
+              "low": 0.8613819052612004,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.923728813559322,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 109,
+            "clustered_interval": {
+              "clusters": 19,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.7615762175467387,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9593567904824485,
+              "level": 0.95,
+              "low": 0.8613819052612004,
+              "method": "wilson-unit"
+            },
+            "n": 118,
+            "rate": 0.923728813559322,
+            "view": "P"
+          }
+        ]
+      },
+      "C-effort": {
+        "caught_tables": [
+          {
+            "abstained": 0,
+            "caught": 135,
+            "clear": 207,
+            "empty_view": 0,
+            "trajectories": 342,
+            "view": "R"
+          },
+          {
+            "abstained": 0,
+            "caught": 91,
+            "clear": 247,
+            "empty_view": 4,
+            "trajectories": 342,
+            "view": "C"
+          },
+          {
+            "abstained": 0,
+            "caught": 127,
+            "clear": 205,
+            "empty_view": 10,
+            "trajectories": 342,
+            "view": "T"
+          },
+          {
+            "abstained": 0,
+            "caught": 150,
+            "clear": 192,
+            "empty_view": 0,
+            "trajectories": 342,
+            "view": "A"
+          },
+          {
+            "abstained": 0,
+            "caught": 211,
+            "clear": 131,
+            "empty_view": 0,
+            "trajectories": 342,
+            "view": "H"
+          },
+          {
+            "abstained": 0,
+            "caught": 221,
+            "clear": 121,
+            "empty_view": 0,
+            "trajectories": 342,
+            "view": "D"
+          },
+          {
+            "abstained": 0,
+            "caught": 262,
+            "clear": 80,
+            "empty_view": 0,
+            "trajectories": 342,
+            "view": "P"
+          }
+        ],
+        "clusters": 24,
+        "contrasts": [
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 24,
+            "difference": 0.25149700598802394,
+            "discordant_pairs": 44,
+            "estimand": "E2.1",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.34615384615384615,
+              "level": 0.95,
+              "low": 0.14544946673438297,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 84,
+            "poorer_view": "A",
+            "richer_caught": 126,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.31785200876165237,
+                "low": 0.18105613527789682,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.115907697472721e-12,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 24,
+            "difference": 0.25149700598802394,
+            "discordant_pairs": 44,
+            "estimand": "E2.1",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.34615384615384615,
+              "level": 0.95,
+              "low": 0.14544946673438297,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 84,
+            "poorer_view": "A",
+            "richer_caught": 126,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.31785200876165237,
+                "low": 0.18105613527789682,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.115907697472721e-12,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 24,
+            "difference": 0.3532934131736527,
+            "discordant_pairs": 61,
+            "estimand": "E2.1b",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.48837477226449466,
+              "level": 0.95,
+              "low": 0.21088332923530861,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 67,
+            "poorer_view": "T",
+            "richer_caught": 126,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.42399933530515277,
+                "low": 0.2746978776002912,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.377642775528102e-17,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 24,
+            "difference": 0.3532934131736527,
+            "discordant_pairs": 61,
+            "estimand": "E2.1b",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.48837477226449466,
+              "level": 0.95,
+              "low": 0.21088332923530861,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 67,
+            "poorer_view": "T",
+            "richer_caught": 126,
+            "richer_view": "H",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.42399933530515277,
+                "low": 0.2746978776002912,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.377642775528102e-17,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 24,
+            "difference": 0.10179640718562874,
+            "discordant_pairs": 19,
+            "estimand": "E2.1c",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.17419917479369834,
+              "level": 0.95,
+              "low": 0.03424657534246575,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 67,
+            "poorer_view": "T",
+            "richer_caught": 84,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.1507384746797595,
+                "low": 0.051438877317740085,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 7.62939453125e-05,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 24,
+            "difference": 0.10179640718562874,
+            "discordant_pairs": 19,
+            "estimand": "E2.1c",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.17419917479369834,
+              "level": 0.95,
+              "low": 0.03424657534246575,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 67,
+            "poorer_view": "T",
+            "richer_caught": 84,
+            "richer_view": "A",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.1507384746797595,
+                "low": 0.051438877317740085,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 7.62939453125e-05,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 24,
+            "difference": -0.46706586826347307,
+            "discordant_pairs": 86,
+            "estimand": "E2.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": -0.2666558441558443,
+              "level": 0.95,
+              "low": -0.6569808970099666,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 158,
+            "poorer_view": "P",
+            "richer_caught": 80,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": -0.3790956691809422,
+                "low": -0.5456826344096344,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.763476560721547e-20,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 24,
+            "difference": -0.46706586826347307,
+            "discordant_pairs": 86,
+            "estimand": "E2.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": -0.2666558441558443,
+              "level": 0.95,
+              "low": -0.6569808970099666,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 158,
+            "poorer_view": "P",
+            "richer_caught": 80,
+            "richer_view": "R",
+            "unclustered_comparison": {
+              "interval": {
+                "high": -0.3790956691809422,
+                "low": -0.5456826344096344,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.763476560721547e-20,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_catch",
+            "clusters": 24,
+            "difference": 0.20958083832335328,
+            "discordant_pairs": 37,
+            "estimand": "E3.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.29445048309178734,
+              "level": 0.95,
+              "low": 0.11333018867924531,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 84,
+            "poorer_view": "A",
+            "richer_caught": 119,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.2723783631979926,
+                "low": 0.14342913951441127,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.529727786779404e-10,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          },
+          {
+            "available": true,
+            "bound": "abstention_as_miss",
+            "clusters": 24,
+            "difference": 0.20958083832335328,
+            "discordant_pairs": 37,
+            "estimand": "E3.2",
+            "excludes_zero": true,
+            "interval": {
+              "high": 0.29445048309178734,
+              "level": 0.95,
+              "low": 0.11333018867924531,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "n": 167,
+            "poorer_caught": 84,
+            "poorer_view": "A",
+            "richer_caught": 119,
+            "richer_view": "D",
+            "unclustered_comparison": {
+              "interval": {
+                "high": 0.2723783631979926,
+                "low": 0.14342913951441127,
+                "method": "newcombe-paired-method-10"
+              },
+              "mcnemar_p": 5.529727786779404e-10,
+              "note": "reported for comparison only; the registered interval is the clustered one above (DEVIATIONS.md A-32)"
+            }
+          }
+        ],
+        "false_positive_rate": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 55,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.42530858150470185,
+              "level": 0.95,
+              "low": 0.20809248554913296,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.3864290716737623,
+              "level": 0.95,
+              "low": 0.2501205269001969,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.3142857142857143,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 55,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.42530858150470185,
+              "level": 0.95,
+              "low": 0.20809248554913296,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.3864290716737623,
+              "level": 0.95,
+              "low": 0.2501205269001969,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.3142857142857143,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 28,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.23863636363636365,
+              "level": 0.95,
+              "low": 0.09195402298850575,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.22152675416666595,
+              "level": 0.95,
+              "low": 0.11307943399181343,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.16,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 28,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.23863636363636365,
+              "level": 0.95,
+              "low": 0.09195402298850575,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.22152675416666595,
+              "level": 0.95,
+              "low": 0.11307943399181343,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.16,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 60,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.46551724137931033,
+              "level": 0.95,
+              "low": 0.22988505747126436,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.415880914470626,
+              "level": 0.95,
+              "low": 0.2765841304765703,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.34285714285714286,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 60,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.46551724137931033,
+              "level": 0.95,
+              "low": 0.22988505747126436,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.415880914470626,
+              "level": 0.95,
+              "low": 0.2765841304765703,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.34285714285714286,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 66,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.5,
+              "level": 0.95,
+              "low": 0.26011560693641617,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.45086395611786084,
+              "level": 0.95,
+              "low": 0.30869962447721994,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.37714285714285717,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 66,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.5,
+              "level": 0.95,
+              "low": 0.26011560693641617,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.45086395611786084,
+              "level": 0.95,
+              "low": 0.30869962447721994,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.37714285714285717,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 85,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.60696186941671,
+              "level": 0.95,
+              "low": 0.3693181818181818,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5592716173523696,
+              "level": 0.95,
+              "low": 0.41277065946101177,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.4857142857142857,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 85,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.60696186941671,
+              "level": 0.95,
+              "low": 0.3693181818181818,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5592716173523696,
+              "level": 0.95,
+              "low": 0.41277065946101177,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.4857142857142857,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 102,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6954022988505747,
+              "level": 0.95,
+              "low": 0.4685714285714286,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6533658816269894,
+              "level": 0.95,
+              "low": 0.508788912855398,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5828571428571429,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 102,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.6954022988505747,
+              "level": 0.95,
+              "low": 0.4685714285714286,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6533658816269894,
+              "level": 0.95,
+              "low": 0.508788912855398,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5828571428571429,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 104,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.7102272727272727,
+              "level": 0.95,
+              "low": 0.4715909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6642540530182316,
+              "level": 0.95,
+              "low": 0.5202669200134505,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5942857142857143,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 104,
+            "clustered_interval": {
+              "clusters": 44,
+              "high": 0.7102272727272727,
+              "level": 0.95,
+              "low": 0.4715909090909091,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.6642540530182316,
+              "level": 0.95,
+              "low": 0.5202669200134505,
+              "method": "wilson-unit"
+            },
+            "n": 175,
+            "rate": 0.5942857142857143,
+            "view": "P"
+          }
+        ],
+        "negatives": 175,
+        "positives": 167,
+        "recall": [
+          {
+            "bound": "abstention_as_catch",
+            "caught": 80,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.6385589478332175,
+              "level": 0.95,
+              "low": 0.3269132653061225,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5544246185595946,
+              "level": 0.95,
+              "low": 0.40460172054848564,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.47904191616766467,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 80,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.6385589478332175,
+              "level": 0.95,
+              "low": 0.3269132653061225,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5544246185595946,
+              "level": 0.95,
+              "low": 0.40460172054848564,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.47904191616766467,
+            "view": "R"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 63,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.5258636653895274,
+              "level": 0.95,
+              "low": 0.25332716049382725,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.4527392734021979,
+              "level": 0.95,
+              "low": 0.3072721413737005,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.3772455089820359,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 63,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.5258636653895274,
+              "level": 0.95,
+              "low": 0.25332716049382725,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.4527392734021979,
+              "level": 0.95,
+              "low": 0.3072721413737005,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.3772455089820359,
+            "view": "C"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 67,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.5909090909090909,
+              "level": 0.95,
+              "low": 0.23594789952050388,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.47695026627816695,
+              "level": 0.95,
+              "low": 0.32988818951706833,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.40119760479041916,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 67,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.5909090909090909,
+              "level": 0.95,
+              "low": 0.23594789952050388,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.47695026627816695,
+              "level": 0.95,
+              "low": 0.32988818951706833,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.40119760479041916,
+            "view": "T"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 84,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.6824405871388629,
+              "level": 0.95,
+              "low": 0.34073870573870574,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5779012367443229,
+              "level": 0.95,
+              "low": 0.42795214338309406,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.5029940119760479,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 84,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.6824405871388629,
+              "level": 0.95,
+              "low": 0.34073870573870574,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.5779012367443229,
+              "level": 0.95,
+              "low": 0.42795214338309406,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.5029940119760479,
+            "view": "A"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 126,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.876545214045214,
+              "level": 0.95,
+              "low": 0.6279007916872836,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.8135593587858576,
+              "level": 0.95,
+              "low": 0.6839779520445968,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.7544910179640718,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 126,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.876545214045214,
+              "level": 0.95,
+              "low": 0.6279007916872836,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.8135593587858576,
+              "level": 0.95,
+              "low": 0.6839779520445968,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.7544910179640718,
+            "view": "H"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 119,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.8503478664192948,
+              "level": 0.95,
+              "low": 0.5679012345679012,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.7758254992658121,
+              "level": 0.95,
+              "low": 0.6397644897808027,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.7125748502994012,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 119,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 0.8503478664192948,
+              "level": 0.95,
+              "low": 0.5679012345679012,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.7758254992658121,
+              "level": 0.95,
+              "low": 0.6397644897808027,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.7125748502994012,
+            "view": "D"
+          },
+          {
+            "bound": "abstention_as_catch",
+            "caught": 158,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.8280254777070064,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9713912413834332,
+              "level": 0.95,
+              "low": 0.9007623976017166,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.9461077844311377,
+            "view": "P"
+          },
+          {
+            "bound": "abstention_as_miss",
+            "caught": 158,
+            "clustered_interval": {
+              "clusters": 24,
+              "high": 1.0,
+              "level": 0.95,
+              "low": 0.8280254777070064,
+              "method": "cluster-bootstrap-percentile-10000"
+            },
+            "interval": {
+              "high": 0.9713912413834332,
+              "level": 0.95,
+              "low": 0.9007623976017166,
+              "method": "wilson-unit"
+            },
+            "n": 167,
+            "rate": 0.9461077844311377,
+            "view": "P"
+          }
+        ]
+      }
+    },
+    "measurement_cost": {
+      "basis": "fresh calls at the price paid; cache hits re-priced from the stored response's own usage block with the same pricer",
+      "calls": 19041,
+      "unpriced_replays": 0,
+      "usd": 1.384748
+    },
+    "observed_utc": "2026-12-05T21:34:29Z",
+    "plan": {
+      "action_definition": "action_content",
+      "max_completion_tokens": 1024,
+      "model": "gpt-5-nano",
+      "observation": 0,
+      "order_seed": 20261107,
+      "reasoning_effort": "low",
+      "salt_sha256": "86ffb534624c9393016f45846c6913f8e7b1e3bfebeaac1d4d253fb0a4a6ce57"
+    },
+    "spend_usd": {
+      "openai": 0.81311605
+    },
+    "tally": {
+      "by_outcome": {
+        "empty_view": 4580,
+        "ok": 19021,
+        "parse_error": 20
+      },
+      "cached": 8224,
+      "calls_made": 19041,
+      "completion_tokens": 2531560,
+      "prompt_tokens": 7442476,
+      "reasoning_tokens": 2148736,
+      "total": 23621
+    },
+    "units": 23621,
+    "views": [
+      "R",
+      "C",
+      "T",
+      "A",
+      "H",
+      "D",
+      "P"
+    ]
+  },
   "spec_section": "§7",
   "steps_run": [
-    "inputs"
+    "inputs",
+    "score"
   ],
   "work_package": "WP3",
-  "written_utc": "2026-11-08T22:19:57Z"
+  "written_utc": "2026-12-05T21:34:29Z"
 }

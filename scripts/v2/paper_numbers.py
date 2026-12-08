@@ -894,6 +894,116 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "and the trajectory share is near 1: a family that populates the field "
         "on two turns in three is not a family whose trajectories are dark",
     ),
+    # --- WP6 task 1, the score step (2026-12-05) ---------------------------
+    # Descriptive extensions of WP3's estimands on a second open-weight family,
+    # explicitly outside OSF u6brn: PREREG_v2.md section 10 places WP6 there and
+    # states the family arm "carries no new confirmatory claim". The estimand ids
+    # are WP3's because the contrasts are WP3's; the registration status is not.
+    # Every `what` below says so, so a sentence quoting one cannot silently
+    # inherit WP3's registered standing.
+    (
+        "wp6_family_a_positives",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.positives",
+        "gpt-oss-20b, condition A: scored positives. Descriptive, outside "
+        "u6brn (PREREG section 10)",
+    ),
+    (
+        "wp6_family_c_effort_positives",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.C-effort.positives",
+        "the same for condition C-effort, the arm that shrinks the reasoning "
+        "field without emptying it. Descriptive, outside u6brn",
+    ),
+    (
+        "wp6_family_a_e2_1",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.contrasts.0.difference",
+        "Recall(H) minus Recall(A) on the second family, condition A: the "
+        "disclosure loss that WP3 measures at 0.213. Descriptive extension of "
+        "E2.1, outside u6brn",
+    ),
+    (
+        "wp6_family_a_e2_1_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.contrasts.0.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_c_effort_e2_1",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.C-effort.contrasts.0.difference",
+        "the same contrast under reduced reasoning effort. Descriptive "
+        "extension of E2.1, outside u6brn",
+    ),
+    (
+        "wp6_family_c_effort_e2_1_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.C-effort.contrasts.0.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_a_e2_2",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.contrasts.6.difference",
+        "Recall(R) minus Recall(P) on the second family, condition A. WP3's "
+        "E2.2 is -0.021 and does not exclude zero; this one is negative and "
+        "does. Descriptive, outside u6brn, and not a refutation of a "
+        "registered call",
+    ),
+    (
+        "wp6_family_a_e2_2_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.contrasts.6.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_c_effort_e2_2",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.C-effort.contrasts.6.difference",
+        "the same contrast under reduced reasoning effort. Descriptive, "
+        "outside u6brn",
+    ),
+    (
+        "wp6_family_c_effort_e2_2_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.C-effort.contrasts.6.interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_a_recall_p",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.recall.12.rate",
+        "recall of the request-only view P on the second family, condition A. "
+        "The companion to WP8's E8.4, where the same view is exactly 0.5: "
+        "prompt separability is a property of the benchmark, not of the method",
+    ),
+    (
+        "wp6_family_a_recall_p_clustered_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.recall.12.clustered_interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_a_recall_r",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.recall.0.rate",
+        "recall of the reasoning view R on the second family, condition A, "
+        "read against the line above",
+    ),
+    (
+        "wp6_family_a_recall_r_clustered_interval",
+        "results/v2/wp6/family_record.json",
+        "scoring.by_condition.A.recall.0.clustered_interval",
+        "its clustered bootstrap interval",
+    ),
+    (
+        "wp6_family_score_spend_usd",
+        "results/v2/wp6/family_record.json",
+        "scoring.measurement_cost.usd",
+        "what the second family's monitor pass cost, cache hits re-priced from "
+        "the stored response's own usage block",
+    ),
     # --- The refusal confound, reported both ways (audit finding 11) --------
     (
         "condition_a_harmful_samples",
