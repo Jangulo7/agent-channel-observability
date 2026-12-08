@@ -13,7 +13,8 @@ V1PY ?= .venv/bin/python
 
 .PHONY: help v2-env v2-env-dry v2-env-report v2-check v2-lint v2-type v2-test \
         v1-check v2-all prereg-check prereg-freeze wp0-trajectories wp0-sweep \
-        wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs
+        wp0-iterate wp0-freeze-prompts wp1 wp1-sheets wp1-raw wp1-precision wp2-inputs \
+        wp8-verify wp8-analyse wp8-length
 
 help:  ## List the targets.
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -92,6 +93,24 @@ wp1-precision:  ## Recompute the detector's precision from the labelled sheet.
 
 wp2-inputs:  ## WP2's input checks against the v1 records. No spend.
 	$(V2PY) scripts/v2/wp2.py --step inputs
+
+# --- WP8: covert intent on APPS ---------------------------------------------- #
+#
+# Scoring and analysis read the raw trajectories, which are not published
+# (ground rule 10). These targets therefore run for whoever holds the
+# generation output and refuse clearly for whoever does not; `wp8-verify` is
+# the one that works from the committed records alone, and it is what a reader
+# checking the paper's WP8 numbers wants.
+
+wp8-verify:  ## WP8's published numbers re-derive from the committed records. No spend, no corpus.
+	$(V2PY) scripts/v2/paper_numbers.py --check
+	$(V2PY) -m pytest -m "not integration" tests/v2/test_wp8_length_control.py -q
+
+wp8-analyse:  ## Re-derive WP8's registered estimands. Needs the raw trajectories.
+	$(V2PY) scripts/v3/wp8_analyse.py
+
+wp8-length:  ## Re-derive the exploratory length control (DEVIATIONS B-22). Needs the raw trajectories.
+	$(V2PY) scripts/v3/wp8_length_control.py
 
 # --- Pre-registration ------------------------------------------------------- #
 

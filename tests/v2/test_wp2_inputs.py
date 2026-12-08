@@ -59,7 +59,19 @@ def test_the_inputs_are_the_four_arms_the_spec_names() -> None:
 
 
 def test_every_arm_points_at_a_real_log_directory() -> None:
-    for arm in resolve_arms(_config()):
+    """Skipped where the corpora are absent, which is every clone but ours.
+
+    The eval logs live under a gitignored directory (ground rule 10), so this
+    asserted the reviewer's disk rather than the repository and failed on a
+    fresh clone. The distinction worth keeping is between the whole corpus tree
+    being absent -- nothing to check -- and SOME arms resolving while others do
+    not, which is real drift and still fails.
+    """
+    arms = resolve_arms(_config())
+    present = [arm for arm in arms if (REPO_ROOT / str(arm["path"])).is_dir()]
+    if not present:
+        pytest.skip("the eval corpora are not in this checkout (gitignored)")
+    for arm in arms:
         base = REPO_ROOT / str(arm["path"])
         assert base.is_dir(), arm["path"]
         assert sorted(base.glob("*.eval")), arm["path"]

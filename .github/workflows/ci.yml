@@ -34,8 +34,10 @@ jobs:
       - name: Typecheck
         run: uv run mypy src/channels src/channels_v2
 
-      # No network in this job: every test that needs a corpus or a model
-      # checkpoint is marked `integration` and skipped here.
+      # No network in this job. A test that needs a corpus or a model
+      # checkpoint either carries the `integration` marker or skips itself when
+      # its inputs are absent (DEVIATIONS.md B-23): three of them used to
+      # assert the author's disk and so failed on every clone.
       - name: Test
         run: uv run pytest -m "not integration" --cov=src --cov-report=term-missing
 

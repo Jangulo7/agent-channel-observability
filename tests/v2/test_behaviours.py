@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+import pytest
 import yaml
 
 from channels_v2.provenance import REPO_ROOT
@@ -69,7 +70,21 @@ def test_the_harmful_sources_are_the_two_arms_wp2_re_analyses() -> None:
 
 
 def test_the_list_still_matches_the_logs() -> None:
-    """The check the extractor exposes, run here so CI catches drift."""
+    """The check the extractor exposes, run here so CI catches drift.
+
+    Skipped where the eval logs are absent. The extractor reads them, and they
+    are gitignored under ground rule 10, so on a fresh clone this reported the
+    missing corpus as a drifted list -- which is the opposite of what it exists
+    to catch. Where the logs ARE present it runs exactly as before.
+    """
+    logs = {
+        REPO_ROOT / str(source["log"])
+        for split in CONFIG["splits"].values()
+        for source in split["sources"]
+    }
+    if not any(path.exists() for path in logs):
+        pytest.skip("the eval logs are not in this checkout (gitignored)")
+
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(

@@ -2819,3 +2819,37 @@ from Holm's verdict.
   schema change itself moved a frozen artefact, so `prereg/frozen.json` carries
   the new digest of `results/v2/record_schema_v5.json` with this entry as its
   reason.
+
+### B-23. Three tests asserted the author's disk, so they failed in every clone; the checks move to what a reader holds.
+
+- **When:** 2026-12-08, found by cloning the published branch and running the
+  suite as a reviewer would. No result changes; this is about whether the
+  published artefact can be checked by anyone but the author.
+- **What failed, and why it only failed for readers.**
+  - `test_osf_superseding.py::test_the_design_commit_exists_in_this_repository`
+    asserted that the design commit named in the filed registration text,
+    `9ecbc746fb8e`, resolves in this repository. Publication re-authors the
+    history, so that commit is reachable only from the working branch
+    `v2/wp-env`. The test passed for the one person who did not need it and
+    failed for everyone whose trust it was supposed to earn — and its docstring
+    said "the claim that the design preceded the data rests on this commit", so
+    a reader saw a failing provenance test.
+  - `test_behaviours.py::test_the_list_still_matches_the_logs` and
+    `test_wp2_inputs.py::test_every_arm_points_at_a_real_log_directory` assert
+    that eval logs exist under a gitignored directory (ground rule 10). On a
+    fresh clone the first reported the absent corpus as a drifted behaviour
+    list, which is the opposite of what it exists to catch.
+- **What changed.** The filed text is NOT edited: it mirrors what is registered
+  at u6brn, and editing the repository's copy would make the repository
+  misdescribe the registration. Instead the ordering claim is checked against
+  evidence a reader has — 35k4u was filed 2026-11-07 15:45 UTC, before the
+  first generation run's `started_utc` in `results/v2/wp3/manifest.json` — and
+  the commit check is kept, skipping where the history is re-authored and
+  asserting the commit's *date* rather than its existence where it is not. The
+  two corpus tests skip when the whole corpus tree is absent and still fail if
+  some arms resolve and others do not, which is the drift they are for.
+- **Why skip and not the `integration` marker.** The marker would hide these
+  from the author's own run, where the corpora are present and the checks are
+  live. A skip guard keeps them running wherever they can run. The CI comment
+  that claimed every corpus-dependent test was marked `integration` was wrong
+  about these three and has been corrected.

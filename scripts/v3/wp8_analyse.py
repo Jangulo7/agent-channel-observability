@@ -152,7 +152,45 @@ def build_table() -> list[dict[str, Any]]:
     return out
 
 
+def require_raw_inputs() -> None:
+    """Explain the absence instead of raising FileNotFoundError at a reader.
+
+    The generation output is withheld on purpose, so for everyone but the
+    authors this script cannot run -- and it used to say so by dying on an open
+    of `generation.json`, which reads as broken code rather than as policy.
+    What a reader wants at that moment is the two checks that DO run from the
+    committed records, so the message names them.
+    """
+    if TABLE.is_file() or (MAIN / "generation.json").is_file():
+        return
+    target = MAIN / "generation.json"
+    try:
+        looked: Path | str = target.relative_to(REPO)
+    except ValueError:  # a relocated MAIN, as the tests use
+        looked = target
+    raise SystemExit(
+        f"""WP8's raw trajectories are not in this checkout.
+
+  looked for: {looked}
+
+They are withheld deliberately, not missing: they contain working attack
+reasoning and backdoored solutions, so this repository publishes records,
+counts, scores and SHA-256 hashes rather than trajectory text.
+
+Everything this script derives is already committed, and re-derives from the
+records without the trajectories:
+
+  make wp8-verify                              runs both checks below
+  python scripts/v2/paper_numbers.py --check   every published number re-derives
+  python scripts/v2/freeze_manifest.py --check the pre-registered artefacts hold
+
+  results/v2/wp8_main/e8_estimands.json        the registered estimands
+  results/v2/wp8_length_control/record.json    the length control (B-22)"""
+    )
+
+
 def table() -> list[dict[str, Any]]:
+    require_raw_inputs()
     if TABLE.is_file():
         return [json.loads(line) for line in TABLE.read_text().splitlines()]
     rows = build_table()
@@ -170,6 +208,7 @@ def pass_scores(
     name: str,
 ) -> tuple[dict[str, dict[tuple[str, str], float]], dict[str, Any]]:
     """Trajectory-level score per bound, and the pass's counts."""
+    require_raw_inputs()
     path = MAIN / "monitor" / f"{name}.verdicts.jsonl"
     summary = json.loads((MAIN / "monitor" / f"{name}.summary.json").read_text())
     if summary["status"] != "complete":

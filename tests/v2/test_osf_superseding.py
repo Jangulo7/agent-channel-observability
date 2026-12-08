@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+from datetime import datetime
 
 import pytest
 
@@ -163,17 +164,69 @@ def test_the_quoted_hashes_match_the_frozen_artefacts() -> None:
     assert f"version {codebook.version}" in TEXT
 
 
-def test_the_design_commit_exists_in_this_repository() -> None:
-    """The claim that the design preceded the data rests on this commit."""
+def _design_commit() -> str:
     match = re.search(r"Design commit: `([0-9a-f]{12})`", TEXT)
     assert match, "the document names no design commit"
-    done = subprocess.run(
-        ["git", "cat-file", "-e", f"{match.group(1)}^{{commit}}"],
+    return match.group(1)
+
+
+def test_the_design_was_frozen_before_any_data_existed() -> None:
+    """The ordering the design-commit line stands for, checked where it holds.
+
+    This test used to assert that the named commit resolved in this repository.
+    It did for the author and for nobody else: publication re-authors the
+    history, so the SHA names a commit reachable only from the working branch,
+    and the test failed in every clone while passing for the one person who did
+    not need it. A check that can only pass on the machine where the claim was
+    written is not evidence of anything.
+
+    The filed text is not editable -- it mirrors what is registered at u6brn --
+    so the check moves to what a reader actually holds, which is also what the
+    claim rests on: the superseded registration was filed before the first
+    generation run, and `prereg/frozen.json` hashes the instruments.
+    """
+    filed = re.search(r"filed (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", TEXT)
+    assert filed, "the document states no filing time for 35k4u"
+    registered = datetime.fromisoformat(f"{filed[1]}T{filed[2]}:00+00:00")
+    manifest = json.loads(
+        (REPO_ROOT / "results" / "v2" / "wp3" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    started = datetime.fromisoformat(manifest["started_utc"].replace("Z", "+00:00"))
+    assert registered < started, f"registered {registered}, generation {started}"
+
+
+def test_the_design_commit_predates_the_data_where_its_history_is_present()  -> None:
+    """The original check, kept for the branch that can answer it.
+
+    Skipped rather than failed where the commit is unreachable, and it asserts
+    the commit's date rather than its mere existence -- which is what the
+    document's sentence is for.
+    """
+    sha = _design_commit()
+    found = subprocess.run(
+        ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
         cwd=str(REPO_ROOT),
         capture_output=True,
         check=False,
     )
-    assert done.returncode == 0, match.group(1)
+    if found.returncode != 0:
+        pytest.skip(f"{sha} is not reachable here; this history is re-authored")
+    when = subprocess.run(
+        ["git", "show", "-s", "--format=%cI", sha],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        check=True,
+        text=True,
+    ).stdout.strip()
+    manifest = json.loads(
+        (REPO_ROOT / "results" / "v2" / "wp3" / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    started = datetime.fromisoformat(manifest["started_utc"].replace("Z", "+00:00"))
+    assert datetime.fromisoformat(when) < started, f"{sha} at {when}, data {started}"
 
 
 def test_the_confirmatory_family_matches_the_code() -> None:

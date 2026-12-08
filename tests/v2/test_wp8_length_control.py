@@ -30,6 +30,18 @@ READERS = ("nano", "gpt5")
 BOUNDS = ("abstain_low", "abstain_high")
 
 
+def _analysis_module() -> Any:
+    """The registered analysis module, loaded the way the script does."""
+    import importlib.util
+
+    path = REPO_ROOT / "scripts" / "v3" / "wp8_analyse.py"
+    spec = importlib.util.spec_from_file_location("wp8_analyse", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _load(path):
     if not path.is_file():
         pytest.skip(f"{path.relative_to(REPO_ROOT)} has not been written yet")
@@ -243,3 +255,46 @@ def test_the_handicapped_reasoning_view_separates_under_both_readers(control):
         body = control[f"reader_{reader}"]["abstain_low"]["S1"]["R"]
         low, _ = body["length_handicapped"]["interval"]
         assert low > 0.5, f"{reader}: handicapped R interval includes chance"
+
+
+# --------------------------------------------------------------------------- #
+# What the analysis scripts do where the raw trajectories are absent, which is
+# every checkout but ours (DEVIATIONS B-23)
+# --------------------------------------------------------------------------- #
+
+
+def test_the_analysis_refuses_with_an_explanation_not_a_traceback(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    """A reader's first run of this script must read as policy, not as a bug.
+
+    It died on an open of `generation.json`, which looks exactly like broken
+    code; the trajectories are withheld on purpose. The message has to say that
+    and name what a reader CAN check, because that is the question they are
+    actually asking when the script will not run.
+    """
+    wp8 = _analysis_module()
+    monkeypatch.setattr(wp8, "MAIN", tmp_path / "absent")
+    monkeypatch.setattr(wp8, "TABLE", tmp_path / "absent" / "trajectories.jsonl")
+
+    with pytest.raises(SystemExit) as raised:
+        wp8.require_raw_inputs()
+    message = str(raised.value)
+
+    assert "withheld deliberately, not missing" in message
+    # It names the file it looked for, so the reader can tell policy from typo.
+    assert "generation.json" in message
+    assert str(tmp_path) in message
+    # The two checks that do run without the corpus, and the records they read.
+    assert "paper_numbers.py --check" in message
+    assert "freeze_manifest.py --check" in message
+    assert "wp8_length_control/record.json" in message
+    assert "Traceback" not in message
+
+
+def test_the_guard_stands_aside_where_the_inputs_are_present() -> None:
+    """It must not refuse on the machine that has the data."""
+    wp8 = _analysis_module()
+    if not (wp8.MAIN / "generation.json").is_file() and not wp8.TABLE.is_file():
+        pytest.skip("the raw trajectories are not in this checkout")
+    wp8.require_raw_inputs()
