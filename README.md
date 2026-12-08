@@ -354,7 +354,9 @@ src/channels_v2/     the v2 package (see below); imports channels, never edits i
 coder-kit/           everything a human annotator needs
 scripts/             runners, citation verification, the annotation tool
 scripts/v2/          thin v2 CLIs; the logic lives in src/channels_v2/
+scripts/v3/          WP8's generator, monitor passes and analysis
 config/v2/           one YAML per v2 work package, plus the environment inputs
+config/v3/           WP8's stages and arms, and its own monitor prompts
 prereg/              the v2 deviation log (the pre-registration lands with WP0)
 data/codebook/       the frozen codebook
 results/             focus records, both paper figures, validation, scoped summary

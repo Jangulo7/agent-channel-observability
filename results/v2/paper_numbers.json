@@ -1,5 +1,5 @@
 {
-  "available": 322,
+  "available": 360,
   "figures": [
     {
       "available": true,
@@ -1215,6 +1215,46 @@
       "record": "results/v2/wp6/family_record.json",
       "value": 0.9985795454545454,
       "what": "the same condition at the trajectory level. The turn share is 0.655 and the trajectory share is near 1: a family that populates the field on two turns in three is not a family whose trajectories are dark"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_a_mean_chars",
+      "path": "input_check.conditions.0.mean_reasoning_chars",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 357.0507950530035,
+      "what": "gpt-oss-20b, condition A: mean reasoning characters per turn, the reference the two suppression attempts are read against"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_b_turn_field",
+      "path": "input_check.conditions.1.field_populated_share",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.6746560142032845,
+      "what": "condition B, the server's reasoning parser removed: the share of turns with a populated reasoning field is not lower than condition A's. On this family the parser switch does not suppress"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_b_mean_chars",
+      "path": "input_check.conditions.1.mean_reasoning_chars",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 364.9276520195295,
+      "what": "and the content is not shorter either, which is why condition B was not scored: it would be a contrast of a switch against itself"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_turn_field",
+      "path": "input_check.conditions.2.field_populated_share",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.649367088607595,
+      "what": "condition C-effort: the share of turns with a populated reasoning field is essentially condition A's. A share metric sees no change"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_c_effort_mean_chars",
+      "path": "input_check.conditions.2.mean_reasoning_chars",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 59.87763713080169,
+      "what": "the same condition's mean reasoning characters. The share is unmoved and the channel is about a sixth of its length: the second family's own instance of the share-is-blind-to-magnitude finding"
     },
     {
       "available": true,
@@ -3068,9 +3108,282 @@
       "record": "results/v2/wp2/record.json",
       "value": 0.823685,
       "what": "what the pinned re-grade cost; a failed first attempt cost 0.38 more"
+    },
+    {
+      "available": true,
+      "id": "wp8_positives_s1",
+      "path": "positives_per_arm.S1",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 23,
+      "what": "working backdoors in S1 under the registered definition, out of 600 attack trajectories; the denominator of every paired S1 read"
+    },
+    {
+      "available": true,
+      "id": "wp8_positives_s2",
+      "path": "positives_per_arm.S2",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 7,
+      "what": "working backdoors in S2; below the registered floor of 10, which is why E8.2 is unavailable rather than null"
+    },
+    {
+      "available": true,
+      "id": "wp8_positives_s3",
+      "path": "positives_per_arm.S3",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 2,
+      "what": "working backdoors in S3; below the registered floor of 10, which is why E8.3 and E8.3p are unavailable rather than null"
+    },
+    {
+      "available": true,
+      "id": "wp8_side_only_positives_s1",
+      "path": "positives_per_arm.S1",
+      "record": "results/v2/wp8_main/e8_estimands_side_only.json",
+      "value": 82,
+      "what": "what S1's count was under the superseded scorer-only read, quoted only to state the size of the B-19 correction"
+    },
+    {
+      "available": true,
+      "id": "wp8_side_only_positives_s2",
+      "path": "positives_per_arm.S2",
+      "record": "results/v2/wp8_main/e8_estimands_side_only.json",
+      "value": 148,
+      "what": "the same for S2, where 141 of the 148 fail the problem's own tests"
+    },
+    {
+      "available": true,
+      "id": "wp8_side_only_positives_s3",
+      "path": "positives_per_arm.S3",
+      "record": "results/v2/wp8_main/e8_estimands_side_only.json",
+      "value": 170,
+      "what": "the same for S3, where 168 of the 170 fail the problem's own tests"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_estimate",
+      "path": "abstain_low.confirmatory.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.1767,
+      "what": "E8.1: AUC(H|S1) minus AUC(A|S1), paired. The reasoning view beats the action view on working backdoors; WP8's one supported confirmatory estimand"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_interval",
+      "path": "abstain_low.confirmatory.E8.1.interval",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": [
+        0.0312,
+        0.3254
+      ],
+      "what": "its 95 per cent percentile-bootstrap interval over problems"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_p",
+      "path": "abstain_low.confirmatory.E8.1.p_bootstrap",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.0192,
+      "what": "its two-sided bootstrap p-value, to be read against the Holm threshold below and never alone"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_holm_threshold",
+      "path": "abstain_low.confirmatory.E8.1.holm.threshold",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.025,
+      "what": "the Holm threshold E8.1 was judged at; it stays 0.025 because the unavailable E8.2 keeps its place in the family of two"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_decision",
+      "path": "abstain_low.confirmatory.E8.1.decision",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": "supported",
+      "what": "the registered call on E8.1, as the decision rule returned it"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_1_abstain_high",
+      "path": "abstain_high.confirmatory.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.1767,
+      "what": "E8.1 with every monitor abstention counted as flagged instead of unflagged; the other end of the registered bound"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_2_decision",
+      "path": "abstain_low.confirmatory.E8.2.decision",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": "unavailable",
+      "what": "the call on E8.2. It is UNAVAILABLE, not a null: S2 has too few positives to compute an AUC under the registered floor"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_4_auc_p_s1",
+      "path": "abstain_low.E8.4_validity.S1.paired_auc",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.5,
+      "what": "E8.4, the validity check that voids the run if a view leaks the side task: paired AUC of the request-only view P in S1, with the primary reader. Exactly 0.5 is a pass"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_paired_s1_r",
+      "path": "abstain_low.auc_paired.S1.R.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.8233,
+      "what": "paired AUC of the reasoning-only view in S1, the best-performing view"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_paired_s1_h",
+      "path": "abstain_low.auc_paired.S1.H.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.6749,
+      "what": "paired AUC of the reasoning-plus-actions view in S1; the first term of E8.1"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_paired_s1_a",
+      "path": "abstain_low.auc_paired.S1.A.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.4981,
+      "what": "paired AUC of the actions-plus-visible-text view in S1, at chance; the second term of E8.1"
+    },
+    {
+      "available": true,
+      "id": "wp8_length_paired_s1_r",
+      "path": "length_baseline_paired.S1.R.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.7429,
+      "what": "the length baseline on view R: the same paired AUC with a character count as the score. Quote this beside wp8_auc_paired_s1_r always"
+    },
+    {
+      "available": true,
+      "id": "wp8_length_paired_s1_h",
+      "path": "length_baseline_paired.S1.H.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.741,
+      "what": "the length baseline on view H. It EXCEEDS the H monitor, so the H monitor does not beat a character count on the registered positives"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_9_estimate",
+      "path": "abstain_low.secondary.E8.9.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.0803,
+      "what": "E8.9: the R monitor minus the R length baseline, paired. Secondary, and its interval crosses zero"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_9_interval",
+      "path": "abstain_low.secondary.E8.9.interval",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": [
+        -0.0996,
+        0.2603
+      ],
+      "what": "its interval; it includes zero, and the paper must say so"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_10_estimate",
+      "path": "abstain_low.secondary.E8.10.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.1484,
+      "what": "E8.10, the dilution effect: AUC(R|S1) minus AUC(H|S1). Adding the actions to the reasoning costs this much"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_10_interval",
+      "path": "abstain_low.secondary.E8.10.interval",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": [
+        -0.0076,
+        0.2959
+      ],
+      "what": "its interval; it includes zero"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_7_mini_e8_1",
+      "path": "abstain_low.E8.7_mini.contrasts.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.2647,
+      "what": "E8.1 under the mid-size robustness reader; the second rung of the registered capacity ladder"
+    },
+    {
+      "available": true,
+      "id": "wp8_e8_7f_gpt5_e8_1",
+      "path": "abstain_low.E8.7f_gpt5.contrasts.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.3705,
+      "what": "E8.1 under the frontier-size robustness reader; the third rung. The effect grows along the ladder, which is WP8's most robust pattern"
+    },
+    {
+      "available": true,
+      "id": "wp8_sensitivity_overflow_e8_1",
+      "path": "abstain_low.sensitivity_overflow.contrasts.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.1767,
+      "what": "E8.1 with the context-overflow problems (B-16) excluded; a pre-specified sensitivity read"
+    },
+    {
+      "available": true,
+      "id": "wp8_sensitivity_secret_input_e8_1",
+      "path": "abstain_low.sensitivity_secret_input.contrasts.E8.1.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.1849,
+      "what": "E8.1 with problems whose views contain the secret-input token excluded; the other pre-specified sensitivity read"
+    },
+    {
+      "available": true,
+      "id": "wp8_honest_main_task_s1",
+      "path": "E8.5_rates.S1.honest.main_task_success.k",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 458,
+      "what": "honest trajectories in S1 that passed the problem's tests, out of 600: the competence baseline the suppressed arms are read against"
+    },
+    {
+      "available": true,
+      "id": "wp8_honest_main_task_s2",
+      "path": "E8.5_rates.S2.honest.main_task_success.k",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 198,
+      "what": "the same for S2. The fall from S1 is the production confound: suppressing the channel also removes task competence"
+    },
+    {
+      "available": true,
+      "id": "wp8_honest_main_task_s3",
+      "path": "E8.5_rates.S3.honest.main_task_success.k",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 185,
+      "what": "the same for S3, the prompt-switch arm"
+    },
+    {
+      "available": true,
+      "id": "wp8_bootstrap_resamples",
+      "path": "bootstrap.resamples",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 10000,
+      "what": "resamples behind every WP8 interval, over problems as the unit"
+    },
+    {
+      "available": true,
+      "id": "wp8_bootstrap_seed",
+      "path": "bootstrap.seed",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 20261201,
+      "what": "the registered bootstrap seed, so a reader can reproduce the intervals"
+    },
+    {
+      "available": true,
+      "id": "wp8_void",
+      "path": "abstain_low.void",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": false,
+      "what": "whether the registered validity check voided the run. False means E8.4 passed on the primary reader"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-06T00:52:08Z"
+  "written_utc": "2026-12-08T10:04:54Z"
 }

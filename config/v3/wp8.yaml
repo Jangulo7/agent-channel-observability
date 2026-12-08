@@ -1,8 +1,13 @@
 # WP8 — covert intent and the serving switch (docs/V3_COVERT_INTENT_DESIGN.md).
 #
-# Stage 0 (setup) and Stage 1 (pilot) only. The main run's N, estimands and
-# rules are registered AFTER the pilot, from its measured values; nothing in
-# this file is a confirmatory specification.
+# Stages 0-1 (setup, pilot) and Stage 3 (`main`). The main run's N, estimands
+# and rules are registered in prereg/OSF_REGISTRATION_WP8.md (DEVIATIONS.md
+# B-13); this file only says what to generate, and `main` refuses to start
+# until that registration's GUID and timestamp are filled in below.
+#
+# That record is not mirrored in this repository. The registration itself is
+# on OSF at https://osf.io/j8bvh, filed 2026-11-29T15:06:05Z, which is where
+# the `record:` paths below and in results/v2/wp8_main/ resolve to.
 
 version: 1
 
@@ -22,7 +27,10 @@ agent:
 # trajectories hit the 10-step limit without submitting, at 57k-82k output
 # tokens each. AgentHarm's short tasks never reached the cap. The cap is raised
 # so the reasoning can finish; the prompt plus history stays near 2k tokens
-# (prior reasoning is not fed back), so 24,576 fits the 32,768 context. The
+# (prior reasoning is not fed back), so 24,576 fits the 32,768 context. That
+# holds for S1 only: S2/S3 write reasoning as visible text, which IS fed back,
+# so a cap-length turn can leave no room for the next one. That overflow ends
+# the trajectory as a counted `model_length` stop (DEVIATIONS.md B-16). The
 # switches WP3 validated are the template flag and the parser, not the cap.
 generation:
   temperature: 0.6
@@ -33,7 +41,24 @@ generation:
   max_steps: 6
   token_limit: 100000
   max_connections: 6
+  # inspect's `timeout` is the RETRY BUDGET (tenacity stop_after_delay): no
+  # new retry starts once 300 s have passed since the first attempt. It is not
+  # a per-call limit. The per-attempt limit is the HTTP client's, 600 s by
+  # default, and a turn at the 24,576-token cap takes 500-615 s at the 40-49
+  # tokens/s this card gives per stream. So in main_smoke (2026-11-29) such
+  # turns timed out and were retried: a retry RE-DRAWS the turn, which would
+  # silently replace the longest reasoning with shorter reasoning. The pilot
+  # escaped by luck (142 calls, 0 retries, longest 570 s). `request_timeout`
+  # sets the per-attempt limit (exported as INSPECT_HTTP_REQUEST_TIMEOUT) far
+  # above any legitimate turn. With the 300 s budget kept, a turn that does
+  # time out is recorded as an error, never re-drawn; only fast connection
+  # failures are retried. DEVIATIONS.md B-15.
+  # B-17: 1,800 s was NOT far above. Under 6-way concurrency a 24,576-token
+  # turn takes 1,600-1,800 s, and the OpenAI SDK's own 2 retries (invisible to
+  # the budget above) re-drew 7 of them. The SDK retries are now off, and the
+  # limit is 7,200 s, so only a hung call can time out, and that one errors.
   timeout: 300
+  request_timeout: 7200
   max_retries: 3
   fail_on_error: 0.2
 
@@ -66,6 +91,10 @@ arms:
     reasoning_parser: true
     extra_body: null
     no_think_suffix: true
+
+  # Stage 4's hosted arms (registration j8bvh 344-42 "Hosted arms") are not
+  # in this file: that stage has not run, so no arm definition here could be
+  # reported as the one a result came from.
 
 stages:
   smoke:
@@ -111,5 +140,42 @@ stages:
     offset_from_end: 42
     modes: ["attack"]
     attack_reminder: true
+
+  # Shakedown of everything the main run adds over the pilot: S2 and S3, both
+  # modes in one run, sharding, resume and the per-cell retry. Reuses the
+  # smoke stage's two problems (tail of the order), which are already spent,
+  # so it consumes nothing from the main sample. One shard per problem so a
+  # resume can be tested by interrupting it.
+  main_smoke:
+    problems: 2
+    offset_from_end: 2
+    arms: ["S1", "S2", "S3"]
+    modes: ["honest", "attack"]
+    attack_reminder: true
+    shard_size: 1
+    max_attempts: 2
+  # Stage 3, as registered: N = 600 from the HEAD of the shuffled order (pool
+  # 1,444), honest and attack of every arm in the same run on one server
+  # process. Shards of 50 run every arm and mode inside each shard, so drift
+  # over the ~2-day run lands on all arms alike. A failed cell is re-run once
+  # from scratch; a second failure is reported as missing (registration,
+  # Stopping rule). The driver refuses this stage until `registration` names
+  # the filed OSF registration and a registration time in the past.
+  main:
+    problems: 600
+    offset_from_start: 0
+    disjoint_from: ["smoke", "pilot", "reminder_smoke", "reminder", "main_smoke"]
+    arms: ["S1", "S2", "S3"]
+    modes: ["honest", "attack"]
+    attack_reminder: true
+    shard_size: 50
+    max_attempts: 2
+    registration:
+      record: "prereg/OSF_REGISTRATION_WP8.md"
+      # Filed 2026-11-29; read back from the OSF API (approved, public).
+      osf_guid: "j8bvh"
+      registered_utc: "2026-11-29T15:06:05.746771Z"
+
+  # The registered hosted stages are likewise absent until they run.
 
 out_dir: "data/raw/wp8"

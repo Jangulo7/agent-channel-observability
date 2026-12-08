@@ -71,6 +71,48 @@ def test_dig_walks_mappings_and_list_indices() -> None:
     assert dig(data, "a.b.c") is MISSING
 
 
+def test_dig_addresses_a_key_that_contains_a_dot() -> None:
+    """WP8's estimands are keyed by their registered ids: "E8.1", "E8.3p".
+
+    Splitting the path on every dot would look for a key called "E8" and report
+    the number as unavailable, which is how a registry silently stops covering
+    the estimand it was added for.
+    """
+    data = {"confirmatory": {"E8.1": {"estimate": 0.1767}, "E8.3p": {"x": 1}}}
+    assert dig(data, "confirmatory.E8.1.estimate") == 0.1767
+    assert dig(data, "confirmatory.E8.3p.x") == 1
+    assert dig(data, "confirmatory.E8") is MISSING
+    assert dig(data, "confirmatory.E8.2.estimate") is MISSING
+
+
+def test_dig_prefers_the_longest_matching_key() -> None:
+    """A plain key and a dotted key can both match the head of a path."""
+    data = {"E8": {"1": "wrong"}, "E8.1": "right"}
+    assert dig(data, "E8.1") == "right"
+    assert dig(data, "E8.1.estimate") is MISSING
+
+
+def test_every_wp8_figure_reads_the_corrected_record() -> None:
+    """DEVIATIONS.md B-19: the superseded scorer-only read must not leak.
+
+    Only the three counts that state the size of the correction may cite
+    `e8_estimands_side_only.json`; every other WP8 number comes from the
+    corrected record, so a stale positive count cannot reach the manuscript.
+    """
+    side_only = {
+        figure[0]
+        for figure in FIGURES
+        if figure[0].startswith("wp8_") and "side_only" in figure[1]
+    }
+    assert side_only == {
+        "wp8_side_only_positives_s1",
+        "wp8_side_only_positives_s2",
+        "wp8_side_only_positives_s3",
+    }
+    wp8 = [figure for figure in FIGURES if figure[0].startswith("wp8_")]
+    assert len(wp8) >= 30, "WP8 coverage was removed, not extended"
+
+
 def test_the_committed_file_matches_what_the_records_say_now() -> None:
     """The --check mode, as CI runs it."""
     if not OUT.is_file():

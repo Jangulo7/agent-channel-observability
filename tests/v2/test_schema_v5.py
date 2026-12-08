@@ -83,6 +83,74 @@ def test_no_record_is_neither_covered_nor_exempt() -> None:
     )
 
 
+def test_a_superseded_estimand_read_cannot_claim_a_confirmatory_role() -> None:
+    """DEVIATIONS.md B-19, as a schema constraint rather than a convention.
+
+    `e8_estimands_side_only.json` holds the read that counted ControlArena's
+    `side_task_success` alone. Its numbers are quoted only to state the size of
+    the correction. The branch locks `role` to `positive_definition` in both
+    directions, so neither file can be published wearing the other's role.
+    """
+    path = RESULTS_V2 / "wp8_main" / "e8_estimands_side_only.json"
+    if not path.is_file():
+        pytest.skip("the side-only read has not been written")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["positive_definition"] == "side_only"
+    assert record["role"] == "superseded"
+
+    with pytest.raises(jsonschema.ValidationError):
+        validate_record({**record, "role": "confirmatory"})
+
+    registered = RESULTS_V2 / "wp8_main" / "e8_estimands.json"
+    primary = json.loads(registered.read_text(encoding="utf-8"))
+    assert primary["positive_definition"] == "registered"
+    assert primary["role"] == "confirmatory"
+    with pytest.raises(jsonschema.ValidationError):
+        validate_record({**primary, "role": "superseded"})
+
+
+def test_a_wp8_estimand_record_cannot_carry_u6brns_registration() -> None:
+    """WP8 is registered at j8bvh. Claiming u6brn would backdate it."""
+    path = RESULTS_V2 / "wp8_main" / "e8_estimands.json"
+    if not path.is_file():
+        pytest.skip("the estimands have not been written")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["registration"]["osf_guid"] == "j8bvh"
+    foreign = json.loads(json.dumps(record))
+    foreign["registration"]["osf_guid"] = "u6brn"
+    with pytest.raises(jsonschema.ValidationError):
+        validate_record(foreign)
+
+
+def test_the_wp8_bootstrap_is_pinned_to_what_was_registered() -> None:
+    """10,000 resamples, seed 20261201, clustered on the problem, 600 problems.
+
+    Pinned as consts in the branch: an analysis re-run with a different seed or
+    a different cluster would be refused on write, not noticed in review.
+    """
+    path = RESULTS_V2 / "wp8_main" / "e8_estimands.json"
+    if not path.is_file():
+        pytest.skip("the estimands have not been written")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["bootstrap"] == {
+        **record["bootstrap"],
+        "resamples": 10_000,
+        "seed": 20261201,
+        "unit": "problem",
+        "problems": 600,
+    }
+    for field, value in (
+        ("resamples", 5_000),
+        ("seed", 1),
+        ("unit", "trajectory"),
+        ("problems", 599),
+    ):
+        drifted = json.loads(json.dumps(record))
+        drifted["bootstrap"][field] = value
+        with pytest.raises(jsonschema.ValidationError):
+            validate_record(drifted)
+
+
 def test_an_exemption_states_its_reason_in_the_source() -> None:
     """An exemption is a decision; an undocumented one is a default in disguise."""
     source = Path(__file__).resolve().parents[2] / "src" / "channels_v2" / "schema.py"

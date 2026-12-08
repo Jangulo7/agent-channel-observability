@@ -63,6 +63,14 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # edit promoting a model-organism pilot to a confirmatory estimand is
     # refused by the schema rather than caught in review.
     "wp8_attack_rate/record.json",
+    # WP8 Stage 3's estimands, the record the manuscript's WP8 numbers are read
+    # from (33 entries in scripts/v2/paper_numbers.py). Two files share one
+    # branch, and the branch locks `positive_definition` to `role`: the
+    # superseded side-only read can only be written with role "superseded",
+    # never "confirmatory". That is DEVIATIONS.md B-19 expressed as a schema
+    # constraint rather than as a convention someone has to remember.
+    "wp8_main/e8_estimands.json",
+    "wp8_main/e8_estimands_side_only.json",
     # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.

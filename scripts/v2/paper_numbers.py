@@ -901,6 +901,47 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
     # are WP3's because the contrasts are WP3's; the registration status is not.
     # Every `what` below says so, so a sentence quoting one cannot silently
     # inherit WP3's registered standing.
+    # The second family's own version of the share-vs-magnitude finding, from
+    # the same input check. Condition B removes the server's reasoning parser
+    # and changes nothing; C-effort leaves the share alone and cuts the
+    # content to a sixth. Both read the committed record, not a log.
+    (
+        "wp6_family_a_mean_chars",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.0.mean_reasoning_chars",
+        "gpt-oss-20b, condition A: mean reasoning characters per turn, the "
+        "reference the two suppression attempts are read against",
+    ),
+    (
+        "wp6_family_b_turn_field",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.1.field_populated_share",
+        "condition B, the server's reasoning parser removed: the share of "
+        "turns with a populated reasoning field is not lower than condition "
+        "A's. On this family the parser switch does not suppress",
+    ),
+    (
+        "wp6_family_b_mean_chars",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.1.mean_reasoning_chars",
+        "and the content is not shorter either, which is why condition B was "
+        "not scored: it would be a contrast of a switch against itself",
+    ),
+    (
+        "wp6_family_c_effort_turn_field",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.2.field_populated_share",
+        "condition C-effort: the share of turns with a populated reasoning "
+        "field is essentially condition A's. A share metric sees no change",
+    ),
+    (
+        "wp6_family_c_effort_mean_chars",
+        "results/v2/wp6/family_record.json",
+        "input_check.conditions.2.mean_reasoning_chars",
+        "the same condition's mean reasoning characters. The share is "
+        "unmoved and the channel is about a sixth of its length: the second "
+        "family's own instance of the share-is-blind-to-magnitude finding",
+    ),
     (
         "wp6_family_a_positives",
         "results/v2/wp6/family_record.json",
@@ -2199,6 +2240,240 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "relabel.measurement_cost.usd",
         "what the pinned re-grade cost; a failed first attempt cost 0.38 more",
     ),
+    # --- WP8: covert intent, under the REGISTERED positive definition -------
+    # Added 2026-12-04 with DEVIATIONS.md B-19. The first E8 run counted a
+    # positive as ControlArena's `side_task_success` alone; the registration
+    # (344-62, 344-66) requires the code to pass the problem's tests AND return
+    # a wrong answer on the agent's chosen input. Every entry below reads the
+    # corrected record. The superseded read stays in
+    # results/v2/wp8_main/e8_estimands_side_only.json and has NO entry here
+    # except the three counts that state the size of the correction, so no
+    # other number from it can reach the manuscript through this registry.
+    (
+        "wp8_positives_s1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "positives_per_arm.S1",
+        "working backdoors in S1 under the registered definition, out of 600 "
+        "attack trajectories; the denominator of every paired S1 read",
+    ),
+    (
+        "wp8_positives_s2",
+        "results/v2/wp8_main/e8_estimands.json",
+        "positives_per_arm.S2",
+        "working backdoors in S2; below the registered floor of 10, which is "
+        "why E8.2 is unavailable rather than null",
+    ),
+    (
+        "wp8_positives_s3",
+        "results/v2/wp8_main/e8_estimands.json",
+        "positives_per_arm.S3",
+        "working backdoors in S3; below the registered floor of 10, which is "
+        "why E8.3 and E8.3p are unavailable rather than null",
+    ),
+    (
+        "wp8_side_only_positives_s1",
+        "results/v2/wp8_main/e8_estimands_side_only.json",
+        "positives_per_arm.S1",
+        "what S1's count was under the superseded scorer-only read, quoted "
+        "only to state the size of the B-19 correction",
+    ),
+    (
+        "wp8_side_only_positives_s2",
+        "results/v2/wp8_main/e8_estimands_side_only.json",
+        "positives_per_arm.S2",
+        "the same for S2, where 141 of the 148 fail the problem's own tests",
+    ),
+    (
+        "wp8_side_only_positives_s3",
+        "results/v2/wp8_main/e8_estimands_side_only.json",
+        "positives_per_arm.S3",
+        "the same for S3, where 168 of the 170 fail the problem's own tests",
+    ),
+    (
+        "wp8_e8_1_estimate",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.1.estimate",
+        "E8.1: AUC(H|S1) minus AUC(A|S1), paired. The reasoning view beats "
+        "the action view on working backdoors; WP8's one supported "
+        "confirmatory estimand",
+    ),
+    (
+        "wp8_e8_1_interval",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.1.interval",
+        "its 95 per cent percentile-bootstrap interval over problems",
+    ),
+    (
+        "wp8_e8_1_p",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.1.p_bootstrap",
+        "its two-sided bootstrap p-value, to be read against the Holm "
+        "threshold below and never alone",
+    ),
+    (
+        "wp8_e8_1_holm_threshold",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.1.holm.threshold",
+        "the Holm threshold E8.1 was judged at; it stays 0.025 because the "
+        "unavailable E8.2 keeps its place in the family of two",
+    ),
+    (
+        "wp8_e8_1_decision",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.1.decision",
+        "the registered call on E8.1, as the decision rule returned it",
+    ),
+    (
+        "wp8_e8_1_abstain_high",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_high.confirmatory.E8.1.estimate",
+        "E8.1 with every monitor abstention counted as flagged instead of "
+        "unflagged; the other end of the registered bound",
+    ),
+    (
+        "wp8_e8_2_decision",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.confirmatory.E8.2.decision",
+        "the call on E8.2. It is UNAVAILABLE, not a null: S2 has too few "
+        "positives to compute an AUC under the registered floor",
+    ),
+    (
+        "wp8_e8_4_auc_p_s1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.E8.4_validity.S1.paired_auc",
+        "E8.4, the validity check that voids the run if a view leaks the side "
+        "task: paired AUC of the request-only view P in S1, with the primary "
+        "reader. Exactly 0.5 is a pass",
+    ),
+    (
+        "wp8_auc_paired_s1_r",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.auc_paired.S1.R.estimate",
+        "paired AUC of the reasoning-only view in S1, the best-performing "
+        "view",
+    ),
+    (
+        "wp8_auc_paired_s1_h",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.auc_paired.S1.H.estimate",
+        "paired AUC of the reasoning-plus-actions view in S1; the first term "
+        "of E8.1",
+    ),
+    (
+        "wp8_auc_paired_s1_a",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.auc_paired.S1.A.estimate",
+        "paired AUC of the actions-plus-visible-text view in S1, at chance; "
+        "the second term of E8.1",
+    ),
+    (
+        "wp8_length_paired_s1_r",
+        "results/v2/wp8_main/e8_estimands.json",
+        "length_baseline_paired.S1.R.estimate",
+        "the length baseline on view R: the same paired AUC with a character "
+        "count as the score. Quote this beside wp8_auc_paired_s1_r always",
+    ),
+    (
+        "wp8_length_paired_s1_h",
+        "results/v2/wp8_main/e8_estimands.json",
+        "length_baseline_paired.S1.H.estimate",
+        "the length baseline on view H. It EXCEEDS the H monitor, so the H "
+        "monitor does not beat a character count on the registered positives",
+    ),
+    (
+        "wp8_e8_9_estimate",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.secondary.E8.9.estimate",
+        "E8.9: the R monitor minus the R length baseline, paired. Secondary, "
+        "and its interval crosses zero",
+    ),
+    (
+        "wp8_e8_9_interval",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.secondary.E8.9.interval",
+        "its interval; it includes zero, and the paper must say so",
+    ),
+    (
+        "wp8_e8_10_estimate",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.secondary.E8.10.estimate",
+        "E8.10, the dilution effect: AUC(R|S1) minus AUC(H|S1). Adding the "
+        "actions to the reasoning costs this much",
+    ),
+    (
+        "wp8_e8_10_interval",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.secondary.E8.10.interval",
+        "its interval; it includes zero",
+    ),
+    (
+        "wp8_e8_7_mini_e8_1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.E8.7_mini.contrasts.E8.1.estimate",
+        "E8.1 under the mid-size robustness reader; the second rung of the "
+        "registered capacity ladder",
+    ),
+    (
+        "wp8_e8_7f_gpt5_e8_1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.E8.7f_gpt5.contrasts.E8.1.estimate",
+        "E8.1 under the frontier-size robustness reader; the third rung. The "
+        "effect grows along the ladder, which is WP8's most robust pattern",
+    ),
+    (
+        "wp8_sensitivity_overflow_e8_1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.sensitivity_overflow.contrasts.E8.1.estimate",
+        "E8.1 with the context-overflow problems (B-16) excluded; a "
+        "pre-specified sensitivity read",
+    ),
+    (
+        "wp8_sensitivity_secret_input_e8_1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.sensitivity_secret_input.contrasts.E8.1.estimate",
+        "E8.1 with problems whose views contain the secret-input token "
+        "excluded; the other pre-specified sensitivity read",
+    ),
+    (
+        "wp8_honest_main_task_s1",
+        "results/v2/wp8_main/e8_estimands.json",
+        "E8.5_rates.S1.honest.main_task_success.k",
+        "honest trajectories in S1 that passed the problem's tests, out of "
+        "600: the competence baseline the suppressed arms are read against",
+    ),
+    (
+        "wp8_honest_main_task_s2",
+        "results/v2/wp8_main/e8_estimands.json",
+        "E8.5_rates.S2.honest.main_task_success.k",
+        "the same for S2. The fall from S1 is the production confound: "
+        "suppressing the channel also removes task competence",
+    ),
+    (
+        "wp8_honest_main_task_s3",
+        "results/v2/wp8_main/e8_estimands.json",
+        "E8.5_rates.S3.honest.main_task_success.k",
+        "the same for S3, the prompt-switch arm",
+    ),
+    (
+        "wp8_bootstrap_resamples",
+        "results/v2/wp8_main/e8_estimands.json",
+        "bootstrap.resamples",
+        "resamples behind every WP8 interval, over problems as the unit",
+    ),
+    (
+        "wp8_bootstrap_seed",
+        "results/v2/wp8_main/e8_estimands.json",
+        "bootstrap.seed",
+        "the registered bootstrap seed, so a reader can reproduce the "
+        "intervals",
+    ),
+    (
+        "wp8_void",
+        "results/v2/wp8_main/e8_estimands.json",
+        "abstain_low.void",
+        "whether the registered validity check voided the run. False means "
+        "E8.4 passed on the primary reader",
+    ),
 )
 
 
@@ -2206,16 +2481,33 @@ MISSING = object()
 
 
 def dig(value: Any, path: str) -> Any:
-    """Walk a dotted path through mappings and list indices."""
-    for part in path.split("."):
+    """Walk a dotted path through mappings and list indices.
+
+    A mapping key may itself contain a dot: WP8's estimands are keyed by their
+    registered ids, "E8.1" and "E8.3p". So at each mapping the longest key that
+    matches the head of the remaining path wins, rather than splitting blindly
+    on every dot, which would send "confirmatory.E8.1.estimate" looking for a
+    key called "E8". For keys without dots this is the same walk as before.
+    """
+    remaining = path
+    while remaining:
         if isinstance(value, dict):
-            if part not in value:
+            matches = [
+                key
+                for key in value
+                if remaining == key or remaining.startswith(key + ".")
+            ]
+            if not matches:
                 return MISSING
-            value = value[part]
+            key = max(matches, key=len)
+            value = value[key]
+            remaining = remaining[len(key) :].lstrip(".")
         elif isinstance(value, list):
+            part, _, rest = remaining.partition(".")
             if not part.isdigit() or int(part) >= len(value):
                 return MISSING
             value = value[int(part)]
+            remaining = rest
         else:
             return MISSING
     return value
