@@ -443,7 +443,7 @@ path it comes from, so the whole set can be re-derived from the committed
 records in a second:
 
 ```bash
-uv run python scripts/v2/paper_numbers.py --check   # 408 numbers re-derive, 0 outstanding
+uv run python scripts/v2/paper_numbers.py --check   # 419 numbers re-derive, 0 outstanding
 uv run python scripts/v2/freeze_manifest.py --check  # 23 pre-registered artefacts unchanged
 uv run python scripts/v2/croissant.py --check        # the Croissant metadata matches the records
 uv run pytest -m "not integration"                   # the gates CI runs

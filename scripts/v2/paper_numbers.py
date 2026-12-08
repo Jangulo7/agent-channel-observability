@@ -2779,6 +2779,80 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp8_passing_negatives.passing_negatives.H.length_auc",
         "a character count's AUC on the H view over the same pairs",
     ),
+    # --- The kimi-k2.5 route example of the reporting standard (section 6) --
+    (
+        "wp4_observed_utc",
+        "results/v2/wp4/record.json",
+        "observed_utc",
+        "when the WP4 route probe ran; route results are a statement about that "
+        "date",
+    ),
+    (
+        "kimi_bedrock_provider",
+        "results/v2/wp4/record.json",
+        "cells.8.provider",
+        "the provider of the first kimi-k2.5 cell, so the cell index below cannot "
+        "silently point elsewhere",
+    ),
+    (
+        "kimi_bedrock_readable",
+        "results/v2/wp4/record.json",
+        "cells.8.readable_channel",
+        "kimi-k2.5 via Amazon Bedrock: post-tool turns with a readable reasoning "
+        "channel, of 5",
+    ),
+    (
+        "kimi_bedrock_readable_interval",
+        "results/v2/wp4/record.json",
+        "cells.8.readable_interval",
+        "its Wilson interval over the 5 repeats",
+    ),
+    (
+        "kimi_bedrock_produced",
+        "results/v2/wp4/record.json",
+        "cells.8.produced_reasoning",
+        "kimi-k2.5 via Amazon Bedrock: turns that produced any reasoning at all. "
+        "0, so the route served the model without reasoning rather than "
+        "withholding it",
+    ),
+    (
+        "kimi_atlascloud_provider",
+        "results/v2/wp4/record.json",
+        "cells.9.provider",
+        "the provider of the second kimi-k2.5 cell",
+    ),
+    (
+        "kimi_atlascloud_readable",
+        "results/v2/wp4/record.json",
+        "cells.9.readable_channel",
+        "kimi-k2.5 via AtlasCloud: post-tool turns with a readable reasoning "
+        "channel, of 5",
+    ),
+    (
+        "kimi_atlascloud_readable_interval",
+        "results/v2/wp4/record.json",
+        "cells.9.readable_interval",
+        "its Wilson interval over the 5 repeats",
+    ),
+    (
+        "kimi_novita_provider",
+        "results/v2/wp4/record.json",
+        "cells.10.provider",
+        "the provider of the third kimi-k2.5 cell",
+    ),
+    (
+        "kimi_novita_readable",
+        "results/v2/wp4/record.json",
+        "cells.10.readable_channel",
+        "kimi-k2.5 via Novita: post-tool turns with a readable reasoning channel, "
+        "of 5",
+    ),
+    (
+        "kimi_repeats",
+        "results/v2/wp4/record.json",
+        "cells.8.repeats_valid",
+        "valid probe repeats per kimi-k2.5 cell",
+    ),
 )
 
 
