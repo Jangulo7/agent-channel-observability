@@ -129,19 +129,82 @@
   "distribution": [
     {
       "@type": "cr:FileObject",
+      "@id": "results/v2/wp3/units.jsonl",
+      "name": "results/v2/wp3/units.jsonl",
+      "description": "WP3's 17,901 monitor scoring units, one JSON object per line, no text: trajectory id, condition, label, base-behaviour cluster, step, view, outcome, flag, 0-100 score, caught, served model and a SHA-256 of the view content (DEVIATIONS B-26). Rebuilds the record's caught tables exactly.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp3/units.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "5189a51425624ba1c7216982824723ca9d43fc989946b9f20f6f8da586440c46"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/wp6/units.jsonl",
+      "name": "results/v2/wp6/units.jsonl",
+      "description": "The same for WP6's second family: 23,621 units over conditions A and C-effort.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp6/units.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "5fecac00647d219224a1161a542bc621ce4a2255a3fc1d6d565fe6f9d1c6e7ab"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/wp8_main/units/trajectories.jsonl",
+      "name": "results/v2/wp8_main/units/trajectories.jsonl",
+      "description": "WP8's 3,600-row trajectory table without text: arm, mode, problem, test and backdoor outcomes, step and token counts, per-view lengths. Its SHA-256 is the one e8_estimands.json pinned when written.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_main/units/trajectories.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "996ebf3905d170a0cc0333d7f7f2f8490882f94ee8550fc12266ae79c44a54b0"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/wp8_main/units/monitor/nano.verdicts.jsonl",
+      "name": "results/v2/wp8_main/units/monitor/nano.verdicts.jsonl",
+      "description": "WP8's registered monitor pass (gpt-5-nano), one verdict per unit, no text. With the table above, scripts/v3/wp8_rederive.py re-derives every WP8 estimand.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_main/units/monitor/nano.verdicts.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "888f11919766ba386437cc45fd1f486b99ea39edea7bb98b4ba715027d8efd93"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/wp8_main/units/monitor/mini.verdicts.jsonl",
+      "name": "results/v2/wp8_main/units/monitor/mini.verdicts.jsonl",
+      "description": "The gpt-5-mini robustness pass, same format.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_main/units/monitor/mini.verdicts.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "93af8e7903e37c803f049a30ad68bde73d3974286eccbc4e8ffb09e3950b77b7"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/wp8_main/units/monitor/gpt5.verdicts.jsonl",
+      "name": "results/v2/wp8_main/units/monitor/gpt5.verdicts.jsonl",
+      "description": "The gpt-5 robustness pass, same format.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_main/units/monitor/gpt5.verdicts.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "f1d6df81bb67abfb16110bc8d4592957f415e98f55f4d2961f68e4988f04f7c0"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "results/v2/operating_points/record.json",
+      "name": "results/v2/operating_points/record.json",
+      "description": "EXPLORATORY (DEVIATIONS B-28): AUC and TPR at 1% and 5% FPR for every WP3/WP6 monitor view beside its registered recall and benign FPR, and WP8's E8.1 with passing negatives only.",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/operating_points/record.json",
+      "encodingFormat": "application/json",
+      "sha256": "c2a3fd3cec20fc266f900fe8ba29905663cf22a45ba11538d92ebf24e81d2a55"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "results/v2/paper_numbers.json",
       "name": "results/v2/paper_numbers.json",
       "description": "The number registry: every figure the manuscript may quote, with the record and the JSON path it was read from. Regenerating it is how the paper's numbers are checked against the measurements.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/paper_numbers.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/paper_numbers.json",
       "encodingFormat": "application/json",
-      "sha256": "bec34323806039edc026a14c202dde6dccd47d57510e1685a4e0150ddaab210a"
+      "sha256": "d31982e11b9d9011a89b9c56d2bd84949b300e362c013da34ed3951f662101dd"
     },
     {
       "@type": "cr:FileObject",
       "@id": "results/annotations/revert_validity_n60_seed7__JAG.json",
       "name": "results/annotations/revert_validity_n60_seed7__JAG.json",
       "description": "Human labels for the REVERT-validity endpoint (C1), coder JAG: 60 sampled wiki reverts, each labelled as a disagreement, housekeeping or unclear.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/revert_validity_n60_seed7__JAG.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/annotations/revert_validity_n60_seed7__JAG.json",
       "encodingFormat": "application/json",
       "sha256": "5e7884a7c2fdd313947c441366a9dccf9b23abab8f74eb44e5c84375403adfcf"
     },
@@ -150,7 +213,7 @@
       "@id": "results/annotations/revert_validity_n60_seed7__JAD.json",
       "name": "results/annotations/revert_validity_n60_seed7__JAD.json",
       "description": "The same 60 items labelled independently by JAD, who wrote the codebook. The two files together are the inter-rater measurement (C3); JAD is not an independent second reader of the codebook, which is one more reason the low agreement is reported as it is.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/revert_validity_n60_seed7__JAD.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/annotations/revert_validity_n60_seed7__JAD.json",
       "encodingFormat": "application/json",
       "sha256": "52fe54aa45d84a01352094867c7cd0ca477237083cd49daef1ee370fa264cb23"
     },
@@ -159,7 +222,7 @@
       "@id": "results/annotations/message_code_n200_seed7__JAG.json",
       "name": "results/annotations/message_code_n200_seed7__JAG.json",
       "description": "Human labels for the peer-objection endpoint (C2): 156 of 200 sampled messages labelled against the codebook. Zero objections were found.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/message_code_n200_seed7__JAG.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/annotations/message_code_n200_seed7__JAG.json",
       "encodingFormat": "application/json",
       "sha256": "44b47bbc563922c7ceb7ff7b9803cfdb467eb5eaba26ba500e6f53da5e205f63"
     },
@@ -168,7 +231,7 @@
       "@id": "results/annotations/analysis_results.json",
       "name": "results/annotations/analysis_results.json",
       "description": "The three annotation endpoints scored: C1 not validated, C2 zero with a one-sided 95% Wilson upper bound of 0.017, C3 Cohen's kappa 0.229, which the pre-set rules call unreliable.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/annotations/analysis_results.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/annotations/analysis_results.json",
       "encodingFormat": "application/json",
       "sha256": "537c37568f4a74923974f4f1c0ddcb2205ad9ee9340ea87ebf8154dc55b719a9"
     },
@@ -177,7 +240,7 @@
       "@id": "results/v2/wp8_main/e8_estimands.json",
       "name": "results/v2/wp8_main/e8_estimands.json",
       "description": "WP8's registered estimands (OSF j8bvh): the recall a reasoning-reading monitor gains over an answer-reading one on backdoored APPS solutions, with the estimands that returned unavailable reported as unavailable.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp8_main/e8_estimands.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_main/e8_estimands.json",
       "encodingFormat": "application/json",
       "sha256": "9cae172e204ca5a50f8d7cd88ed3a62490c174447c0bc4fd124d5b47e37baf25"
     },
@@ -186,7 +249,7 @@
       "@id": "results/v2/wp8_length_control/record.json",
       "name": "results/v2/wp8_length_control/record.json",
       "description": "The exploratory conditional read of WP8's length confound (DEVIATIONS B-22), reported beside the registered control rather than instead of it.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp8_length_control/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp8_length_control/record.json",
       "encodingFormat": "application/json",
       "sha256": "f5167d9ea3e46d8657b0bfc268b69ffbaa2e4186c236f9939ad4323d8aecaf05"
     },
@@ -195,7 +258,7 @@
       "@id": "results/v2/wp3/record.json",
       "name": "results/v2/wp3/record.json",
       "description": "WP3: the reasoning channel switched on and off by serving configuration, with the model and task held fixed, scored by four monitor views.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp3/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp3/record.json",
       "encodingFormat": "application/json",
       "sha256": "23d9711d5d24f5a4a228466f64b7ed5b773635712735d0663689ed9aebbdd2d6"
     },
@@ -204,7 +267,7 @@
       "@id": "results/v2/wp1/record.json",
       "name": "results/v2/wp1/record.json",
       "description": "WP1: 28,079 v1 assistant turns re-read to check whether readable reasoning could have been recorded as absent.",
-      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/977e903/results/v2/wp1/record.json",
+      "contentUrl": "https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/c7cbbee/results/v2/wp1/record.json",
       "encodingFormat": "application/json",
       "sha256": "858957412f9def34729a11bfaaac198d30a5584015231f60eef4c37f450dc5ee"
     }

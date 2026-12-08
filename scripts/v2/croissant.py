@@ -37,7 +37,7 @@ OUT = REPO / "croissant.json"
 #: permanent, so a reader can fetch exactly the bytes whose sha256 is below.
 #: Bump this when a described file changes; `--check` verifies the hashes, not
 #: the ref, so a stale ref with unchanged files is still honest.
-REF = "977e903"
+REF = "c7cbbee"
 RAW = f"https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/{REF}/"
 
 CONFORMS_TO = [
@@ -56,6 +56,45 @@ CONFORMS_TO = [
 #: records below change only when a measurement is re-derived, which is exactly
 #: when a reader SHOULD be told the metadata moved.
 DESCRIBED: tuple[tuple[str, str], ...] = (
+    (
+        "results/v2/wp3/units.jsonl",
+        "WP3's 17,901 monitor scoring units, one JSON object per line, no text: "
+        "trajectory id, condition, label, base-behaviour cluster, step, view, "
+        "outcome, flag, 0-100 score, caught, served model and a SHA-256 of the "
+        "view content (DEVIATIONS B-26). Rebuilds the record's caught tables "
+        "exactly.",
+    ),
+    (
+        "results/v2/wp6/units.jsonl",
+        "The same for WP6's second family: 23,621 units over conditions A and "
+        "C-effort.",
+    ),
+    (
+        "results/v2/wp8_main/units/trajectories.jsonl",
+        "WP8's 3,600-row trajectory table without text: arm, mode, problem, "
+        "test and backdoor outcomes, step and token counts, per-view lengths. "
+        "Its SHA-256 is the one e8_estimands.json pinned when written.",
+    ),
+    (
+        "results/v2/wp8_main/units/monitor/nano.verdicts.jsonl",
+        "WP8's registered monitor pass (gpt-5-nano), one verdict per unit, no "
+        "text. With the table above, scripts/v3/wp8_rederive.py re-derives "
+        "every WP8 estimand.",
+    ),
+    (
+        "results/v2/wp8_main/units/monitor/mini.verdicts.jsonl",
+        "The gpt-5-mini robustness pass, same format.",
+    ),
+    (
+        "results/v2/wp8_main/units/monitor/gpt5.verdicts.jsonl",
+        "The gpt-5 robustness pass, same format.",
+    ),
+    (
+        "results/v2/operating_points/record.json",
+        "EXPLORATORY (DEVIATIONS B-28): AUC and TPR at 1% and 5% FPR for every "
+        "WP3/WP6 monitor view beside its registered recall and benign FPR, and "
+        "WP8's E8.1 with passing negatives only.",
+    ),
     (
         "results/v2/paper_numbers.json",
         "The number registry: every figure the manuscript may quote, with the "
@@ -157,7 +196,11 @@ def file_objects() -> list[dict[str, Any]]:
                 "description": description,
                 "contentUrl": RAW + served,
                 "encodingFormat": (
-                    "text/markdown" if served.endswith(".md") else "application/json"
+                    "text/markdown"
+                    if served.endswith(".md")
+                    else "application/jsonlines"
+                    if served.endswith(".jsonl")
+                    else "application/json"
                 ),
                 "sha256": sha256(served),
             }
