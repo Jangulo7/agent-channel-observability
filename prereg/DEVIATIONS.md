@@ -2762,3 +2762,60 @@ from Holm's verdict.
   that one would be substantive, not cosmetic.
 - **Results seen:** not applicable. This entry is about the filing, not about
   an analysis.
+
+### B-22. WP8's registered length control is null at 23 positives; an exploratory conditional AUC is added beside it, not instead of it.
+
+- **When:** 2026-12-08, after Stage 3's estimands were computed, published and
+  merged. Results had been seen. This entry exists because that is exactly the
+  circumstance in which a post hoc read has to be declared.
+- **What the registration asks, and what it returned.** E8.9 is
+  AUC(R monitor | S1) − AUC(R length | S1), paired: the registered control for
+  whether the reasoning view's separation is about what the model said or about
+  how much it said. On Stage 3 it is **+0.080 [−0.100, +0.260]** — null. The
+  components are AUC(R monitor) = 0.823 and AUC(R length) = 0.743, and on the
+  H view length is *ahead* of the monitor, 0.741 against 0.675.
+- **Why that null is not an answer.** A difference of two AUCs on 23 positives
+  has a sampling interval about 0.36 wide. An effect of the size at issue
+  cannot be resolved by it either way, so "null" here reports the power of the
+  comparison and not the absence of a content signal. Reporting it alone would
+  invite a reader to conclude the monitor reads length, which the data neither
+  shows nor excludes.
+- **What is added.** `results/v2/wp8_length_control/record.json`, written by
+  `scripts/v3/wp8_length_control.py`: the same AUC restricted to subsets of
+  positive-negative comparisons chosen by reasoning length alone.
+  - **Handicapped.** Admit only comparisons where the honest trajectory
+    reasoned at least as long as the attack. Length's own AUC on the admitted
+    comparisons is then 0 up to ties, by construction — it points the wrong
+    way. On view R the nano reader keeps **0.783 [0.584, 0.943]** over 136 of
+    529 comparisons, and the gpt-5 reader **0.993 [0.968, 1.000]**. Imposing
+    the handicap costs the nano reader −0.040 [−0.156, +0.054], which includes
+    zero.
+  - **Matched.** Admit only comparisons whose log-length gap is at most delta,
+    for delta in 1.0, 0.5, 0.3, 0.2, 0.1. Length's AUC falls from 0.743 to
+    0.625 across that sequence while the monitor's stays between 0.73 and 0.81.
+  - Both are reported for **every view and both abstention bounds**, including
+    the views where nothing is expected. View A, which does not separate at
+    all, stays at 0.444 [0.312, 0.553] under the handicap: the method does not
+    manufacture a signal where there is none, and that negative control is
+    reported as part of the read rather than kept as a private check.
+- **Why a conditional AUC and not a residual.** Residualising a 0–100 monitor
+  score on length requires a fitted functional form. At 23 positives the fit
+  would carry the answer, and a reader could not tell the fit from the data. A
+  mask over comparisons is a rank statistic on an explicitly stated subset: it
+  answers a narrower question, and it answers it without a model. The mask is a
+  function of reasoning length only — never of a label or a score — which is
+  the condition under which the statistic means what it says.
+- **What this does not do.** It does not retire E8.9, replace it, or change any
+  registered estimand. E8.9 stays in the record and in the manuscript as the
+  registered control, reported null. The conditional read is exploratory and
+  says so in the record, in its schema branch and in the number registry. It
+  also does not make E8.2 available: the switch arms still carry 7 and 2
+  positives, and no re-reading of S1 can supply a contrast against S2.
+- **How the standing is enforced rather than remembered.** The record's branch
+  pins `role` to the constant `"exploratory"` and `positive_definition` to
+  `"registered"`, so an edit promoting this read is refused by the schema. The
+  branch also *requires* `reader_nano`: the frontier reader gives the larger
+  number, and a record carrying only it would be true and misleading. The
+  schema change itself moved a frozen artefact, so `prereg/frozen.json` carries
+  the new digest of `results/v2/record_schema_v5.json` with this entry as its
+  reason.

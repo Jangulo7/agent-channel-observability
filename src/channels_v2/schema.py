@@ -71,6 +71,11 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # constraint rather than as a convention someone has to remember.
     "wp8_main/e8_estimands.json",
     "wp8_main/e8_estimands_side_only.json",
+    # WP8's exploratory length control (DEVIATIONS.md B-22): whether the
+    # reasoning-view separation survives holding reasoning length fixed. Its own
+    # branch, with `role` pinned to the constant "exploratory" and the registered
+    # primary reader required, so a record cannot report only the frontier reader.
+    "wp8_length_control/record.json",
     # WP6 task 2 (E6.1): the same switch on two serving stacks. Its own branch,
     # with `role` pinned to the constant "exploratory", for the same reason the
     # transplant has one.

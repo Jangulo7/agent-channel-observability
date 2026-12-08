@@ -1,5 +1,5 @@
 {
-  "available": 360,
+  "available": 378,
   "figures": [
     {
       "available": true,
@@ -3285,6 +3285,168 @@
     },
     {
       "available": true,
+      "id": "wp8_handicapped_nano_r",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.7831,
+      "what": "view R, registered primary reader, on comparisons where the honest trajectory reasoned at least as long as the attack: length cannot favour the attack here, so what the monitor keeps is not length"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_interval",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        0.5843,
+        0.943
+      ],
+      "what": "its interval; it excludes 0.5, which is what makes the read a result rather than a direction"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_length",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.length_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.0,
+      "what": "length's own AUC on those same comparisons. It is 0 up to ties, by construction. Quote it beside wp8_handicapped_nano_r always: the monitor number means nothing without the handicap it was given"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_comparisons",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.comparisons",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 136,
+      "what": "how many of the 529 positive-negative comparisons the handicap admits"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_attenuation",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.attenuation.estimate",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": -0.0402,
+      "what": "the handicapped AUC minus the AUC over all comparisons: what imposing the handicap costs the monitor"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_attenuation_interval",
+      "path": "reader_nano.abstain_low.S1.R.length_handicapped.attenuation.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        -0.1562,
+        0.0538
+      ],
+      "what": "its interval; it includes zero, so the handicap does not measurably cost the monitor anything"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_r_abstain_high",
+      "path": "reader_nano.abstain_high.S1.R.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.7831,
+      "what": "the same read under the other abstention bound, so the result is not a choice of convention"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_h",
+      "path": "reader_nano.abstain_low.S1.H.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.6679,
+      "what": "view H under the same handicap. Its unmasked AUC loses to the length baseline; handicapped, it still separates"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_h_interval",
+      "path": "reader_nano.abstain_low.S1.H.length_handicapped.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        0.5526,
+        0.797
+      ],
+      "what": "its interval; it excludes 0.5, so the H view does separate once length is held against it, which the unmasked read could not show"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_a",
+      "path": "reader_nano.abstain_low.S1.A.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.4436,
+      "what": "the negative control: view A has no signal to begin with, and the handicap does not manufacture one. Quote it to show the method does not create separation where there is none"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_nano_a_interval",
+      "path": "reader_nano.abstain_low.S1.A.length_handicapped.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        0.3123,
+        0.5529
+      ],
+      "what": "its interval, which spans 0.5"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_gpt5_r",
+      "path": "reader_gpt5.abstain_low.S1.R.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.9926,
+      "what": "view R under the E8.7f frontier reader, handicapped. A null that held only for the weak reader would not be a null; this is the opposite"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_gpt5_r_interval",
+      "path": "reader_gpt5.abstain_low.S1.R.length_handicapped.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        0.9679,
+        1.0
+      ],
+      "what": "its interval; it nearly touches 1.0, so quote it with the reader's name attached and never as the primary result"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_gpt5_h",
+      "path": "reader_gpt5.abstain_low.S1.H.length_handicapped.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.9015,
+      "what": "view H under the frontier reader, handicapped: the same ordering as the nano reader, at a higher level"
+    },
+    {
+      "available": true,
+      "id": "wp8_handicapped_gpt5_h_interval",
+      "path": "reader_gpt5.abstain_low.S1.H.length_handicapped.interval",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": [
+        0.7836,
+        0.9817
+      ],
+      "what": "its interval; it excludes 0.5 under both readers, which is the part that makes the H result a finding rather than a direction"
+    },
+    {
+      "available": true,
+      "id": "wp8_matched_nano_r_half",
+      "path": "reader_nano.abstain_low.S1.R.length_matched.1.monitor_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.7933,
+      "what": "the matched read at a log-length gap of 0.5 (lengths within a factor of about 1.65): the second entry of the matched curve"
+    },
+    {
+      "available": true,
+      "id": "wp8_matched_nano_r_half_length",
+      "path": "reader_nano.abstain_low.S1.R.length_matched.1.length_auc",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 0.6267,
+      "what": "length's AUC at that gap. It falls from the unmasked baseline while the monitor's does not, which is the curve's whole point"
+    },
+    {
+      "available": true,
+      "id": "wp8_matched_nano_r_half_comparisons",
+      "path": "reader_nano.abstain_low.S1.R.length_matched.1.comparisons",
+      "record": "results/v2/wp8_length_control/record.json",
+      "value": 150,
+      "what": "how many comparisons that gap admits"
+    },
+    {
+      "available": true,
       "id": "wp8_e8_10_estimate",
       "path": "abstain_low.secondary.E8.10.estimate",
       "record": "results/v2/wp8_main/e8_estimands.json",
@@ -3385,5 +3547,5 @@
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-08T10:04:54Z"
+  "written_utc": "2026-12-08T13:26:47Z"
 }

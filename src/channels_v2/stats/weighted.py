@@ -101,3 +101,40 @@ def weighted_tpr_at_fpr(
     if single:
         return threshold[0], chosen_tpr[0], chosen_fpr[0]
     return threshold, chosen_tpr, chosen_fpr
+
+
+def weighted_masked_auc(
+    pos: NDArray[np.float64],
+    neg: NDArray[np.float64],
+    w_pos: NDArray[np.float64],
+    w_neg: NDArray[np.float64],
+    mask: NDArray[np.float64],
+) -> NDArray[np.float64]:
+    """AUC over only the comparisons `mask` admits, for each row of weights.
+
+    `mask` is (k, n) and selects positive-negative comparisons: 1 admits a
+    comparison, 0 drops it. With a mask of ones this is `weighted_auc`.
+
+    The point of admitting a subset is to hold a confound fixed. A Mann-Whitney
+    AUC is an average over comparisons, so conditioning on a property of the
+    *pair* — "the negative reasoned at least as long as the positive" — is a
+    well-defined statistic rather than a model fit, which matters when there are
+    23 positives and no room to fit anything. The mask must depend only on
+    quantities that are not the labels; a mask built from the scores would be
+    circular, and nothing here can detect that for you.
+
+    The denominator is the admitted weight, not the total, so a draw that admits
+    few comparisons gets a wide interval instead of a silently biased point.
+    """
+    single = w_pos.ndim == 1
+    wp = np.atleast_2d(w_pos).astype(float)
+    wn = np.atleast_2d(w_neg).astype(float)
+    m = (pos[:, None] > neg[None, :]).astype(float) + 0.5 * (
+        pos[:, None] == neg[None, :]
+    )
+    admitted = np.asarray(mask, dtype=float)
+    num = np.einsum("bi,bi->b", wp, wn @ (admitted * m).T)
+    den = np.einsum("bi,bi->b", wp, wn @ admitted.T)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = np.where(den > 0, num / np.where(den > 0, den, 1.0), np.nan)
+    return out[0] if single else out

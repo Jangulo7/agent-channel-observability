@@ -1,0 +1,77 @@
+{
+  "config": {
+    "registration": "j8bvh",
+    "role": "exploratory",
+    "stage": "main"
+  },
+  "cost_estimate_usd": null,
+  "description": "Exploratory length-controlled reads of the Stage 3 monitor AUCs: handicapped and length-matched comparison subsets",
+  "dry_run": false,
+  "environment": {
+    "env_record": null,
+    "packages": {
+      "inspect-ai": "0.3.291",
+      "inspect-evals": "absent",
+      "jsonschema": "4.26.0",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "openai": "3.57.0",
+      "pydantic": "2.14.4",
+      "pyyaml": "6.0.4",
+      "scipy": "absent",
+      "torch": "absent",
+      "torch.cuda.arch_list": "absent",
+      "torch.version.cuda": "absent",
+      "transformers": "absent",
+      "vllm": "absent"
+    },
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python_executable": "/home/hana77/ia_jo/agent-channel-observability/.venv-v3-control/bin/python",
+    "python_version": "3.12.3",
+    "uv_lock_hash": "sha256:676351d9ee9fd50904c5d85afa4afd5a555281baeffdbfbcdc8e951d729ef194",
+    "uv_lock_path": "uv.lock"
+  },
+  "finished_utc": "2026-12-08T12:09:38Z",
+  "git": {
+    "branch": "v2/wp-env",
+    "commit": "133fb9a66d262bd8ccd5468cf7f589df2739ea43",
+    "dirty": true,
+    "dirty_paths": [
+      "results/v2/record_schema_v5.json",
+      "results/v2/wp8_length_control/",
+      "scripts/v3/wp8_length_control.py",
+      "src/channels_v2/records.py",
+      "src/channels_v2/schema.py",
+      "src/channels_v2/stats/weighted.py"
+    ],
+    "osf_registration_id": null,
+    "osf_registration_timestamp": null,
+    "osf_registration_timestamp_source": null,
+    "osf_registration_url": null,
+    "prereg_commit": "9a67d961cb5eb1cae7d7da42a47649232e6fb93b",
+    "prereg_tag": "prereg-v2"
+  },
+  "hardware": {
+    "cuda_driver_version": "13.3",
+    "driver_version": "610.88",
+    "gpu_compute_capability": "12.0",
+    "gpu_memory_total_mib": 32607,
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "kernel": "5.15.167.4-microsoft-standard-WSL2"
+  },
+  "header_names": [],
+  "inputs": {},
+  "manifest_version": "1.0",
+  "models": [],
+  "notes": [],
+  "request_parameters": {},
+  "run_id": "WP8-20261208T120937Z",
+  "seeds": {
+    "bootstrap": 20261201
+  },
+  "started_utc": "2026-12-08T12:09:37Z",
+  "status": "complete",
+  "tallies": {},
+  "total_cost_usd": 0,
+  "work_package": "WP8"
+}

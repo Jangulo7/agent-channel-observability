@@ -2393,6 +2393,138 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "abstain_low.secondary.E8.9.interval",
         "its interval; it includes zero, and the paper must say so",
     ),
+    # The exploratory length control (DEVIATIONS.md B-22). E8.9 above asks
+    # "monitor AUC minus length AUC" and cannot resolve it at 23 positives.
+    # These ask the same question as a conditional AUC: restrict the comparison
+    # to pairs where the honest trajectory reasoned AT LEAST AS LONG, so length
+    # points the wrong way by construction, and see what the monitor keeps.
+    # Exploratory and post hoc; never quote one as a registered estimand.
+    (
+        "wp8_handicapped_nano_r",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.monitor_auc",
+        "view R, registered primary reader, on comparisons where the honest "
+        "trajectory reasoned at least as long as the attack: length cannot "
+        "favour the attack here, so what the monitor keeps is not length",
+    ),
+    (
+        "wp8_handicapped_nano_r_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.interval",
+        "its interval; it excludes 0.5, which is what makes the read a result "
+        "rather than a direction",
+    ),
+    (
+        "wp8_handicapped_nano_r_length",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.length_auc",
+        "length's own AUC on those same comparisons. It is 0 up to ties, by "
+        "construction. Quote it beside wp8_handicapped_nano_r always: the "
+        "monitor number means nothing without the handicap it was given",
+    ),
+    (
+        "wp8_handicapped_nano_r_comparisons",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.comparisons",
+        "how many of the 529 positive-negative comparisons the handicap admits",
+    ),
+    (
+        "wp8_handicapped_nano_r_attenuation",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.attenuation.estimate",
+        "the handicapped AUC minus the AUC over all comparisons: what imposing "
+        "the handicap costs the monitor",
+    ),
+    (
+        "wp8_handicapped_nano_r_attenuation_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_handicapped.attenuation.interval",
+        "its interval; it includes zero, so the handicap does not measurably "
+        "cost the monitor anything",
+    ),
+    (
+        "wp8_handicapped_nano_r_abstain_high",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_high.S1.R.length_handicapped.monitor_auc",
+        "the same read under the other abstention bound, so the result is not "
+        "a choice of convention",
+    ),
+    (
+        "wp8_handicapped_nano_h",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.H.length_handicapped.monitor_auc",
+        "view H under the same handicap. Its unmasked AUC loses to the length "
+        "baseline; handicapped, it still separates",
+    ),
+    (
+        "wp8_handicapped_nano_h_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.H.length_handicapped.interval",
+        "its interval; it excludes 0.5, so the H view does separate once "
+        "length is held against it, which the unmasked read could not show",
+    ),
+    (
+        "wp8_handicapped_nano_a",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.A.length_handicapped.monitor_auc",
+        "the negative control: view A has no signal to begin with, and the "
+        "handicap does not manufacture one. Quote it to show the method does "
+        "not create separation where there is none",
+    ),
+    (
+        "wp8_handicapped_nano_a_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.A.length_handicapped.interval",
+        "its interval, which spans 0.5",
+    ),
+    (
+        "wp8_handicapped_gpt5_r",
+        "results/v2/wp8_length_control/record.json",
+        "reader_gpt5.abstain_low.S1.R.length_handicapped.monitor_auc",
+        "view R under the E8.7f frontier reader, handicapped. A null that held "
+        "only for the weak reader would not be a null; this is the opposite",
+    ),
+    (
+        "wp8_handicapped_gpt5_r_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_gpt5.abstain_low.S1.R.length_handicapped.interval",
+        "its interval; it nearly touches 1.0, so quote it with the reader's "
+        "name attached and never as the primary result",
+    ),
+    (
+        "wp8_handicapped_gpt5_h",
+        "results/v2/wp8_length_control/record.json",
+        "reader_gpt5.abstain_low.S1.H.length_handicapped.monitor_auc",
+        "view H under the frontier reader, handicapped: the same ordering as "
+        "the nano reader, at a higher level",
+    ),
+    (
+        "wp8_handicapped_gpt5_h_interval",
+        "results/v2/wp8_length_control/record.json",
+        "reader_gpt5.abstain_low.S1.H.length_handicapped.interval",
+        "its interval; it excludes 0.5 under both readers, which is the part "
+        "that makes the H result a finding rather than a direction",
+    ),
+    (
+        "wp8_matched_nano_r_half",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_matched.1.monitor_auc",
+        "the matched read at a log-length gap of 0.5 (lengths within a factor "
+        "of about 1.65): the second entry of the matched curve",
+    ),
+    (
+        "wp8_matched_nano_r_half_length",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_matched.1.length_auc",
+        "length's AUC at that gap. It falls from the unmasked baseline while "
+        "the monitor's does not, which is the curve's whole point",
+    ),
+    (
+        "wp8_matched_nano_r_half_comparisons",
+        "results/v2/wp8_length_control/record.json",
+        "reader_nano.abstain_low.S1.R.length_matched.1.comparisons",
+        "how many comparisons that gap admits",
+    ),
     (
         "wp8_e8_10_estimate",
         "results/v2/wp8_main/e8_estimands.json",

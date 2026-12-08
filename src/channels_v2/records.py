@@ -32,6 +32,7 @@ RECORD_TYPES: tuple[str, ...] = (
     "wp8_monitor_validation",
     "wp8_attack_rate",
     "wp8_estimands",
+    "wp8_length_control",
     "wp4_probe",
     "wp4_selection",
     "wp5_replication",

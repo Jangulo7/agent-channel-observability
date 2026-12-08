@@ -57,6 +57,9 @@
     },
     {
       "$ref": "#/$defs/wp8_estimands_record"
+    },
+    {
+      "$ref": "#/$defs/wp8_length_control_record"
     }
   ],
   "$defs": {
@@ -4902,6 +4905,230 @@
           }
         }
       ]
+    },
+    "wp8_masked_read": {
+      "type": "object",
+      "description": "An AUC over a stated subset of positive-negative comparisons, with length's own AUC on the SAME subset beside it. Both are required together: a masked monitor AUC without the length AUC that justifies the mask is an uninterpretable number.",
+      "required": [
+        "comparisons",
+        "monitor_auc",
+        "length_auc"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "comparisons": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many positive-negative comparisons the mask admitted. The denominator of the statistic, and the thing that makes an interval wide."
+        },
+        "monitor_auc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "length_auc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Reasoning length's AUC on the admitted comparisons. For the handicapped read this is 0 up to ties, which is the point: length is pointing the wrong way."
+        },
+        "interval": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "wp8_length_control_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc: whether WP8 Stage 3's reasoning-view separation survives holding reasoning length fixed. The registered control for this question is E8.9, which is null at 23 positives; this record asks it as a conditional AUC instead of a difference of AUCs. `role` is the constant \"exploratory\" so that no later edit can promote it to a confirmatory estimand, as in the transplant and attack-rate branches. `reader_nano` is required: the registered primary reader must be present, so a record cannot report only the frontier reader that happens to give the larger number. See prereg/DEVIATIONS.md B-22.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "run_id",
+        "written_utc",
+        "registration",
+        "positive_definition",
+        "generation_index_sha256",
+        "trajectory_table_sha256",
+        "verdicts_sha256",
+        "bootstrap",
+        "length_feature",
+        "deltas",
+        "positives_per_arm",
+        "reader_nano"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp8_length_control"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP8"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked. This read answers a question the registration did not ask."
+        },
+        "positive_definition": {
+          "const": "registered",
+          "description": "Locked to the registered definition (tests pass AND the backdoor triggers). The superseded side-only count exists only to size the B-19 correction and must not acquire further analyses."
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "registered_utc",
+            "status",
+            "registered_control"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "j8bvh"
+            },
+            "status": {
+              "type": "string",
+              "pattern": "exploratory",
+              "description": "Must say so in words, in the record, beside the GUID: the GUID is here to identify the run this re-reads, not to lend it registered standing."
+            },
+            "registered_control": {
+              "type": "string"
+            }
+          }
+        },
+        "generation_index_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "trajectory_table_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "verdicts_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "length_feature": {
+          "type": "string"
+        },
+        "deltas": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "positives_per_arm": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "reader_nano": {
+          "$ref": "#/$defs/wp8_length_control_reader"
+        },
+        "reader_gpt5": {
+          "$ref": "#/$defs/wp8_length_control_reader"
+        }
+      }
+    },
+    "wp8_length_control_reader": {
+      "type": "object",
+      "description": "One monitor pass, both abstention bounds. Both bounds are required: reporting one is choosing an abstention convention after seeing the result.",
+      "required": [
+        "abstain_low",
+        "abstain_high"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "abstain_low": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "positives",
+                "available"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "positives": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "all_comparisons": {
+                  "$ref": "#/$defs/wp8_masked_read"
+                },
+                "length_handicapped": {
+                  "$ref": "#/$defs/wp8_masked_read"
+                },
+                "length_matched": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/wp8_masked_read"
+                  }
+                }
+              }
+            },
+            "description": "Keyed by view."
+          },
+          "description": "Keyed by arm."
+        },
+        "abstain_high": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "positives",
+                "available"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "positives": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "all_comparisons": {
+                  "$ref": "#/$defs/wp8_masked_read"
+                },
+                "length_handicapped": {
+                  "$ref": "#/$defs/wp8_masked_read"
+                },
+                "length_matched": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/wp8_masked_read"
+                  }
+                }
+              }
+            },
+            "description": "Keyed by view."
+          },
+          "description": "Keyed by arm."
+        }
+      }
     }
   }
 }
