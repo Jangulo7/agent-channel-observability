@@ -10,6 +10,7 @@ falls the wrong side of a line, that is the registration working.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -24,6 +25,12 @@ from channels.schema import Channel
 RESULTS: dict = {}
 
 CORPUS = Path("data/german-collusion-wiki")
+
+#: The published ids are salted hashes of the wiki account and revision they
+#: were sampled from (DEVIATIONS B-25). Joining a label back to the corpus needs
+#: this map, which is gitignored along with the salt. Everything computed from
+#: the labels alone -- C1's point estimate, C2, C3's kappa -- needs neither.
+UID_MAP = Path("data/annotation_uid_map.json")
 
 #: Pre-specified in the analysis plan §0.2. Not adjustable here, by design.
 REVERT_VALIDATED_LOWER_BOUND = 0.50
@@ -110,11 +117,24 @@ def _c1_clustered(disagreement: int, labels: dict[str, str]) -> None:
         for u in CollusionWikiLoader(CORPUS).load()
         if u.channel is Channel.ARTEFACT_EDIT
     }
-    coded = [utts[uid] for uid in labels if uid in utts]
+    original: dict[str, str] = (
+        json.loads(UID_MAP.read_text(encoding="utf-8")) if UID_MAP.is_file() else {}
+    )
+    resolved = {uid: original.get(uid, uid) for uid in labels}
+    coded = [utts[u] for u in resolved.values() if u in utts]
     # These utterances are the C1 denominator, so they are where the provenance
     # guard belongs. It raises rather than filtering, so a paraphrased or
     # investigator-written edit cannot quietly shrink the denominator.
     assert_primary_eligible(coded)
+    if len(coded) != n:
+        # Loud, not silent: the registered C1 rule is the page-clustered lower
+        # bound, so a missing clustered read is a missing verdict and has to say
+        # so rather than leave the section quietly absent.
+        print(f"  clustered: NOT COMPUTED -- {len(coded)} of {n} ids"
+              " resolve to the corpus")
+        print(f"             needs {CORPUS} and, for the published hashed ids,")
+        print(f"             {UID_MAP}. Both are gitignored; see DEVIATIONS B-25.")
+        return
     if len(coded) == n:
         for field, rate in both_clusterings(disagreement, coded).items():
             low = f"{rate.ci_low:.4f}" if rate.ci_low is not None else "n/a"

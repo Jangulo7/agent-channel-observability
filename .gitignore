@@ -127,3 +127,13 @@ data/raw/
 # prompt. Kept local by author decision (2026-11-22). Two audit files were
 # tracked before this rule; they were removed from the index, not deleted.
 /.paper/
+
+# The annotation uid salt and the hash -> original uid mapping. The published
+# label files key each item by a salted hash so that the public wiki account
+# names the original ids embedded are not republished (DEVIATIONS B-25). The
+# salt and the map stay local: with them the author can still join the labels
+# to the corpus and re-derive the clustered sensitivity analysis; without them
+# nobody can turn a published hash back into an account name, which is the
+# point. Losing them costs the corpus join, not any published number.
+/.annotation_salt
+/data/annotation_uid_map.json
