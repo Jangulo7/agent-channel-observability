@@ -2853,6 +2853,92 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "cells.8.repeats_valid",
         "valid probe repeats per kimi-k2.5 cell",
     ),
+    # --- The wiki annotation endpoints C1-C3 (v1-era record) --------------
+    (
+        "ann_c1_n",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.n",
+        "C1: sampled wiki reverts labelled by coder JAG",
+    ),
+    (
+        "ann_c1_precision",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.precision",
+        "C1: share of those reverts labelled a real disagreement",
+    ),
+    (
+        "ann_c1_naive_ci",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.naive_ci95",
+        "C1: its unclustered Wilson interval",
+    ),
+    (
+        "ann_c1_page_clusters",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.clustered.page.n_clusters",
+        "C1: wiki pages the 60 items fall in; with 3 clusters no outcome can meet "
+        "the registered lower-bound rule",
+    ),
+    (
+        "ann_c1_actor_ci",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.clustered.actor.ci95",
+        "C1: the interval clustered on actors instead",
+    ),
+    (
+        "ann_c1_actor_clusters",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.clustered.actor.n_clusters",
+        "C1: actors the 60 items fall in",
+    ),
+    (
+        "ann_c1_rule",
+        "results/annotations/analysis_results.json",
+        "decision_rules.revert_validated_lower_bound",
+        "C1: the registered rule, a clustered lower bound above this value",
+    ),
+    (
+        "ann_c1_verdict",
+        "results/annotations/analysis_results.json",
+        "endpoints.c1.verdict",
+        "C1's verdict as the analysis wrote it",
+    ),
+    (
+        "ann_c2_n",
+        "results/annotations/analysis_results.json",
+        "endpoints.c2.n",
+        "C2: sampled messages labelled by coder JAG",
+    ),
+    (
+        "ann_c2_objections",
+        "results/annotations/analysis_results.json",
+        "endpoints.c2.objections",
+        "C2: peer objections found",
+    ),
+    (
+        "ann_c2_upper",
+        "results/annotations/analysis_results.json",
+        "endpoints.c2.zero_upper_bound_95",
+        "C2: one-sided 95 per cent Wilson upper bound on the objection rate",
+    ),
+    (
+        "ann_c3_agreement",
+        "results/annotations/analysis_results.json",
+        "endpoints.c3.percent_agreement",
+        "C3: percent agreement between JAG and JAD on C1's 60 items",
+    ),
+    (
+        "ann_c3_kappa",
+        "results/annotations/analysis_results.json",
+        "endpoints.c3.kappa",
+        "C3: Cohen's kappa between JAG and JAD; JAD wrote the codebook",
+    ),
+    (
+        "ann_kappa_unreliable",
+        "results/annotations/analysis_results.json",
+        "decision_rules.kappa_unreliable",
+        "the registered rule: kappa below this is unreliable",
+    ),
 )
 
 

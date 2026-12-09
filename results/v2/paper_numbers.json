@@ -1,5 +1,5 @@
 {
-  "available": 419,
+  "available": 433,
   "figures": [
     {
       "available": true,
@@ -3902,9 +3902,127 @@
       "record": "results/v2/wp4/record.json",
       "value": 5,
       "what": "valid probe repeats per kimi-k2.5 cell"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_n",
+      "path": "endpoints.c1.n",
+      "record": "results/annotations/analysis_results.json",
+      "value": 60,
+      "what": "C1: sampled wiki reverts labelled by coder JAG"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_precision",
+      "path": "endpoints.c1.precision",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.7,
+      "what": "C1: share of those reverts labelled a real disagreement"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_naive_ci",
+      "path": "endpoints.c1.naive_ci95",
+      "record": "results/annotations/analysis_results.json",
+      "value": [
+        0.5749129205308552,
+        0.8010183386123089
+      ],
+      "what": "C1: its unclustered Wilson interval"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_page_clusters",
+      "path": "endpoints.c1.clustered.page.n_clusters",
+      "record": "results/annotations/analysis_results.json",
+      "value": 3,
+      "what": "C1: wiki pages the 60 items fall in; with 3 clusters no outcome can meet the registered lower-bound rule"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_actor_ci",
+      "path": "endpoints.c1.clustered.actor.ci95",
+      "record": "results/annotations/analysis_results.json",
+      "value": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "what": "C1: the interval clustered on actors instead"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_actor_clusters",
+      "path": "endpoints.c1.clustered.actor.n_clusters",
+      "record": "results/annotations/analysis_results.json",
+      "value": 33,
+      "what": "C1: actors the 60 items fall in"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_rule",
+      "path": "decision_rules.revert_validated_lower_bound",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.5,
+      "what": "C1: the registered rule, a clustered lower bound above this value"
+    },
+    {
+      "available": true,
+      "id": "ann_c1_verdict",
+      "path": "endpoints.c1.verdict",
+      "record": "results/annotations/analysis_results.json",
+      "value": "NOT validated",
+      "what": "C1's verdict as the analysis wrote it"
+    },
+    {
+      "available": true,
+      "id": "ann_c2_n",
+      "path": "endpoints.c2.n",
+      "record": "results/annotations/analysis_results.json",
+      "value": 156,
+      "what": "C2: sampled messages labelled by coder JAG"
+    },
+    {
+      "available": true,
+      "id": "ann_c2_objections",
+      "path": "endpoints.c2.objections",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0,
+      "what": "C2: peer objections found"
+    },
+    {
+      "available": true,
+      "id": "ann_c2_upper",
+      "path": "endpoints.c2.zero_upper_bound_95",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.017047567433446167,
+      "what": "C2: one-sided 95 per cent Wilson upper bound on the objection rate"
+    },
+    {
+      "available": true,
+      "id": "ann_c3_agreement",
+      "path": "endpoints.c3.percent_agreement",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.6833333333333333,
+      "what": "C3: percent agreement between JAG and JAD on C1's 60 items"
+    },
+    {
+      "available": true,
+      "id": "ann_c3_kappa",
+      "path": "endpoints.c3.kappa",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.22868741542625173,
+      "what": "C3: Cohen's kappa between JAG and JAD; JAD wrote the codebook"
+    },
+    {
+      "available": true,
+      "id": "ann_kappa_unreliable",
+      "path": "decision_rules.kappa_unreliable",
+      "record": "results/annotations/analysis_results.json",
+      "value": 0.4,
+      "what": "the registered rule: kappa below this is unreliable"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-08T23:50:02Z"
+  "written_utc": "2026-12-09T00:09:35Z"
 }
