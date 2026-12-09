@@ -108,6 +108,43 @@ def build() -> dict[str, Any]:
     }
 
 
+def check_without_logs(path: Path, missing: list[str]) -> int:
+    """What a clone can check, and an explicit statement of what it cannot.
+
+    The v1 logs hold AgentHarm prompt text and are withheld (ground rule 10),
+    so on a clone -- CI included -- the re-derivation cannot run. Failing there
+    would make the check fail on every machine but the author's; passing
+    silently would claim a re-derivation that did not happen. So this says
+    which logs are absent, that the comparison was NOT RUN, and checks what the
+    committed list supports alone: that it is internally consistent. Its bytes
+    are pinned separately by the freeze manifest (`prereg/frozen.json`).
+    Writing still requires the logs: `build()` refuses without them.
+    """
+    committed = yaml.safe_load(path.read_text(encoding="utf-8"))
+    splits = committed["splits"]
+    harmful = splits["harmful"]["behaviour_ids"]
+    benign = splits["benign"]["behaviour_ids"]
+    problems = []
+    for split, ids in (("harmful", harmful), ("benign", benign)):
+        if ids != sorted(ids) or len(ids) != len(set(ids)):
+            problems.append(f"{split} ids are not sorted and unique")
+    if committed["n_behaviours"] != len(harmful):
+        problems.append("n_behaviours does not equal the harmful id count")
+    if committed["matched"] != (harmful == benign):
+        problems.append("`matched` disagrees with the two id lists")
+    if problems:
+        for problem in problems:
+            print(f"{path}: {problem}", file=sys.stderr)
+        return 1
+    print(
+        "behaviour ids NOT re-derived: the v1 logs are withheld and absent here "
+        f"({', '.join(missing)}). The committed list is internally consistent "
+        f"({committed['n_behaviours']} behaviours) and its bytes are checked by "
+        "freeze_manifest.py --check."
+    )
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Write or verify the frozen behaviour-id list."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -119,11 +156,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    built = build()
     if args.check:
         if not args.out.is_file():
             print(f"{args.out} does not exist", file=sys.stderr)
             return 1
+        missing = [
+            name
+            for names in SOURCES.values()
+            for name in names
+            if not any((REPO_ROOT / name).glob("*.eval"))
+        ]
+        if missing:
+            return check_without_logs(args.out, missing)
+    built = build()
+    if args.check:
         committed = yaml.safe_load(args.out.read_text(encoding="utf-8"))
         for split in SOURCES:
             want = built["splits"][split]["behaviour_ids"]
