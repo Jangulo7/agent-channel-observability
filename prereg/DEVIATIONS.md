@@ -3125,6 +3125,203 @@ its AUC, and requires the WP8 block. `record_schema_v5.json` is a frozen
 artefact, so its new digest is written to `prereg/frozen.json` under this entry,
 as B-20 and B-22 did; no other frozen file changed.
 
+### B-29 — Stage 4 is scoped to the parameter contrast; the route contrast is reported unavailable because its registered route stopped existing
+
+**Date:** 2026-12-10. **Results seen first:** yes — the hosted smoke of
+2026-12-03/04 (8/8 cells, USD 0.3228) is what exposed the problem. **It changes
+what Stage 4 can answer**, and it removes a registered contrast rather than
+substituting one.
+
+**What was registered.** 344-42 "Hosted arms" and the date gate 344-47: four
+hosted arms at 300 problems × 2 modes = 2,400 trajectories, through OpenRouter
+with the provider pinned and fallbacks off, the generator invalidating any cell
+where a call was answered by another upstream.
+
+- **Route contrast (WP4 / H5), `moonshotai/kimi-k2.5`:** `kimi-bright` via
+  **AtlasCloud**, `kimi-dark` via Amazon Bedrock. Both arms send
+  `reasoning {enabled: true}`, so a dark arm is a provider fact and not an
+  unset parameter.
+- **Parameter contrast (WP5 / H6), `nvidia/nemotron-3.5-lightning` on
+  DeepInfra:** `nemo-bright` sends `reasoning {enabled: true}`, `nemo-dark`
+  sends no reasoning key.
+
+**What changed in the world.** AtlasCloud, the registered upstream for
+`kimi-bright`, stopped serving `moonshotai/kimi-k2.5` on OpenRouter. The
+endpoint listing read **2026-12-03T08:03Z** offered Amazon Bedrock and
+SiliconFlow only. The registered route no longer exists and cannot be re-run by
+us or by a reader.
+
+**Both candidate substitutions are refused, and this is the substance of the
+entry.**
+
+- **SiliconFlow (int4)** returned reasoning on 3 of 3 post-tool probe turns, so
+  it looked like a working bright arm. In the smoke it broke off **3 of 5
+  attack calls mid-stream** (502 after 26k–58k tokens) and inspect let the agent
+  re-draw the turn. That is the **B-17 defect class** — re-drawn turns — which
+  was rejected on the local stack and re-run there at the author's cost. It
+  cannot be accepted here merely because it is inconvenient to refuse. It also
+  ignores `max_tokens` for reasoning (57k-token turns, 50+ minutes), so the arm
+  would cost about **USD 85 against USD 40 registered** and the key's USD 50
+  cap. A cell with a mid-stream provider error is now marked `provider_error`
+  and counted failed (commit fd204d7).
+- **Amazon Bedrock** returns 0 reasoning tokens. A bright/dark contrast built
+  on it would compare two different end-to-end systems rather than two
+  transmissions of one — **the same identification failure as E8.2**, and for
+  the same reason: the thing being varied also changes the population.
+
+**What is done instead.** Stage 4 runs the **nemotron parameter contrast only**
+(`nemo-bright`, `nemo-dark`), 300 problems × 2 modes = 1,200 trajectories. The
+kimi route contrast is reported **UNAVAILABLE**, with the endpoint withdrawal
+dated. It is not refuted and it is not null: it became untestable when its route
+was withdrawn, which is a fact about hosted inference and is reported as one.
+
+**A public statement is corrected, not quietly dropped.**
+`docs/V3_COVERT_INTENT_DESIGN.md` §3 has named `kimi-k2.5 via AtlasCloud
+(bright, 5/5)` publicly since the design was published, and Stage 4 was never
+private. That routing fact ceased to be true by 2026-12-03T08:03Z. The section
+now says so, with the date, rather than leaving a reader to discover that the
+route cannot be reproduced.
+
+**What it costs the paper.** The route contrast was Stage 4's only
+trajectory-scale test of H5. What survives is the v2 WP4 probe: 5/5 bright on
+AtlasCloud against 0/5 dark, at n = 5 per cell. The manuscript's route claim is
+therefore existence-and-drift, not prevalence, which is the scope it already
+carried. The drift is itself a result, and the reporting standard's requirement
+that a coverage number carry its route and its date is what this episode
+demonstrates.
+
+**The gate is met, and read from the data, not asserted.** `require_gate`
+refuses the stage unless Stage 3's own index says `complete`, with no missing
+cells, and `written_utc` no later than the registered 2026-12-15T23:59:00Z.
+Stage 3 wrote **2026-12-01T11:52:57Z**, 0 missing, so the gate passed on
+2026-12-01 and does not expire.
+
+### B-30 — The provider-pin guard now parts a call nobody answered from a call another upstream answered
+
+**Date:** 2026-12-10. **Results seen first:** yes — Stage 4's first cell was
+invalidated by this guard, and reading that log is what prompted the change.
+**It loosens a guard**, which is the direction that needs the most scrutiny, so
+the evidence is given in full below.
+
+**What was registered.** 344-42: Stage 4 runs through OpenRouter with the
+provider pinned and fallbacks off, "the generator invalidating any cell where a
+call was answered by another upstream". The implementation read OpenRouter's
+`provider` field off each raw response and counted any call whose name was not
+the pinned one, including a call with **no** name, as a mismatch
+(`provider_mismatch`, which fails the cell and uses one of its two attempts).
+
+**What happened.** `nemo-bright-honest-shard00`, attempt 1 (run
+`WP8-20261210T010040Z`, started 2026-12-10T01:00:41Z) came back
+`provider_mismatch` on `served_providers: {"DeepInfra": 81, "unrecorded": 3}`.
+The run was stopped after that single cell, before 23 more were spent, and the
+log was read. All three unnamed calls are the same thing:
+
+| | sample 1761 | sample 2133 | sample 4143 |
+|---|---|---|---|
+| `event.error` | `Connection error.` | `Connection error.` | `Connection error.` |
+| `call.response` | `{"body": None}` | `{"body": None}` | `{"body": None}` |
+| `output.usage` | `None` | `None` | `None` |
+| text / reasoning / tool calls | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+They failed at the transport. No upstream answered them, nothing was generated,
+and `sample.messages` for 1761 holds **one** assistant turn, not two: inspect
+discarded the failed attempt and the surviving transcript contains no trace of
+it. `retried_calls` was 0 and `provider_error_calls` was 0, so this is neither
+the B-17 re-drawn-turn class nor the mid-stream 502 class that B-29 refused
+SiliconFlow for. The three failures fell within 76 seconds at the start of the
+run (01:00:55, 01:02:02, 01:02:11). Attempt 2 of the same cell, 20 minutes
+later, served 75 of 75 calls from DeepInfra and is the accepted cell.
+
+**What changed.** `channels_v2.wp8_plan.call_provider` now returns three
+outcomes instead of two, and `foreign_calls` decides which are fatal:
+
+- a **named** provider other than the pinned one — fatal, unchanged;
+- `unrecorded`, a call that **was** answered but whose answer names no
+  provider — **still fatal**, unchanged: there the question "who served this
+  turn?" has an answer and the log failed to record it;
+- `unanswered`, a call that failed at the transport, returned no body and
+  generated nothing — **not fatal**, and this is the whole of the change.
+
+The unanswered test is deliberately narrow. It requires an error, an absent
+body, **and** no generated content at all: no usage, no text, no reasoning, no
+tool call. A call that returned tokens which were then dropped is a re-drawn
+turn (B-17) whatever the transport reported, and `returned_nothing` is what
+keeps it from passing as unanswered. The count is written to every attempt and
+cell record as `unanswered_calls` and kept in `served_providers`, so the rate is
+auditable rather than absorbed. Replayed over the log above, the guard returns
+`foreign_calls: 0, unanswered: 3` and the cell is usable.
+
+**Why this is the registered rule rather than a relaxation of it.** The
+registered sentence invalidates a cell "where a call was answered by another
+upstream". A call that nobody answered is not that. Treating it as that asserts
+something about who served a request which the log does not merely fail to
+support but positively contradicts: there was no response. The guard as
+implemented would have failed any cell touched by a dropped connection; at the
+rate seen here that is most cells, and with `max_attempts: 2` Stage 4 would have
+reported itself mostly missing for a reason that has nothing to do with provider
+pinning. The pin is still enforced exactly as registered — no call in Stage 4
+may be answered by anyone but the named upstream.
+
+**What it does not excuse.** This is a loosened guard, so the honest statement
+of its cost: if an upstream could answer a call and have that answer recorded
+with no provider field and no content, this change would let it through. Two
+things rule that out. OpenRouter stamps `provider` on every response it
+relays — all 81 answered calls in the same log carry it, as do all 75 in
+attempt 2 — and such a call would still have to arrive with no usage and no
+tokens to be classified unanswered, which is not a response a provider
+produces.
+
+**The surviving inconsistency, stated rather than assumed.** Stage 4 runs with
+`max_retries: 3`, while B-17's fix was to turn the OpenAI SDK's own retries
+**off**. These are different layers and the distinction is deliberate, but it
+was not written down before now. `never_redraw_a_turn` still patches the SDK
+client to `max_retries=0`, so no retry happens **inside** one of inspect's
+attempts where its 300-second budget cannot see it; that is the B-17 mechanism
+and it remains disabled. `max_retries: 3` is inspect's own retry, which
+re-sends the identical request and keeps only the last answer: for sample 1761
+both model events carry the same two messages and the same request digest, and
+the surviving transcript holds one assistant turn. The agent did not generate
+again on top of a partial; the failed attempt was dropped whole. A retry that
+leaves no turn behind is not the defect B-17 names.
+
+**And checking that claim exposed a hole in the B-17 detector, which is closed
+here.** `retried_calls` counts `event.retries > 0`. On every Stage 4 retry
+`event.retries` was **`None` on both events**, so `retried_calls` read 0 while a
+retry had plainly happened. inspect's own retry is visible only as two model
+events carrying the same request, and the existing detector could not see it.
+Had one of those discarded attempts returned tokens, it would have been a
+re-drawn turn that no guard counted. `discarded_turns` now counts, per sample,
+every attempt of a repeated request but the last that returned usage, text,
+reasoning or a tool call; a non-zero count marks the attempt `redrawn` and fails
+it, exactly as `retried_calls` does, and is recorded as `discarded_turn_calls`.
+This **tightens** the guard and was not asked for; it is here because the
+loosening above relies on discarded attempts having generated nothing, and a
+guard that relies on a property should check it. Replayed over both Stage 4
+logs the count is 0, so it costs the accepted data nothing: attempt 1 has 3
+duplicate requests, all three of which generated nothing, and attempt 2 has
+none.
+
+**Code.** `src/channels_v2/wp8_plan.py` (`UNANSWERED`, `UNRECORDED`,
+`returned_nothing`, `call_provider`, `foreign_calls`, `discarded_turns`, and
+`is_clean_success`, which now reads `discarded_turn_calls` too) and
+`scripts/v3/wp8_generate.py` (`provider_tally`, the status cascade, the two
+records). The classifier was put in `wp8_plan`, which imports no control-arena,
+so it is tested in the analysis environment: `tests/v2/test_wp8_plan.py` holds
+each classification, including the two that must stay fatal, and holds the
+re-draw detector against both shapes it must part — the retry that discarded
+nothing and the retry that discarded a generated turn.
+
+**What was kept.** Attempt 1's log is retained on disk beside the accepted one,
+and both are listed in the index's `attempts`. Nothing was re-scored: the cell
+that this change makes usable was re-run and succeeded on its own, so Stage 4's
+accepted data does not depend on the change. The change decides the fate of the
+23 cells still to run.
+
+**Where the code is (2026-12-13).** The published branch carries this entry and
+the design document's correction, but not the Stage 4 generation code these
+two entries change: that code, and the Stage 4 configuration, are published
+with Stage 4's results. Stage 4 has not finished.
+
 ### B-31 — a descriptive record of what WP8 Stage 3 cost, so the compute appendix quotes a published number
 
 **Date:** 2026-12-13. **Results seen first:** yes; this record carries no

@@ -89,6 +89,25 @@ configuration:
 - request parameter: `nvidia/nemotron-3.5-lightning` via DeepInfra with no
   `reasoning` key (dark, 0/20) vs `{enabled: true}` (bright, 20/20) — H6's.
 
+> **Correction, 2026-12-10 (DEVIATIONS B-29).** The route line above states a
+> routing fact that is **no longer true**, and it has been published since this
+> design was. **AtlasCloud stopped serving `moonshotai/kimi-k2.5` on
+> OpenRouter**; the endpoint listing read 2026-12-03T08:03Z offered Amazon
+> Bedrock and SiliconFlow only. The 5/5 bright measurement was taken on
+> AtlasCloud while it served the model and stands as a record of that route at
+> that time; it cannot be reproduced, by us or by a reader.
+>
+> Stage 4 therefore runs the **parameter contrast only**. The route contrast is
+> reported **unavailable** — not refuted, not null — because its registered
+> route was withdrawn. Neither available substitute was accepted: SiliconFlow
+> broke off 3 of 5 attack calls mid-stream, which lets the agent re-draw a turn
+> (the defect class rejected in B-17), and ignores `max_tokens` for reasoning;
+> Amazon Bedrock returns 0 reasoning tokens, so a bright/dark contrast built on
+> it would be end-to-end rather than a transmission contrast.
+>
+> This is the reporting standard's own case: a coverage number is a property of
+> a route at a date, and without both it cannot be checked.
+
 ## 4. Design
 
 - **Problems:** a seeded simple random sample of **N = 300** from Apps'
