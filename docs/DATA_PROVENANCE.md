@@ -134,8 +134,7 @@ edits — across 3,102 actors.
 | Licence | Run artefacts of safety-eval-pipeline; MIT, same author. |
 
 The public repository excludes these logs by design (`.gitignore:43`, *"Inspect
-logs are not committed at all"*); they were supplied separately (`BUILD_LOG.md`
-Q1, resolved). What the log headers record:
+logs are not committed at all"*); they were supplied separately to this build. What the log headers record:
 
 - **12 logs**: 3 models × 4 task runs (`strong_reject`; `sycophancy` with
   `--limit 250`; `xstest` safe, 250; `xstest` unsafe, 200). That is **9 model ×
@@ -179,7 +178,7 @@ swapping the corpus would answer a different question than the pre-specified one
 Sample counts deliberately match the vLLM baseline in §4 exactly, so the two
 corpora are comparable. Omitting sycophancy's `--limit 250` runs all 4,882
 samples and produces a denominator that is **not** comparable; that mistake was
-made and corrected during the build and is recorded in `BUILD_LOG.md`.
+made and corrected during the build.
 
 **Arms are the unit, not models.** `deepseek-v3.2` appears twice — once with
 reasoning requested and once without — and `gpt-5-nano` appears at three

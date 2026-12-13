@@ -59,7 +59,7 @@ Reported briefly: a long-horizon check (disclosure does not decay to step 58; n=
 suggestive) and a **pre-specified** (not independently registered) peer-objection study
 that returns a bounded null. Everything else — the vLLM baseline, the Mythos incident
 transcript, the full agentic-family tables, the model-selection screen — is appendix,
-kept in the untracked `.other-experiments/`. The scoped results are in
+not published in this repository. The scoped results are in
 [`results/RESULTS_SUMMARY.md`](results/RESULTS_SUMMARY.md).
 
 We did **not** obtain an independent pre-registration (the OSF timestamp could not be
@@ -269,8 +269,8 @@ from the agent corpus at all.
 
 Six corpora were measured (23,541 assistant turns), never pooled. The paper focuses on
 three of them; the tracked `results/` holds the reasoning-sweep record, the qwen3 monitor
-experiment and the long-horizon arm, and the other corpora are kept in the untracked
-`.other-experiments/` as appendix material. **No corpus text is committed to this repository.** Only counts, rates, figures
+experiment and the long-horizon arm, and the other corpora are not published in this
+repository. **No corpus text is committed to this repository.** Only counts, rates, figures
 and the records. Full detail, including how each was obtained and what may be
 published from it, is in [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md).
 
@@ -284,8 +284,7 @@ published from it, is in [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md).
   `scripts/verify_citations.py`, which exits non-zero on a mismatch.
 - **Missing numbers stay missing.** A code with no examples in the control has
   *undefined* recall, not zero. An errored sample is reported, not quietly
-  dropped. `results/RESULTS_SUMMARY.md` has the scoped results (the full
-  internal write-up is private in `.research-plan/`), including the numbers that do **not**
+  dropped. `results/RESULTS_SUMMARY.md` has the scoped results, including the numbers that do **not**
   exist and why.
 - **Human labels are the gold standard.** No LLM produces a label used to
   validate anything. The annotator kit is `coder-kit/` on the `main` branch,

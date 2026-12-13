@@ -39,8 +39,8 @@ published one.
 
 ## What is NOT here any more
 
-v1's rendered figures (`figures/`, `figures_paper/`) were moved to
-`.other-experiments/v1-figures/` on 2026-11-08. They are outputs rather than
+v1's rendered figures (`figures/`, `figures_paper/`) were removed from
+this repository on 2026-11-08. They are outputs rather than
 records — `scripts/make_paper_figures.py` regenerates them from the records
 above — and they describe v1's numbers, several of which v2 has since
 corrected in interpretation (`prereg/DEVIATIONS.md`, the correction record in

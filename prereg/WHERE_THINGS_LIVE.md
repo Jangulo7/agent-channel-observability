@@ -63,7 +63,9 @@ records, which are here and are hashed.
 
 | `RESEARCH_LOG.md`, `.paper/audit/audit.md`, `.paper/audit/audit2.md`, `.paper/audit/QUESTIONS.md` | Cited by four entries in `DEVIATIONS.md` as where an audit was written up or where the author's answers were recorded. Kept local by author decision (2026-11-22): the published branch carries what a reviewer needs to check the paper, not the working notebook or the manuscript. The deviation entries are not edited to remove the citation, because each one is a dated record of when a decision was made and on what basis — what the entry itself says is the evidence, and it is published here in full. |
 
-| `.research-plan/ANALYSIS_PLAN_not_registered.md`, `.research-plan/SPEC_agent_channel_observability_v5.md`, `.research-plan/RESULTS_SUMMARY_full.md`, `.research-plan/conclusions.md` | v1's working directory, kept local. The first is the one that matters to a reader: `src/channels/codebook.py` cites it for the fact that v1's analysis plan was committed before any label existed but **was never independently registered** — which is exactly why C1-C3 are reported as pre-specified rather than pre-registered. The claim does not rest on the file: `README.md` states it in its own words -- a "**pre-specified** (not independently registered)" study, reported as such and claiming no pre-registration -- and v1's failed registration attempt is recorded in `BUILD_LOG.md`. The other three are a spec, a results summary and a conclusions note, all superseded by what is published here. |
+| `BUILD_LOG.md` | v1's build log: the working notebook of the v1 build sessions, including open questions to the author. Removed from the published branch on 2026-12-13 by author decision, for the same reason as the row above: this repository carries what a reviewer needs to check the paper, not working notes. `DEVIATIONS.md` still names it, and is not edited. It remains in this repository's git history. |
+
+| `.research-plan/ANALYSIS_PLAN_not_registered.md`, `.research-plan/SPEC_agent_channel_observability_v5.md`, `.research-plan/RESULTS_SUMMARY_full.md`, `.research-plan/conclusions.md` | v1's working directory, kept local. The first is the one that matters to a reader: `src/channels/codebook.py` cites it for the fact that v1's analysis plan was committed before any label existed but **was never independently registered** — which is exactly why C1-C3 are reported as pre-specified rather than pre-registered. The claim does not rest on the file: `README.md` states it in its own words -- a "**pre-specified** (not independently registered)" study, reported as such and claiming no pre-registration -- and v1's failed registration attempt is recorded in v1's build log (below). The other three are a spec, a results summary and a conclusions note, all superseded by what is published here. |
 
 ## Paths that resolve to nothing on purpose
 
@@ -94,10 +96,9 @@ These are not broken references and must not be "fixed":
 - `src/safety_eval/stats.py` — a path in the **upstream** project
   `safety-eval-pipeline`, named in `src/channels/_vendored_stats.py` to say
   where the vendored helpers came from.
-- `docs/PREREGISTRATION.md` and other paths in `BUILD_LOG.md` — the build log is
-  append-only history. `docs/PREREGISTRATION.md` was untracked on purpose, so
-  that C1-C3 are reported as pre-specified rather than registered; the log
-  records that decision and the state before it.
+- `docs/PREREGISTRATION.md` in DEVIATIONS — untracked on purpose, so that
+  C1-C3 are reported as pre-specified rather than registered; v1's build log
+  recorded that decision and the state before it.
 
 ## Records are not edited to tidy a path
 

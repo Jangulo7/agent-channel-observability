@@ -40,7 +40,7 @@ PATH_RE = re.compile(
 #: reference to `DATASHEET.md` resolve at the root, where it does not live.
 EXTRA_PATH_RE = re.compile(
     r"(?<![\w/.-])(\.(?:paper|research-plan)/[A-Za-z0-9_./*-]+"
-    r"|RESEARCH_LOG\.md|ZENODO_TODO\.md)"
+    r"|RESEARCH_LOG\.md|BUILD_LOG\.md|ZENODO_TODO\.md)"
 )
 
 TEXT_SUFFIXES = {".md", ".py", ".json", ".yaml", ".yml", ".txt", ".cff", ".toml"}

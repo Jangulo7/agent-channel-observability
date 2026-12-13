@@ -1,8 +1,8 @@
 # Results summary (scoped)
 
 The three findings the paper reports, plus the two short items. Every number is produced
-from the committed records by the named script; the full internal write-up (all six
-corpora, every arm) is kept privately in `.research-plan/RESULTS_SUMMARY_full.md`.
+from the committed records by the named script; the results for all six
+corpora and every arm are not published here.
 
 **On pre-registration.** We wrote and git-committed the C1–C3 decision rules before any
 label existed (commit `ae377b0`; order is provable from history) but obtained no
@@ -122,4 +122,4 @@ Records: `observability_record_reasoning.json` (finding 1), `monitor_experiment/
 figures) and the per-arm reasoning figures. `ruff` and `mypy --strict` clean; `uv run
 pytest -q` passes; `channels gate` exits non-zero (the demonstration). The other corpora
 (vLLM baseline, Mythos, agentic/ctf/osbench, the model-selection screen) are appendix
-material in `.other-experiments/`.
+material, not published in this repository.

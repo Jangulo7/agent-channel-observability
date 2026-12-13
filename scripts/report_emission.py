@@ -1,7 +1,7 @@
 """Print the emission tables for a log directory, in Markdown.
 
-Used to keep RESULTS_SUMMARY.md and BUILD_LOG.md honest: every figure in those
-documents is pasted from this script's output rather than typed by hand, so a
+Used to keep RESULTS_SUMMARY.md honest: every figure in that
+document is pasted from this script's output rather than typed by hand, so a
 number cannot drift from the corpus it claims to describe.
 
     uv run python scripts/report_emission.py --logs data/inspect-runs-reasoning
