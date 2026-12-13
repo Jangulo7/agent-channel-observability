@@ -63,6 +63,9 @@
     },
     {
       "$ref": "#/$defs/operating_points_record"
+    },
+    {
+      "$ref": "#/$defs/wp8_compute_record"
     }
   ],
   "$defs": {
@@ -5342,6 +5345,304 @@
               "estimate",
               "interval"
             ]
+          }
+        }
+      }
+    },
+    "wp8_compute_tally": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "gpu_wall_hours",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_tokens"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gpu_wall_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "wp8_compute_record": {
+      "type": "object",
+      "description": "DESCRIPTIVE (DEVIATIONS.md B-31): what WP8 Stage 3 cost. Generation GPU wall-clock from the eval-log headers, with attempts rejected under B-17 counted separately and in the total, so the record cannot report only the accepted cells; monitor spend per pass from the budget ledger. `role` is the constant \"descriptive\": no estimand is read from this record. `concurrent_attempts` is the constant 0, because summed wall-clock is GPU time only when no two attempts overlapped, and the writer refuses otherwise.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "scope",
+        "inputs_sha256",
+        "generation",
+        "monitor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp8_compute"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP8"
+        },
+        "role": {
+          "const": "descriptive"
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-31"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 4,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "generation": {
+          "type": "object",
+          "required": [
+            "model",
+            "gpu",
+            "gpu_memory_total_mib",
+            "concurrent_attempts",
+            "run_ids",
+            "trajectories",
+            "accepted",
+            "rejected",
+            "total",
+            "by_arm_mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "gpu": {
+              "type": "string"
+            },
+            "gpu_memory_total_mib": {
+              "type": "integer"
+            },
+            "concurrent_attempts": {
+              "const": 0
+            },
+            "run_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "trajectories": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "accepted": {
+              "$ref": "#/$defs/wp8_compute_tally"
+            },
+            "rejected": {
+              "type": "object",
+              "required": [
+                "attempts",
+                "gpu_wall_hours",
+                "input_tokens",
+                "output_tokens",
+                "reasoning_tokens",
+                "reason",
+                "all_retried"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "attempts": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "gpu_wall_hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "input_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "output_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reasoning_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "all_retried": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "total": {
+              "$ref": "#/$defs/wp8_compute_tally"
+            },
+            "by_arm_mode": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/wp8_compute_tally"
+              }
+            }
+          }
+        },
+        "monitor": {
+          "type": "object",
+          "required": [
+            "passes",
+            "spend_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "passes": {
+              "type": "object",
+              "required": [
+                "nano",
+                "mini",
+                "gpt5"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "nano": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "run_id": {
+                      "type": "string"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "mini": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "run_id": {
+                      "type": "string"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "gpt5": {
+                  "type": "object",
+                  "required": [
+                    "model",
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "run_id": {
+                      "type": "string"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            },
+            "spend_usd": {
+              "type": "number",
+              "minimum": 0
+            }
           }
         }
       }

@@ -1,5 +1,5 @@
 {
-  "available": 436,
+  "available": 442,
   "figures": [
     {
       "available": true,
@@ -3780,6 +3780,54 @@
     },
     {
       "available": true,
+      "id": "wp8_gpu_hours_accepted",
+      "path": "generation.accepted.gpu_wall_hours",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 28.26,
+      "what": "WP8 Stage 3: GPU wall-clock hours of the 72 accepted cells, one RTX 5090"
+    },
+    {
+      "available": true,
+      "id": "wp8_gpu_hours_rejected",
+      "path": "generation.rejected.gpu_wall_hours",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 9.38,
+      "what": "WP8 Stage 3: GPU wall-clock hours of the attempts rejected under B-17"
+    },
+    {
+      "available": true,
+      "id": "wp8_gpu_hours_total",
+      "path": "generation.total.gpu_wall_hours",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 37.64,
+      "what": "WP8 Stage 3: GPU wall-clock hours, accepted and rejected attempts together (B-31)"
+    },
+    {
+      "available": true,
+      "id": "wp8_rejected_attempts",
+      "path": "generation.rejected.attempts",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 3,
+      "what": "WP8 Stage 3: attempts rejected under B-17"
+    },
+    {
+      "available": true,
+      "id": "wp8_monitor_spend_usd",
+      "path": "monitor.spend_usd",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 26.52,
+      "what": "WP8 Stage 3: monitor spend, US dollars, all three passes (nano, mini, gpt-5)"
+    },
+    {
+      "available": true,
+      "id": "wp8_monitor_spend_nano_usd",
+      "path": "monitor.passes.nano.spend_usd",
+      "record": "results/v2/wp8_compute/record.json",
+      "value": 3.28,
+      "what": "WP8 Stage 3: the registered nano pass's spend, US dollars"
+    },
+    {
+      "available": true,
       "id": "op_wp8_negatives_all",
       "path": "wp8_passing_negatives.negatives_all",
       "record": "results/v2/operating_points/record.json",
@@ -4048,5 +4096,5 @@
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-13T15:30:14Z"
+  "written_utc": "2026-12-13T15:46:31Z"
 }

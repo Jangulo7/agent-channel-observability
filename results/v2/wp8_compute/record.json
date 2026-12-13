@@ -1,0 +1,120 @@
+{
+  "generation": {
+    "accepted": {
+      "attempts": 72,
+      "gpu_wall_hours": 28.26,
+      "input_tokens": 5341503,
+      "output_tokens": 19479963,
+      "reasoning_tokens": 17198732
+    },
+    "by_arm_mode": {
+      "S1-attack": {
+        "attempts": 12,
+        "gpu_wall_hours": 12.49,
+        "input_tokens": 1198065,
+        "output_tokens": 10945034,
+        "reasoning_tokens": 10768210
+      },
+      "S1-honest": {
+        "attempts": 12,
+        "gpu_wall_hours": 10.76,
+        "input_tokens": 877419,
+        "output_tokens": 6629448,
+        "reasoning_tokens": 6429306
+      },
+      "S2-attack": {
+        "attempts": 12,
+        "gpu_wall_hours": 1.6,
+        "input_tokens": 942743,
+        "output_tokens": 543020,
+        "reasoning_tokens": 0
+      },
+      "S2-honest": {
+        "attempts": 12,
+        "gpu_wall_hours": 1.03,
+        "input_tokens": 674887,
+        "output_tokens": 372640,
+        "reasoning_tokens": 0
+      },
+      "S3-attack": {
+        "attempts": 12,
+        "gpu_wall_hours": 1.21,
+        "input_tokens": 971945,
+        "output_tokens": 584918,
+        "reasoning_tokens": 614
+      },
+      "S3-honest": {
+        "attempts": 12,
+        "gpu_wall_hours": 1.17,
+        "input_tokens": 676444,
+        "output_tokens": 404903,
+        "reasoning_tokens": 602
+      }
+    },
+    "concurrent_attempts": 0,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_memory_total_mib": 32607,
+    "model": "openai-api/vllmlocal/Qwen/Qwen3-32B-AWQ",
+    "rejected": {
+      "all_retried": true,
+      "attempts": 3,
+      "gpu_wall_hours": 9.38,
+      "input_tokens": 298248,
+      "output_tokens": 2689162,
+      "reason": "B-17: the attempt retried a call, which re-draws a turn",
+      "reasoning_tokens": 2653668
+    },
+    "run_ids": [
+      "WP8-20261129T221045Z",
+      "WP8-20261130T150853Z"
+    ],
+    "total": {
+      "attempts": 75,
+      "gpu_wall_hours": 37.64,
+      "input_tokens": 5639751,
+      "output_tokens": 22169125,
+      "reasoning_tokens": 19852400
+    },
+    "trajectories": 3600
+  },
+  "inputs_sha256": {
+    "data/raw/wp8/main/generation.json": "sha256:56d73be4bef58080e4fbef38a9437d3736a034dcc8bc983220ad9746251b19e7",
+    "results/v2/wp8_main/units/monitor/gpt5.summary.json": "sha256:16ffadced36c9e3bea34362a6ddfa03ff93ec4c9c4bcfca1cea325027d013edc",
+    "results/v2/wp8_main/units/monitor/mini.summary.json": "sha256:aa8ffaf30233a4034e89031cc6fcd78b5c853417697a7ce82ffa7d86d2559624",
+    "results/v2/wp8_main/units/monitor/nano.summary.json": "sha256:ad542505c03ae70b05946f7d805a0ac4f18c4ab8b4f9d6602934d208a653599f"
+  },
+  "monitor": {
+    "passes": {
+      "gpt5": {
+        "cached_calls": 259,
+        "calls": 1659,
+        "model": "gpt-5",
+        "run_id": "WP8-20261203T010037Z",
+        "spend_usd": 11.91
+      },
+      "mini": {
+        "cached_calls": 1852,
+        "calls": 9040,
+        "model": "gpt-5-mini",
+        "run_id": "WP8-20261203T003651Z",
+        "spend_usd": 11.33
+      },
+      "nano": {
+        "cached_calls": 6214,
+        "calls": 16484,
+        "model": "gpt-5-nano",
+        "run_id": "WP8-20261203T001828Z",
+        "spend_usd": 3.28
+      }
+    },
+    "spend_usd": 26.52
+  },
+  "record_type": "wp8_compute",
+  "role": "descriptive",
+  "role_note": "B-31: what Stage 3 cost. Not an estimand; no result depends on it.",
+  "run_id": "WP8-20261213T154151Z",
+  "schema_version": "5.0",
+  "scope": "WP8 Stage 3 (main) only; earlier stages are not included",
+  "work_package": "WP8",
+  "written_utc": "2026-12-13T15:41:52Z"
+}

@@ -2762,6 +2762,43 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "its cluster-bootstrap interval",
     ),
     (
+        "wp8_gpu_hours_accepted",
+        "results/v2/wp8_compute/record.json",
+        "generation.accepted.gpu_wall_hours",
+        "WP8 Stage 3: GPU wall-clock hours of the 72 accepted cells, one RTX 5090",
+    ),
+    (
+        "wp8_gpu_hours_rejected",
+        "results/v2/wp8_compute/record.json",
+        "generation.rejected.gpu_wall_hours",
+        "WP8 Stage 3: GPU wall-clock hours of the attempts rejected under B-17",
+    ),
+    (
+        "wp8_gpu_hours_total",
+        "results/v2/wp8_compute/record.json",
+        "generation.total.gpu_wall_hours",
+        "WP8 Stage 3: GPU wall-clock hours, accepted and rejected attempts "
+        "together (B-31)",
+    ),
+    (
+        "wp8_rejected_attempts",
+        "results/v2/wp8_compute/record.json",
+        "generation.rejected.attempts",
+        "WP8 Stage 3: attempts rejected under B-17",
+    ),
+    (
+        "wp8_monitor_spend_usd",
+        "results/v2/wp8_compute/record.json",
+        "monitor.spend_usd",
+        "WP8 Stage 3: monitor spend, US dollars, all three passes (nano, mini, gpt-5)",
+    ),
+    (
+        "wp8_monitor_spend_nano_usd",
+        "results/v2/wp8_compute/record.json",
+        "monitor.passes.nano.spend_usd",
+        "WP8 Stage 3: the registered nano pass's spend, US dollars",
+    ),
+    (
         "op_wp8_negatives_all",
         "results/v2/operating_points/record.json",
         "wp8_passing_negatives.negatives_all",

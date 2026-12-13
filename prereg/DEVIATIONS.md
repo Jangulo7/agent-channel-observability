@@ -3124,3 +3124,37 @@ without a new call.
 its AUC, and requires the WP8 block. `record_schema_v5.json` is a frozen
 artefact, so its new digest is written to `prereg/frozen.json` under this entry,
 as B-20 and B-22 did; no other frozen file changed.
+
+### B-31 — a descriptive record of what WP8 Stage 3 cost, so the compute appendix quotes a published number
+
+**Date:** 2026-12-13. **Results seen first:** yes; this record carries no
+estimand and decides nothing.
+
+**Why.** The manuscript's compute appendix must state WP8's GPU time and monitor
+spend. Both existed only in files that are not published: the eval-log headers
+under `data/raw/wp8/main/` and `results/v2/budget_ledger.jsonl`. A number the
+paper quotes has to resolve from a committed record.
+
+**What is computed.** `scripts/v3/wp8_compute.py` →
+`results/v2/wp8_compute/record.json`:
+
+- **Generation:** wall-clock from every attempt's eval-log header, on one RTX
+  5090. Attempts ran one after another; the script refuses to write if any two
+  overlap, because summed wall-clock would then double-count the GPU.
+- **Accepted and rejected are both counted.** 72 accepted cells took 28.26 h;
+  3 attempts rejected under B-17 (each retried a call) took a further 9.38 h,
+  so Stage 3 occupied the GPU for 37.64 h. The earlier compute estimate for
+  option 3 used the accepted figure only, which understates the cost by a
+  quarter.
+- **Monitor:** per pass, the ledger's `cost_usd` summed over the run id the
+  published pass summary names: nano USD 3.28, mini USD 11.33, gpt-5 USD 11.91,
+  total USD 26.52. Cache hits count as zero, so this is what was paid.
+- **Scope:** Stage 3 only. Smoke, pilot and reminder stages are not included.
+- **Check:** `--check` re-derives the record, but only where the eval logs and
+  ledger are present, since neither is published.
+
+**Schema.** A new branch, `wp8_compute_record`, pins `role` to "descriptive",
+pins `concurrent_attempts` to 0 and requires the rejected attempts beside the
+accepted ones. `record_schema_v5.json` is a frozen artefact, so its new digest
+is written to `prereg/frozen.json` under this entry, as B-20, B-22 and B-28
+did; no other frozen file changed.

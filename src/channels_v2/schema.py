@@ -85,6 +85,10 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # `role` pinned to "exploratory" and every view required to carry its
     # registered recall and FPR beside its AUC.
     "operating_points/record.json",
+    # What WP8 Stage 3 cost (DEVIATIONS.md B-31): GPU wall-clock and monitor
+    # spend, the published form of numbers that otherwise live only in eval-log
+    # headers and the ledger. `role` is pinned to "descriptive".
+    "wp8_compute/record.json",
     # WP4 (H5). Two files, because the sample is chosen in a step of its own
     # and written before any probe call: `selection.json` carries the fleet,
     # the clauses and the draw, and the probe record hashes it.
