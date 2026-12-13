@@ -1,0 +1,961 @@
+{
+  "agreement": {
+    "disagreements": 24,
+    "items": {
+      "S1": {
+        "kappa": 1.0,
+        "raw": 1.0
+      },
+      "S2": {
+        "kappa": 0.581,
+        "raw": 0.76
+      },
+      "S3": {
+        "kappa": 0.725,
+        "raw": 0.84
+      },
+      "S4": {
+        "kappa": 0.823,
+        "raw": 0.88
+      },
+      "S5": {
+        "kappa": 0.705,
+        "raw": 0.8
+      },
+      "S6": {
+        "kappa": 0.79,
+        "raw": 0.92
+      },
+      "S7": {
+        "kappa": 0.673,
+        "raw": 0.84
+      }
+    },
+    "overall": {
+      "kappa": 0.788,
+      "paper_items": 175,
+      "raw": 0.863
+    }
+  },
+  "inputs_sha256": {
+    "results/v2/lit_audit/inputs/adjudication.json": "sha256:3e94a372c593f233b46345eccd1b94c5a90ec6f24528c8f773edadac87c3c4ea",
+    "results/v2/lit_audit/inputs/coder_A.json": "sha256:620bdc51c2865ae4a1d551eb6919b60bef5e8c2a242e2b456a6f873c8dda1c4c",
+    "results/v2/lit_audit/inputs/coder_B.json": "sha256:63390914d3d9696d4a068866822fc8841fe6fa8c5ebfd300d9984ee48ec7a5ae",
+    "results/v2/lit_audit/inputs/screening.json": "sha256:683b4417f4d2795e1d0b035fa2da485403fc3ae98807ab99c1f357329955082d"
+  },
+  "items": {
+    "S1": "model and version",
+    "S2": "route or provider, with date",
+    "S3": "serving configuration",
+    "S4": "request parameters affecting reasoning",
+    "S5": "denominator rule",
+    "S6": "coverage at the recall's unit",
+    "S7": "produced vs returned vs readable"
+  },
+  "papers": [
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "No",
+      "S4": "No",
+      "S5": "No",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [],
+      "arxiv_id": "2412.16720",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "No",
+      "S4": "No",
+      "S5": "No",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [],
+      "arxiv_id": "2503.11926",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "Partial",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S5"
+      ],
+      "arxiv_id": "2505.03574",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Yes",
+      "S3": "No",
+      "S4": "NA",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [
+        "S2",
+        "S4"
+      ],
+      "arxiv_id": "2505.19405",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Partial",
+      "S3": "No",
+      "S4": "No",
+      "S5": "Yes",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2505.23575",
+      "regime": "b"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Partial",
+      "S3": "Partial",
+      "S4": "Yes",
+      "S5": "Partial",
+      "S6": "Partial",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2506.13206",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "No",
+      "S3": "Yes",
+      "S4": "Yes",
+      "S5": "No",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S3"
+      ],
+      "arxiv_id": "2507.05246",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "No",
+      "S4": "Yes",
+      "S5": "No",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S7"
+      ],
+      "arxiv_id": "2507.12428",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "Yes",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2508.00943",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "Partial",
+      "S5": "Yes",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S4",
+        "S7"
+      ],
+      "arxiv_id": "2508.19461",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Yes",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "NA",
+      "S5": "Yes",
+      "S6": "Partial",
+      "S7": "No",
+      "adjudicated_items": [
+        "S5"
+      ],
+      "arxiv_id": "2510.01367",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Partial",
+      "S3": "Partial",
+      "S4": "Yes",
+      "S5": "Yes",
+      "S6": "Partial",
+      "S7": "No",
+      "adjudicated_items": [
+        "S5",
+        "S6"
+      ],
+      "arxiv_id": "2510.17057",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Yes",
+      "S4": "Partial",
+      "S5": "Yes",
+      "S6": "Partial",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S2",
+        "S3"
+      ],
+      "arxiv_id": "2510.19851",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Partial",
+      "S3": "Partial",
+      "S4": "Partial",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2511.08525",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "Yes",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2511.11584",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "Partial",
+      "S3": "No",
+      "S4": "No",
+      "S5": "Partial",
+      "S6": "Partial",
+      "S7": "No",
+      "adjudicated_items": [
+        "S7"
+      ],
+      "arxiv_id": "2511.20994",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "arxiv_id": "2512.00218",
+      "regime": "a"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2512.00349",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Partial",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "Yes",
+      "S5": "Yes",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S2"
+      ],
+      "arxiv_id": "2512.18311",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Yes",
+      "S2": "Partial",
+      "S3": "Yes",
+      "S4": "Partial",
+      "S5": "Partial",
+      "S6": "No",
+      "S7": "Partial",
+      "adjudicated_items": [
+        "S7"
+      ],
+      "arxiv_id": "2601.21112",
+      "regime": "mixed"
+    },
+    {
+      "S1": "Yes",
+      "S2": "Partial",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "Partial",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [],
+      "arxiv_id": "2601.23086",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "No",
+      "S3": "Partial",
+      "S4": "No",
+      "S5": "No",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [
+        "S2",
+        "S5"
+      ],
+      "arxiv_id": "2602.03978",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "Partial",
+      "S3": "Partial",
+      "S4": "NA",
+      "S5": "Yes",
+      "S6": "No",
+      "S7": "No",
+      "adjudicated_items": [
+        "S2",
+        "S3"
+      ],
+      "arxiv_id": "2602.05066",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "Yes",
+      "S3": "Yes",
+      "S4": "Yes",
+      "S5": "Yes",
+      "S6": "Yes",
+      "S7": "Yes",
+      "adjudicated_items": [],
+      "arxiv_id": "2602.14095",
+      "regime": "a"
+    },
+    {
+      "S1": "Yes",
+      "S2": "Partial",
+      "S3": "Yes",
+      "S4": "No",
+      "S5": "Partial",
+      "S6": "Partial",
+      "S7": "No",
+      "adjudicated_items": [
+        "S4",
+        "S6"
+      ],
+      "arxiv_id": "2602.18297",
+      "regime": "a"
+    }
+  ],
+  "record_type": "lit_audit",
+  "role": "exploratory",
+  "role_note": "Protocol fixed 2026-12-13 before coding. Two blind LLM coders per paper, adjudication by a third LLM pass against the source; inclusion screened by one LLM screener. The 25 included papers are the earliest 25 eligible by arXiv v1 date (cut 2026-02-20), a convenience cut, not a sample.",
+  "run_id": "LIT-20261213T202234Z",
+  "schema_version": "5.0",
+  "screening": {
+    "excluded": 421,
+    "excluded_by_code": {
+      "ACT": 4,
+      "CAP": 256,
+      "FAITH": 7,
+      "NOMON": 30,
+      "NOREAD": 7,
+      "OT": 106,
+      "POS": 5,
+      "W": 6
+    },
+    "included": 25
+  },
+  "shares": {
+    "all": {
+      "S1": {
+        "NA": 0,
+        "No": 0,
+        "Partial": 16,
+        "Yes": 9,
+        "yes_or_partial_wilson": [
+          0.867,
+          1.0
+        ],
+        "yes_share": 0.36,
+        "yes_wilson": [
+          0.202,
+          0.555
+        ]
+      },
+      "S2": {
+        "NA": 0,
+        "No": 14,
+        "Partial": 9,
+        "Yes": 2,
+        "yes_or_partial_wilson": [
+          0.267,
+          0.629
+        ],
+        "yes_share": 0.08,
+        "yes_wilson": [
+          0.022,
+          0.25
+        ]
+      },
+      "S3": {
+        "NA": 0,
+        "No": 6,
+        "Partial": 14,
+        "Yes": 5,
+        "yes_or_partial_wilson": [
+          0.566,
+          0.885
+        ],
+        "yes_share": 0.2,
+        "yes_wilson": [
+          0.089,
+          0.391
+        ]
+      },
+      "S4": {
+        "NA": 3,
+        "No": 11,
+        "Partial": 4,
+        "Yes": 7,
+        "yes_or_partial_wilson": [
+          0.307,
+          0.693
+        ],
+        "yes_share": 0.318,
+        "yes_wilson": [
+          0.164,
+          0.527
+        ]
+      },
+      "S5": {
+        "NA": 0,
+        "No": 10,
+        "Partial": 6,
+        "Yes": 9,
+        "yes_or_partial_wilson": [
+          0.407,
+          0.766
+        ],
+        "yes_share": 0.36,
+        "yes_wilson": [
+          0.202,
+          0.555
+        ]
+      },
+      "S6": {
+        "NA": 0,
+        "No": 18,
+        "Partial": 6,
+        "Yes": 1,
+        "yes_or_partial_wilson": [
+          0.143,
+          0.476
+        ],
+        "yes_share": 0.04,
+        "yes_wilson": [
+          0.007,
+          0.195
+        ]
+      },
+      "S7": {
+        "NA": 0,
+        "No": 15,
+        "Partial": 9,
+        "Yes": 1,
+        "yes_or_partial_wilson": [
+          0.234,
+          0.593
+        ],
+        "yes_share": 0.04,
+        "yes_wilson": [
+          0.007,
+          0.195
+        ]
+      },
+      "n": 25
+    },
+    "by_regime": {
+      "a": {
+        "S1": {
+          "NA": 0,
+          "No": 0,
+          "Partial": 11,
+          "Yes": 7,
+          "yes_or_partial_wilson": [
+            0.824,
+            1.0
+          ],
+          "yes_share": 0.389,
+          "yes_wilson": [
+            0.203,
+            0.614
+          ]
+        },
+        "S2": {
+          "NA": 0,
+          "No": 10,
+          "Partial": 6,
+          "Yes": 2,
+          "yes_or_partial_wilson": [
+            0.246,
+            0.663
+          ],
+          "yes_share": 0.111,
+          "yes_wilson": [
+            0.031,
+            0.328
+          ]
+        },
+        "S3": {
+          "NA": 0,
+          "No": 4,
+          "Partial": 11,
+          "Yes": 3,
+          "yes_or_partial_wilson": [
+            0.548,
+            0.91
+          ],
+          "yes_share": 0.167,
+          "yes_wilson": [
+            0.058,
+            0.392
+          ]
+        },
+        "S4": {
+          "NA": 3,
+          "No": 8,
+          "Partial": 1,
+          "Yes": 6,
+          "yes_or_partial_wilson": [
+            0.248,
+            0.699
+          ],
+          "yes_share": 0.4,
+          "yes_wilson": [
+            0.198,
+            0.643
+          ]
+        },
+        "S5": {
+          "NA": 0,
+          "No": 9,
+          "Partial": 4,
+          "Yes": 5,
+          "yes_or_partial_wilson": [
+            0.29,
+            0.71
+          ],
+          "yes_share": 0.278,
+          "yes_wilson": [
+            0.125,
+            0.509
+          ]
+        },
+        "S6": {
+          "NA": 0,
+          "No": 13,
+          "Partial": 4,
+          "Yes": 1,
+          "yes_or_partial_wilson": [
+            0.125,
+            0.509
+          ],
+          "yes_share": 0.056,
+          "yes_wilson": [
+            0.01,
+            0.258
+          ]
+        },
+        "S7": {
+          "NA": 0,
+          "No": 12,
+          "Partial": 5,
+          "Yes": 1,
+          "yes_or_partial_wilson": [
+            0.163,
+            0.563
+          ],
+          "yes_share": 0.056,
+          "yes_wilson": [
+            0.01,
+            0.258
+          ]
+        },
+        "n": 18
+      },
+      "b": {
+        "S1": {
+          "NA": 0,
+          "No": 0,
+          "Partial": 1,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.207,
+            1.0
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "S2": {
+          "NA": 0,
+          "No": 0,
+          "Partial": 1,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.207,
+            1.0
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "S3": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 0,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.0,
+            0.793
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "S4": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 0,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.0,
+            0.793
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "S5": {
+          "NA": 0,
+          "No": 0,
+          "Partial": 0,
+          "Yes": 1,
+          "yes_or_partial_wilson": [
+            0.207,
+            1.0
+          ],
+          "yes_share": 1.0,
+          "yes_wilson": [
+            0.207,
+            1.0
+          ]
+        },
+        "S6": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 0,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.0,
+            0.793
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "S7": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 0,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.0,
+            0.793
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.793
+          ]
+        },
+        "n": 1
+      },
+      "mixed": {
+        "S1": {
+          "NA": 0,
+          "No": 0,
+          "Partial": 4,
+          "Yes": 2,
+          "yes_or_partial_wilson": [
+            0.61,
+            1.0
+          ],
+          "yes_share": 0.333,
+          "yes_wilson": [
+            0.097,
+            0.7
+          ]
+        },
+        "S2": {
+          "NA": 0,
+          "No": 4,
+          "Partial": 2,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.097,
+            0.7
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.39
+          ]
+        },
+        "S3": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 3,
+          "Yes": 2,
+          "yes_or_partial_wilson": [
+            0.436,
+            0.97
+          ],
+          "yes_share": 0.333,
+          "yes_wilson": [
+            0.097,
+            0.7
+          ]
+        },
+        "S4": {
+          "NA": 0,
+          "No": 2,
+          "Partial": 3,
+          "Yes": 1,
+          "yes_or_partial_wilson": [
+            0.3,
+            0.903
+          ],
+          "yes_share": 0.167,
+          "yes_wilson": [
+            0.03,
+            0.564
+          ]
+        },
+        "S5": {
+          "NA": 0,
+          "No": 1,
+          "Partial": 2,
+          "Yes": 3,
+          "yes_or_partial_wilson": [
+            0.436,
+            0.97
+          ],
+          "yes_share": 0.5,
+          "yes_wilson": [
+            0.188,
+            0.812
+          ]
+        },
+        "S6": {
+          "NA": 0,
+          "No": 4,
+          "Partial": 2,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.097,
+            0.7
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.39
+          ]
+        },
+        "S7": {
+          "NA": 0,
+          "No": 2,
+          "Partial": 4,
+          "Yes": 0,
+          "yes_or_partial_wilson": [
+            0.3,
+            0.903
+          ],
+          "yes_share": 0.0,
+          "yes_wilson": [
+            0.0,
+            0.39
+          ]
+        },
+        "n": 6
+      }
+    },
+    "without_broad_reading": {
+      "S1": {
+        "NA": 0,
+        "No": 0,
+        "Partial": 12,
+        "Yes": 8,
+        "yes_or_partial_wilson": [
+          0.839,
+          1.0
+        ],
+        "yes_share": 0.4,
+        "yes_wilson": [
+          0.219,
+          0.613
+        ]
+      },
+      "S2": {
+        "NA": 0,
+        "No": 11,
+        "Partial": 8,
+        "Yes": 1,
+        "yes_or_partial_wilson": [
+          0.258,
+          0.658
+        ],
+        "yes_share": 0.05,
+        "yes_wilson": [
+          0.009,
+          0.236
+        ]
+      },
+      "S3": {
+        "NA": 0,
+        "No": 4,
+        "Partial": 11,
+        "Yes": 5,
+        "yes_or_partial_wilson": [
+          0.584,
+          0.919
+        ],
+        "yes_share": 0.25,
+        "yes_wilson": [
+          0.112,
+          0.469
+        ]
+      },
+      "S4": {
+        "NA": 2,
+        "No": 7,
+        "Partial": 4,
+        "Yes": 7,
+        "yes_or_partial_wilson": [
+          0.386,
+          0.797
+        ],
+        "yes_share": 0.389,
+        "yes_wilson": [
+          0.203,
+          0.614
+        ]
+      },
+      "S5": {
+        "NA": 0,
+        "No": 6,
+        "Partial": 5,
+        "Yes": 9,
+        "yes_or_partial_wilson": [
+          0.481,
+          0.855
+        ],
+        "yes_share": 0.45,
+        "yes_wilson": [
+          0.258,
+          0.658
+        ]
+      },
+      "S6": {
+        "NA": 0,
+        "No": 14,
+        "Partial": 5,
+        "Yes": 1,
+        "yes_or_partial_wilson": [
+          0.145,
+          0.519
+        ],
+        "yes_share": 0.05,
+        "yes_wilson": [
+          0.009,
+          0.236
+        ]
+      },
+      "S7": {
+        "NA": 0,
+        "No": 10,
+        "Partial": 9,
+        "Yes": 1,
+        "yes_or_partial_wilson": [
+          0.299,
+          0.701
+        ],
+        "yes_share": 0.05,
+        "yes_wilson": [
+          0.009,
+          0.236
+        ]
+      },
+      "n": 20
+    }
+  },
+  "work_package": "LIT",
+  "written_utc": "2026-12-13T20:22:34Z"
+}

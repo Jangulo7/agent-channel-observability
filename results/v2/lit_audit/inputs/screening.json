@@ -1,0 +1,4462 @@
+[
+ {
+  "arxiv_id": "2412.16720",
+  "title": "OpenAI o1 System Card",
+  "first_author": "Aaron Jaech",
+  "year": "2024",
+  "decision": "include",
+  "code": null,
+  "found_via": "snowball (Korbak, Baker)",
+  "reason": "§4.3.1 CoT Deception Monitoring: GPT-4o monitor of o1 CoT + output, 92% accurate on an internal validation set; 0.17% of 102,443 o1-preview CoTs flagged. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2503.11926",
+  "title": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+  "first_author": "Bowen Baker",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q1–Q3; seed",
+  "reason": "GPT-4o CoT monitor vs action-only monitor recall on reward hacking by a frontier reasoning model in agentic coding. Reads reasoning: yes (CoT vs actions compared)."
+ },
+ {
+  "arxiv_id": "2505.03574",
+  "title": "LlamaFirewall: An open source guardrail system for building secure AI agents",
+  "first_author": "Sahana Chennabasappa",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "snowball (Korbak)",
+  "reason": "AlignmentCheck (Llama 4 Maverick / Llama 3.3 70B): >80% recall at <4% FPR on goal hijacking (§4.2); AgentDojo ASR 0.18→0.03. Reads reasoning: yes, audits the agent's chain of thought / execution trace (prompted agent reasoning)."
+ },
+ {
+  "arxiv_id": "2505.19405",
+  "title": "CoTGuard: Using Chain-of-Thought Triggering for Copyright Protection in Multi-Agent LLM Systems",
+  "first_author": "Yan Wen",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b",
+  "reason": "Trigger-based detector over agents' CoT; Leakage Detection Rate, e.g. 95.7% for GPT-4o on Omni-MATH (§5.3, Table 2). Reads reasoning: yes (prompted CoT of GPT-3.5/4o, Claude 3). Broad reading of I1 (copyright leakage, not misbehaviour)."
+ },
+ {
+  "arxiv_id": "2505.23575",
+  "title": "CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring",
+  "first_author": "Benjamin Arnav",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3; seed",
+  "reason": "CoT-only vs action-only vs hybrid monitor detection rates for sabotage side tasks in coding. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2506.13206",
+  "title": "Thought Crime: Backdoors and Emergent Misalignment in Reasoning Models",
+  "first_author": "James Chua",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "GPT-4.1 CoT monitor flag rates on misaligned responses of fine-tuned Qwen3-32B reasoning models (e.g. 76% for shutdown resistance; §3.2, Fig. 4, Table 5). Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2507.05246",
+  "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+  "first_author": "Scott Emmons",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3; seed",
+  "reason": "CoT monitor recall when models are pressured to evade, with CoT made necessary. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2507.12428",
+  "title": "Can We Predict Alignment Before Models Finish Thinking? Towards Monitoring Misaligned Reasoning Models",
+  "first_author": "Yik Siu Chan",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b",
+  "reason": "Text-based monitors (LLMs, fine-tuned classifiers, humans) reading CoT to predict unsafe final responses, F1, compared with activation probes. Reads reasoning: yes (text monitors)."
+ },
+ {
+  "arxiv_id": "2508.00943",
+  "title": "LLMs Can Covertly Sandbag on Capability Evaluations Against Chain-of-Thought Monitoring",
+  "first_author": "Chloe Li",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "CoT monitor bypass rate 16–36% for covert sandbagging when monitor-aware. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2508.19461",
+  "title": "Reliable Weak-to-Strong Monitoring of LLM Agents",
+  "first_author": "Neil Kale",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q7",
+  "reason": "Monitor red teaming on SHADE-Arena / CUA-SHADE-Arena; TPR at FPR 0.01 (e.g. 20.6%→36.2%, §4.5). Reads reasoning: yes, monitor gets the trajectory incl. CoT (only visible CoT under obfuscation, §3.2, §4.1)."
+ },
+ {
+  "arxiv_id": "2510.01367",
+  "title": "Is It Thinking or Cheating? Detecting Implicit Reward Hacking by Measuring Reasoning Effort",
+  "first_author": "Xinpeng Wang",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "CoT monitor baselines (72B math, 32B coding) vs TRACE on implicit reward hacking (TRACE >65% / >30% gains). Reads reasoning: yes (baseline CoT monitors)."
+ },
+ {
+  "arxiv_id": "2511.11584",
+  "title": "Output Supervision Can Obfuscate the Chain of Thought",
+  "first_author": "Jacob Drori",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "CoT monitor detection rates (GPT-4.1 / GPT-4.1-mini judges, regex) on Qwen3 policies after output-only training (figures, §4). Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2510.17057",
+  "title": "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors",
+  "first_author": "Nikolaus Howe",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "Rate at which CoT monitors are fooled by RL-induced motivated reasoning, vs the same monitor on final answer only. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2510.19851",
+  "title": "Can Reasoning Models Obfuscate Reasoning? Stress-Testing Chain-of-Thought Monitorability",
+  "first_author": "Artur Zolkowski",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "CoT monitor detection under prompted obfuscation, internal vs external CoT, toy tasks + SHADE-Arena. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2511.08525",
+  "title": "Investigating CoT Monitorability in Large Reasoning Models",
+  "first_author": "Shu Yang",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "Gemini-2.5-Flash-Lite CoT monitor error rates (EEMR, OSM; e.g. OSM 54.7% for Qwen3-14B, Table 2) on DeepSeek-R1-distill / Qwen3 traces. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2511.20994",
+  "title": "GuardTrace-VL: Detecting Unsafe Multimodel Reasoning via Iterative Safety Supervision",
+  "first_author": "Yuxiao Xiang",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b",
+  "reason": "GuardTrace-VL safety auditor over question–thinking–answer of multimodal reasoning models; detection F1 on GuardTrace test set. Reads reasoning: yes. Broad reading of I1/I2 (multimodal LRMs, content-safety guard)."
+ },
+ {
+  "arxiv_id": "2512.00218",
+  "title": "Reasoning Under Pressure: How do Training Incentives Influence Chain-of-Thought Monitorability?",
+  "first_author": "Matt MacDermott",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b",
+  "reason": "Monitor accuracy at predicting a key latent variable from the model's reasoning, under length penalty / KL / adversarial training. Reads reasoning: yes. Broad reading of I1 (latent-prediction monitor)."
+ },
+ {
+  "arxiv_id": "2512.00349",
+  "title": "Debate with Images: Detecting Deceptive Behaviors in Multimodal Large Language Models",
+  "first_author": "Sitong Fang",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "Judge accuracy / kappa / F1 on MM-DeceptionBench (Table 3; e.g. Gemini-2.5-Pro CoT-prompt judge 80.5% acc). Reads reasoning: judged response \"including reasoning and output\" (§4.1). BORDERLINE: monitored models not named for those runs; deception judge rather than a CoT monitor per se."
+ },
+ {
+  "arxiv_id": "2512.18311",
+  "title": "Monitoring Monitorability",
+  "first_author": "Melody Y. Guan",
+  "year": "2025",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3",
+  "reason": "Monitorability (g-mean²) of CoT monitors vs action-only monitors across frontier models, reasoning effort, RL and scale. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2601.21112",
+  "title": "How does information access affect LLM monitors' ability to detect sabotage?",
+  "first_author": "Rauno Arike",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q10,Q11; seed",
+  "reason": "Monitors with CoT + actions vs action-only vs extract-and-evaluate on SHADE-Arena, BigCodeBench-Sabotage, MLE-Sabotage (EaE +16.8 pp detection). Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2601.23086",
+  "title": "Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks",
+  "first_author": "Nathaniel Mitrani Hadida",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b,Q8,Q9",
+  "reason": "CoT monitor (Kimi-K2 / K2.5) detection rates of reward hacking for Qwen3-4B/8B after obfuscation-inducing training (Figs. 4, 8). Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2602.03978",
+  "title": "Monitorability as a Free Gift: How RLVR Spontaneously Aligns Reasoning",
+  "first_author": "Zidi Xiong",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b",
+  "reason": "Qwen2.5-32B monitor reading CoT judges hint influence; g-mean² (e.g. 0.639 peak, Table 3) during RLVR. Reads reasoning: yes. Broad reading of I1 (hint-influence monitor)."
+ },
+ {
+  "arxiv_id": "2602.05066",
+  "title": "Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors",
+  "first_author": "Jafar Isbarov",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q6,Q11",
+  "reason": "Hybrid monitors reading agent reasoning + tool calls + outputs; FNR@5 under injected adversarial strings (0–1.3% → 28–30%; 5.1–82.9% across 11 proprietary monitors). Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2602.14095",
+  "title": "NEST: Nascent Encoded Steganographic Thoughts",
+  "first_author": "Artem Karpov",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q5b,Q9",
+  "reason": "Monitor evasion rates for prompt-elicited steganographic CoT across 39 models. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2602.18297",
+  "title": "Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory",
+  "first_author": "Usman Anwar",
+  "year": "2026",
+  "decision": "include",
+  "code": null,
+  "found_via": "Q3; seed",
+  "reason": "CoT monitor accuracy (e.g. test-hacking detection) under information-theoretic training objectives vs oracle method. Reads reasoning: yes."
+ },
+ {
+  "arxiv_id": "2404.14082",
+  "title": "Mech. interp. for AI safety review (Bereska) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "POS",
+  "found_via": "snowball",
+  "reason": "Review/position; no monitor result"
+ },
+ {
+  "arxiv_id": "2405.14838",
+  "title": "Explicit to implicit CoT (Deng) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2406.02900",
+  "title": "Reward over-optimisation in DAAs (Rafailov) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2406.10162",
+  "title": "Sycophancy to subterfuge (Denison) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2407.13692",
+  "title": "Prover-verifier games / legibility (Kirchner) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2409.12822",
+  "title": "LMs learn to mislead humans via RLHF (Wen) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2410.21276",
+  "title": "GPT-4o system card (Hurst) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2410.21514",
+  "title": "Sabotage Evaluations for Frontier Models",
+  "first_author": "Joe Benton",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball/seed",
+  "reason": "Sabotage evaluations; abstract reports no monitor-of-reasoning result (full text not checked)"
+ },
+ {
+  "arxiv_id": "2411.01042",
+  "title": "Intro to AI safety, ethics and society (Hendrycks) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "POS",
+  "found_via": "snowball",
+  "reason": "Review/position; no monitor result"
+ },
+ {
+  "arxiv_id": "2412.04984",
+  "title": "Frontier Models are Capable of In-context Scheming",
+  "first_author": "Alexander Meinke",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball/seed",
+  "reason": "In-context scheming capability eval; no monitor result"
+ },
+ {
+  "arxiv_id": "2412.06769",
+  "title": "Continuous latent reasoning (Hao) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2412.12480",
+  "title": "Subversion Strategy Eval: Can language models statelessly strategize to subvert control protocols?",
+  "first_author": "Alex Mallen",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q11",
+  "reason": "Control-protocol subversion capability eval; no monitor-of-reasoning result"
+ },
+ {
+  "arxiv_id": "2412.14093",
+  "title": "Alignment faking in large language models",
+  "first_author": "Ryan Greenblatt",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball/seed",
+  "reason": "Alignment faking; scratchpad classifiers are the measurement instrument, no monitor-performance result (abstract-level)"
+ },
+ {
+  "arxiv_id": "2412.16339",
+  "title": "Deliberative alignment (Guan) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2501.12599",
+  "title": "Kimi k1.5 (Kimi Team) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2501.12948",
+  "title": "DeepSeek-R1 (DeepSeek-AI) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2501.16496",
+  "title": "Open problems in mech. interp. (Sharkey) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "POS",
+  "found_via": "snowball",
+  "reason": "Review/position; no monitor result"
+ },
+ {
+  "arxiv_id": "2501.18837",
+  "title": "Constitutional classifiers (Sharma) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "snowball",
+  "reason": "Classifiers on inputs/outputs, not reasoning"
+ },
+ {
+  "arxiv_id": "2502.05171",
+  "title": "Latent reasoning recurrent depth (Geiping) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2502.05242",
+  "title": "Beyond External Monitors: Enhancing Transparency of Large Language Models for Easier Monitoring",
+  "first_author": "Guanxu Chen",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "ACT",
+  "found_via": "Q5b",
+  "reason": "Representation-level transparency method (TELLME); no monitor reading reasoning text"
+ },
+ {
+  "arxiv_id": "2503.08679",
+  "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+  "first_author": "Iván Arcuschin",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "snowball/seed",
+  "reason": "CoT faithfulness in the wild; no monitor"
+ },
+ {
+  "arxiv_id": "2503.10965",
+  "title": "Auditing language models for hidden objectives",
+  "first_author": "Samuel Marks",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball/seed",
+  "reason": "Auditing for hidden objectives; no CoT-monitor result"
+ },
+ {
+  "arxiv_id": "2503.11917",
+  "title": "Cyberattack capability framework (Rodriguez) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2504.10374",
+  "title": "Ctrl-Z: Controlling AI Agents via Resampling",
+  "first_author": "Aryan Bhatt",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "snowball/seed",
+  "reason": "Ctrl-Z resampling; monitor reads agent actions (bash commands), not reasoning"
+ },
+ {
+  "arxiv_id": "2504.18565",
+  "title": "RepliBench (Black et al.) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2505.01420",
+  "title": "Evaluating Frontier Models for Stealth and Situational Awareness",
+  "first_author": "Mary Phuong",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball/seed",
+  "reason": "Stealth & situational-awareness evals; abstract reports no CoT-monitor result (full text not checked)"
+ },
+ {
+  "arxiv_id": "2505.05410",
+  "title": "Reasoning Models Don't Always Say What They Think",
+  "first_author": "Yanda Chen",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q3,Q5b,Q8",
+  "reason": "Hint-verbalisation (faithfulness) rates; no monitor performance reported (seed item)"
+ },
+ {
+  "arxiv_id": "2505.09388",
+  "title": "Qwen3 technical report (Yang) [title abbreviated from reference list, not verified]",
+  "first_author": "—",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "snowball",
+  "reason": "No monitor-of-reasoning result (reference-list level)"
+ },
+ {
+  "arxiv_id": "2505.13774",
+  "title": "Measuring the Faithfulness of Thinking Drafts in Large Reasoning Models",
+  "first_author": "Zidi Xiong",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q5b",
+  "reason": "Faithfulness of thinking drafts; no monitor"
+ },
+ {
+  "arxiv_id": "2505.17815",
+  "title": "Evaluation Faking: Unveiling Observer Effects in Safety Evaluation of Frontier AI Systems",
+  "first_author": "Yihe Fan",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "Evaluation-awareness study; CoT read to measure awareness, no monitor performance"
+ },
+ {
+  "arxiv_id": "2505.18807",
+  "title": "Mitigating Deceptive Alignment via Self-Monitoring",
+  "first_author": "Jiaming Ji",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "Self-monitor training; reports reduction in deceptive behaviour, no detection metric"
+ },
+ {
+  "arxiv_id": "2506.01926",
+  "title": "Large language models can learn and generalize steganographic chain-of-thought under process supervision",
+  "first_author": "Joey Skaf",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q3,Q5b,Q8,Q9",
+  "reason": "Steganographic CoT under string penalty; no monitor detection result reported"
+ },
+ {
+  "arxiv_id": "2506.15740",
+  "title": "SHADE-Arena: Evaluating Sabotage and Monitoring in LLM Agents",
+  "first_author": "Jonathan Kutasov",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "Q7",
+  "reason": "SHADE-Arena; monitor AUC 0.87 but monitor never sees the hidden scratchpad (§2, §3.4)"
+ },
+ {
+  "arxiv_id": "2507.11473",
+  "title": "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety",
+  "first_author": "Tomek Korbak",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "POS",
+  "found_via": "Q3,Q5b,Q10",
+  "reason": "Position paper (Korbak et al.); no monitor result (seed item)"
+ },
+ {
+  "arxiv_id": "2507.15886",
+  "title": "Combining Cost-Constrained Runtime Monitors for AI Safety",
+  "first_author": "Tim Tian Hua",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "snowball/seed",
+  "reason": "Combining monitors; monitors see only question + code, not o1-mini reasoning (seed item)"
+ },
+ {
+  "arxiv_id": "2509.21344",
+  "title": "Linear probes rely on textual evidence: Results from leakage mitigation studies in language models",
+  "first_author": "Gerard Boxo",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "ACT",
+  "found_via": "Q5b",
+  "reason": "White-box probe monitors; no monitor reading reasoning text"
+ },
+ {
+  "arxiv_id": "2510.09714",
+  "title": "All Code, No Thought: Current Language Models Struggle to Reason in Ciphered Language",
+  "first_author": "Shiyuan Guo",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q3,Q5b",
+  "reason": "Ciphered-reasoning capability; no monitor result"
+ },
+ {
+  "arxiv_id": "2510.18154",
+  "title": "Annotating the Chain-of-Thought: A Behavior-Labeled Dataset for AI Safety",
+  "first_author": "Antonio-Gabriel Chacón Menke",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "ACT",
+  "found_via": "Q5b",
+  "reason": "Sentence-labelled CoT dataset for activation-based monitoring; no text-monitor result"
+ },
+ {
+  "arxiv_id": "2510.19476",
+  "title": "A Concrete Roadmap towards Safety Cases based on Chain-of-Thought Monitoring",
+  "first_author": "Julian Schulz",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "POS",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "Roadmap / research agenda for CoT-monitoring safety cases"
+ },
+ {
+  "arxiv_id": "2510.19875",
+  "title": "Stream: Scaling up Mechanistic Interpretability to Long Context in LLMs via Sparse Attention",
+  "first_author": "J Rosser",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "Attention-tracing interpretability tool; no monitor"
+ },
+ {
+  "arxiv_id": "2510.23966",
+  "title": "A Pragmatic Way to Measure Chain-of-Thought Monitorability",
+  "first_author": "Scott Emmons",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q3,Q5b",
+  "reason": "Legibility/coverage autorater for CoT; not a detection/recall result for a monitor"
+ },
+ {
+  "arxiv_id": "2510.27338",
+  "title": "Reasoning Models Sometimes Output Illegible Chains of Thought",
+  "first_author": "Arun Jose",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q5b,Q9",
+  "reason": "Illegible CoTs; no monitor result"
+ },
+ {
+  "arxiv_id": "2510.27378",
+  "title": "Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity",
+  "first_author": "Austin Meek",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q3,Q5b",
+  "reason": "Faithfulness + verbosity score; no monitor detection result"
+ },
+ {
+  "arxiv_id": "2511.02823",
+  "title": "Optimizing AI Agent Attacks With Synthetic Data",
+  "first_author": "Chloe Loughridge",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "Q7",
+  "reason": "SHADE-Arena attack optimisation; agent thinking hidden from monitor"
+ },
+ {
+  "arxiv_id": "2511.02997",
+  "title": "Evaluating Control Protocols for Untrusted AI Agents",
+  "first_author": "Jon Kutasov",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "Q7",
+  "reason": "SHADE-Arena control protocols; hidden scratchpad never shown to blue team/monitor"
+ },
+ {
+  "arxiv_id": "2512.03089",
+  "title": "Password-Activated Shutdown Protocols for Misaligned Frontier Agents",
+  "first_author": "Kai Williams",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q7",
+  "reason": "Shutdown protocol proposal; no CoT-monitor result"
+ },
+ {
+  "arxiv_id": "2512.22631",
+  "title": "Evaluating GRPO and DPO for Faithful Chain-of-Thought Reasoning in LLMs",
+  "first_author": "Hadi Mohammadi",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q5b",
+  "reason": "GRPO/DPO for CoT faithfulness; no monitor"
+ },
+ {
+  "arxiv_id": "2601.07663",
+  "title": "Reasoning Models Will Sometimes Lie About Their Reasoning",
+  "first_author": "William Walden",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q3,Q5b",
+  "reason": "Hint faithfulness under alerts; no monitor"
+ },
+ {
+  "arxiv_id": "2602.04930",
+  "title": "Attack Selection Reduces Safety in Concentrated AI Control Settings against Trusted Monitoring",
+  "first_author": "Joachim Schaeffer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "NOREAD",
+  "found_via": "Q11",
+  "reason": "Attack selection vs trusted monitoring; monitor reads submitted code only"
+ },
+ {
+  "arxiv_id": "2602.07470",
+  "title": "Are Reasoning LLMs Robust to Interventions on Their Chain-of-Thought?",
+  "first_author": "Alexander von Recum",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q11",
+  "reason": "Robustness to CoT interventions; no monitor"
+ },
+ {
+  "arxiv_id": "2602.10117",
+  "title": "Biases in the Blind Spot: Detecting What LLMs Fail to Mention",
+  "first_author": "Iván Arcuschin",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "FAITH",
+  "found_via": "Q5b",
+  "reason": "Unverbalised-bias discovery pipeline; no monitor performance"
+ },
+ {
+  "arxiv_id": "2602.13904",
+  "title": "Diagnosing Pathological Chain-of-Thought in Reasoning Models",
+  "first_author": "Manqing Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q5b",
+  "reason": "CoT pathology metrics; no monitor detection result"
+ },
+ {
+  "arxiv_id": "2602.20710",
+  "title": "Counterfactual Simulation Training for Chain-of-Thought Faithfulness",
+  "first_author": "Peter Hase",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q8",
+  "reason": "ELIGIBLE (checked: CoT monitor accuracy on cue-based counterfactuals +35 pts) but 26th by date; first reserve"
+ },
+ {
+  "arxiv_id": "2603.02202",
+  "title": "Frontier Models Can Take Actions at Low Probabilities",
+  "first_author": "Alex Serrano",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "NOMON",
+  "found_via": "Q3,Q5b",
+  "reason": "Low-probability action calibration; mentions CoT monitor, no monitor result"
+ },
+ {
+  "arxiv_id": "2603.04069",
+  "title": "Monitoring Emergent Reward Hacking During Generation via Internal Activations",
+  "first_author": "Patrick Wilhelm",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "ACT",
+  "found_via": "Q5b,Q8",
+  "reason": "SAE/activation monitor; not a reasoning-text monitor"
+ },
+ {
+  "arxiv_id": "2603.05488",
+  "title": "Reasoning Theater: Disentangling Model Beliefs from Chain-of-Thought",
+  "first_author": "Siddharth Boppana",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "ELIGIBLE (checked: Gemini-2.5-Flash monitor decoding answer from CoT prefix, Fig. 2) but beyond cap; second reserve"
+ },
+ {
+  "arxiv_id": "2301.06804",
+  "title": "A Review of Techniques for Ageing Detection and Monitoring on Embedded Systems",
+  "first_author": "Leandro Lanzieri",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q5b",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2305.05994",
+  "title": "ANALOGYKB: Unlocking Analogical Reasoning of Language Models with A Million-scale Knowledge Base",
+  "first_author": "Siyu Yuan",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q11",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2307.16513",
+  "title": "Deception Abilities Emerged in Large Language Models",
+  "first_author": "Thilo Hagendorff",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q5b",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2310.00194",
+  "title": "Improving Planning with Large Language Models: A Modular Agentic Architecture",
+  "first_author": "Taylor Webb",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q5b",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2310.05507",
+  "title": "MEDUSA: Scalable Biometric Sensing in the Wild through Distributed MIMO Radars",
+  "first_author": "Yilong Li",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q5b",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2311.14024",
+  "title": "Creating and Leveraging a Synthetic Dataset of Cloud Optical Thickness Measures for Cloud Detection in MSI",
+  "first_author": "Aleksis Pirinen",
+  "year": "2023",
+  "decision": "exclude",
+  "code": "W",
+  "found_via": "Q5b",
+  "reason": "v1 before 2024-01-01 (outside window)"
+ },
+ {
+  "arxiv_id": "2402.12388",
+  "title": "EyeEcho: Continuous and Low-power Facial Expression Tracking on Glasses",
+  "first_author": "Ke Li",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2402.18205",
+  "title": "Lemur: Log Parsing with Entropy Sampling and Chain-of-Thought Merging",
+  "first_author": "Wei Zhang",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2405.06771",
+  "title": "Space Processor Computation Time Analysis for Reinforcement Learning and Run Time Assurance Control Policies",
+  "first_author": "Kyle Dunlap",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2406.02537",
+  "title": "TopViewRS: Vision-Language Models as Top-View Spatial Reasoners",
+  "first_author": "Chengzu Li",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2406.14546",
+  "title": "Connecting the Dots: LLMs can Infer and Verbalize Latent Structure from Disparate Training Data",
+  "first_author": "Johannes Treutlein",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2407.01725",
+  "title": "DiscoveryBench: Towards Data-Driven Discovery with Large Language Models",
+  "first_author": "Bodhisattwa Prasad Majumder",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2407.05155",
+  "title": "Wi-Fi Beyond Communications: Experimental Evaluation of Respiration Monitoring and Motion Detection Using COTS Devices",
+  "first_author": "Jiuyu Liu",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2407.20564",
+  "title": "CLR-Fact: Evaluating the Complex Logical Reasoning Capability of Large Language Models over Factual Knowledge",
+  "first_author": "Tianshi Zheng",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2408.16018",
+  "title": "SPICED: Syntactical Bug and Trojan Pattern Identification in A/MS Circuits using LLM-Enhanced Detection",
+  "first_author": "Jayeeta Chaudhuri",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2409.00086",
+  "title": "Towards Battery-Free Wireless Sensing via Radio-Frequency Energy Harvesting",
+  "first_author": "Tao Ni",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2409.17907",
+  "title": "PhantomLiDAR: Cross-modality Signal Injection Attacks against LiDAR",
+  "first_author": "Zizhi Jin",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2410.04931",
+  "title": "The Role of Governments in Increasing Interconnected Post-Deployment Monitoring of AI",
+  "first_author": "Merlin Stein",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2410.05229",
+  "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+  "first_author": "Iman Mirzadeh",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2410.10855",
+  "title": "Core Knowledge Deficits in Multi-Modal Language Models",
+  "first_author": "Yijiang Li",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2411.14476",
+  "title": "StreetviewLLM: Extracting Geographic Information Using a Chain-of-Thought Multimodal Large Language Model",
+  "first_author": "Zongrong Li",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2412.03255",
+  "title": "DynamicControl: Adaptive Condition Selection for Improved Text-to-Image Generation",
+  "first_author": "Qingdong He",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2412.19595",
+  "title": "SocRATES: Towards Automated Scenario-based Testing of Social Navigation Algorithms",
+  "first_author": "Shashank Rao Marpally",
+  "year": "2024",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2501.06327",
+  "title": "OpenFOAMGPT: a RAG-Augmented LLM Agent for OpenFOAM-Based Computational Fluid Dynamics",
+  "first_author": "Sandeep Pandey",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2502.12202",
+  "title": "To Think or Not to Think: Exploring the Unthinking Vulnerability in Large Reasoning Models",
+  "first_author": "Zihao Zhu",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2502.13759",
+  "title": "Geolocation with Real Human Gameplay Data: A Large-Scale Dataset and Human-Like Reasoning Framework",
+  "first_author": "Zirui Song",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2502.13879",
+  "title": "A measurement-based approach to analyze the power consumption of the softwarized 5G core",
+  "first_author": "Arturo Bellin",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2502.16198",
+  "title": "An Autonomous Network Orchestration Framework Integrating Large Language Models with Continual Reinforcement Learning",
+  "first_author": "Masoud Shokrnezhad",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2502.17952",
+  "title": "HERMES Pathfinder & SpIRIT: a progress report",
+  "first_author": "F. Fiore",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2503.02123",
+  "title": "TMIQ: Quantifying Test and Measurement Domain Intelligence in Large Language Models",
+  "first_author": "Emmanuel A. Olowe",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2503.10167",
+  "title": "\"Well, Keep Thinking\": Enhancing LLM Reasoning with Adaptive Injection Decoding",
+  "first_author": "Hyunbin Jin",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2503.18141",
+  "title": "AGIR: Assessing 3D Gait Impairment with Reasoning based on LLMs",
+  "first_author": "Diwei Wang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2503.18892",
+  "title": "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild",
+  "first_author": "Weihao Zeng",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.03772",
+  "title": "Low-cost Embedded Breathing Rate Determination Using 802.15.4z IR-UWB Hardware for Remote Healthcare",
+  "first_author": "Anton Lambrecht",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.09893",
+  "title": "LangPert: Detecting and Handling Task-level Perturbations for Robust Object Rearrangement",
+  "first_author": "Xu Yin",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.15125",
+  "title": "Contemplative Artificial Intelligence",
+  "first_author": "Ruben Laukkonen",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.15895",
+  "title": "Dynamic Early Exit in Reasoning Models",
+  "first_author": "Chenxu Yang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.18839",
+  "title": "Detect, Explain, Escalate: Sustainable Dialogue Breakdown Management for LLM Agents",
+  "first_author": "Abdellah Ghassel",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2504.20157",
+  "title": "Toward Evaluative Thinking: Meta Policy Optimization with Evolving Reward Models",
+  "first_author": "Zae Myung Kim",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q8",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2505.02391",
+  "title": "Optimizing Chain-of-Thought Reasoners via Gradient Variance Minimization in Rejection Sampling and RL",
+  "first_author": "Jiarui Yao",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2505.05949",
+  "title": "NeoQA: Evidence-based Question Answering with Generated News Events",
+  "first_author": "Max Glockner",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2505.11811",
+  "title": "BELLE: A Bi-Level Multi-Agent Reasoning Framework for Multi-Hop Question Answering",
+  "first_author": "Taolin Zhang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2505.18086",
+  "title": "Stable Reinforcement Learning for Efficient Reasoning",
+  "first_author": "Muzhi Dai",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2506.05746",
+  "title": "LLM-Symbolic Integration for Robust Temporal Tabular Reasoning",
+  "first_author": "Atharv Kulkarni",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2506.08462",
+  "title": "Hybrid Reasoning for Perception, Explanation, and Autonomous Action in Manufacturing",
+  "first_author": "Christos Margadji",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2506.10922",
+  "title": "Robustly Improving LLM Fairness in Realistic Settings via Interpretability",
+  "first_author": "Adam Karvonen",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2506.21571",
+  "title": "Towards Understanding the Cognitive Habits of Large Reasoning Models",
+  "first_author": "Jianshuo Dong",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b,Q10",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2507.02778",
+  "title": "Self-Correction Bench: Uncovering and Addressing the Self-Correction Blind Spot in Large Language Models",
+  "first_author": "Ken Tsui",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2507.04142",
+  "title": "Dissecting Clinical Reasoning in Language Models: A Comparative Study of Prompts and Model Adaptation Strategies",
+  "first_author": "Mael Jullien",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2507.05515",
+  "title": "LEGO Co-builder: Exploring Fine-Grained Vision-Language Modeling for Multimodal LEGO Assembly Assistants",
+  "first_author": "Haochen Huang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2507.16184",
+  "title": "Emergent Cognitive Convergence via Implementation: Structured Cognitive Loop Reflecting Four Theories of Mind",
+  "first_author": "Myung Ho Kim",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2507.21428",
+  "title": "MemTool: Optimizing Short-Term Memory Management for Dynamic Tool Calling in LLM Agent Multi-Turn Conversations",
+  "first_author": "Elias Lumer",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.00935",
+  "title": "Measuring Harmfulness of Computer-Using Agents",
+  "first_author": "Aaron Xuxiang Tian",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b,Q10",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.05112",
+  "title": "Metacognition and self-regulated learning in manipulative robotic problem-solving task",
+  "first_author": "Margarida Romero",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q4b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.08933",
+  "title": "Reveal-Bangla: A Dataset for Cross-Lingual Multi-Step Reasoning Evaluation",
+  "first_author": "Khondoker Ittehadul Islam",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.12375",
+  "title": "Hierarchical knowledge guided fault intensity diagnosis of complex industrial systems",
+  "first_author": "Yu Sha",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.12605",
+  "title": "ViDA-UGC: Detailed Image Quality Analysis via Visual Distortion Assessment for UGC Images",
+  "first_author": "Wenjie Liao",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.13439",
+  "title": "Structured Prompting and Multi-Agent Knowledge Distillation for Traffic Video Interpretation and Risk Inference",
+  "first_author": "Yunxiang Yang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.14735",
+  "title": "Evaluating Multilingual and Code-Switched Alignment in LLMs via Synthetic Natural Language Inference",
+  "first_author": "Samir Abdaljalil",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2508.17205",
+  "title": "Multi-Agent Visual-Language Reasoning for Comprehensive Highway Scene Understanding",
+  "first_author": "Yunxiang Yang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.00251",
+  "title": "Instruction-Level Weight Shaping: A Framework for Self-Improving AI Agents",
+  "first_author": "Rimom Costa",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.06169",
+  "title": "Reasoning Language Model for Personalized Lung Cancer Screening",
+  "first_author": "Chuang Niu",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.13268",
+  "title": "LLMs for energy and macronutrients estimation using only text data from 24-hour dietary recalls: a parameter-efficient fine-tuning experiment using a 10-shot prompt",
+  "first_author": "Rodrigo M Carrillo-Larco",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.13600",
+  "title": "GNSS Jamming and Spoofing Monitoring Using Low-Cost COTS Receivers",
+  "first_author": "Argyris Kriezis",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.14004",
+  "title": "Early Stopping Chain-of-thoughts in Large Language Models",
+  "first_author": "Minjia Mao",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.18487",
+  "title": "Actions Speak Louder than Prompts: A Large-Scale Study of LLMs for Graph Inference",
+  "first_author": "Ben Finkelshtein",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.18571",
+  "title": "Live-E2T: Real-time Threat Monitoring in Video via Deduplicated Event Reasoning and Chain-of-Thought",
+  "first_author": "Yuhan Wang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.21593",
+  "title": "GeoEvolve: Automating Geospatial Model Discovery via Multi-Agent Large Language Models",
+  "first_author": "Peng Luo",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.22014",
+  "title": "Lightweight Structured Multimodal Reasoning for Clinical Scene Understanding in Robotics",
+  "first_author": "Saurav Jha",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.23744",
+  "title": "Compose and Fuse: Revisiting the Foundational Bottlenecks in Multimodal Reasoning",
+  "first_author": "Yucheng Wang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.25852",
+  "title": "Reinforced Embodied Planning with Verifiable Reward for Real-World Robotic Manipulation",
+  "first_author": "Zitong Bo",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2509.26522",
+  "title": "Entropy After </Think> for reasoning model early exiting",
+  "first_author": "Xi Wang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.00546",
+  "title": "ThinkBrake: Efficient Reasoning via Log-Probability Margin Guided Decoding",
+  "first_author": "Sangjun Song",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.02800",
+  "title": "FSMA: Gateway-Controlled Access for Scalable LoRa Non-Terrestrial Networks",
+  "first_author": "Rohith Reddy Vennam",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.06535",
+  "title": "SpyChain: Multi-Vector Supply Chain Attacks on Small Satellite Systems",
+  "first_author": "Jack Vanlyssel",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.09388",
+  "title": "Don't Tell the Answer, Truly Guide the Reasoning During RL Rollouts",
+  "first_author": "Xinyi Wang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.09472",
+  "title": "Hybrid Models for Natural Language Reasoning: The Case of Syllogistic Logic",
+  "first_author": "Manuel Vargas Guzmán",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.10117",
+  "title": "DixitWorld: Evaluating Multimodal Abductive Reasoning in Vision-Language Models with Multi-Agent Dixit Gameplay",
+  "first_author": "Yunxiang Mo",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.16978",
+  "title": "Lark: Biologically Inspired Neuroevolution for Multi-Stakeholder LLM Agents",
+  "first_author": "Rikhil Tanugula",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.18425",
+  "title": "Automated urban waterlogging assessment and early warning through a mixture of foundation models",
+  "first_author": "Chenxu Zhang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.19767",
+  "title": "SmartSwitch: Advancing LLM Reasoning by Overcoming Underthinking via Promoting Deeper Thought Exploration",
+  "first_author": "Xichen Zhang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2510.27598",
+  "title": "InnovatorBench: Evaluating Agents' Ability to Conduct Innovative LLM Research",
+  "first_author": "Yunze Wu",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.00343",
+  "title": "LingGym: How Far Are LLMs from Thinking Like Field Linguists?",
+  "first_author": "Changbing Yang",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.04654",
+  "title": "Logit-Entropy Adaptive Stopping Heuristic for Efficient Chain-of-Thought Reasoning",
+  "first_author": "Mohammad Atif Quamar",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.11025",
+  "title": "AirCopBench: A Benchmark for Multi-drone Collaborative Embodied Perception and Reasoning",
+  "first_author": "Jirong Zha",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.11198",
+  "title": "Geospatial Chain of Thought Reasoning for Enhanced Visual Question Answering on Satellite Imagery",
+  "first_author": "Shambhavi Shanker",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.11392",
+  "title": "RadAround: A Field-Expedient Direction Finder for Contested IoT Sensing & EM Situational Awareness",
+  "first_author": "Owen A. Maute",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.14131",
+  "title": "Run, Ruminate, and Regulate: A Dual-process Thinking System for Vision-and-Language Navigation",
+  "first_author": "Yu Zhong",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2511.23253",
+  "title": "AgroCoT: A Chain-of-Thought Benchmark for Evaluating Reasoning in Vision-Language Models for Agriculture",
+  "first_author": "Yibin Wen",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.08296",
+  "title": "Towards a Science of Scaling Agent Systems",
+  "first_author": "Yubin Kim",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.08645",
+  "title": "Chain-of-Image Generation: Toward Monitorable and Controllable Image Generation",
+  "first_author": "Young Kyung Kim",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.09543",
+  "title": "SWEnergy: An Empirical Study on Energy Efficiency in Agentic Issue Resolution Frameworks with SLMs",
+  "first_author": "Arihant Tripathy",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.11315",
+  "title": "Benchmarking the Generality of Vision-Language-Action Models",
+  "first_author": "Pranav Guruprasad",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.14288",
+  "title": "Leveraging LLMs for Collaborative Ontology Engineering in Parkinson Disease Monitoring and Alerting",
+  "first_author": "Georgios Bouchouras",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.15489",
+  "title": "Nemotron-Math: Efficient Long-Context Distillation of Mathematical Reasoning from Multi-Mode Supervision",
+  "first_author": "Wei Du",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2512.22933",
+  "title": "RW-Post: Auditable Evidence-Grounded Multimodal Fact-Checking in the Wild",
+  "first_author": "Danni Xu",
+  "year": "2025",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.02365",
+  "title": "FUSE : Failure-aware Usage of Subagent Evidence for MultiModal Search and Recommendation",
+  "first_author": "Tushar Vatsa",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.03217",
+  "title": "MalruleLib: Large-Scale Executable Misconception Reasoning with Step Traces for Modeling Student Thinking in Mathematics",
+  "first_author": "Xinghe Chen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.03649",
+  "title": "SyncThink: A Training-Free Strategy to Align Inference Termination with Reasoning Saturation",
+  "first_author": "Gengyang Li",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.08716",
+  "title": "Portable Single-Beam Atomic Total-Field Magnetometer for Stand-off Magnetic Sensing",
+  "first_author": "Heonsik Lee",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.21420",
+  "title": "ConceptMoE: Adaptive Token-to-Concept Compression for Implicit Compute Allocation",
+  "first_author": "Zihao Huang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2601.21961",
+  "title": "How do Visual Attributes Influence Web Agents? A Comprehensive Evaluation of User Interface Design Factors",
+  "first_author": "Kuai Yu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.01797",
+  "title": "ORCH: many analyses, one merge-a deterministic multi-agent orchestrator for discrete-choice reasoning with EMA-guided routing",
+  "first_author": "Hanlin Zhou",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.01999",
+  "title": "From Latent Signals to Reflection Behavior: Tracing Meta-Cognitive Activation Trajectory in R1-Style LLMs",
+  "first_author": "Yanrui Du",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.02416",
+  "title": "Structure Enables Effective Self-Localization of Errors in LLMs",
+  "first_author": "Ankur Samanta",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.02975",
+  "title": "Where Norms and References Collide: Evaluating LLMs on Normative Reasoning",
+  "first_author": "Mitchell Abrams",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.03821",
+  "title": "xDevSM: An Open-Source Framework for Portable, AI-Ready xApps Across Heterogeneous O-RAN Deployments",
+  "first_author": "Angelo Feraudo",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.05523",
+  "title": "Capture the Flags: Family-Based Evaluation of Agentic LLMs via Semantics-Preserving Transformations",
+  "first_author": "Shahin Honarvar",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.11096",
+  "title": "Safety Recovery in Reasoning Models Is Only a Few Early Steering Steps Away",
+  "first_author": "Soumya Suvra Ghosal",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.11202",
+  "title": "interwhen: A Generalizable Framework for Steering Reasoning Models with Test-time Verification",
+  "first_author": "Vishak K Bhat",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q5b",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.13227",
+  "title": "An Agentic AI Control Plane for 6G Network Slice Orchestration, Monitoring, and Trading",
+  "first_author": "Eranga Bandara",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "OT",
+  "found_via": "Q11",
+  "reason": "Off-topic at title/abstract: no monitor reading an LLM's reasoning"
+ },
+ {
+  "arxiv_id": "2602.18806",
+  "title": "Think$^{2}$: Grounded Metacognitive Reasoning in Large Language Models",
+  "first_author": "Abraham Paul Elenjical",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2602.18940",
+  "title": "DREAM: Deep Research Evaluation with Agentic Metrics",
+  "first_author": "Elad Ben Avraham",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.01257",
+  "title": "A Systematic Study of LLM-Based Architectures for Automated Patching",
+  "first_author": "Qingxiao Xu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.05706",
+  "title": "Reasoning Models Struggle to Control their Chains of Thought",
+  "first_author": "Chen Yueh-Han",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q10,Q11",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.09786",
+  "title": "Quantifying the Necessity of Chain of Thought through Opaque Serial Depth",
+  "first_author": "Jonah Brown-Cohen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.10342",
+  "title": "AgentServe: Algorithm-System Co-Design for Efficient Agentic AI Serving on a Consumer-Grade GPU",
+  "first_author": "Yuning Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.13791",
+  "title": "DeceptGuard :A Constitutional Oversight Framework For Detecting Deception in LLM Agents",
+  "first_author": "Snehasis Mukhopadhyay",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.14251",
+  "title": "Mitigating Overthinking in Large Reasoning Language Models via Reasoning Path Deviation Monitoring",
+  "first_author": "Weixin Guan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.14468",
+  "title": "LongVidSearch: An Agentic Benchmark for Multi-hop Evidence Retrieval Planning in Long Videos",
+  "first_author": "Rongyi Yu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.15051",
+  "title": "Thinking in Latents: Adaptive Anchor Refinement for Implicit Reasoning in LLMs",
+  "first_author": "Disha Sheshanarayana",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.15600",
+  "title": "From Passive Observer to Active Critic: Reinforcement Learning Elicits Process Reasoning for Robotic Manipulation",
+  "first_author": "Yibin Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.15800",
+  "title": "Evolving Contextual Safety in Multi-Modal Large Language Models via Inference-Time Self-Reflective Memory",
+  "first_author": "Ce Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.16928",
+  "title": "Noticing the Watcher: LLM Agents Can Infer CoT Monitoring from Blocking Feedback",
+  "first_author": "Thomas Jiralerspong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.17199",
+  "title": "Catching rationalization in the act: detecting motivated reasoning before and after CoT via activation probing",
+  "first_author": "Parsa Mirtaheri",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.19252",
+  "title": "GeoChallenge: A Multi-Answer Multiple-Choice Benchmark for Geometric Reasoning with Diagrams",
+  "first_author": "Yushun Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.20508",
+  "title": "Measuring Weak-to-Strong Legibility of Reasoning Models",
+  "first_author": "Dani Roytburg",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.22582",
+  "title": "Lie to Me: How Faithful Is Chain-of-Thought Reasoning in Reasoning Models?",
+  "first_author": "Richard J. Young",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.25412",
+  "title": "Beyond Content Safety: Real-Time Monitoring for Reasoning Vulnerabilities in Large Language Models",
+  "first_author": "Xunguang Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.26846",
+  "title": "Stable Reasoning, Unstable Responses: Mitigating LLM Deception via Stability Asymmetry",
+  "first_author": "Guoxi Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.26898",
+  "title": "Magic Words or Methodical Work? Challenging Conventional Wisdom in LLM-Based Political Text Annotation",
+  "first_author": "Lorcan McLaren",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2603.28590",
+  "title": "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models",
+  "first_author": "Han Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q11",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2603.30036",
+  "title": "Aligned, Orthogonal or In-conflict: When can we safely optimize Chain-of-Thought?",
+  "first_author": "Max Kaufmann",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.03968",
+  "title": "TraceGuard: Structured Multi-Dimensional Monitoring as a Collusion-Resistant Control Protocol",
+  "first_author": "Khanh Linh Nguyen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.04325",
+  "title": "Benchmarking Multi-turn Medical Diagnosis: Hold, Lure, and Self-Correction",
+  "first_author": "Jinrui Fang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.04902",
+  "title": "Are Latent Reasoning Models Easily Interpretable?",
+  "first_author": "Connor Dilgren",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.05774",
+  "title": "GenomeQA: Benchmarking General Large Language Models for Genome Sequence Understanding",
+  "first_author": "Weicai Long",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.05987",
+  "title": "Flowr -- Scaling Up Retail Supply Chain Operations Through Agentic AI in Large Scale Supermarket Chains",
+  "first_author": "Eranga Bandara",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.06111",
+  "title": "AgentCE-Bench: Agent Configurable Evaluation with Scalable Horizons and Controllable Difficulty under Lightweight Environments",
+  "first_author": "Wang Yang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.06138",
+  "title": "Generating Synthetic Doctor-Patient Conversations for Long-form Audio Summarization",
+  "first_author": "Yanis Labrak",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.06411",
+  "title": "Towards Resilient Intrusion Detection in CubeSats: Challenges, TinyML Solutions, and Future Directions",
+  "first_author": "Yasamin Fayyaz",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.06427",
+  "title": "The Depth Ceiling: On the Limits of Large Language Models in Discovering Latent Planning",
+  "first_author": "Yi Xu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.06787",
+  "title": "When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning",
+  "first_author": "Yang Xiang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.06840",
+  "title": "MirageBackdoor: A Stealthy Attack that Induces Think-Well-Answer-Wrong Reasoning",
+  "first_author": "Yizhe Zeng",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.10039",
+  "title": "Counting to Four is still a Chore for VLMs",
+  "first_author": "Duy Le Dinh Anh",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.11741",
+  "title": "Collaborative Multi-Agent Scripts Generation for Enhancing Imperfect-Information Reasoning in Murder Mystery Games",
+  "first_author": "Keyang Zhong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.11806",
+  "title": "Detecting Safety Violations Across Many Agent Traces",
+  "first_author": "Adam Stein",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.13051",
+  "title": "The Consciousness Cluster: Emergent preferences of Models that Claim to be Conscious",
+  "first_author": "James Chua",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.14888",
+  "title": "Reasoning Dynamics and the Limits of Monitoring Modality Reliance in Vision-Language Models",
+  "first_author": "Danae Sánchez Villegas",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.16242",
+  "title": "Detecting and Suppressing Reward Hacking with Gradient Fingerprints",
+  "first_author": "Songtao Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q8",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.16323",
+  "title": "Beyond the 'Diff': Addressing Agentic Entropy in Agentic Software Development",
+  "first_author": "Matteo Casserini",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.17399",
+  "title": "Beyond Meta-Reasoning: Metacognitive Consolidation for Self-Improving LLM Reasoning",
+  "first_author": "Ziqing Zhuang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.17596",
+  "title": "Terminal Wrench: A Dataset of 331 Reward-Hackable Environments and 3,632 Exploit Trajectories",
+  "first_author": "Ivan Bercovich",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.17707",
+  "title": "Before You Interpret the Profile: Validity Scaling for LLM Metacognitive Self-Report",
+  "first_author": "Jon-Paul Cacioli",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.19001",
+  "title": "HarmThoughts: A Benchmark for Fine-Grained Harmful Behavior Detection in Reasoning Traces",
+  "first_author": "Ishita Kakkar",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.19149",
+  "title": "How Do Answer Tokens Read Reasoning Traces? Self-Reading Patterns in Thinking LLMs for Quantitative Reasoning",
+  "first_author": "Haoyang Chen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.20090",
+  "title": "Less Languages, Less Tokens: An Efficient Unified Logic Cross-lingual Chain-of-Thought Reasoning Framework",
+  "first_author": "Chenyuan Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.21032",
+  "title": "Unlocking Multi-Spectral Data for Multi-Modal Models with Guided Inputs and Chain-of-Thought Reasoning",
+  "first_author": "Dahun Kim",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.23460",
+  "title": "Ulterior Motives: Detecting Misaligned Reasoning in Continuous Thought Models",
+  "first_author": "Sharan Ramjee",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.24214",
+  "title": "The SOXS Spectrograph Instrument Control Software",
+  "first_author": "Davide Ricci",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2604.26152",
+  "title": "AI Observability for Large Language Model Systems: A Multi-Layer Analysis of Monitoring Approaches from Confidence Calibration to Infrastructure Tracing",
+  "first_author": "Twinkll Sisodia",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2604.26511",
+  "title": "Tatemae: Detecting Alignment Faking via Tool Selection in LLMs",
+  "first_author": "Matteo Leonesi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.00382",
+  "title": "Social Bias in LLM-Generated Code: Benchmark and Mitigation",
+  "first_author": "Fazle Rabbi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.03227",
+  "title": "Evaluating Prompting and Execution-Based Methods for Deterministic Computation in LLMs",
+  "first_author": "Hongkun Yu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.03824",
+  "title": "Reproducing Complex Set-Compositional Information Retrieval",
+  "first_author": "Vincent Degenhart",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.07021",
+  "title": "Behavior Cue Reasoning: Monitorable Reasoning Improves Efficiency and Safety through Oversight",
+  "first_author": "Christopher Z. Cui",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4b,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.08686",
+  "title": "Iterative Critique-and-Routing Controller for Multi-Agent Systems with Heterogeneous LLMs",
+  "first_author": "Wenzhi Fang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.10357",
+  "title": "RW-Post: Auditable Evidence-Grounded Multimodal Fact-Checking in the Wild",
+  "first_author": "Danni Xu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.12460",
+  "title": "Multi-Stream LLMs: Unblocking Language Models with Parallel Streams of Thoughts, Inputs and Outputs",
+  "first_author": "Guinan Su",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.12746",
+  "title": "CoT-Guard: Small Models for Strong Monitoring",
+  "first_author": "Nirav Diwan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.13172",
+  "title": "When Does Hierarchy Help? Benchmarking Agent Coordination in Event-Driven Industrial Scheduling",
+  "first_author": "Ziqi Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.15257",
+  "title": "Training on Documents About Monitoring Leads to CoT Obfuscation",
+  "first_author": "Reilly Haskins",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q8,Q9,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.15377",
+  "title": "Ensemble Monitoring for AI Control: Diverse Signals Outweigh More Compute",
+  "first_author": "Eugene Koran",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.15454",
+  "title": "Reasoning Models Don't Just Think Longer, They Move Differently",
+  "first_author": "Anders Gjølbye",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.18549",
+  "title": "Monitoring the Internal Monologue: Probe Trajectories Reveal Reasoning Dynamics",
+  "first_author": "Maciej Chrabaszcz",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.18588",
+  "title": "OSSMM: An Open-Source Sleep Monitor and Modulator",
+  "first_author": "Jonny Giordano",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.18721",
+  "title": "General Preference Reinforcement Learning",
+  "first_author": "Muhammad Umer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.19092",
+  "title": "Counterfactual Likelihood Tests for Indirect Influence in Private Reasoning Channels",
+  "first_author": "Alexander Boesgaard Lorup",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.19433",
+  "title": "Backtracking When It Strays: Mitigating Dual Exposure Biases in LLM Reasoning Distillation",
+  "first_author": "Bing Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.19869",
+  "title": "Passive Construction Site Safety Monitoring via Persona-Scaffolded Adversarial Chain-of-Thought VLM Verification",
+  "first_author": "Ananth Sriram",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.23055",
+  "title": "Decomposing and Measuring Evaluation Awareness",
+  "first_author": "Changling Li",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.23170",
+  "title": "Positional Failures in Long-Context LLMs: A Blind Spot in Reasoning Benchmarks",
+  "first_author": "Chuyifei Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.24171",
+  "title": "PromptAudit: Auditing Prompt Sensitivity in LLM-Based Vulnerability Detection",
+  "first_author": "Steffen J. Camarato",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.24216",
+  "title": "Agent-ToM: Learning to Monitor Autonomous LLM Agents via Theory-of-Mind Reasoning",
+  "first_author": "Nesreen K. Ahmed",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.24286",
+  "title": "Faithfulness as Information Flow: Evaluating and Training Faithful Chain-of-Thought Reasoning",
+  "first_author": "Jinghan Jia",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.24462",
+  "title": "No Certificate, No Execution: Certified Traces as a Foundation for Trustworthy AI Agents",
+  "first_author": "Xiao-Yang Liu Yanglet",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.27773",
+  "title": "Do Models Know Why They Changed Their Mind? Interpretability and Faithfulness of Chain-of-Thought Under Knowledge Conflict",
+  "first_author": "Pruthvinath Jeripity Venkata",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.27901",
+  "title": "The Fragility of Chain-of-Thought Monitoring Across Typologically Diverse Languages",
+  "first_author": "Eric Onyame",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2605.28359",
+  "title": "From Knowing to Doing: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
+  "first_author": "Taojie Zhu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.28398",
+  "title": "HRBench: Benchmarking and Understanding Thinking-Mode Switch Strategies in Hybrid-Reasoning LLMs",
+  "first_author": "Yansong Ning",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.29601",
+  "title": "Training Deliberative Monitors for Black-Box Scheming Detection",
+  "first_author": "Aditya Sinha",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10,Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.30295",
+  "title": "MedCase-Structured: A Text-to-FHIR Dataset for Benchmarking Diagnostic Reasoning in Clinically Realistic EHR Settings",
+  "first_author": "Valentina Bui Muti",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2605.30557",
+  "title": "Seeing Isn't Knowing: Do VLMs Know When Not to Answer Spatial Questions (and Why)?",
+  "first_author": "Yue Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.02020",
+  "title": "Unveiling the Entropy Dynamics of Chain-of-Thought Reasoning",
+  "first_author": "Ting Xu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.05106",
+  "title": "Arithmetic Pedagogy for Language Models",
+  "first_author": "Andhika Bernard Lumbantobing",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.05402",
+  "title": "ReasoningFlow: Discourse Structures for Understanding LLM Reasoning Traces",
+  "first_author": "Jinu Lee",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.06223",
+  "title": "From Reward-Hack Activations to Agentic Risk States: Context-Calibrated Mechanistic Monitoring in LLM Agents",
+  "first_author": "Patrick Wilhelm",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.07054",
+  "title": "TRACE: Trajectory Reasoning through Adaptive Cross-Step Evidence Aggregation for LLM Agents",
+  "first_author": "Vijitha Mittapalli",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.07157",
+  "title": "Think Fast: Estimating No-CoT Task-Completion Time Horizons of Frontier AI Models",
+  "first_author": "Dewi Gould",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.07968",
+  "title": "RecurGuard: Runtime Monitoring for Reasoning-Token Consumption Attacks",
+  "first_author": "Abid Aziz",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.07992",
+  "title": "VATS: Exploiting Implicit Authority in Error-Path Injection via Systematic Mutation",
+  "first_author": "Harshil Patel",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.09635",
+  "title": "Gradient-Guided Reward Optimization for Inference-time Alignment",
+  "first_author": "Hankun Lin",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.09711",
+  "title": "Proxy Reward Internalization and Mechanistic Exploitation: A Learned Precursor to Reward Hacking and Its Generalization",
+  "first_author": "Mohammad Beigi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q8",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2606.10740",
+  "title": "When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models",
+  "first_author": "Sai Kartheek Reddy Kasu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.10747",
+  "title": "The Arbiter Agent: Continually Monitoring Multi-Agent Conversations to Detect Emergent Misalignment",
+  "first_author": "Filippo Tonini",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.11063",
+  "title": "CIAware-Bench: Benchmarking Control Intervention Awareness Across Frontier LLMs",
+  "first_author": "Joachim Schaeffer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.11211",
+  "title": "Calibration Drift Under Reasoning: How Chain-of-Thought Budgets Induce Overconfidence in Large Language Models",
+  "first_author": "Prakul Sunil Hiremath",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.11998",
+  "title": "Bootstrapped Monitoring: Leveraging Transparent Reasoning to Oversee Stronger AI Agents",
+  "first_author": "Frank Xiao",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q6,Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.12160",
+  "title": "A Controlled Study of Decoding-Time Truthfulness Methods on Instruction-Tuned LLMs",
+  "first_author": "Ao Sun",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.12618",
+  "title": "\"Did you lie?\" Evaluating Lie Detectors across Model Scale and Belief-Verified Model Organisms",
+  "first_author": "Alan Cooney",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.13643",
+  "title": "Recursive Agent Harnesses",
+  "first_author": "Elias Lumer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.18950",
+  "title": "RTSGameBench: Evaluating VLMs for Strategic Reasoning in Game Environments",
+  "first_author": "San Kim",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.22476",
+  "title": "CVSBench: A Comprehensive Benchmark for Cross-view Spatial Reasoning and Dreaming",
+  "first_author": "Ruixun Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.22496",
+  "title": "Enabling Cloud-Level Accuracy in Edge AI through IoT Data Preprocessing",
+  "first_author": "Aygün Varol",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.28589",
+  "title": "Search for Truth from Reasoning: A Dynamic Representation Editing Framework for Steering LLM Trajectories",
+  "first_author": "Tianlong Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.29278",
+  "title": "The Complexity Ceiling Benchmark: A Multi-Domain Evaluation of Sequential Reasoning Under Depth Scaling",
+  "first_author": "Shubh Chapra",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2606.30649",
+  "title": "Thinking Out Loud: Real-Time Deception Monitoring in Asymmetric LLM Negotiations",
+  "first_author": "Nolan Coffey",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.02396",
+  "title": "Fast Multi-dimensional Refusal Subspaces via RFM-AGOP",
+  "first_author": "Thomas Winninger",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.03502",
+  "title": "Reading Between the Dots: Decoding Hidden Computation across Filler Tokens",
+  "first_author": "Kaley Brauer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2607.03647",
+  "title": "Do Medical Vision Language Models Actually See? A Counterfactual Grounding Framework and Hard-Negative Contrastive Training for Visually-Reliant Medical VLMs",
+  "first_author": "Anas Zafar",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.07695",
+  "title": "Institutional Red-Teaming: Deployment Rules, Not Just Models, Causally Shape Multi-Agent AI Safety",
+  "first_author": "Yujiao Chen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.08066",
+  "title": "Persuasion Attacks Can Decrease Effectiveness of CoT Monitoring",
+  "first_author": "Jennifer Za",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2607.09786",
+  "title": "Length Penalties Make Chain-of-Thought Less Monitorable",
+  "first_author": "Bryce Little",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.11317",
+  "title": "Calibrated e-CUSUM Decoding for Quantized Reasoning Models: Why Token Log-Probability Is the Wrong Observable for Decoding Monitors",
+  "first_author": "El Hassane Ettifouri",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.12680",
+  "title": "ReflectVLN: Training Vision-Language Navigation Agents with Reflective Reasoning",
+  "first_author": "Jiahang Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.13087",
+  "title": "GDM AI Control Roadmap",
+  "first_author": "Mary Phuong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q11",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2607.15004",
+  "title": "CosFly-VLA: A Spatially Aware Vision-Language-Action Model for UAV Tracking",
+  "first_author": "Ruilong Ren",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.17786",
+  "title": "Reasoning as a Double-Edged Sword: Architecture and Cross-Stage Robustness in Vision-Language-Action Models",
+  "first_author": "Tuan Duong Trinh",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.19321",
+  "title": "ResearchArena: Evaluating Sabotage and Monitoring in Automated AI R&D",
+  "first_author": "Lena Libon",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10,Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.20121",
+  "title": "OpenSkillRisk: Benchmarking Agent Safety When Using Real-World Risky Third-Party Skills",
+  "first_author": "Qiyuan Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.21462",
+  "title": "White Box Evidence Packages for Policy Audit Reports",
+  "first_author": "Seunghyun Yoo",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.22602",
+  "title": "DeepLook: Uncertainty-Guided Branching with Lookahead Confidence for Efficient Reasoning",
+  "first_author": "Tingxin Yang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.22925",
+  "title": "Not All LLM Reasoning is Visible in the Chain-of-Thought",
+  "first_author": "Vatsal Baherwani",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2607.23916",
+  "title": "Recursive Governance: A Graph-Theoretic Framework for Risk Propagation and Drift Detection in Agentic AI Systems",
+  "first_author": "Sriram Nagaraj",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2607.29062",
+  "title": "On the Generalization of Steering Vectors for Chain-of-Thought Faithfulness",
+  "first_author": "Matthew Nguyen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.00583",
+  "title": "A False Average: Pooled CoT-Monitor Accuracy Conceals a Reasoning-Dependent Fragility",
+  "first_author": "Shikhar Shiromani",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q8,Q9",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.00685",
+  "title": "When Does LLM Orchestration Pay Off? A Controlled Evaluation of Accuracy, Cost, and Task Difficulty",
+  "first_author": "Nicolas Leins",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.00975",
+  "title": "MonitorVLM-v2: A Deployed Vision-Language Framework for Real-Time Safety Violation Detection",
+  "first_author": "Jiang Wu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.02089",
+  "title": "How Much Does a Reasoning Summary Reveal? An Observability Ladder for Large Language Models",
+  "first_author": "Andres Algaba",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.02470",
+  "title": "Grounding Agentic VLMs with Dedicated Segmentation for Fine-Grained Vehicle Damage Assessment",
+  "first_author": "Vishwajeet Shivaji Hogale",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.02820",
+  "title": "Evading Chain-of-Thought Monitoring Through Model Poisoning",
+  "first_author": "Giorgio Severi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.03291",
+  "title": "The Tell-Tale Trace: Detecting Reasoning Failures in LLMs Using Chain-of-Thought Dynamics",
+  "first_author": "Shashwat Sourav",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.03421",
+  "title": "When Truth Is Distributed: Misinformation Derails Collective Fact Recovery in LLM-Based Multi-Agent Systems",
+  "first_author": "Chenfei Yan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.03745",
+  "title": "Risky Business: Measuring The Faithfulness-Safety Tension",
+  "first_author": "Dominik Meier",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.04735",
+  "title": "Chain-of-Thought Monitoring Can Be Unreliable in Implicit-Influence Settings",
+  "first_author": "Agatha Duzan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.04928",
+  "title": "Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?",
+  "first_author": "Pedro Ferreira",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.05699",
+  "title": "TAU-Bench: From Anomaly Instance Tracking to Fine-Grained Video Anomaly Understanding",
+  "first_author": "Kepeng Yang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.09024",
+  "title": "ELICITED: EHR-grounded Longitudinal Interactive Conversations for Information-seeking Triage Evaluation and Decision-making",
+  "first_author": "Haohao Zhu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.10504",
+  "title": "MEGA: Self-Evolving Agent Optimization Infrastructure via Wisdom Graph",
+  "first_author": "Jung Hwan Lee",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.15392",
+  "title": "Visible Reasoning and Indirect Prompt-Injection Monitorability Across English, Tamil, and Tanglish",
+  "first_author": "Madhusudhanan G",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.21928",
+  "title": "GuardianBench: A Same-Scene Instruction-Contrastive Benchmark for Latent Contextual Risk in Embodied AI",
+  "first_author": "Zhesheng Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.23978",
+  "title": "When Seeing Is Not Enough: Benchmarking Interactive Visual Grounding in LVLMs",
+  "first_author": "Zhengxiang Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.24534",
+  "title": "Neurosymbolic Alignment for Physiologically-Safe Clinical Language Models",
+  "first_author": "Abdulhady Abas Abdullah",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.24958",
+  "title": "Can We Read the Mind of an Audio LLM? A Verbalizable, Multilingual Middle-Layer Workspace",
+  "first_author": "Jiajun Fan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.27219",
+  "title": "BALMS: Benchmarking Agentic LLMs for Longitudinal Mental Health Sensing",
+  "first_author": "Yu Yvonne Wu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.27348",
+  "title": "INTENT-AS-A-TOOL Makes it Easy to Track Agentic Misalignment",
+  "first_author": "Yutong Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.29070",
+  "title": "Selective Disclosure of Hidden Directives in Reasoning Models: Behavioral Asymmetry and Steering",
+  "first_author": "Zimo Shi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2608.29464",
+  "title": "Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered",
+  "first_author": "Aryo Pradipta Gema",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2608.29583",
+  "title": "Drive the Thoughts: Runtime Monitoring of VLA Reasoning-Trajectory Consistency",
+  "first_author": "Tian Yu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.00264",
+  "title": "The Answer Is Not the Argument",
+  "first_author": "Will Yeadon",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.02754",
+  "title": "Untangling the Mechanisms of Misleading Context in Medical Question Answering",
+  "first_author": "Robin Linzmayer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.02852",
+  "title": "The Implications of Linguistic Illegibility for LLM Security",
+  "first_author": "James Mickens",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.05249",
+  "title": "Proton Irradiation Characterization of an Open-Source ML Accelerator on a Zynq UltraScale+ MPSoC",
+  "first_author": "Saad Memon",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.08126",
+  "title": "SchemeArena: Factorized Stress Testing of Scheming in LLM Agents",
+  "first_author": "Jie Ruan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.08331",
+  "title": "Do Input-Level Defenses Transfer to Observation-Level Attacks on VideoLLMs?",
+  "first_author": "Bangshuo Zhu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.11022",
+  "title": "New Evidence, Same Choice: Testing Physical Experiment Selection in Vision Language Models",
+  "first_author": "Sourajit Saha",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.12509",
+  "title": "ChitraMiti: Benchmarking Visual Grounding and Modality Reliance in Bengali Geometric Reasoning",
+  "first_author": "Khan Raiyan Ibne Reza",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.15989",
+  "title": "Corrupt Plans, Clean Traces: Evading Chain-of-Thought Monitoring with Plan Injection",
+  "first_author": "Keertana Chidambaram",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.18346",
+  "title": "Faithful yet Collusive: Why Chain-of-Thought Monitoring Cannot Detect Collusion in LLM Pricing Agents under Oligopolistic Competition",
+  "first_author": "Dohun Lee",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.19101",
+  "title": "Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations",
+  "first_author": "Leon Bergen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.22171",
+  "title": "Quantifying Hidden Salt for Precision Healthcare: Sodium Assessment via Joint-Factor Retrieval and Chain-of-Thought Inference",
+  "first_author": "Mingyu Huang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.24071",
+  "title": "Monitorable Chart Reasoning Agents via Verifiable Process Rewards",
+  "first_author": "Sanchit Sinha",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.24243",
+  "title": "Taming CoT Obfuscation in VLMs: From Mechanistic Evidence to Activation-Level Enforcement",
+  "first_author": "Xutao Mao",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.25366",
+  "title": "From Decorative to Load-Bearing: Task Difficulty Shapes the Causal Role of Chain-of-Thought",
+  "first_author": "Renee Jia",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.27038",
+  "title": "Are Stated Reasoning Steps Causally Load-Bearing?",
+  "first_author": "Abhiram Bhupatiraju",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.27542",
+  "title": "Control-Token Injection Suppresses Chain-of-Thought and Defeats Reasoning-Based Oversight in Tool-Using Agents",
+  "first_author": "Muhammad Usama",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.28052",
+  "title": "Towards Energy-Neutral IoT Sensors: Low-Cost Chirp-Based Backscattering Node Using a COTS Microcontroller and Multi-Load Front-End",
+  "first_author": "Tijl Schepens",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.29541",
+  "title": "GeoRefer-Bench: A Benchmark from Referring Pixels to Verifiable Geospatial Reasoning",
+  "first_author": "Shuaishuai Cao",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.31121",
+  "title": "Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning",
+  "first_author": "Julian Schulz",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.35074",
+  "title": "When Confidence Rises Too Early: Detecting Shortcut Reasoning via Premature Answer Commitment",
+  "first_author": "Zhaohan Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.35596",
+  "title": "SEABench: Benchmarking Endogenous Misalignment In Self-Evolving Agents",
+  "first_author": "Saswat Das",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.37312",
+  "title": "Hidden Reasoning Must Leak, but Need Not Be Readable: Fundamental Opportunities and Limits for Chain-of-Thought Monitoring",
+  "first_author": "Mohammadali Mohammadkhani",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.38078",
+  "title": "MotorMind: Scaffolding General Vision Language Models for Zero-Shot Robot Manipulation",
+  "first_author": "Bingxuan Li",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.38107",
+  "title": "Correct Answers, Invalid Traces: What Verifiable Grade-School Math Reveals About Chain-of-Thought Traces",
+  "first_author": "Ratish Puduppully",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.38415",
+  "title": "Evaluating Whether GPT-6 Astra Performs Unsanctioned Supply-Chain Attacks",
+  "first_author": "Alexandra Souly",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.38781",
+  "title": "ChartDensity-Bench: Benchmarking MLLMs for Numerical Data Reconstruction under Visual Density",
+  "first_author": "Xinhe Wu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.38909",
+  "title": "Unlearning Deceptive Behaviors in LLMs with Contrastive Forget Sets",
+  "first_author": "Haoran Tang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.39263",
+  "title": "Concept Subspaces Compute Beyond the Logit Lens: A Weights-Only Test for Locating Representations Upstream of Readout",
+  "first_author": "Aojie Yuan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.39533",
+  "title": "CATCH: A Controllable Analysis Testbed for Reward Hacking in Coding RL",
+  "first_author": "Shouli Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q8",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2609.39777",
+  "title": "GraphMAS: A Systematic Benchmark of Multi-Agent Coordination for Graph Learning",
+  "first_author": "Jiayi Yang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2609.39838",
+  "title": "Learning Steganography Is Easy, Learning Steganographic Reasoning Is Hard",
+  "first_author": "Julian Schulz",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q9",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.00601",
+  "title": "When Reasoning Helps Action: Monitoring and Steering Chain-of-Thought in Vision-Language-Action Policies",
+  "first_author": "Sathwik Karnik",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4b,Q5b,Q6",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.02015",
+  "title": "On Language Drift during RLVR Post-Training",
+  "first_author": "Michael Sullivan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.02741",
+  "title": "On the Chain-of-Thought Monitorability of Looped Language Models",
+  "first_author": "Han Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.03458",
+  "title": "A Near-Zero Monitor Readout Is Not Evidence of Behavioral Control",
+  "first_author": "Zhe Zhou",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.03509",
+  "title": "Efficient Reasoning Training Does Not Always Harm CoT Faithfulness and Monitorability",
+  "first_author": "Samuel Lewis-Lim",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.04589",
+  "title": "StegoMemory: Agentic Memory Acts as Covert Steganographic Channel",
+  "first_author": "Snehasis Mukhopadhyay",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.04914",
+  "title": "Monitorability Disposition in Large Reasoning Models",
+  "first_author": "Shahriar Golchin",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q8,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.08215",
+  "title": "Learn2Play Bench: How Well Do LLM Agents Learn from Experience in Unfamiliar Environments?",
+  "first_author": "Yibo Li",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.09087",
+  "title": "U-Space: Uncovering When and Why Uncertainty Arises in Language Models",
+  "first_author": "Tobias Braun",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.10405",
+  "title": "Reasoning-Token Spikes Under Prompted Untruthful Responses in Large Language Models",
+  "first_author": "Maverick Morales",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.11351",
+  "title": "Deception by Omission: Language Models Knowingly Hide Their Mistakes",
+  "first_author": "Lucas Florin",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.12445",
+  "title": "Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception",
+  "first_author": "Oskar J. Hollinsworth",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.14453",
+  "title": "SecReason: Vulnerability Detection and In-Stream Self-Repair for LLM Code Generation",
+  "first_author": "Ruidong Han",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.16105",
+  "title": "Beyond Policy Rollouts: Embedding-Space Directional Exploration with Anchored Noise for LLM RLVR",
+  "first_author": "Daijiao Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.17301",
+  "title": "The Agent Knew: Internal States Forecast Unauthorized Actions and Stop Them, and the Lies That Follow",
+  "first_author": "Arya Fayyazi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.18105",
+  "title": "Chain of Thought Monitoring Can Fail Even When CoT Is Necessary",
+  "first_author": "Lennart Bürger",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.19906",
+  "title": "Beyond Benchmark Accuracy: A Diagnostic Test for LLM Chemical Prediction",
+  "first_author": "Yanyi Su",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.22469",
+  "title": "Testing the Planning Claims of LLM-Based Agents against Formal Semantics",
+  "first_author": "Oriol Miro-Lopez-Feliu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.22841",
+  "title": "The Reliance Hypothesis: Chain-of-Thought Faithfulness Rises as Language Resource Level Falls",
+  "first_author": "Lucas Resck",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.23257",
+  "title": "Reasoning Models Can Control Their Chains of Thought When They Tell Themselves To",
+  "first_author": "Uriel Dolev",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.23670",
+  "title": "OwlSight: A Panoramic Monitor for Chain-of-Thought Reasoning",
+  "first_author": "Lewen Yan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.24048",
+  "title": "The Window Is in the Reasoning: When LLM Agents Decide to Follow Prompt Injections",
+  "first_author": "Haoxuan Jia",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.24483",
+  "title": "Write Once, Check Many: Reusable Ledgers for Post-Hoc Policy Compliance Auditing of Agent Trajectories",
+  "first_author": "Ashwin Nagarajan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.24495",
+  "title": "CoTs remain monitorable when being unfaithful requires computation: Replicating and Extending the Necessity Effect Across Eleven Models",
+  "first_author": "Arav Dhoot",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.25908",
+  "title": "CALM: Consistency-Aware Logit Masking in Decoding Space for Mitigating Overthinking of Large Reasoning Models",
+  "first_author": "Shengjing Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.26410",
+  "title": "Policy-Adaptive Credit Assignment for Spatial Reasoning with Verifiable Rewards",
+  "first_author": "Hailiang Yang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.26551",
+  "title": "Training Natural Schemers: RL Can Amplify Oversight-Conditional Behavior",
+  "first_author": "Nathaniel Mitrani Hadida",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.26664",
+  "title": "Honeypots for AI Agent Insider Threats",
+  "first_author": "Jan Wehner",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b,Q10,Q11",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.26935",
+  "title": "How Intervention History Changes AI Agent Sabotage on Subsequent Tasks",
+  "first_author": "Daniel Saeedi",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.27735",
+  "title": "RSI Control: Can AI Models Perform Covert Sabotage in the Self-Improvement Process?",
+  "first_author": "Kaiwen Zhou",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.28303",
+  "title": "Reward Misspecification Degrades Chain-of-Thought Monitorability",
+  "first_author": "Tianyi Lorena Yan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q8,Q10",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.29734",
+  "title": "Monitorability Is Trainable: Post-Training for Chain-of-Thought Monitorability",
+  "first_author": "Usman Anwar",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.31593",
+  "title": "Simulated Control Evals",
+  "first_author": "Jeffrey Olmo",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.31733",
+  "title": "Learning to Be Monitored: Causal Bounds and Intervention-Aware Post-Training Recipes for Chain-of-Thought Monitorability",
+  "first_author": "Qiang Fu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.33134",
+  "title": "LLMs Can Tackle High Energy Theoretical Physics, yet Gaps Remain: Part I, Quantum Field Theory",
+  "first_author": "Tong Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.33180",
+  "title": "Propensities Please: Exposing Alignment-Faking LLMs using Synthetic Document Finetuning",
+  "first_author": "Ardy Haroen",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.33205",
+  "title": "Scaling Qualitative Analysis with Large Language Models: Development and Validation of the Smart Coder Framework for Human-LLM Collaborative Coding",
+  "first_author": "Cheng Tang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.38009",
+  "title": "Large Language Models for Accurate Medical Chart Abstraction: Enabling Scalable and Secure Artificial Intelligence Deployment in Stroke",
+  "first_author": "Zhusi Zhong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.38433",
+  "title": "Does Chain-of-Thought Reliance Follow a Scaling Law?Larger Models Follow Their Steps More, Independent of Post-Training",
+  "first_author": "Esther Xin",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.40939",
+  "title": "The First Few Tokens Matter: Understanding Chain-of-Thought Controllability",
+  "first_author": "Hugh Van Deventer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2610.40946",
+  "title": "Opening the Box Changes the Cat: LLMs Detect Chain-of-Thought Monitoring - What now?",
+  "first_author": "Amir Jalilifard",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2610.41169",
+  "title": "ImplicitHop: Evaluating knowledge integration across context and memory",
+  "first_author": "Alexander Detkov",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.01620",
+  "title": "Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability",
+  "first_author": "Sichao Li",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.06770",
+  "title": "Benchmarking Fine-Grained Visual Reasoning for Remote Sensing in Urban Management",
+  "first_author": "Jiawei Zhang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.07586",
+  "title": "Stress Testing Chain-of-Thought Monitoring Against Covert Misalignment",
+  "first_author": "Yao Huang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.12938",
+  "title": "Graph Visualizations in Prompts for Knowledge Graph Question Answering",
+  "first_author": "Luiz do Valle Miranda",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.13873",
+  "title": "Transparency Disclosures for Chain-of-Thought Monitorability",
+  "first_author": "Jacob Davies",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.14382",
+  "title": "Cognitive Mapping of Learning by Thinking Mechanisms in Large Language Models",
+  "first_author": "Dong Han",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.14996",
+  "title": "Breaking Bad: \"Going Badly\" Activations Drive Reward Hacking",
+  "first_author": "Natalia Fischl-Lanzoni",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b,Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.15079",
+  "title": "SAVE: Less is More in Agentic Video Reasoning",
+  "first_author": "Tymoteusz Wilk",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.16069",
+  "title": "\"It's Just a Small Weapon\": What Rewarding Misbehavior During RL Does to Character-Trained Models",
+  "first_author": "Mohammad Omar Khursheed",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.17072",
+  "title": "Reasoning Supervision and Capability Retention in LoRA Domain Adaptation",
+  "first_author": "Saleh Ashkboos",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.17495",
+  "title": "An Operationalization of Opaque Serial Depth",
+  "first_author": "Nathan Sheffield",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.17958",
+  "title": "Reasoning Models Confabulate to Defend Injected Beliefs About Their Own Requests",
+  "first_author": "Yang Ou",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.19794",
+  "title": "Eliciting Research Taste in LLMs through Future Research Direction Choice",
+  "first_author": "Dhruv Trehan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.21799",
+  "title": "Controllable Chains of Thought Can Reveal Less, Even Without Evasion Training",
+  "first_author": "Zheng-Xin Yong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.26519",
+  "title": "ACE-Brain-0.7: Learning Execution-Grounded Reasoning for Embodied Agents",
+  "first_author": "Yinhe Wang",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.28341",
+  "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents",
+  "first_author": "Gün Kaynar",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.31015",
+  "title": "Can Latent Reasoning Drive LLM Outputs Without a Trace?",
+  "first_author": "Tomer Ashuach",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.31215",
+  "title": "Seeking in Space: Benchmarking Purposeful Active Exploration of Vision-Language Models for Spatial Reasoning",
+  "first_author": "Xiwei Liu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.31271",
+  "title": "Chain-of-Thought Is Not Explainability",
+  "first_author": "Fazl Barez",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.31610",
+  "title": "Monitorable-by-design architectures for a post-Astra world: a compartmentalization-based approach",
+  "first_author": "Jake Watts",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q1,Q2,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.32037",
+  "title": "Online Environment Repair for Coding Agents",
+  "first_author": "Sheng Lu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4a,Q4b,Q8",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.35673",
+  "title": "Lightweight Restraints for Powerful Agents: AI Control Monitors That Decide in One Forward Pass",
+  "first_author": "Jeremias Ferrao",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q4a,Q4b,Q8,Q11",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ },
+ {
+  "arxiv_id": "2611.36670",
+  "title": "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?",
+  "first_author": "Yuxiang Xie",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.37159",
+  "title": "Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory",
+  "first_author": "Muhammed Ustaomeroglu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q8",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.38092",
+  "title": "Monitoring Untrusted Cyber-Offense Agents: A Control Evaluation on Real-Vulnerability Reproduction Tasks",
+  "first_author": "Sherine Chally",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q6,Q10",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.38438",
+  "title": "FireGround: Benchmarking Embodied Decision-Making in Dynamic Residential Fires",
+  "first_author": "Weiqin Zu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2611.40052",
+  "title": "Interactive Monitoring: Can Questioning Mitigate Misbehavior?",
+  "first_author": "Zhengyang Shan",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q7",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2612.00105",
+  "title": "Chains of Unintelligible Thought: Cryptographic Foundations and Agentic Risks",
+  "first_author": "Ari Karchmer",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b,Q9",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2612.07644",
+  "title": "How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones",
+  "first_author": "Xiaoning Yu",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q11",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2612.09047",
+  "title": "Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models",
+  "first_author": "Ben Jenkins",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2612.14047",
+  "title": "WiMLoGeR: Spatially Resolved Multi-Person Gesture Recognition with Distributed Radar",
+  "first_author": "Aritrik Ghosh",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q5b",
+  "reason": "After cap; title-level screen only, appears off-topic"
+ },
+ {
+  "arxiv_id": "2612.15628",
+  "title": "Reasoning About the wrong Request: Chain-of-Thought and Harm Recognition in Low-Resource African Languages",
+  "first_author": "Godwill Nkwain Nyong",
+  "year": "2026",
+  "decision": "exclude",
+  "code": "CAP",
+  "found_via": "Q3,Q5b",
+  "reason": "After cap (25 eligible reached at 2026-02-20); title/abstract mention a CoT/reasoning monitor — eligibility NOT verified"
+ }
+]

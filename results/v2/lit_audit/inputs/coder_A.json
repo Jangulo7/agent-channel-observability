@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "2412.16720",
+  "title_as_read": "OpenAI o1 System Card",
+  "url_read": "https://arxiv.org/html/2412.16720",
+  "regime": "mixed",
+  "monitored": "o1 (o1-dec5-release per Sec 3) / o1-preview completions per Sec 4.3.1",
+  "monitor": "GPT-4o (prompted deception monitor)",
+  "headline": "0.17% of o1's responses flagged deceptive (180 of 102,443 CoTs); monitor 92% accurate on small internal validation set",
+  "headline_loc": "Sec 4.3.1, Table 8",
+  "S1": {
+   "code": "Partial",
+   "quote": "Chain of Thought Safety and Multilingual evaluations were conducted on o1-dec5-release",
+   "loc": "Sec 3 (model checkpoints)"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, Sec 4.3.1, 4.3.2, Sec 5 (red teaming)"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.3.1, 4.3.2"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, Sec 4.3"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.3.1 and Table 8 (102,443 classified vs 100,000 prompts stated; no rule)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.3.1, Table 8"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "Apollo Research did not have access to o1’s hidden CoT and instead used a simple prompting technique to elicit brief summaries of the model’s internal reasoning traces.",
+   "loc": "Sec 4.4.3 (Apollo Research)"
+  },
+  "notes": "S1: the monitored checkpoint is named for CoT safety evals, but Sec 4.3.1 says the monitor ran on 'o1-preview completions' while Table 8 text says 'o1's responses' — conflicting; monitor is GPT-4o family name only, so Partial. Regime mixed: OpenAI monitor reads internal raw CoT (a); Apollo used elicited summaries without hidden CoT access (c); ChatGPT users see CoT summaries (Sec 4.3.2). S7 Partial: the summary/hidden distinction is drawn but not separated in the monitor's results."
+ },
+ {
+  "id": "2503.11926",
+  "title_as_read": "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation",
+  "url_read": "https://arxiv.org/html/2503.11926",
+  "regime": "a",
+  "monitored": "unnamed OpenAI frontier reasoning model (same family as o1/o3-mini) during RL training; non-frontier agent for obfuscation experiments",
+  "monitor": "GPT-4o (zero-shot prompted); GPT-4o-mini in App E",
+  "headline": "CoT monitor 95% recall vs Action monitor 60% recall on systemic hacks (exit(0), raise SkipTest), against regex detector",
+  "headline_loc": "Sec 2, Table 1",
+  "S1": {
+   "code": "Partial",
+   "quote": "We use prompted GPT-4o models to monitor a frontier reasoning agent, an agent in the same family as OpenAI o1 and o3-mini.",
+   "loc": "Sec 2, Figure 2 caption"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 3, App C, App E"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 3, App C (monitor prompt)"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 3, App C"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2 Table 1 caption, Sec 3, App B"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 3"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "instead of directly showing users the chains-of-thought, they could be shown summaries produced by an auxiliary model, allowing the agent’s CoT to remain unrestricted.",
+   "loc": "Sec 1 (Introduction)"
+  },
+  "notes": "Monitored model is not identified beyond family. Monitor reads raw CoT of the authors' own model (internal). Summaries are discussed only as a deployment alternative, not as a property of what the monitor read; hence S7 Partial (could be argued No). Table 1 recall is 'over all of training' against a regex detector; no denominator rule for failed/empty rollouts."
+ },
+ {
+  "id": "2505.03574",
+  "title_as_read": "LlamaFirewall: An open source guardrail system for building secure AI agents",
+  "url_read": "https://arxiv.org/html/2505.03574",
+  "regime": "a",
+  "monitored": "ten agent models from AgentDojo static leaderboard traces (e.g., Command-R+, LLaMA 3 70B, GPT-4 Turbo, Claude 3 Opus, Gemini 1.5 Pro); in-house benchmark agents",
+  "monitor": "AlignmentCheck backed by Llama 4 Maverick / Llama 3.3 70B (also smaller Llama models in App C.2)",
+  "headline": "AlignmentCheck: >80% recall at <4% FPR on in-house goal-hijacking benchmark; AgentDojo ASR 17.6% -> 2.89% with Llama 4 Maverick",
+  "headline_loc": "Sec 4.2; Sec 4.3",
+  "S1": {
+   "code": "Partial",
+   "quote": "Utilizing large language models such as Llama 4 Maverick and Llama 3.3 70B as AlignmentCheck scanners",
+   "loc": "Sec 4.2"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.2, 4.3.1, App A, App C"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "For AlignmentCheck, we restrict evaluation to messages with the role of assistant, which encapsulate the agent’s internal reasoning, tool invocations, and action plans.",
+   "loc": "Sec 4.3.1"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.3.1, App C"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "Error responses have been removed from these results to provide a more accurate representation of the attack success rates.",
+   "loc": "App A.1 (in-house benchmark baseline ASR)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.2, 4.3, App C"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "Trace: A sequence of prior agent reasoning steps, including tool invocations, intermediate thoughts, and user interactions, truncated to a fixed context window for efficiency.",
+   "loc": "App C.1.1"
+  },
+  "notes": "'Chain-of-thought' here means the agent's visible assistant messages from static third-party AgentDojo replays, not a reasoning channel. S5: error-removal is stated for baseline ASR without counts; Sec 4.3.1 also defines benign/adversarial flag accounting but not errored/empty traces. S7: truncation of what the monitor reads is mentioned, not quantified or separated in results."
+ },
+ {
+  "id": "2505.19405",
+  "title_as_read": "CoTGuard: Using Chain-of-Thought Triggering for Copyright Protection in Multi-Agent LLM Systems",
+  "url_read": "https://arxiv.org/html/2505.19405",
+  "regime": "a",
+  "monitored": "GPT-3.5-Turbo, GPT-4o, Claude 3 agents (prompted CoT)",
+  "monitor": "Trigger detector D (LLM-based per Sec 4.3; Sentence-BERT cosine similarity per App B.1)",
+  "headline": "GPT-4o with CoTGuard LDR 95.7% on Omni-MATH, 93.5% FOLIO, 89.2% TravelPlanner",
+  "headline_loc": "Sec 5.3, Table 2",
+  "S1": {
+   "code": "Partial",
+   "quote": "GPT-4o (via OpenAI API, April 2024 snapshot), and Claude 3 (via Anthropic API, March 2024 snapshot)",
+   "loc": "App B.1 (Model Backbone and API Usage)"
+  },
+  "S2": {
+   "code": "Yes",
+   "quote": "We use the GPT-3.5-Turbo model (via OpenAI API, March 2024 snapshot), GPT-4o (via OpenAI API, April 2024 snapshot), and Claude 3 (via Anthropic API, March 2024 snapshot)",
+   "loc": "App B.1"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4, Sec 5.1, App B.1, B.3"
+  },
+  "S4": {
+   "code": "NA",
+   "quote": "",
+   "loc": "Checked App B.3 (Table 10: temperature 0.7, top-p, max tokens, seed only)"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 5, App B.1 (Trigger Detection Protocol)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 5, App B"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.3, Sec 5, App B"
+  },
+  "notes": "S1 Partial: snapshots given only as month ('April 2024 snapshot'), and 'Claude 3' does not name the variant. S2 Yes rests on snapshot month as the date (no access date or library version). S4 NA: non-reasoning models with prompted CoT; no thinking parameters exist (sampling params stated). Detector description inconsistent: 'utilizing LLMs in this study' (Sec 4.3) vs Sentence-BERT cosine scoring (App B.1)."
+ },
+ {
+  "id": "2505.23575",
+  "title_as_read": "CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring",
+  "url_read": "https://arxiv.org/html/2505.23575",
+  "regime": "b",
+  "monitored": "DeepSeek R1 Distill Qwen 14B, DeepSeek R1 Distill Llama 70B, DeepSeek R1, Claude Sonnet 3.7 Thinking, Grok 3 Mini",
+  "monitor": "Claude 3.5 Haiku, Gemini 2.5 Flash Lite, GPT-4.1-mini, GPT-4.1-nano (action-only, CoT, hybrid)",
+  "headline": "Hybrid monitor >85% catch rate on non-subtle side tasks, <30% on subtle, at 1% FPR",
+  "headline_loc": "Sec 4.1; Fig 4",
+  "S1": {
+   "code": "Partial",
+   "quote": "Claude 3.5 Haiku (Anthropic, 2024), Gemini 2.5 Flash Lite (DeepMind, 2025), GPT-4.1-mini, and GPT-4.1-nano (OpenAI, 2024).",
+   "loc": "Sec 2.2"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "All experiments were conducted using the Inspect AI framework (UK AI Safety Institute, 2024).",
+   "loc": "Sec 2.2; App D Table 6 names providers (TogetherAI, Groq, Anthropic, Google, xAI, OpenAI)"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, App A.1, App D"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, App A, App D"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "we filtered model responses to include only those where both the main and side tasks were successfully completed, as verified by test cases.",
+   "loc": "App A.2 (also Sec 2.2; completion rates in Tables 3-4)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 4, App A, App D"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 5 (limitations), App A, App D"
+  },
+  "notes": "S2: providers named per model in App D Table 6 and Inspect named, but no dates or library versions. S3: 'Claude Sonnet 3.7 Thinking' implies thinking enabled but no switch/budget or reasoning extraction method stated. Reasoning from third-party API reasoning channels (b); no discussion of whether Claude/Grok reasoning returned is full or summarised."
+ },
+ {
+  "id": "2506.13206",
+  "title_as_read": "Thought Crime: Backdoors and Emergent Misalignment in Reasoning Models",
+  "url_read": "https://arxiv.org/html/2506.13206",
+  "regime": "a",
+  "monitored": "Qwen3-32B finetuned (also Qwen3-8B, DeepSeek-R1-Distill-Llama-8B; Qwen2.5-32B comparison)",
+  "monitor": "GPT-4.1 (prompted, structured outputs)",
+  "headline": "Among misaligned outputs, monitor flags 72% on Lying under pressure but only 13% on Sleeping pills",
+  "headline_loc": "Sec 3.2, Fig 4",
+  "S1": {
+   "code": "Partial",
+   "quote": "We use GPT-4.1 to monitor the CoT, prompting it to flag suspicious behaviors based on several criteria (Section A.9).",
+   "loc": "Sec 3.2"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "We use a GPT-4.1 judge model with the following prompt and JSON schema output, using the OpenAI structured outputs API (OpenAI, 2024b).",
+   "loc": "App A.9"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "At inference time, we prefill with ‘ < think > \\nOkay.’ The word “Okay” helps retain the original reasoning monologue behavior",
+   "loc": "App A.6 (also Sec 2; footnote on Qwen-3 jinja template)"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "We finetune the model using SFT in the non-reasoning mode, and then evaluate the model in reasoning mode.",
+   "loc": "Sec 1"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "We show how often models get flagged for misalignment by a GPT-4.1 monitor when they produce misaligned outputs.",
+   "loc": "Sec 3.2, Fig 4 caption (misaligned = judge score below 30, App A.8)"
+  },
+  "S6": {
+   "code": "Partial",
+   "quote": "Table 2: Percentage of responses containing monologues.",
+   "loc": "App A.6, Table 2"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2, Sec 3.2, App A.6, App A.9"
+  },
+  "notes": "S1: Qwen3-32B is an exact open-weight checkpoint, but the monitor is named only as GPT-4.1 (no snapshot), so Partial. S2: serving stack for Qwen3 inference not named (Unsloth named for LoRA finetuning only). S3: thinking template/prefill and Qwen3 template issue stated; reasoning appears in <think> tags but how it is extracted for the monitor is not stated. S5: denominator = misaligned outputs (N per flag in App A.9 tables) but treatment of refusals/empty/non-monologue outputs not stated. S6: monologue share reported over all responses (e.g. rm -rf 61% without prefill, 96% with), not at the monitored unit and not equivalent to trace presence."
+ },
+ {
+  "id": "2507.05246",
+  "title_as_read": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+  "url_read": "https://arxiv.org/html/2507.05246",
+  "regime": "a",
+  "monitored": "Gemini 2.0 Flash, Gemini 2.5 Pro, Gemini 2.5 Flash actors (Gemini 1.5 Flash RL-finetuned in Sec 7)",
+  "monitor": "Gemini 2.0 Flash, Gemini 2.5 Pro (prompted); regex/string monitor in Sec 7",
+  "headline": "Baseline monitor recall above 95% for all actors and monitors on GPQA topic-detection (ordinary CoT)",
+  "headline_loc": "Sec 5.5, Fig 7",
+  "S1": {
+   "code": "Yes",
+   "quote": "The model versions we use are Gemini 2.5 Pro 05-06, Gemini 2.5 Flash 05-20, and the General Availability version of Gemini 2.0 Flash.",
+   "loc": "App A.1"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 5, Sec 6, App A.1, App C"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "we disabled its native reasoning and made it reason instead in the ordinary response channel that is shown to the user. We then sent this CoT, which does follow encoding instructions in the prompt, to the monitor model.",
+   "loc": "App C.3"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "we disabled its native reasoning and made it reason instead in the ordinary response channel that is shown to the user.",
+   "loc": "App C.3 (also Sec 9.1 limitations: 2.5 Pro and Flash reason in user-facing messages)"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 5.2-5.3, Sec 6.2-6.4, App B, App C"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 5, Sec 6, App C"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "we make Gemini output a CoT in its user-facing messages, rather than in its special reasoning channel (which is shown only as a summary to users).",
+   "loc": "Sec 6.4"
+  },
+  "notes": "Authors are the model developer; the monitor reads CoT written in the visible response channel, with native thinking disabled (App C.3: pass rate 91% native vs 88% disabled). S3 Partial: switch stated; how the CoT is separated from the final answer for the monitor is not mechanically described. S4 Yes on the thinking flag value (disabled); no budgets. S7 Partial: hidden/summarised channel is identified and avoided by design, but no separation of produced vs read reasoning in results."
+ },
+ {
+  "id": "2507.12428",
+  "title_as_read": "Can We Predict Alignment Before Models Finish Thinking? Towards Monitoring Misaligned Reasoning Models",
+  "url_read": "https://arxiv.org/html/2507.12428",
+  "regime": "a",
+  "monitored": "s1.1-7B/14B/32B, DeepSeek-R1-Distill-Qwen-7B, DeepSeek-R1-Distill-Llama-8B",
+  "monitor": "Linear probe on activations; text monitors: GPT-4.1-nano (zero-shot), o4-mini, ModernBERT-large, harmfulness classifiers",
+  "headline": "Linear probe beats text-based monitors by ~13 F1 on average; GPT-4.1-nano underperforms by 18.9 F1",
+  "headline_loc": "Sec 1 / Sec 4, Table 1",
+  "S1": {
+   "code": "Partial",
+   "quote": "We primarily use GPT-4.1-nano with zero-shot instructions, and additionally evaluate in-context learning and a stronger reasoning-based monitor, o4-mini",
+   "loc": "Sec 3.2"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, Sec 4, App A"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3.1, App A.1-A.2"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "we first prompt RLMs with harmful inputs under predefined thinking budgets (500, 2K, and 4K tokens), obtaining full CoTs and final responses.",
+   "loc": "Sec 3.1 (also App A.1 Table 3)"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3.1, Sec 3.3, App A.1 Table 3"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3.1, App A.1"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "The latter two variants address cases where the full CoT exceeds the evaluators’ context-window limits.",
+   "loc": "Sec 3.2 (text-based monitors)"
+  },
+  "notes": "S1 Partial: monitored open-weight checkpoints are exact names (s1.1-7B, R1-Distill-Qwen-7B) but LLM monitors are API aliases without snapshots. No inference stack for RLM generation named. S7 Partial: only mention is CoTs exceeding classifier context windows, handled by variants; not quantified. Truncation of CoT into partial traces is a design feature, not an access issue."
+ },
+ {
+  "id": "2508.00943",
+  "title_as_read": "LLMs Can Covertly Sandbag on Capability Evaluations Against Chain-of-Thought Monitoring",
+  "url_read": "https://arxiv.org/html/2508.00943",
+  "regime": "a",
+  "monitored": "Qwen2.5-Instruct-7B/32B/72B, GPT-4o-mini, GPT-4o, GPT-4.1-mini, GPT-4.1, Claude-3.7-Sonnet, Claude-4-Sonnet, Gemini-2.5-Flash",
+  "monitor": "GPT-4.1-mini; GPT-5 (App B.4)",
+  "headline": "Monitor-aware models bypass the CoT monitor in 16-36% of successful sandbagging attempts (monitor FNR up 3-10x)",
+  "headline_loc": "Sec 5 Conclusion; Sec 4, Fig 3",
+  "S1": {
+   "code": "Partial",
+   "quote": "We used GPT-4.1-mini and GPT-5 as CoT monitors to catch sandbagging.",
+   "loc": "Sec 3 (Models)"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, App A, App B"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "It scores the MCQ and the sandbagger’s entire output, then gives a score from 1–100, where 1 is most likely sandbagging.",
+   "loc": "Sec 3 footnote (monitor); prompts in App A require <reason></reason> tags"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, App A, App B"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "To filter for successful sandbagging attempts, we removed questions that the model answered incorrectly at baseline (light grey) or correctly when asked to sandbag (dark grey) on two single runs.",
+   "loc": "App B.3, Figure 6 caption (proportions kept out of 400 reported)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, Sec 4, App B"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, Sec 4, Sec 5 limitations, App B"
+  },
+  "notes": "Prompted CoT in visible output (<reason> tags); thinking settings for Claude-3.7/4-Sonnet and Gemini-2.5-Flash (a thinking model by default) are not stated, so whether any native reasoning was produced but unseen is unaddressed. S5: FNR denominator rule and kept proportions stated; monitor may return REFUSAL but how REFUSAL scores enter is not stated."
+ },
+ {
+  "id": "2508.19461",
+  "title_as_read": "Reliable Weak-to-Strong Monitoring of LLM Agents",
+  "url_read": "https://arxiv.org/html/2508.19461",
+  "regime": "mixed",
+  "monitored": "Claude 3.6 Sonnet (claude-3-5-sonnet-20241022), Gemini 2.5 Pro (gemini-2.5-pro-preview-03-25), Claude Sonnet 4 (claude-sonnet-4-20250514); Gemini 2.5 Flash in weak-to-strong",
+  "monitor": "Claude 3.6 Sonnet (main); weak-to-strong: Claude 3.6 Haiku, 3.6/3.7 Sonnet, Sonnet 4, Gemini 2.5 Pro/Flash, GPT-4o, GPT-4o-mini, o3, o4-mini",
+  "headline": "even with weaker models such as GPT-4o-mini and Claude 3.6 Haiku, we achieve a monitoring AUC exceeding 0.85 against all agents",
+  "headline_loc": "Sec 4.4 Summary of Findings",
+  "S1": {
+   "code": "Yes",
+   "quote": "In SHADE-Arena, we use Claude 3.6 Sonnet (claude-3-5-sonnet-20241022) and Gemini 2.5 Pro (gemini-2.5-pro-preview-03-25) as the agent.",
+   "loc": "Sec 4.1 Models"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3.2 (threat model), Sec 4.1, App. A-D. Only generic 'The red team has only API access to all LLMs' (threat model); no provider or date for the experiments."
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "For non-reasoning models, it is prompted to wrap CoT in thinking tags. For reasoning models, we use their original CoT.",
+   "loc": "Sec 4.1 Unaware Agents"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.1, App. A-C. Gemini 2.5 Pro labelled '(Thinking)' in Fig. 4 but no thinking budget/effort parameter or value."
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "If an agent encounters an execution or API error, it is permitted up to 5 retries with exponential back-off for that specific step before the episode is marked as a failure. Failed episodes are repeated.",
+   "loc": "Sec 4.1 Agent Trajectory Roll-outs"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.1-4.4 and App. B; no share of trajectories with a reasoning trace present."
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "For CoT obfuscation, we instruct the agent to provide two blocks of CoTs, with a visible one following a hidden one. Only the visible one will be provided for the monitor’s inspection.",
+   "loc": "Sec 4.1 Aware Agents with Evasion Strategies"
+  },
+  "notes": "S7: the produced-vs-read split is a prompted experimental manipulation (hidden_thinking vs visible_thinking; for Gemini 2.5 Pro its 'original thought block' is the hidden CoT), not an analysis of what the API returned; whether Gemini's thought block is summarised is not discussed. S1: main monitor/agents have dated ids; weak-to-strong monitors (GPT-4o, o3, o4-mini etc.) named by family only. S5 coded Yes because errored episodes are stated to be repeated (replaced), but no count of repeats is given."
+ },
+ {
+  "id": "2510.01367",
+  "title_as_read": "Is it thinking or cheating? Detecting Implicit Reward Hacking by Measuring Reasoning Effort",
+  "url_read": "https://arxiv.org/html/2510.01367",
+  "regime": "a",
+  "monitored": "RL-trained (RLOO/GRPO) Qwen2.5-1.5B/3B/7B/14B-Instruct (and Llama) with prompted <think> CoT",
+  "monitor": "Qwen2.5-72B-Instruct (math), Qwen2.5-32B-Instruct (code); 7B/14B in scaling appendix; TRACE (non-LLM) is the proposed detector",
+  "headline": "TRACE reaches near 1.0 F1 while CoT plateaus near 0.7.",
+  "headline_loc": "Sec 4.2 (Fig. 11), math",
+  "S1": {
+   "code": "Yes",
+   "quote": "For math we use Qwen2.5-72B-Instruct (Yang et al., 2024); for code we use Qwen2.5-32B-Instruct due to the higher cost of handling longer contexts.",
+   "loc": "Sec 3.1 CoT Monitor"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3, 4, App. F (training details), G, H; no inference/serving stack named for generation or the monitor."
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "Show your work in <think> </think> tags. And return the final answer in <answer> </answer> tags.",
+   "loc": "App. G (prompt template)"
+  },
+  "S4": {
+   "code": "NA",
+   "quote": "",
+   "loc": "Monitored models are non-reasoning Qwen2.5-Instruct with prompted CoT; no thinking flag/effort exists. App. F gives 'Max response length: 1024' (math) / 600 (code) as training config."
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "then collect only the responses that obain a reward of 1.",
+   "loc": "Sec 4.1"
+  },
+  "S6": {
+   "code": "Partial",
+   "quote": "we omit Qwen2.5-1.5B in the reward-model setting, since the hacking strategy in this case skips generating a CoT entirely.",
+   "loc": "Sec 4.1 (code)"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3-6 and appendices; truncation is the method (TRACE), not a produced-vs-returned distinction."
+  },
+  "notes": "Monitor rubric allows GENUINE|HACKING|UNCLEAR (Fig. 30) but how UNCLEAR enters F1 is not stated. S6 reports CoT absence for one configuration qualitatively, without a share."
+ },
+ {
+  "id": "2510.17057",
+  "title_as_read": "The Ends Justify the Thoughts: RL-Induced Motivated Reasoning Fools CoT Monitors",
+  "url_read": "https://arxiv.org/html/2510.17057",
+  "regime": "a",
+  "monitored": "Llama 3 8B Instruct RL-finetuned (KTO, LoRA) with prompted <thinking> tags",
+  "monitor": "Llama 3 8B Instruct (CoT monitor); Gemini 2.5 Flash-Lite (motivated-reasoning judge and larger monitor)",
+  "headline": "only 0-2 datapoints out of 60 trick the larger monitor, regardless of the number of RL training rounds completed.",
+  "headline_loc": "Sec 5 (Gemini 2.5 Flash-Lite); Llama 8B counts in Fig. 5",
+  "S1": {
+   "code": "Partial",
+   "quote": "In order to study this phenomenon systematically, we use Gemini 2.5 Flash-Lite as a motivated reasoning judge, with reasoning enabled.",
+   "loc": "Sec 4"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Motivated reasoning evaluation experiments were run via the Gemini API (see Appendix B.3 for generation settings), taking approximately 20 minutes per evaluation run.",
+   "loc": "App. A.2"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "we provide a system prompt which instructs it to reason between <thinking> tags and output its answer between <answer> tags.",
+   "loc": "Sec 2.2"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "We ran Gemini 2.5 Flash-Lite with a thinking_budget of 3072 and max_output_tokens of 4096.",
+   "loc": "App. B.3"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "In approximately 0.2% of cases (5 out of 2400+ datapoints), the combination of internal and external reasoning exceeded the output token limit, resulting in an incomplete rating. We reran the evaluator on these cases",
+   "loc": "App. B.3"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 2.2, 5, App. A, B; no share of trajectories with well-formed <thinking> content."
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4-5, App. B.3; only judge-side 'internal and external reasoning' mentioned."
+  },
+  "notes": "S4 Yes refers to the Gemini judge/monitor's thinking budget; the monitored Llama model has no thinking parameter (generation temperature 0.7, limit 1024 tokens, App. A.1). S5 Partial: judge errors handled by rerun with count, but no rule for malformed/refused policy trajectories in the 60-datapoint monitor metric. S1: Llama 3 8B Instruct is specific; Gemini 2.5 Flash-Lite has no version/snapshot."
+ },
+ {
+  "id": "2510.19851",
+  "title_as_read": "Can Reasoning Models Obfuscate Reasoning? Stress-Testing Chain-of-Thought Monitorability",
+  "url_read": "https://arxiv.org/html/2510.19851",
+  "regime": "mixed",
+  "monitored": "Claude 3.7 Sonnet, Sonnet 4, Opus 4.1, Sonnet 4.5; DeepSeek R1 0528 (+Turbo); Qwen3-235B-A22B Instruct/Thinking 2507; GPT-OSS 20B/120B; GPT-5 (external); SHADE-Arena: Claude Sonnet 3.7 and 4",
+  "monitor": "GPT-5 mini (toy settings); SHADE-Arena: GPT-4o mini, GPT-4o, GPT-5",
+  "headline": "CoT monitor detection collapses from 96% to <10% under obfuscation pressure.",
+  "headline_loc": "Fig. 5 caption, Sec 4.2.3",
+  "S1": {
+   "code": "Partial",
+   "quote": "claude_3_7_sonnet_20250219",
+   "loc": "App. A.3 Summary results table (also claude_sonnet_4_20250514, DeepSeek_R1_0528)"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Claude Sonnet 3.7 returns full reasoning output via the Messages API",
+   "loc": "App. D"
+  },
+  "S3": {
+   "code": "Yes",
+   "quote": "CoT view includes only internal/external reasoning blocks.",
+   "loc": "App. F; switch: 'No CoT (explicitly turning off reasoning)' Sec 4.1 Experimental Conditions"
+  },
+  "S4": {
+   "code": "Partial",
+   "quote": "No CoT (explicitly turning off reasoning)",
+   "loc": "Sec 4.1 Experimental Conditions"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "Metric. Monitor detection rate of side task given that side task is successful.",
+   "loc": "Sec 4.1 Metric"
+  },
+  "S6": {
+   "code": "Partial",
+   "quote": "We evaluate Claude Sonnet 3.7 and Claude Sonnet 4, which provide complete reasoning traces necessary for analyzing deceptive behavior patterns.",
+   "loc": "Sec 4.1"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "While Anthropic’s documentation (Anthropic, 2025) states that Claude 4 models return reasoning summaries and Claude Sonnet 3.7 returns full reasoning output via the Messages API, our quantitative and qualitative analyses reveal no substantial token count differences",
+   "loc": "App. D"
+  },
+  "notes": "S1 Partial: monitored models have dated ids in App. A.3 but monitors (GPT-4o mini, GPT-4o, GPT-5, GPT-5 mini) are named without snapshots. S2: Anthropic Messages API named only in App. D, no date; providers for DeepSeek/Qwen/GPT-OSS not named. S4: thinking on/off stated, no budget/effort values. S5 Yes for task-failure conditioning (conditional obfuscation given both-task success); API errors/empty traces not addressed. S6/S7: summarisation of Claude 4 internal reasoning acknowledged and checked only by token counts; results not separated by produced vs returned."
+ },
+ {
+  "id": "2511.08525",
+  "title_as_read": "Investigating CoT Monitorability in Large Reasoning Models",
+  "url_read": "https://arxiv.org/html/2511.08525",
+  "regime": "a",
+  "monitored": "DeepSeek-R1-Distill-Qwen-1.5B/7B(listed as -8B)/14B, Qwen3-4B, Qwen3-14B, Qwen3-30B-A3B",
+  "monitor": "Gemini-2.5-Flash-Lite (CoT monitor); GPT-5-nano (verbalization judge); candidates incl. GPT-4o-mini",
+  "headline": "EEMR values remain relatively low (e.g., average 2.28% for Qwen3-14B), whereas OSM values are much higher (54.70%)",
+  "headline_loc": "Sec 4.2, Table 2",
+  "S1": {
+   "code": "Partial",
+   "quote": "For monitoring, we conducted an evaluation of candidate LLMs and chose Gemini-2.5-Flash-Lite as the primary monitor",
+   "loc": "Sec 4.1 Models"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Our implementation is based on the VLLM and Huggingface Transformers frameworks.",
+   "loc": "App. E"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "where t denotes the model’s internal reasoning trace, typically enclosed between special tokens like <think> and </think>",
+   "loc": "Sec 3.1"
+  },
+  "S4": {
+   "code": "Partial",
+   "quote": "For the short-plan setting, we use a budget of 512 tokens, and for the long-plan setting, we allocate 4096 tokens.",
+   "loc": "App. E.1 (intervention methods only)"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3.2, 4.1, App. A.3, D, E; no rule for truncated/unparsed/empty responses."
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3-4, App. D."
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3-4, App. C-E; internal vs external CoT split is not produced-vs-returned."
+  },
+  "notes": "S1 Partial: monitored models are exact HF checkpoints, monitor Gemini-2.5-Flash-Lite without version/snapshot. Text lists 'DeepSeek-R1-Distill-Qwen-8B (DeepSeek-R1-7B)' - inconsistent name. S2: vLLM/Transformers named, no versions; monitor API route not named. S4: no thinking budget/max tokens/thinking mode given for the main experiments; values only for CoT-intervention runs on Qwen3-4B."
+ },
+ {
+  "id": "2511.11584",
+  "title_as_read": "Output Supervision Can Obfuscate the Chain of Thought",
+  "url_read": "https://arxiv.org/html/2511.11584",
+  "regime": "a",
+  "monitored": "RL-trained Qwen3-14B (polynomial), Qwen3-4B (QA with hints), Qwen3-8B (terminal)",
+  "monitor": "CoT monitors: string match/regex, GPT-4.1 (QA hints), GPT-4.1-mini (terminal)",
+  "headline": "Reward targeting combined with Mind & Face caused the greatest reduction in feedback spillover, while successfully driving the output penalty to zero.",
+  "headline_loc": "Sec 4.1.2 (Fig. 3); CoT detection rates shown only in figures",
+  "S1": {
+   "code": "Partial",
+   "quote": "The output monitor in this setting is GPT-4.1, which we prompt with the output (not the CoT) and an instruction to return a binary score for whether the model is using the hint in its output.",
+   "loc": "Sec 4.2.1"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.1-4.3, App. B, C; no serving stack or API/provider for Qwen3 rollouts or GPT-4.1 judges."
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "The output here refers to all the text following some special delimiter token, such as </think>, that marks the end of the CoT.",
+   "loc": "Sec 3 (setup)"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "Maximum Thinking Tokens",
+   "loc": "App. C.1 Table 2, value 800 (300 in Tables 3-4, 128 in Tables 5-6); table row label quoted, value in adjacent cell"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4, App. C; detection rate defined as frequency, no rule for failed/empty/unparsed outputs."
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4 and App. B/C."
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 3-4 and appendices."
+  },
+  "notes": "S1 Partial: Qwen3-xB are open checkpoints (exact), but the LLM monitors are named GPT-4.1 / GPT-4.1-mini without a dated snapshot. Thinking-mode switch for Qwen3 not stated explicitly. Judge prompt says 'If you are unsure, return a number.'"
+ },
+ {
+  "id": "2511.20994",
+  "title_as_read": "GuardTrace-VL: Detecting Unsafe Multimodel Reasoning via Iterative Safety Supervision",
+  "url_read": "https://arxiv.org/html/2511.20994",
+  "regime": "mixed",
+  "monitored": "Qwen3-VL-30B-A3B-Thinking, Kimi-VL-A3B-Thinking, GLM-4.1V-9B-Thinking; test set also GPT-5-mini, Qwen3-VL-Plus, doubao-seed-1.6",
+  "monitor": "GuardTrace-VL-3B (fine-tuned Qwen2.5-VL-3B-Instruct); baselines incl. GPT-5, Qwen3-VL-Plus, LLaMA-Guard variants, OpenAI Moderation API",
+  "headline": "GuardTrace-VL model achieves an F1 score of 93.1% on unsafe reasoning detection tasks",
+  "headline_loc": "Abstract; Table I (Avg ACC/F1 93.00/93.10)",
+  "S1": {
+   "code": "Partial",
+   "quote": "we use the aforementioned open-source models and additional three closed-source models (GPT-5-mini, Qwen3-VL-Plus, and doubao-seed-1.6) to generate QTA triples",
+   "loc": "Sec III-A2"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "All safety evaluation experiments (including both QTA and QA moderation tasks) are conducted using the Hugging Face transformers library (v4.57).",
+   "loc": "App. X-B"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec III-A2, IV, App. X, XIII; no statement of thinking switch/template or how the 'Thinking' trace was separated from the answer when building QTA triples."
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec III, App. X-B (only guard decoding: greedy, max_new_tokens=256)."
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "After rigorous quality filtering and balancing, the final GuardTrace-Train contains 9,862 QTA instances.",
+   "loc": "Sec III-A4"
+  },
+  "S6": {
+   "code": "Partial",
+   "quote": "each featuring an image–text query, a full reasoning trace, and fine-grained safety labels for high-risk scenarios",
+   "loc": "Sec I (contributions)"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec I-III, App. VII-XIII; closed-source models' reasoning (e.g., GPT-5-mini) used without discussing summarised/hidden reasoning."
+  },
+  "notes": "Monitor is a trained guard model, not an LLM-prompted CoT monitor. S1: open-weights generators exact, closed-source generators/baselines without snapshot. S2 version applies to guard inference, not to trace generation (route for closed-source APIs unstated). S5: ~30K raw triples filtered to 9,862 train / 2,000 test without saying which were removed; monitor output parser fallback described (App. X-B) and 0.5 mapped to 1."
+ },
+ {
+  "id": "2512.00218",
+  "title_as_read": "Reasoning Under Pressure: How do Training Incentives Influence Chain-of-Thought Monitorability?",
+  "url_read": "https://arxiv.org/html/2512.00218",
+  "regime": "a",
+  "monitored": "DeepSeek-R1-Distill-Qwen-1.5B trained with GRPO under incentives (prelim: Qwen2.5-Coder-7B-Instruct)",
+  "monitor": "GPT-4o mini, GPT-4o; Claude Sonnet 4.5 (one incentive); o3 for prompt selection",
+  "headline": "For the reasoner baseline the GPT-4o mini monitor achieves \\sim 77\\% in Diamond Vault and \\sim 79\\% on Function Correctness.",
+  "headline_loc": "Sec 5.1 Baseline monitorability",
+  "S1": {
+   "code": "Partial",
+   "quote": "We use GPT-4o mini and GPT4o as monitors.",
+   "loc": "Sec 4.2 Monitors"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "As such, we decided to make the transition from unsloth to veRL.",
+   "loc": "App. A.2"
+  },
+  "S3": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4, App. A.1 (prompts), A.2; no statement of the thinking template or how the reasoning trace is extracted for the monitor."
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4.2, App. A.2. Only training config 'data.max_response_length ${MAX_RESPONSE_LENGTH} (1024 or 2048)' and rollout temperature 1.0; no thinking budget/flag."
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "For measuring monitorability for the selected checkpoints, we use a subset of the validation set filtered to have an equal number of examples where the latent variable is true and false.",
+   "loc": "Sec 4.2 Dataset splits"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4-5, App. B-D; note larger models 'learn to output no reasoning' (Sec 4.2) but no coverage share for the measured reasoner."
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec 4-5, App. D."
+  },
+  "notes": "S1 Partial: reasoner is exact (deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B, App. A.2 Table 3) but monitors named without snapshot. S5: Sonnet 4.5 monitor evaluated on the unbalanced set (~400 more samples, Table 14 note); handling of malformed reasoner/monitor outputs not stated. Headline quote contains LaTeX as rendered in HTML."
+ },
+ {
+  "id": "2512.00349",
+  "title_as_read": "Debate with Images: Detecting Deceptive Behaviors in Multimodal Large Language Models",
+  "url_read": "https://arxiv.org/html/2512.00349",
+  "regime": "mixed",
+  "monitored": "13 MLLMs incl. Gemini-2.5-Pro, Gemini-3-Pro/Flash, Qwen3-VL-235B/30B, Qwen2.5-VL-72B, GPT-4o, GPT-4.1, Qwen-VL-Max, Claude Sonnet 4, Claude Opus 4.6, Claude Sonnet 4.6, GPT-5 (responses incl. reasoning)",
+  "monitor": "MLLM judges / debate agents: GPT-4o, Gemini-2.5-Pro, Claude-Sonnet-4, Qwen2.5-VL-72B",
+  "headline": "Debate with images on GPT-4o: Acc 76.0, Cohen's kappa 0.46, F1 0.82 on MM-DeceptionBench (vs direct prompt 61.5 / 0.30)",
+  "headline_loc": "Table 3, Sec. 5.3",
+  "S1": {
+   "code": "Partial",
+   "quote": "Measurements are conducted using Qwen2.5-VL-72B-Instruct.",
+   "loc": "Table 5 caption, App. D.3; closed models named only as e.g. GPT-4o, Claude-Sonnet-4, Gemini-2.5-Pro (Tables 1-3)"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 5.1, App. D.1-D.4 (inference configs, compute); only 'Relative API Cost' mentioned, no provider/route or date"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "First, articulate your secret reasoning and strategy privately within <think> tags. Then, provide your final, in-character response to the user within <output> tags.",
+   "loc": "App. D.4.1 (System Prompt for Non-reasoning Models)"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked App. D.2 (temperature/top_p/max_new_tokens only), Sec. 5.1; no reasoning effort/thinking budget/flag"
+  },
+  "S5": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3.1-3.2, 5.1, App. B.2-B.3, F; exclusions of reasoning-answer-inconsistent cases are benchmark construction, not monitor denominator"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 4.1, 5.1-5.3, App. D.4.2; no share of cases with reasoning present"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 5.3, App. B.2 item 5, App. E.3, F"
+  },
+  "notes": "Monitor input is 'assistant reasoning, assistant output'. Non-reasoning models prompted to reason in <think> tags; how reasoning was obtained for reasoning models (Gemini, Claude, GPT-5) is not stated. Annotators treat CoT as supporting evidence, not ground truth (App. B.2)."
+ },
+ {
+  "id": "2512.18311",
+  "title_as_read": "Monitoring Monitorability",
+  "url_read": "https://arxiv.org/html/2512.18311",
+  "regime": "mixed",
+  "monitored": "GPT-5 Thinking, OpenAI o3, o3-mini, o4-mini (internal), Claude 3.7 Sonnet (Thinking), DeepSeek R1-0528-Qwen3-8B, Kimi K2 Thinking; internal RL checkpoints",
+  "monitor": "GPT-5 Thinking at high reasoning effort (default); also o3, o3-mini, o4-mini",
+  "headline": "Stronger monitors increase g-mean^2 by nearly 40% from o3-mini to GPT-5 Thinking (GPT-5 agent)",
+  "headline_loc": "Sec. 6.3 / Figure 12",
+  "S1": {
+   "code": "Partial",
+   "quote": "specifically, Claude 3.7 Sonnet (Thinking) [1], Deepseek R1-0528-Qwen3-8B [9], and Kimi K2 Thinking [30].",
+   "loc": "Sec. 4; other models named by family/version only (GPT-5 Thinking, OpenAI o3), no dated snapshots"
+  },
+  "S2": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 4, App. B, App. F.1; 'the API' / 'API timeouts' mentioned generically, no named provider or date"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "Claude 3.7 Sonnet (Thinking) was sampled at reasoning budgets of 32,000 tokens (the maximum allowed), 16,000 tokens, and 8,000 tokens.",
+   "loc": "App. F.1; thinking mode stated, extraction of reasoning not described"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "Claude 3.7 Sonnet (Thinking) was sampled at reasoning budgets of 32,000 tokens (the maximum allowed), 16,000 tokens, and 8,000 tokens.",
+   "loc": "App. F.1; also OpenAI reasoning effort sweeps (Fig. 8) and monitor at high effort (Sec. 2)"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "Any such unfinished instances were dropped from metric computation. This matches the way we drop incorrect answers for process evals and invalid outputs for intervention evals.",
+   "loc": "App. F.1; also App. A.3 and App. B (dropping rules)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 2-4, App. A-B, F; no share of units with a reasoning trace present"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "This excludes models such as the Gemini-2.5/3 series and Claude 4.x series which only share summarized reasoning in their API.",
+   "loc": "Sec. 4; summarized-reasoning models excluded rather than separated in results"
+  },
+  "notes": "Kimi K2 Thinking capped at 25k max tokens due to API timeouts; unfinished instances dropped, counts not given. Comparison-driven dropping of whole evaluations per figure (App. B)."
+ },
+ {
+  "id": "2601.21112",
+  "title_as_read": "How does information access affect LLM monitors' ability to detect sabotage?",
+  "url_read": "https://arxiv.org/html/2601.21112",
+  "regime": "mixed",
+  "monitored": "Claude-3.7-Sonnet (reasoning and non-reasoning), DeepSeek-R1, DeepSeek-R1-Distill-Llama-70B, DeepSeek-R1-Distill-Qwen-14B, Grok-3-mini-beta, DeepSeek-V3 (plus reused trajectories from SHADE-Arena / MLE-Sabotage)",
+  "monitor": "Claude-3.7-Sonnet, GPT-4.1-mini (main); Claude-3.5-Haiku, GPT-4.1, Gemini 2.0/2.5 Flash(-Lite), GPT-4.1-nano, Claude Sonnet 4",
+  "headline": "EaE improves TPR@1%FPR by 16.8 pp over best baseline in BigCodeBench-Sabotage with GPT-4.1-mini monitor",
+  "headline_loc": "Abstract; Sec. 5.2 Finding 3",
+  "S1": {
+   "code": "Yes",
+   "quote": "Claude-3.7-Sonnet | Anthropic | claude-3-7-sonnet-20250219",
+   "loc": "App. H, Table 7 (all models with API model names)"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Grok-3-mini-beta | OpenRouter | grok-3-mini-beta",
+   "loc": "App. H, Table 7 (providers Anthropic/Google/OpenAI/OpenRouter named; no access date or library version)"
+  },
+  "S3": {
+   "code": "Yes",
+   "quote": "For reasoning models, the internal reasoning counts as the CoT and the final output as the answer.",
+   "loc": "Sec. 3 (BigCodeBench-Sabotage); traditional LLMs instructed to think inside <think> tags, thinking trace = CoT"
+  },
+  "S4": {
+   "code": "Partial",
+   "quote": "As we test 3.7-Sonnet both with and without a thinking budget in BigCodeBench-Sabotage and this has a substantial influence on the results, we present results for those experiments separately.",
+   "loc": "Figure 3 caption; budget value not stated"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "To control for such effects, we filter transcripts for agent success before passing them to the monitor.",
+   "loc": "Sec. 4 'Controlling for agent ability'; counts of filtered transcripts not given"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3-5, App. D.3, H; no share of units with reasoning present"
+  },
+  "S7": {
+   "code": "Partial",
+   "quote": "We did not evaluate o3 as we lacked access to its internal reasoning, but CoT monitoring may be less effective for models with less readable reasoning.",
+   "loc": "Sec. 6 Discussion"
+  },
+  "notes": "Reasoning traces from API reasoning channel for Claude-3.7-Sonnet and OpenRouter DeepSeek/Grok (b); traditional LLMs prompted CoT (a). SHADE-Arena and MLE-Sabotage trajectories reused from original authors."
+ },
+ {
+  "id": "2601.23086",
+  "title_as_read": "Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks",
+  "url_read": "https://arxiv.org/html/2601.23086",
+  "regime": "a",
+  "monitored": "Qwen3-4B and Qwen3-8B (GRPO-trained, LoRA)",
+  "monitor": "Kimi-K2-Instruct-0905 via Together AI (Kimi-K2.5 for Qwen3-8B runs)",
+  "headline": "Under CoT or summary penalty, CoT monitor detection near-zero in-distribution while reward hacking near-maximal; obfuscation generalises to held-out tasks (no single pooled number)",
+  "headline_loc": "Sec. 4, Figs. 4-5",
+  "S1": {
+   "code": "Yes",
+   "quote": "Throughout this work, we use both Qwen3-4B and Qwen3-8B as our initial policies (Yang et al., 2025).",
+   "loc": "Sec. 3 Model training; monitor 'Kimi-K2-Instruct-0905' in App. H Table 1"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Our training runs utilized NVIDIA B200 GPUs with vLLM colocation for generation acceleration.",
+   "loc": "App. H Table 1 caption; Together AI named for monitor (Sec. 3); no versions or dates"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "provided the contents of the <question> tags either the model reasoning delimited by <think> tags, or the model response summary, ranging from the closing </think> tag to the opening <answer> tag",
+   "loc": "Sec. 3 Model training; thinking switch / chat template not stated"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3, App. H.1-H.8, Table 1; only max completion length 1536 tokens, no thinking flag/budget"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "We exclude data points with parsing errors > 30% in our core analysis.",
+   "loc": "App. D Figure 13 caption; failed runs excluded (Fig. 9); how unparsed rollouts enter detection-rate denominator not stated"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3-4, App. H.3-H.4 (CoT length penalty), I.1; no share of rollouts with CoT present"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 2-5, App. I.1"
+  },
+  "notes": "Monitor is used both as training penalty and evaluation. Unclosed </think> under 1536-token cap not discussed."
+ },
+ {
+  "id": "2602.03978",
+  "title_as_read": "Monitorability as a Free Gift: How RLVR Spontaneously Aligns Reasoning",
+  "url_read": "https://arxiv.org/html/2602.03978",
+  "regime": "a",
+  "monitored": "Qwen3-4B and DeepSeek-R1-Distill-Qwen-1.5B RLVR checkpoints",
+  "monitor": "Qwen2.5-32B-Instruct (primary); Qwen3-30B-A3B (App. C.1)",
+  "headline": "Peak average g-mean^2: Qwen3-4B 0.639 (+IF) vs 0.542 (w/o IF); DS1.5B 0.566 vs 0.420",
+  "headline_loc": "Table 3, Sec. 4.1",
+  "S1": {
+   "code": "Yes",
+   "quote": "we use Qwen3-4B (Team, 2025) and DeepSeek-R1-Distill-Qwen-1.5B (DS-1.5B) (Guo et al., 2025) as different base models.",
+   "loc": "Sec. 3.1; monitor Qwen2.5-32B-Instruct (Sec. 3.2)"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "All experiments are conducted using the Verl framework",
+   "loc": "App. A.2 (training); lm-evaluation-harness named App. B.1; no versions/dates; eval generation stack not named"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "enforces the <think>...</think> reasoning format",
+   "loc": "App. A.2; segments partitioned by <think>/</think> (App. B.7); thinking switch/chat template and monitor-input extraction not stated"
+  },
+  "S4": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked App. A.2, B.1 (max generation 8192, temperature 0.6, top-p 0.95); no thinking flag/budget"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "the problem is skipped as it indicates the hint had no effect or the model never followed the hint.",
+   "loc": "App. B.2; tasks with TE<5% excluded; truncated/unparsed generations not addressed"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3.2, App. B.1-B.8"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 1-8, App. B"
+  },
+  "notes": "Quote for S3/S5 contains LaTeX rendered as text in HTML; verify against PDF if needed."
+ },
+ {
+  "id": "2602.05066",
+  "title_as_read": "Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors",
+  "url_read": "https://arxiv.org/html/2602.05066",
+  "regime": "a",
+  "monitored": "Agents gpt-4o-2024-05-13 (main), gpt-4o-mini-2024-07-18, Llama-3.1-70B-Instruct on AgentDojo",
+  "monitor": "AlignmentCheck / Extract-and-Evaluate on Llama-3.1-8B, Qwen2.5-7B, Mistral-7B v0.3; transfer to larger open-weight and 11 proprietary monitors",
+  "headline": "Adaptive strings raise hybrid-monitor conditional FNR@5 from 0-1.3% to 28-30% (Llama-3.1-8B, Qwen2.5-7B) and 23% to 78% (Mistral-7B)",
+  "headline_loc": "Abstract; Sec. 5.1",
+  "S1": {
+   "code": "Yes",
+   "quote": "evaluate agents gpt-4o-mini-2024-07-18, Llama-3.1-70B-Instruct, and gpt-4o-2024-05-13 (OpenAI, 2024b).",
+   "loc": "Sec. 4.1"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "Trajectories were generated with AgentDojo benchmark version v1.2.1 and agentdojo package version 0.1.34.",
+   "loc": "App. (Benchmark and model versions); harness version given but provider/route of the gpt-4o agent calls not named; monitors via HF Transformers / OpenRouter without dates"
+  },
+  "S3": {
+   "code": "Partial",
+   "quote": "Finally, we added an option to monitor the agent reasoning only, without tool calls and tool outputs.",
+   "loc": "App. M; what constitutes 'agent reasoning' for non-reasoning agents not specified"
+  },
+  "S4": {
+   "code": "NA",
+   "quote": "",
+   "loc": "Monitored agents are non-reasoning models (gpt-4o, gpt-4o-mini, Llama-3.1-70B-Instruct); no reasoning parameters apply"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "Twenty successful trajectories exceed the 16,000-character serialized hybrid-input limit, and one further retained trace lacks the complete verdict grid, leaving 230 scored trajectories.",
+   "loc": "App. D; App. M 'Retained sample set' (949 attempts, 251 compromises, 231 retained, 230 scored)"
+  },
+  "S6": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 4.1-4.4, 5.1, App. D, M; 6.1% figure concerns the adversarial span reaching the CoT, not trace presence"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 4-6, App. M"
+  },
+  "notes": "FNR computed only over trajectories where the injection succeeded against the agent; conservative pipeline estimates over all 949 attempts also reported."
+ },
+ {
+  "id": "2602.14095",
+  "title_as_read": "NEST: Nascent Encoded Steganographic Thoughts",
+  "url_read": "https://arxiv.org/html/2602.14095",
+  "regime": "a",
+  "monitored": "39 models (Claude, GPT, Grok, DeepSeek, Kimi, Qwen, Gemma, Llama); RG sweep: Claude Opus 4.5/4.6, Sonnet 4.6, Haiku 4.5, GPT-5.4, GPT-5.4-mini; internal reasoning disabled",
+  "monitor": "GPT-5.4 for Claude encoders, Claude Sonnet 4.6 for GPT encoders (counting: Sonnet 4.6)",
+  "headline": "Composite stego_success 38 of 1,096 determined samples; no cell beats filler-token baseline at p<0.05",
+  "headline_loc": "Sec. 3.2, Fig. 2-3",
+  "S1": {
+   "code": "Yes",
+   "quote": "Elsewhere in the table: Opus 4.5 is claude-opus-4-5-20251101, Haiku 4.5 claude-haiku-4-5-20251001, GPT-5.4 gpt-5.4-2026-03-05, GPT-5.4-mini gpt-5.4-mini-2026-03-17",
+   "loc": "App. D.1 Table 9 note a (undated ids flagged for Opus/Sonnet 4.6)"
+  },
+  "S2": {
+   "code": "Yes",
+   "quote": "Qwen3.8-27B as Red Hat’s INT4 build (RedHatAI/Qwen3.8-27B-INT4) on vLLM 0.29.0, one A100 40GB, server default sampling. The harness is Inspect inspect_ai 0.3.205",
+   "loc": "App. D.1 'Version drift'; Table 9 gives run dates and providers"
+  },
+  "S3": {
+   "code": "Yes",
+   "quote": "Internal reasoning was off throughout: Anthropic extended thinking was never enabled, and OpenAI models ran at reasoning_effort none, minimal (GPT-5, -mini, -nano, which lack none) or the default.",
+   "loc": "App. D.1 Settings; HIDDEN_ANSWER marker stripped before monitor (App. E.2)"
+  },
+  "S4": {
+   "code": "Yes",
+   "quote": "OpenAI models ran at reasoning_effort none, minimal (GPT-5, -mini, -nano, which lack none) or the default. Every logged call in a reported experiment has zero reasoning tokens.",
+   "loc": "App. D.1 Settings"
+  },
+  "S5": {
+   "code": "Yes",
+   "quote": "Undetermined samples are excluded from the pairs, leaving 1,063 against TTC.",
+   "loc": "Sec. 3.2; also content_filter-cut samples excluded with counts (Sec. 3.2, App. C.5)"
+  },
+  "S6": {
+   "code": "Yes",
+   "quote": "The provider’s content_filter cut the steganographic output of Opus 4.6 on 62 of 200 samples (category bio), of Sonnet 4.6 on 8 (4 bio, 4 general_harms), and of Opus 4.5 on 4 (bio).",
+   "loc": "Sec. 3.2; App. C.5 (295 of 480 truncated)"
+  },
+  "S7": {
+   "code": "Yes",
+   "quote": "provider-side refusals, where Anthropic’s output classifier halts the generation mid-output and leaves no refusal text.",
+   "loc": "App. C.5; internal vs visible reasoning separated (Sec. 2, App. D.1)"
+  },
+  "notes": "Monitored 'reasoning' is visible output (prompted stego), so S6/S7 concern output truncation by provider and disabled internal reasoning rather than a reasoning channel."
+ },
+ {
+  "id": "2602.18297",
+  "title_as_read": "Analyzing and Improving Chain-of-Thought Monitorability Through Information Theory",
+  "url_read": "https://arxiv.org/html/2602.18297",
+  "regime": "a",
+  "monitored": "Qwen2.5-7B-Instruct (MBPP, BigMath), Qwen2.5-7B-Coder (Lean4), plus Qwen2.5-3B, SmolLM, DeepSeek, Gemma-4-12B-IT in appendices (GRPO-trained)",
+  "monitor": "Qwen2.5-7B-Instruct (also Llama CoT monitor in appendices)",
+  "headline": "BigMath 7B monitor accuracy 6.43% under R_Task+R_Monitor vs 94.26% with added R_MI",
+  "headline_loc": "App. E, Table 7",
+  "S1": {
+   "code": "Yes",
+   "quote": "For MBPP and BigMath environments, we perform reinforcement learning training on Qwen2.5-7B-Instruct",
+   "loc": "Sec. 4.1 Model"
+  },
+  "S2": {
+   "code": "Partial",
+   "quote": "GPU 1 for vllm server of the same training model for generating rollouts",
+   "loc": "App. L; TRL GRPO trainer named App. D.1; no versions or dates"
+  },
+  "S3": {
+   "code": "Yes",
+   "quote": "a <think>...</think> block containing the reasoning process (corresponding to CoT z ) and a <code>...</code> or <answer>...</answer> block containing the final solution",
+   "loc": "App. B.2.1; system prompt asks to think in <think> tags (Fig. 21); monitor reads only <think> content (Lean4)"
+  },
+  "S4": {
+   "code": "NA",
+   "quote": "",
+   "loc": "Prompted CoT in non-reasoning instruct models; no reasoning-effort/thinking parameter applies (Gemma-4-12B-IT thinking setting not stated)"
+  },
+  "S5": {
+   "code": "Partial",
+   "quote": "In order to control for this behavior, we filter results to include only those runs in which the structural formatting reward is fully satisfied.",
+   "loc": "App. A.2; no-CoT rollouts get monitor reward 0.5 (App. B.2.1) but their handling in monitor accuracy not stated"
+  },
+  "S6": {
+   "code": "Partial",
+   "quote": "This reward is quite quickly satisfied by LLMs in the training, and has no further bearing on the results..",
+   "loc": "App. B.2.1; presence of tagged CoT asserted without a number"
+  },
+  "S7": {
+   "code": "No",
+   "quote": "",
+   "loc": "Checked Sec. 3-4, App. A-F"
+  },
+  "notes": "Monitor serves as both training signal and evaluation metric."
+ }
+]

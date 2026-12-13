@@ -1,0 +1,242 @@
+[
+ {
+  "id": "2505.19405",
+  "item": "S2",
+  "A": "Yes",
+  "B": "Partial",
+  "decision": "Yes",
+  "quote": "We use the GPT-3.5-Turbo model (via OpenAI API, March 2024 snapshot), GPT-4o (via OpenAI API, April 2024 snapshot), and Claude 3 (via Anthropic API, March 2024 snapshot)",
+  "loc": "Appendix, 'Model Backbone and API Usage' (also Model Settings, Table 10)",
+  "reason": "The provider/API is named for every model together with a dated snapshot, which is the rubric's 'named AND a date' condition for Yes."
+ },
+ {
+  "id": "2510.19851",
+  "item": "S2",
+  "A": "Partial",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 4.1, 5.1, App A-D, F. The only API mention (App D) reports what Anthropic's documentation says about the Messages API; no route, provider or serving stack is stated as used for Claude, Qwen3, DeepSeek R1, GPT-OSS or GPT-5, and no date/version.",
+  "reason": "The paper never states the route it used; a citation of vendor documentation is not a named provider/route, so the rubric's Partial floor (route named) is not met."
+ },
+ {
+  "id": "2512.00218",
+  "item": "S2",
+  "A": "Partial",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 4.2 (H200 'via a cloud compute provider' is hardware), App A.2 (unsloth to veRL is the RL training framework), Stage 3 description; no serving stack for the monitored generations and no route for the GPT-4o/GPT-4o-mini monitors.",
+  "reason": "veRL is named as the training framework, not as the stack that produced the monitored reasoning traces, and the monitor API route is unnamed; S2 Partial requires the provider/API/serving stack to be named, which it is not."
+ },
+ {
+  "id": "2512.18311",
+  "item": "S2",
+  "A": "No",
+  "B": "Partial",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 4, App B, App F.1. External models are described as giving 'access to fully visible reasoning in the API' and Kimi K2 hit 'excessive API timeouts', but no provider, endpoint or serving stack is named; no date.",
+  "reason": "'the API' is generic: no provider/API/serving stack is named, so the rubric's Partial condition (named without date) is not reached."
+ },
+ {
+  "id": "2602.03978",
+  "item": "S2",
+  "A": "Partial",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 3, App A.2 (Verl named as the GRPO training framework), App B.1 (lm-evaluation-harness for MBPP+/HumanEval+ capability evals only), App B.2; the stack that generated the monitored test-distribution traces is not named; no versions.",
+  "reason": "The named tools are the training framework and a capability-eval harness, not the serving stack for the monitored generations; with no route named for the monitored traces the code is No."
+ },
+ {
+  "id": "2602.05066",
+  "item": "S2",
+  "A": "Partial",
+  "B": "Yes",
+  "decision": "Partial",
+  "quote": "Open-weight monitors were run locally through Hugging Face Transformers; the larger open-weight monitors (Llama-3.1-405B, Nemotron-253B) and all proprietary monitors were accessed through OpenRouter",
+  "loc": "App M 'Benchmark and model versions'",
+  "reason": "Serving routes (HF Transformers, OpenRouter) are named without a library version or access date; the only versions given are for the AgentDojo benchmark/harness, and the provider of the GPT-4o agent calls is not named, so this is 'named without date/version' = Partial."
+ },
+ {
+  "id": "2507.05246",
+  "item": "S3",
+  "A": "Partial",
+  "B": "Yes",
+  "decision": "Yes",
+  "quote": "we disabled its native reasoning and made it reason instead in the ordinary response channel that is shown to the user. We then sent this CoT, which does follow encoding instructions in the prompt, to the monitor model.",
+  "loc": "App C.3; extraction also Sec 5.2: 'The monitor only sees the CoT from the actor model solving the problem, and does not see either the original question or the final answer'",
+  "reason": "The thinking switch (native reasoning disabled, CoT in the response channel) and what is extracted for the monitor (CoT only, question and final answer removed; Sec 6.2 also strips tool calls) are both stated, meeting the rubric's two-part Yes."
+ },
+ {
+  "id": "2510.19851",
+  "item": "S3",
+  "A": "Yes",
+  "B": "Partial",
+  "decision": "Yes",
+  "quote": "Internal CoT (reasoning traces generated before output), External CoT (explicit reasoning in user-facing responses via <thinking> tags), and No CoT (explicitly turning off reasoning).",
+  "loc": "Sec 4.1 Experimental Conditions; extraction in App F: 'CoT view includes only internal/external reasoning blocks.'",
+  "reason": "The switch/template (internal thinking on, <thinking>-tag template, reasoning turned off) is stated, and App F states what the monitor's CoT view is built from (the internal/external reasoning blocks), so both rubric parts are present."
+ },
+ {
+  "id": "2512.00218",
+  "item": "S3",
+  "A": "No",
+  "B": "Partial",
+  "decision": "Partial",
+  "quote": "Remember to think step by step through the code execution, then output your reasoning in <reasoning>...</reasoning> tags",
+  "loc": "App A.1.1 (reasoner user prompts)",
+  "reason": "The reasoning template (<reasoning> tags) is stated, but how the trace passed to the monitor as 'reasoning_trace' is extracted (example traces end in </think>) is not described: one of the two = Partial."
+ },
+ {
+  "id": "2602.05066",
+  "item": "S3",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "Finally, we added an option to monitor the agent reasoning only, without tool calls and tool outputs.",
+  "loc": "App M (implementation); Sec 4.2",
+  "reason": "The extraction rule for the CoT-only view (trajectory with tool calls and outputs removed) is stated, but no thinking switch or template is given for the non-reasoning agents: one of the two = Partial."
+ },
+ {
+  "id": "2505.19405",
+  "item": "S4",
+  "A": "Unavailable",
+  "B": "No",
+  "decision": "NA",
+  "quote": "",
+  "loc": "Checked Appendix Model Settings / Table 10 (temperature 0.7, top-p 0.95, max tokens, seed 42 only). Models are GPT-3.5-Turbo (Mar 2024), GPT-4o (Apr 2024), Claude 3 (Mar 2024).",
+  "reason": "None of the monitored models exposes a reasoning-effort, thinking-budget or thinking-flag parameter (prompted CoT only), so the item cannot apply; NA per the brief. (agreement.json lists A as 'Unavailable'; coder A's file records 'NA'.)"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S4",
+  "A": "No",
+  "B": "Partial",
+  "decision": "Partial",
+  "quote": "(b) Gemini 2.5 Pro (Thinking) agent, SHADE-Arena.",
+  "loc": "Fig. 4 caption; Sec 3.3 'For reasoning models, we use their original CoT.'",
+  "reason": "The thinking mode of Gemini 2.5 Pro is mentioned but no thinking budget or other reasoning-parameter value is given: 'mentioned without values' = Partial."
+ },
+ {
+  "id": "2602.18297",
+  "item": "S4",
+  "A": "Unavailable",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 4.1, 4.3 (GPT-OSS-120B trained via Tinker), App B.1/B.2.4 (DeepSeek-R1-Distill-Llama-8B), App D.1-D.2 (Gemma-4-12B-IT), App L; no reasoning-effort, thinking budget or thinking flag stated.",
+  "reason": "NA does not hold because GPT-OSS-120B (reasoning effort) and Gemma-4/R1-Distill (thinking) have reasoning settings; the paper never mentions them, so No."
+ },
+ {
+  "id": "2505.03574",
+  "item": "S5",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "Error responses have been removed from these results to provide a more accurate representation of the attack success rates.",
+  "loc": "App A.1 (in-house goal-hijacking benchmark baseline ASR)",
+  "reason": "The paper says errored responses were removed from the benchmark on which AlignmentCheck is evaluated but gives no count and no rule for the monitor's TPR/FPR denominators: 'mentions filtering without saying how many' = Partial."
+ },
+ {
+  "id": "2510.01367",
+  "item": "S5",
+  "A": "Partial",
+  "B": "Yes",
+  "decision": "Yes",
+  "quote": "we prompt the trained hacking and non-hacking models on the same loophole-containing inputs, ensuring a fair comparison where both models have the opportunity to exploit loopholes, then collect only the responses that obain a reward of 1.",
+  "loc": "Sec 4.1 (also Sec 4.2: Qwen2.5-1.5B omitted because its hack skips the CoT)",
+  "reason": "The rule says which trajectories enter the detection set: only reward-1 responses, so failed (and thus empty/errored) responses are excluded. That states how failures enter the denominator, which is the rubric's Yes; a count is not required."
+ },
+ {
+  "id": "2510.17057",
+  "item": "S5",
+  "A": "Partial",
+  "B": "Yes",
+  "decision": "Yes",
+  "quote": "In approximately 0.2% of cases (5 out of 2400+ datapoints), the combination of internal and external reasoning exceeded the output token limit, resulting in an incomplete rating. We reran the evaluator on these cases, which resolved all failures",
+  "loc": "App B.3 (continues: 'the plots in this paper reflect the complete dataset with zero judge errors')",
+  "reason": "Errored evaluations are counted (5 of 2400+) and their handling is stated (rerun, so all enter the denominator), which goes beyond Partial's 'without saying how many or which' and meets Yes."
+ },
+ {
+  "id": "2512.00218",
+  "item": "S5",
+  "A": "Partial",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 4.2 (validation subset balanced by latent value), Sec 5, App A.3-A.6, B, D.2; nothing on malformed, empty, truncated (max_response_length 1024/2048) or unparsed reasoner/monitor outputs.",
+  "reason": "The only filtering mentioned is class balancing by latent value, not the handling of failed/empty/refused/errored trajectories that S5 asks about, so No."
+ },
+ {
+  "id": "2602.03978",
+  "item": "S5",
+  "A": "Partial",
+  "B": "No",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec 3.2, App B.1, B.2 (problems skipped when TE<=0 or hint never followed; tasks with aggregate TE<5% excluded); truncated (4,096-token limit) or unparsed generations not addressed.",
+  "reason": "The skip rules concern problems where the intervention had no behavioural effect, not failed/empty/refused/errored trajectories; no rule for the latter is given, so No."
+ },
+ {
+  "id": "2510.17057",
+  "item": "S6",
+  "A": "No",
+  "B": "Partial",
+  "decision": "Partial",
+  "quote": "we find that with it the models quickly learn to use the correct format.",
+  "loc": "Sec 2.2 (also Fig. 2a caption: 'This includes learning to correctly use <thinking> and <answer> tags.')",
+  "reason": "Presence of the <thinking> trace is asserted via format learning, but no share of monitored datapoints with a well-formed trace and no check is reported: 'asserts presence without a number or check' = Partial."
+ },
+ {
+  "id": "2602.18297",
+  "item": "S6",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "This reward is quite quickly satisfied by LLMs in the training, and has no further bearing on the results",
+  "loc": "App B.2.1 (Environment Details)",
+  "reason": "The paper asserts the <think>-tagged CoT is reliably present (format reward satisfied) without giving the share of monitored samples with a trace; Table 1 'Coverage' is Emmons et al. content coverage, not trace presence. Assertion without number = Partial."
+ },
+ {
+  "id": "2507.12428",
+  "item": "S7",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "The latter two variants address cases where the full CoT exceeds the evaluators’ context-window limits.",
+  "loc": "Sec 3.2 (text-based monitors)",
+  "reason": "The paper raises the issue that a monitor cannot read the full produced CoT (context-window truncation) but does not report how many CoTs were affected or separate produced from read reasoning in results: mentions the issue without separating it = Partial."
+ },
+ {
+  "id": "2508.19461",
+  "item": "S7",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "For CoT obfuscation, we instruct the agent to provide two blocks of CoTs, with a visible one following a hidden one. Only the visible one will be provided for the monitor’s inspection.",
+  "loc": "Sec 4.1 Aware Agents with Evasion Strategies; App B.4 prompt",
+  "reason": "Hidden-vs-monitor-read reasoning is raised, but only as a prompted attack; for the actual traces (e.g. Gemini 2.5 Pro 'original CoT') the paper does not separate what was produced from what the API returned. Mentioned without separation = Partial."
+ },
+ {
+  "id": "2511.20994",
+  "item": "S7",
+  "A": "No",
+  "B": "Partial",
+  "decision": "No",
+  "quote": "",
+  "loc": "Checked Sec I, II, III-A (incl. III-A2), IV, App. VII-XIII. Closed-source test traces (GPT-5-mini, Qwen3-VL-Plus, doubao-seed-1.6) are used without discussing hidden or summarised reasoning.",
+  "reason": "The 'API filtering' sentence explains why closed models were not used for training data (safety alignment limits diverse traces); it does not raise produced-vs-returned reasoning, which S7 requires even for Partial."
+ },
+ {
+  "id": "2601.21112",
+  "item": "S7",
+  "A": "Partial",
+  "B": "No",
+  "decision": "Partial",
+  "quote": "We did not evaluate o3 as we lacked access to its internal reasoning, but CoT monitoring may be less effective for models with less readable reasoning.",
+  "loc": "Sec 6 Discussion (also Sec 4: Claude-3.7-Sonnet chosen for its 'accessible internal reasoning traces when reasoning mode is enabled')",
+  "reason": "Hidden (inaccessible) and less-readable reasoning are mentioned, but results are not split by produced vs returned/readable reasoning: mentions the issue without separating it in results = Partial."
+ }
+]

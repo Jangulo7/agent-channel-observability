@@ -39,6 +39,11 @@ RECORD_TYPES: tuple[str, ...] = (
     "wp6_stack",
     "operating_points",
     "wp8_compute",
+    "wp3_coverage",
+    "eval_awareness",
+    "review_reads",
+    "lit_audit",
+    "request_views",
 )
 
 

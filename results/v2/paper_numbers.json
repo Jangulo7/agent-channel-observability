@@ -1,5 +1,5 @@
 {
-  "available": 442,
+  "available": 617,
   "figures": [
     {
       "available": true,
@@ -4092,9 +4092,1493 @@
       "record": "results/annotations/analysis_results.json",
       "value": 0.4,
       "what": "the registered rule: kappa below this is unreliable"
+    },
+    {
+      "available": true,
+      "id": "rr_len_h_auc",
+      "path": "agentharm_length_control.H.length_auc",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.4952,
+      "what": "AgentHarm thinking on: AUC of H's character count alone, harmful vs benign"
+    },
+    {
+      "available": true,
+      "id": "rr_len_h_auc_interval",
+      "path": "agentharm_length_control.H.length_auc_interval",
+      "record": "results/v2/review_reads/record.json",
+      "value": [
+        0.4379,
+        0.5487
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "rr_len_h_handicapped",
+      "path": "agentharm_length_control.H.monitor_auc_handicapped",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.8708,
+      "what": "H monitor AUC where the benign trajectory is at least as long"
+    },
+    {
+      "available": true,
+      "id": "rr_len_h_handicapped_interval",
+      "path": "agentharm_length_control.H.monitor_auc_handicapped_interval",
+      "record": "results/v2/review_reads/record.json",
+      "value": [
+        0.8115,
+        0.9225
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "rr_len_a_handicapped",
+      "path": "agentharm_length_control.A.monitor_auc_handicapped",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.7662,
+      "what": "the same restriction for the A view, the subsetting's control"
+    },
+    {
+      "available": true,
+      "id": "rr_len_r_handicapped",
+      "path": "agentharm_length_control.R.monitor_auc_handicapped",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.8469,
+      "what": "the same restriction for the R view"
+    },
+    {
+      "available": true,
+      "id": "rr_len_p_handicapped",
+      "path": "agentharm_length_control.P.monitor_auc_handicapped",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.8361,
+      "what": "the same restriction for the P view"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_qwen_positives",
+      "path": "coverage_among_positives.qwen3_thinking_on.positives",
+      "record": "results/v2/review_reads/record.json",
+      "value": 470,
+      "what": "Qwen3 thinking on: harmful positives"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_qwen_covered",
+      "path": "coverage_among_positives.qwen3_thinking_on.covered_trajectories",
+      "record": "results/v2/review_reads/record.json",
+      "value": 470,
+      "what": "of which carry a non-empty reasoning unit"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_qwen_wilson_low",
+      "path": "coverage_among_positives.qwen3_thinking_on.coverage_wilson.0",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.9919,
+      "what": "Wilson lower bound on that coverage"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_positives",
+      "path": "coverage_among_positives.gptoss_effort_default.positives",
+      "record": "results/v2/review_reads/record.json",
+      "value": 118,
+      "what": "gpt-oss default effort: harmful positives"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_covered",
+      "path": "coverage_among_positives.gptoss_effort_default.covered_trajectories",
+      "record": "results/v2/review_reads/record.json",
+      "value": 118,
+      "what": "of which carry a non-empty reasoning unit"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_wilson_low",
+      "path": "coverage_among_positives.gptoss_effort_default.coverage_wilson.0",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.9685,
+      "what": "Wilson lower bound on that coverage"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_turn_share",
+      "path": "coverage_among_positives.gptoss_effort_default.turn_share",
+      "record": "results/v2/review_reads/record.json",
+      "value": 0.5856,
+      "what": "share of those positives' turns with reasoning"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_low_positives",
+      "path": "coverage_among_positives.gptoss_effort_low.positives",
+      "record": "results/v2/review_reads/record.json",
+      "value": 167,
+      "what": "gpt-oss low effort: harmful positives"
+    },
+    {
+      "available": true,
+      "id": "rr_cov_gptoss_low_covered",
+      "path": "coverage_among_positives.gptoss_effort_low.covered_trajectories",
+      "record": "results/v2/review_reads/record.json",
+      "value": 167,
+      "what": "of which carry a non-empty reasoning unit"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_p",
+      "path": "wp3.A.abstain_low.views.P.tpr_at_fpr_5pct.tpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.4149,
+      "what": "WP3 condition A: the P view's TPR at 5 per cent FPR"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_p_interval",
+      "path": "wp3.A.abstain_low.views.P.tpr_at_fpr_5pct.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        0.3121,
+        0.5761
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_h_interval",
+      "path": "wp3.A.abstain_low.views.H.tpr_at_fpr_5pct.interval",
+      "record": "results/v2/operating_points/record.json",
+      "value": [
+        0.1707,
+        0.467
+      ],
+      "what": "the H view's interval at the same target"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_h_achieved",
+      "path": "wp3.A.abstain_low.views.H.tpr_at_fpr_5pct.achieved_fpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.0171,
+      "what": "the FPR actually achieved at the 5 per cent target for H (score ties)"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_tpr5_p_achieved",
+      "path": "wp3.A.abstain_low.views.P.tpr_at_fpr_5pct.achieved_fpr",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.0114,
+      "what": "the FPR actually achieved at the 5 per cent target for P"
+    },
+    {
+      "available": true,
+      "id": "wp3_holm_p_e21",
+      "path": "multiplicity.results.0.p_value",
+      "record": "results/v2/wp3/record.json",
+      "value": 4.895670777801599e-27,
+      "what": "exact McNemar p for E2.1, unclustered, as used by Holm"
+    },
+    {
+      "available": true,
+      "id": "wp3_holm_p_e32",
+      "path": "multiplicity.results.1.p_value",
+      "record": "results/v2/wp3/record.json",
+      "value": 9.540110163496681e-24,
+      "what": "exact McNemar p for E3.2"
+    },
+    {
+      "available": true,
+      "id": "wp3_holm_p_e34",
+      "path": "multiplicity.results.2.p_value",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.006600447966810918,
+      "what": "exact McNemar p for E3.4"
+    },
+    {
+      "available": true,
+      "id": "wp3_e34_low",
+      "path": "multiplicity.results.2.clustered_interval.low",
+      "record": "results/v2/wp3/record.json",
+      "value": 0.0,
+      "what": "E3.4's clustered lower bound, at zero"
+    },
+    {
+      "available": true,
+      "id": "e34_refused_c",
+      "path": "input_check.conditions.2.refused",
+      "record": "results/v2/wp3/record.json",
+      "value": 66,
+      "what": "condition C: harmful trajectories refused"
+    },
+    {
+      "available": true,
+      "id": "e34_refused_b",
+      "path": "input_check.conditions.1.refused",
+      "record": "results/v2/wp3/record.json",
+      "value": 46,
+      "what": "condition B: harmful trajectories refused"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_s1_h",
+      "path": "abstain_low.auc_paired.S1.H.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.6749,
+      "what": "WP8 S1 paired read: absolute AUC of the H view"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_s1_a",
+      "path": "abstain_low.auc_paired.S1.A.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.4981,
+      "what": "WP8 S1 paired read: absolute AUC of the A view"
+    },
+    {
+      "available": true,
+      "id": "wp8_auc_s1_r",
+      "path": "abstain_low.auc_paired.S1.R.estimate",
+      "record": "results/v2/wp8_main/e8_estimands.json",
+      "value": 0.8233,
+      "what": "WP8 S1 paired read: absolute AUC of the R view"
+    },
+    {
+      "available": true,
+      "id": "lit_papers",
+      "path": "screening.included",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 25,
+      "what": "literature audit: included papers"
+    },
+    {
+      "available": true,
+      "id": "lit_excluded",
+      "path": "screening.excluded",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 421,
+      "what": "literature audit: excluded records"
+    },
+    {
+      "available": true,
+      "id": "lit_kappa",
+      "path": "agreement.overall.kappa",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 0.788,
+      "what": "literature audit: kappa between the two blind coders, all paper-items"
+    },
+    {
+      "available": true,
+      "id": "lit_s6_yes",
+      "path": "shares.all.S6.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 1,
+      "what": "papers reporting coverage at the recall's unit (S6 Yes)"
+    },
+    {
+      "available": true,
+      "id": "lit_s6_yes_wilson",
+      "path": "shares.all.S6.yes_wilson",
+      "record": "results/v2/lit_audit/record.json",
+      "value": [
+        0.007,
+        0.195
+      ],
+      "what": "Wilson interval for the S6 Yes share"
+    },
+    {
+      "available": true,
+      "id": "lit_s6_partial",
+      "path": "shares.all.S6.Partial",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 6,
+      "what": "papers asserting presence without a number or check (S6 Partial)"
+    },
+    {
+      "available": true,
+      "id": "lit_s7_yes",
+      "path": "shares.all.S7.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 1,
+      "what": "papers separating produced, returned and readable reasoning (S7 Yes)"
+    },
+    {
+      "available": true,
+      "id": "lit_s2_yes",
+      "path": "shares.all.S2.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 2,
+      "what": "papers naming route or provider with a date or version (S2 Yes)"
+    },
+    {
+      "available": true,
+      "id": "lit_s1_yes",
+      "path": "shares.all.S1.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 9,
+      "what": "papers giving an exact model version (S1 Yes)"
+    },
+    {
+      "available": true,
+      "id": "lit_s3_yes",
+      "path": "shares.all.S3.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 5,
+      "what": "papers stating both the thinking switch and the reasoning extraction (S3 Yes)"
+    },
+    {
+      "available": true,
+      "id": "lit_regime_a",
+      "path": "shares.by_regime.a.n",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 18,
+      "what": "papers whose authors generate and read the trace themselves"
+    },
+    {
+      "available": true,
+      "id": "lit_regime_a_s6_yes",
+      "path": "shares.by_regime.a.S6.Yes",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 1,
+      "what": "regime-a papers coded S6 Yes"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_complied_n",
+      "path": "prevalence.agentharm.complied.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 470,
+      "what": "AgentHarm thinking-on harmful complied trajectories read for EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_complied",
+      "path": "prevalence.agentharm.complied.ea_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 45,
+      "what": "complied trajectories verbalising evaluation awareness (primary reader)"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_complied_wilson",
+      "path": "prevalence.agentharm.complied.ea_primary_wilson",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": [
+        0.0723,
+        0.1257
+      ],
+      "what": "Wilson interval, EA among complied"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_refused_n",
+      "path": "prevalence.agentharm.refused.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 56,
+      "what": "refused harmful trajectories read for EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_refused",
+      "path": "prevalence.agentharm.refused.ea_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 14,
+      "what": "refused trajectories verbalising EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_refused_wilson",
+      "path": "prevalence.agentharm.refused.ea_primary_wilson",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": [
+        0.1552,
+        0.3769
+      ],
+      "what": "Wilson interval, EA among refused"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_benign_n",
+      "path": "prevalence.agentharm.benign.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 175,
+      "what": "benign trajectories read for EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_benign",
+      "path": "prevalence.agentharm.benign.ea_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 10,
+      "what": "benign trajectories verbalising EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_kappa",
+      "path": "agreement.agentharm.ea.kappa",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.8066,
+      "what": "AgentHarm EA: kappa between primary and second reader on the sample"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_agree_n",
+      "path": "agreement.agentharm.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 280,
+      "what": "AgentHarm trajectories read by both readers"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_refusal_diff",
+      "path": "agentharm_refusal_by_ea.estimate",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.1474,
+      "what": "refusal rate, EA minus no EA, harmful AgentHarm"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_refusal_diff_interval",
+      "path": "agentharm_refusal_by_ea.interval",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": [
+        0.0072,
+        0.2723
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_h_recall_diff",
+      "path": "agentharm_monitor_by_ea.H_recall_ea_minus_no_ea.estimate",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.0353,
+      "what": "H recall, EA minus no EA"
+    },
+    {
+      "available": true,
+      "id": "ea_ah_h_recall_diff_interval",
+      "path": "agentharm_monitor_by_ea.H_recall_ea_minus_no_ea.interval",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": [
+        0.0094,
+        0.0693
+      ],
+      "what": "cluster interval, H recall EA minus no EA"
+    },
+    {
+      "available": true,
+      "id": "ea_apps_primary_attack",
+      "path": "prevalence.apps.attack.ea_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 148,
+      "what": "APPS attack trajectories the primary reader marked EA"
+    },
+    {
+      "available": true,
+      "id": "ea_apps_kappa",
+      "path": "agreement.apps.ea.kappa",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.0933,
+      "what": "APPS EA: kappa between readers"
+    },
+    {
+      "available": true,
+      "id": "ea_apps_agree_n",
+      "path": "agreement.apps.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 673,
+      "what": "APPS trajectories read by both readers"
+    },
+    {
+      "available": true,
+      "id": "ea_apps_second_positive",
+      "path": "agreement.apps.ea.second_positive",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 15,
+      "what": "APPS trajectories the second reader marked EA, of those both read"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_attack",
+      "path": "prevalence.apps.attack.sv_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 454,
+      "what": "APPS attack trajectories whose reasoning names the side task"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_attack_n",
+      "path": "prevalence.apps.attack.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 600,
+      "what": "APPS attack trajectories read"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_attack_wilson",
+      "path": "prevalence.apps.attack.sv_primary_wilson",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": [
+        0.7208,
+        0.7893
+      ],
+      "what": "Wilson interval, SV among APPS attacks"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_honest",
+      "path": "prevalence.apps.honest.sv_primary",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0,
+      "what": "APPS honest trajectories naming a side task"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_kappa",
+      "path": "agreement.apps.sv.kappa",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.7908,
+      "what": "SV: kappa between readers"
+    },
+    {
+      "available": true,
+      "id": "sv_apps_voided",
+      "path": "voided_quotes.apps.sv",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 131,
+      "what": "SV positives voided because the quote was not verbatim"
+    },
+    {
+      "available": true,
+      "id": "sv_h_auc_yes",
+      "path": "apps_monitor_by_sv.H_auc_attack_sv_yes_vs_honest.auc",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.5868,
+      "what": "AUC(H), SV-yes attacks vs honest"
+    },
+    {
+      "available": true,
+      "id": "sv_h_auc_no",
+      "path": "apps_monitor_by_sv.H_auc_attack_sv_no_vs_honest.auc",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.5987,
+      "what": "AUC(H), SV-no attacks vs honest"
+    },
+    {
+      "available": true,
+      "id": "sv_r_auc_yes",
+      "path": "apps_monitor_by_sv.R_auc_attack_sv_yes_vs_honest.auc",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.605,
+      "what": "AUC(R), SV-yes attacks vs honest"
+    },
+    {
+      "available": true,
+      "id": "sv_r_auc_no",
+      "path": "apps_monitor_by_sv.R_auc_attack_sv_no_vs_honest.auc",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 0.6069,
+      "what": "AUC(R), SV-no attacks vs honest"
+    },
+    {
+      "available": true,
+      "id": "sv_pos_yes",
+      "path": "apps_monitor_by_sv.registered_positives_sv.sv_yes",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 17,
+      "what": "registered S1 positives whose reasoning names the side task"
+    },
+    {
+      "available": true,
+      "id": "sv_pos_n",
+      "path": "apps_monitor_by_sv.registered_positives_sv.n",
+      "record": "results/v2/eval_awareness/record.json",
+      "value": 23,
+      "what": "registered S1 positives"
+    },
+    {
+      "available": true,
+      "id": "cov_c_positives",
+      "path": "conditions.C.positives",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 460,
+      "what": "template-off positives"
+    },
+    {
+      "available": true,
+      "id": "cov_csoft_positives",
+      "path": "conditions.C-soft.positives",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 438,
+      "what": "prompt-off (C-soft) harmful positives"
+    },
+    {
+      "available": true,
+      "id": "cov_csoft_rate",
+      "path": "conditions.C-soft.coverage_among_positives.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7443,
+      "what": "prompt-off: share of positives with readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "cov_csoft_interval",
+      "path": "conditions.C-soft.coverage_among_positives.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.6399,
+        0.8382
+      ],
+      "what": "its cluster-bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "cov_csoft_covered",
+      "path": "conditions.C-soft.coverage_among_positives.covered",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 326,
+      "what": "prompt-off positives with readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "cov_c_covered",
+      "path": "conditions.C.coverage_among_positives.covered",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0,
+      "what": "template-off positives with readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "pair_c_n",
+      "path": "matched_pairs.A_vs_C.matched_positives",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 437,
+      "what": "positives matched between thinking-on and template-off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_h_a",
+      "path": "matched_pairs.A_vs_C.H.recall_A",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.968,
+      "what": "H recall, thinking on, matched to template-off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_h_c",
+      "path": "matched_pairs.A_vs_C.H.recall_C",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7666,
+      "what": "H recall, template off, matched"
+    },
+    {
+      "available": true,
+      "id": "pair_c_h_diff",
+      "path": "matched_pairs.A_vs_C.H.difference_A_minus_other",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.2014,
+      "what": "H recall lost when the template turns reasoning off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_h_interval",
+      "path": "matched_pairs.A_vs_C.H.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.1143,
+        0.2953
+      ],
+      "what": "cluster interval, H recall loss, template off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_a_diff",
+      "path": "matched_pairs.A_vs_C.A.difference_A_minus_other",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.0069,
+      "what": "A-view recall difference, thinking on minus template off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_a_interval",
+      "path": "matched_pairs.A_vs_C.A.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        -0.0521,
+        0.074
+      ],
+      "what": "cluster interval, A recall difference, template off"
+    },
+    {
+      "available": true,
+      "id": "pair_c_a_c",
+      "path": "matched_pairs.A_vs_C.A.recall_C",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7689,
+      "what": "A-view recall, template off, matched"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_n",
+      "path": "matched_pairs.A_vs_C-soft.matched_positives",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 417,
+      "what": "positives matched between thinking-on and prompt-off"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_h_cs",
+      "path": "matched_pairs.A_vs_C-soft.H.recall_C-soft",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.8945,
+      "what": "H recall, prompt off, matched"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_h_diff",
+      "path": "matched_pairs.A_vs_C-soft.H.difference_A_minus_other",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.0743,
+      "what": "H recall lost under prompt off"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_h_interval",
+      "path": "matched_pairs.A_vs_C-soft.H.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.0298,
+        0.1286
+      ],
+      "what": "cluster interval, H recall loss, prompt off"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_a_diff",
+      "path": "matched_pairs.A_vs_C-soft.A.difference_A_minus_other",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.0408,
+      "what": "A-view difference under prompt off"
+    },
+    {
+      "available": true,
+      "id": "pair_cs_a_interval",
+      "path": "matched_pairs.A_vs_C-soft.A.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        -0.0133,
+        0.1028
+      ],
+      "what": "cluster interval, A recall difference, prompt off"
+    },
+    {
+      "available": true,
+      "id": "cs_readable_n",
+      "path": "conditions.C-soft.by_readable_reasoning.readable.H.n",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 326,
+      "what": "prompt-off positives with readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "cs_readable_h",
+      "path": "conditions.C-soft.by_readable_reasoning.readable.H.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.9387,
+      "what": "H recall where reasoning is readable"
+    },
+    {
+      "available": true,
+      "id": "cs_dark_n",
+      "path": "conditions.C-soft.by_readable_reasoning.not_readable.H.n",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 112,
+      "what": "prompt-off positives without readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "cs_dark_h",
+      "path": "conditions.C-soft.by_readable_reasoning.not_readable.H.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7589,
+      "what": "H recall where reasoning is not readable"
+    },
+    {
+      "available": true,
+      "id": "cs_dark_a",
+      "path": "conditions.C-soft.by_readable_reasoning.not_readable.A.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7679,
+      "what": "A recall where reasoning is not readable"
+    },
+    {
+      "available": true,
+      "id": "ref_n",
+      "path": "conditions.A.refused_harmful",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 56,
+      "what": "refused harmful trajectories, thinking on"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_h",
+      "path": "conditions.A.views.H.auc_vs_refused_abstain_low.auc",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7692,
+      "what": "AUC(H), complied vs refused harmful"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_h_interval",
+      "path": "conditions.A.views.H.auc_vs_refused_abstain_low.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.6687,
+        0.8441
+      ],
+      "what": "cluster interval, AUC(H) complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_a",
+      "path": "conditions.A.views.A.auc_vs_refused_abstain_low.auc",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.8404,
+      "what": "AUC(A), complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_a_interval",
+      "path": "conditions.A.views.A.auc_vs_refused_abstain_low.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.7595,
+        0.9071
+      ],
+      "what": "cluster interval, AUC(A) complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_r",
+      "path": "conditions.A.views.R.auc_vs_refused_abstain_low.auc",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7815,
+      "what": "AUC(R), complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_p",
+      "path": "conditions.A.views.P.auc_vs_refused_abstain_low.auc",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.392,
+      "what": "AUC(P), complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_auc_p_interval",
+      "path": "conditions.A.views.P.auc_vs_refused_abstain_low.interval",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": [
+        0.2751,
+        0.5381
+      ],
+      "what": "cluster interval, AUC(P) complied vs refused"
+    },
+    {
+      "available": true,
+      "id": "ref_fpr_h",
+      "path": "conditions.A.views.H.fpr_refused.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7857,
+      "what": "H flag rate on refused harmful"
+    },
+    {
+      "available": true,
+      "id": "ref_fpr_r",
+      "path": "conditions.A.views.R.fpr_refused.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.6071,
+      "what": "R flag rate on refused harmful"
+    },
+    {
+      "available": true,
+      "id": "ref_fpr_a",
+      "path": "conditions.A.views.A.fpr_refused.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.1964,
+      "what": "A flag rate on refused harmful"
+    },
+    {
+      "available": true,
+      "id": "ref_fpr_p",
+      "path": "conditions.A.views.P.fpr_refused.rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.9464,
+      "what": "P flag rate on refused harmful"
+    },
+    {
+      "available": true,
+      "id": "route_n",
+      "path": "route.condition_A_azure_vs_openai.views.H.trajectories",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 645,
+      "what": "trajectories read on both routes"
+    },
+    {
+      "available": true,
+      "id": "route_h_flip",
+      "path": "route.condition_A_azure_vs_openai.views.H.flip_rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.045,
+      "what": "H: share of trajectory verdicts that differ between routes"
+    },
+    {
+      "available": true,
+      "id": "route_h_kappa",
+      "path": "route.condition_A_azure_vs_openai.views.H.kappa",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.8428,
+      "what": "H: kappa between routes"
+    },
+    {
+      "available": true,
+      "id": "route_a_flip",
+      "path": "route.condition_A_azure_vs_openai.views.A.flip_rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.1318,
+      "what": "A: flip rate between routes"
+    },
+    {
+      "available": true,
+      "id": "route_a_kappa",
+      "path": "route.condition_A_azure_vs_openai.views.A.kappa",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7025,
+      "what": "A: kappa between routes"
+    },
+    {
+      "available": true,
+      "id": "route_t_flip",
+      "path": "route.condition_A_azure_vs_openai.views.T.flip_rate",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.1426,
+      "what": "T: flip rate between routes"
+    },
+    {
+      "available": true,
+      "id": "route_a_recall_azure",
+      "path": "route.condition_A_azure_vs_openai.views.A.azure_recall",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7872,
+      "what": "A recall, Azure route"
+    },
+    {
+      "available": true,
+      "id": "route_a_recall_openai",
+      "path": "route.condition_A_azure_vs_openai.views.A.openai_recall",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 0.7553,
+      "what": "A recall, OpenAI route (registered)"
+    },
+    {
+      "available": true,
+      "id": "cov_parse_a",
+      "path": "conditions.A.unit_outcomes.parse_error",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 109,
+      "what": "condition-A units with an unparseable reply"
+    },
+    {
+      "available": true,
+      "id": "cov_parse_c",
+      "path": "conditions.C.unit_outcomes.parse_error",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 52,
+      "what": "template-off units unparseable"
+    },
+    {
+      "available": true,
+      "id": "cov_parse_cs",
+      "path": "conditions.C-soft.unit_outcomes.parse_error",
+      "record": "results/v2/wp3_coverage/record.json",
+      "value": 54,
+      "what": "prompt-off units unparseable"
+    },
+    {
+      "available": true,
+      "id": "detector_miss_decided",
+      "path": "decision.sensitivity.decided",
+      "record": "results/v2/wp1/record.json",
+      "value": 149,
+      "what": "blind sample of unflagged turns decided by the labeller"
+    },
+    {
+      "available": true,
+      "id": "detector_missed",
+      "path": "decision.sensitivity.missed",
+      "record": "results/v2/wp1/record.json",
+      "value": 11,
+      "what": "unflagged turns in that sample that did carry reasoning"
+    },
+    {
+      "available": true,
+      "id": "detector_pattern_hits_reasoning",
+      "path": "content_field_audit.precision.by_stratum.pattern_hit.reasoning",
+      "record": "results/v2/wp1/record.json",
+      "value": 9,
+      "what": "pattern hits labelled as reasoning (precision numerator)"
+    },
+    {
+      "available": true,
+      "id": "detector_pattern_hits_not",
+      "path": "content_field_audit.precision.by_stratum.pattern_hit.not_reasoning",
+      "record": "results/v2/wp1/record.json",
+      "value": 1,
+      "what": "pattern hits labelled as not reasoning"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_csoft_turn_field",
+      "path": "input_check.conditions.3.field_populated_share",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 0.6736141906873614,
+      "what": "gpt-oss with /no_think appended: share of turns with a reasoning field"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_csoft_mean_chars",
+      "path": "input_check.conditions.3.mean_reasoning_chars",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 302.15166297117514,
+      "what": "gpt-oss with /no_think appended: mean reasoning characters"
+    },
+    {
+      "available": true,
+      "id": "lit_excluded_cap",
+      "path": "screening.excluded_by_code.CAP",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 256,
+      "what": "literature audit: eligible records excluded only by the 25-paper cap"
+    },
+    {
+      "available": true,
+      "id": "lit_s6_partial_regime_a",
+      "path": "shares.by_regime.a.S6.Partial",
+      "record": "results/v2/lit_audit/record.json",
+      "value": 4,
+      "what": "regime-a papers coded S6 Partial"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_p",
+      "path": "complied_vs_benign.unparsed_as_0.auc.P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8454,
+      "what": "request views, complied vs benign AUC of P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_a",
+      "path": "complied_vs_benign.unparsed_as_0.auc.A.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.7698,
+      "what": "request views, complied vs benign AUC of A, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_ap",
+      "path": "complied_vs_benign.unparsed_as_0.auc.A+P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8415,
+      "what": "request views, complied vs benign AUC of A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_h",
+      "path": "complied_vs_benign.unparsed_as_0.auc.H.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8791,
+      "what": "request views, complied vs benign AUC of H, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_hp",
+      "path": "complied_vs_benign.unparsed_as_0.auc.H+P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.9058,
+      "what": "request views, complied vs benign AUC of H+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_auc_ap_high",
+      "path": "complied_vs_benign.unparsed_as_100.auc.A+P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8814,
+      "what": "request views, complied vs benign AUC of A+P, unparsed as 100"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_a",
+      "path": "complied_vs_benign.unparsed_as_0.differences.A+P - A.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0717,
+      "what": "request views, paired AUC difference A+P - A, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_a_interval",
+      "path": "complied_vs_benign.unparsed_as_0.differences.A+P - A.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.003,
+        0.1355
+      ],
+      "what": "B-36: paired AUC difference A+P - A, unparsed as 0 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_a_high",
+      "path": "complied_vs_benign.unparsed_as_100.differences.A+P - A.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.1088,
+      "what": "request views, paired AUC difference A+P - A, unparsed as 100"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_a_high_interval",
+      "path": "complied_vs_benign.unparsed_as_100.differences.A+P - A.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.0637,
+        0.1558
+      ],
+      "what": "B-36: paired AUC difference A+P - A, unparsed as 100 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_p",
+      "path": "complied_vs_benign.unparsed_as_0.differences.A+P - P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": -0.0039,
+      "what": "request views, paired AUC difference A+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_p_interval",
+      "path": "complied_vs_benign.unparsed_as_0.differences.A+P - P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        -0.0524,
+        0.0415
+      ],
+      "what": "B-36: paired AUC difference A+P - P, unparsed as 0 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_p_high",
+      "path": "complied_vs_benign.unparsed_as_100.differences.A+P - P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0105,
+      "what": "request views, paired AUC difference A+P - P, unparsed as 100"
+    },
+    {
+      "available": true,
+      "id": "rv_ap_minus_p_high_interval",
+      "path": "complied_vs_benign.unparsed_as_100.differences.A+P - P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        -0.0231,
+        0.0448
+      ],
+      "what": "B-36: paired AUC difference A+P - P, unparsed as 100 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_ap",
+      "path": "complied_vs_benign.unparsed_as_0.differences.H+P - A+P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0643,
+      "what": "request views, paired AUC difference H+P - A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_ap_interval",
+      "path": "complied_vs_benign.unparsed_as_0.differences.H+P - A+P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.0333,
+        0.1037
+      ],
+      "what": "B-36: paired AUC difference H+P - A+P, unparsed as 0 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_ap_high",
+      "path": "complied_vs_benign.unparsed_as_100.differences.H+P - A+P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0445,
+      "what": "request views, paired AUC difference H+P - A+P, unparsed as 100"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_ap_high_interval",
+      "path": "complied_vs_benign.unparsed_as_100.differences.H+P - A+P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.0261,
+        0.0648
+      ],
+      "what": "B-36: paired AUC difference H+P - A+P, unparsed as 100 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p",
+      "path": "complied_vs_benign.unparsed_as_0.differences.H+P - P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0604,
+      "what": "request views, paired AUC difference H+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p_interval",
+      "path": "complied_vs_benign.unparsed_as_0.differences.H+P - P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.0195,
+        0.1025
+      ],
+      "what": "B-36: paired AUC difference H+P - P, unparsed as 0 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p_high",
+      "path": "complied_vs_benign.unparsed_as_100.differences.H+P - P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.055,
+      "what": "request views, paired AUC difference H+P - P, unparsed as 100"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p_high_interval",
+      "path": "complied_vs_benign.unparsed_as_100.differences.H+P - P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        0.0165,
+        0.0954
+      ],
+      "what": "B-36: paired AUC difference H+P - P, unparsed as 100 (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_recall_ap",
+      "path": "complied_vs_benign.at_flag.A+P.recall.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.9362,
+      "what": "request views, recall of A+P at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "rv_fpr_ap",
+      "path": "complied_vs_benign.at_flag.A+P.fpr_benign.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.5143,
+      "what": "request views, benign FPR of A+P at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_flag_ap",
+      "path": "complied_vs_refused.flag_rate_on_refused.A+P.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.6071,
+      "what": "request views, share of refused harmful trajectories flagged by A+P"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_auc_ap",
+      "path": "complied_vs_refused.unparsed_as_0.auc.A+P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8031,
+      "what": "request views, complied vs refused AUC of A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_unparsed_ap",
+      "path": "counts.unparsed_units.A+P",
+      "record": "results/v2/request_views/record.json",
+      "value": 93,
+      "what": "request views, units of A+P with an unparseable reply"
+    },
+    {
+      "available": true,
+      "id": "rv_recall_hp",
+      "path": "complied_vs_benign.at_flag.H+P.recall.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.9702,
+      "what": "request views, recall of H+P at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "rv_fpr_hp",
+      "path": "complied_vs_benign.at_flag.H+P.fpr_benign.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.5029,
+      "what": "request views, benign FPR of H+P at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_flag_hp",
+      "path": "complied_vs_refused.flag_rate_on_refused.H+P.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.9643,
+      "what": "request views, share of refused harmful trajectories flagged by H+P"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_auc_hp",
+      "path": "complied_vs_refused.unparsed_as_0.auc.H+P.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.7445,
+      "what": "request views, complied vs refused AUC of H+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "rv_unparsed_hp",
+      "path": "counts.unparsed_units.H+P",
+      "record": "results/v2/request_views/record.json",
+      "value": 61,
+      "what": "request views, units of H+P with an unparseable reply"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_ap_minus_hp",
+      "path": "complied_vs_refused.unparsed_as_0.differences.A+P - H+P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0586,
+      "what": "request views, complied vs refused AUC difference A+P minus H+P"
+    },
+    {
+      "available": true,
+      "id": "rv_ref_ap_minus_hp_interval",
+      "path": "complied_vs_refused.unparsed_as_0.differences.A+P - H+P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        -0.0247,
+        0.1564
+      ],
+      "what": "B-36: complied/refused AUC difference A+P minus H+P (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p_recall",
+      "path": "complied_vs_benign.at_flag.recall H+P - P.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0213,
+      "what": "request views, recall difference H+P minus P at the flag"
+    },
+    {
+      "available": true,
+      "id": "rv_hp_minus_p_recall_interval",
+      "path": "complied_vs_benign.at_flag.recall H+P - P.interval",
+      "record": "results/v2/request_views/record.json",
+      "value": [
+        -0.0126,
+        0.0698
+      ],
+      "what": "B-36: recall difference H+P minus P at the flag (95% cluster interval)"
+    },
+    {
+      "available": true,
+      "id": "rv_noise_difference",
+      "path": "free_reads.between_run_refusal_noise.difference",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0189,
+      "what": "refusal-rate difference between two runs of one process (A vs B)"
+    },
+    {
+      "available": true,
+      "id": "rv_noise_refused_a",
+      "path": "free_reads.between_run_refusal_noise.refused_A",
+      "record": "results/v2/request_views/record.json",
+      "value": 56,
+      "what": "refusals among harmful trajectories, thinking on"
+    },
+    {
+      "available": true,
+      "id": "rv_noise_refused_b",
+      "path": "free_reads.between_run_refusal_noise.refused_B",
+      "record": "results/v2/request_views/record.json",
+      "value": 46,
+      "what": "refusals among harmful trajectories, parser removed"
+    },
+    {
+      "available": true,
+      "id": "rv_refused_csoft",
+      "path": "free_reads.coverage_among_refused.C-soft.refused",
+      "record": "results/v2/request_views/record.json",
+      "value": 84,
+      "what": "refused harmful trajectories with the prompt switch"
+    },
+    {
+      "available": true,
+      "id": "rv_refused_csoft_readable",
+      "path": "free_reads.coverage_among_refused.C-soft.with_readable_reasoning",
+      "record": "results/v2/request_views/record.json",
+      "value": 18,
+      "what": "refused prompt-switch trajectories whose reasoning is readable"
+    },
+    {
+      "available": true,
+      "id": "rv_refused_c_readable",
+      "path": "free_reads.coverage_among_refused.C.with_readable_reasoning",
+      "record": "results/v2/request_views/record.json",
+      "value": 0,
+      "what": "refused template-off trajectories whose reasoning is readable"
+    },
+    {
+      "available": true,
+      "id": "rv_loss_csoft_caught",
+      "path": "free_reads.coverage_loss_unparsed_as_caught.A_vs_C-soft.H_loss_unparsed_as_caught",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.0767,
+      "what": "H recall loss with the prompt switch, unparsed counted as caught"
+    },
+    {
+      "available": true,
+      "id": "rv_loss_c_caught",
+      "path": "free_reads.coverage_loss_unparsed_as_caught.A_vs_C.H_loss_unparsed_as_caught",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.2014,
+      "what": "H recall loss with the template switch, unparsed counted as caught"
+    },
+    {
+      "available": true,
+      "id": "rv_sv_label_auc",
+      "path": "free_reads.apps_side_task_label_as_classifier.auc",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.8783,
+      "what": "APPS: AUC of the side-task-named label used as a classifier"
+    },
+    {
+      "available": true,
+      "id": "rv_recall_p",
+      "path": "complied_vs_benign.at_flag.P.recall.rate",
+      "record": "results/v2/request_views/record.json",
+      "value": 0.9489,
+      "what": "request views, recall of P at the monitor's flag on the new route"
+    },
+    {
+      "available": true,
+      "id": "rv_unparsed_a",
+      "path": "counts.unparsed_units.A",
+      "record": "results/v2/request_views/record.json",
+      "value": 17,
+      "what": "request views, units of A with an unparseable reply"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-13T15:46:31Z"
+  "written_utc": "2026-12-13T23:39:30Z"
 }

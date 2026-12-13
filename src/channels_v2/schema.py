@@ -89,6 +89,17 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # spend, the published form of numbers that otherwise live only in eval-log
     # headers and the ledger. `role` is pinned to "descriptive".
     "wp8_compute/record.json",
+    # Exploratory reads added for the reviewers (DEVIATIONS.md B-32 to B-35).
+    # Each has its own branch with `role` pinned to "exploratory". The coverage
+    # pass's branch requires the comparison of the two monitor routes, so the
+    # record cannot be written without it.
+    "wp3_coverage/record.json",
+    "request_views/record.json",
+    "eval_awareness/record.json",
+    "review_reads/record.json",
+    # The literature audit, rebuilt by scripts/v2/lit_audit_record.py from the
+    # inputs exempted below.
+    "lit_audit/record.json",
     # WP4 (H5). Two files, because the sample is chosen in a step of its own
     # and written before any probe call: `selection.json` carries the fleet,
     # the clauses and the draw, and the probe record hashes it.
@@ -135,6 +146,16 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     "wp8_main/units/monitor/nano.summary.json",
     "wp8_main/units/monitor/mini.summary.json",
     "wp8_main/units/monitor/gpt5.summary.json",
+    # The literature audit's inputs: the screening table and the three LLM
+    # passes' codes, each with its quote and location in the paper. They are
+    # what lit_audit/record.json is computed from and are hashed there, not
+    # records of a run of their own. scripts/v2/lit_audit_record.py is their
+    # guard: it refuses to write if the coded papers are not the screened-in
+    # ones or any disagreement lacks a decision.
+    "lit_audit/inputs/screening.json",
+    "lit_audit/inputs/coder_A.json",
+    "lit_audit/inputs/coder_B.json",
+    "lit_audit/inputs/adjudication.json",
 )
 
 #: The spend ledger (§3, §13). One JSON object per line, append-only, so it is

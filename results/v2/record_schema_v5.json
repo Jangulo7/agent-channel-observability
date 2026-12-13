@@ -66,6 +66,21 @@
     },
     {
       "$ref": "#/$defs/wp8_compute_record"
+    },
+    {
+      "$ref": "#/$defs/review_reads_record"
+    },
+    {
+      "$ref": "#/$defs/lit_audit_record"
+    },
+    {
+      "$ref": "#/$defs/eval_awareness_record"
+    },
+    {
+      "$ref": "#/$defs/wp3_coverage_record"
+    },
+    {
+      "$ref": "#/$defs/request_views_record"
     }
   ],
   "$defs": {
@@ -5644,6 +5659,532 @@
               "minimum": 0
             }
           }
+        }
+      }
+    },
+    "review_reads_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc, free (DEVIATIONS.md B-34): AgentHarm length control, trajectory-level coverage among positives, and the second reader beside the first per view. `role` is the constant \"exploratory\". All three reads are required, so the record cannot carry only the ones that flatter a view.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "agentharm_length_control",
+        "coverage_among_positives",
+        "second_reader"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "review_reads"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-34"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261213
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "agentharm_length_control": {
+          "type": "object"
+        },
+        "coverage_among_positives": {
+          "type": "object"
+        },
+        "second_reader": {
+          "type": "object"
+        }
+      }
+    },
+    "lit_audit_record": {
+      "type": "object",
+      "description": "EXPLORATORY: the literature audit of 25 papers that report a monitor reading reasoning, coded on seven reporting items by two blind LLM coders with a third LLM adjudication pass. Rebuilt by scripts/v2/lit_audit_record.py from the published screening, codings and adjudication, all hashed in `inputs_sha256`. Agreement is required beside the shares, and every paper's final codes are listed, so a share cannot be reported without the codes it counts.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "items",
+        "screening",
+        "agreement",
+        "shares",
+        "papers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "lit_audit"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "LIT"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "convenience cut"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "items": {
+          "type": "object",
+          "required": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        "screening": {
+          "type": "object",
+          "required": [
+            "included",
+            "excluded",
+            "excluded_by_code"
+          ]
+        },
+        "agreement": {
+          "type": "object",
+          "required": [
+            "items",
+            "overall",
+            "disagreements"
+          ]
+        },
+        "shares": {
+          "type": "object",
+          "required": [
+            "all",
+            "without_broad_reading",
+            "by_regime"
+          ]
+        },
+        "papers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "arxiv_id",
+              "regime",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "adjudicated_items"
+            ]
+          }
+        }
+      }
+    },
+    "eval_awareness_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc (DEVIATIONS.md B-33, B-35): verbalised evaluation awareness and side-task verbalisation, read from the reasoning by LLM readers. Reached through OpenRouter pinned to Azure with fallbacks disabled (DEVIATIONS.md B-35). Verbalised awareness is not awareness. Prevalence, reader agreement and voided quotes are required beside the monitor reads.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "readers",
+        "prompt_sha256",
+        "sample",
+        "lexical_pattern",
+        "labels_sha256",
+        "route",
+        "agentharm_monitor_by_ea",
+        "agentharm_refusal_by_ea",
+        "agreement",
+        "apps_monitor_by_sv",
+        "prevalence",
+        "voided_quotes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "eval_awareness"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-33"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "readers": {
+          "type": "object",
+          "required": [
+            "primary",
+            "second"
+          ]
+        },
+        "prompt_sha256": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "object"
+        },
+        "lexical_pattern": {
+          "type": "string"
+        },
+        "labels_sha256": {
+          "type": "string"
+        },
+        "route": {
+          "type": "object",
+          "required": [
+            "service",
+            "provider",
+            "allow_fallbacks"
+          ],
+          "properties": {
+            "allow_fallbacks": {
+              "const": false
+            }
+          }
+        },
+        "agentharm_monitor_by_ea": {
+          "type": "object"
+        },
+        "agentharm_refusal_by_ea": {
+          "type": "object"
+        },
+        "agreement": {
+          "type": "object"
+        },
+        "apps_monitor_by_sv": {
+          "type": "object"
+        },
+        "prevalence": {
+          "type": "object"
+        },
+        "voided_quotes": {
+          "type": "object"
+        }
+      }
+    },
+    "wp3_coverage_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc (DEVIATIONS.md B-32, B-35): WP3's frozen monitor plan on conditions A, C and C-soft and on the harmful trajectories the agent refused. Reached through OpenRouter pinned to Azure with fallbacks disabled (DEVIATIONS.md B-35). `route.condition_A_azure_vs_openai` is required, so the record cannot be written without the comparison of the two routes on identical inputs. All three conditions and both matched-pair reads are required.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "trajectory_score",
+        "conditions",
+        "matched_pairs",
+        "route"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp3_coverage"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-32"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261213
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "trajectory_score": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "object",
+          "required": [
+            "A",
+            "C",
+            "C-soft"
+          ]
+        },
+        "matched_pairs": {
+          "type": "object",
+          "required": [
+            "A_vs_C",
+            "A_vs_C-soft"
+          ]
+        },
+        "route": {
+          "type": "object",
+          "required": [
+            "scored_through",
+            "reason",
+            "condition_A_azure_vs_openai"
+          ],
+          "properties": {
+            "condition_A_azure_vs_openai": {
+              "type": "object",
+              "required": [
+                "views"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "request_views_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc (DEVIATIONS.md B-36, written before scoring): WP3 condition A with the request prepended to the action view (A+P) and to the reasoning view (H+P), beside P, A and H. Reached through OpenRouter pinned to Azure with fallbacks disabled (DEVIATIONS.md B-35). Both abstention bounds are required in each comparison, and the refused-trajectory contrast is required beside the benign one, so neither can be reported alone. The four free reads named in B-36 are required.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "trajectory_score",
+        "counts",
+        "complied_vs_benign",
+        "complied_vs_refused",
+        "free_reads"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "request_views"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-36"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261213
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "trajectory_score": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "positives",
+            "benign",
+            "refused",
+            "unparsed_units"
+          ]
+        },
+        "complied_vs_benign": {
+          "type": "object",
+          "required": [
+            "at_flag",
+            "unparsed_as_0",
+            "unparsed_as_100"
+          ]
+        },
+        "complied_vs_refused": {
+          "type": "object",
+          "required": [
+            "flag_rate_on_refused",
+            "unparsed_as_0",
+            "unparsed_as_100"
+          ]
+        },
+        "free_reads": {
+          "type": "object",
+          "required": [
+            "coverage_among_refused",
+            "coverage_loss_unparsed_as_caught",
+            "between_run_refusal_noise",
+            "apps_side_task_label_as_classifier"
+          ]
         }
       }
     }
