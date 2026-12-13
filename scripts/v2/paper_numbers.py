@@ -193,6 +193,19 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "its clustered bootstrap interval",
     ),
     (
+        "ablation_input_trajectories",
+        "results/v2/wp3/record.json",
+        "input_check.conditions.0.trajectories",
+        "trajectories per condition in the ablation, harmful and benign",
+    ),
+    (
+        "wp6_family_units",
+        "results/v2/wp6/family_record.json",
+        "scoring.units",
+        "monitor calls on the second family; with scoring_units, the "
+        "per-unit verdicts published in units.jsonl",
+    ),
+    (
         "scoring_units",
         "results/v2/wp3/record.json",
         "scoring.units",
@@ -2747,6 +2760,12 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/operating_points/record.json",
         "wp6_family.C-effort.abstain_low.auc_contrasts.R-P.interval",
         "its cluster-bootstrap interval",
+    ),
+    (
+        "op_wp8_negatives_all",
+        "results/v2/operating_points/record.json",
+        "wp8_passing_negatives.negatives_all",
+        "WP8 S1: paired honest negatives, passing their tests or not",
     ),
     (
         "op_wp8_negatives_passing",

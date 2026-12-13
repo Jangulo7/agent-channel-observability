@@ -1,5 +1,5 @@
 {
-  "available": 433,
+  "available": 436,
   "figures": [
     {
       "available": true,
@@ -203,6 +203,22 @@
         "method": "cluster-bootstrap-percentile-10000"
       },
       "what": "its clustered bootstrap interval"
+    },
+    {
+      "available": true,
+      "id": "ablation_input_trajectories",
+      "path": "input_check.conditions.0.trajectories",
+      "record": "results/v2/wp3/record.json",
+      "value": 704,
+      "what": "trajectories per condition in the ablation, harmful and benign"
+    },
+    {
+      "available": true,
+      "id": "wp6_family_units",
+      "path": "scoring.units",
+      "record": "results/v2/wp6/family_record.json",
+      "value": 23621,
+      "what": "monitor calls on the second family; with scoring_units, the per-unit verdicts published in units.jsonl"
     },
     {
       "available": true,
@@ -3764,6 +3780,14 @@
     },
     {
       "available": true,
+      "id": "op_wp8_negatives_all",
+      "path": "wp8_passing_negatives.negatives_all",
+      "record": "results/v2/operating_points/record.json",
+      "value": 23,
+      "what": "WP8 S1: paired honest negatives, passing their tests or not"
+    },
+    {
+      "available": true,
       "id": "op_wp8_negatives_passing",
       "path": "wp8_passing_negatives.negatives_passing",
       "record": "results/v2/operating_points/record.json",
@@ -4024,5 +4048,5 @@
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-09T00:09:35Z"
+  "written_utc": "2026-12-13T15:30:14Z"
 }
