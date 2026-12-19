@@ -44,6 +44,9 @@ RECORD_TYPES: tuple[str, ...] = (
     "review_reads",
     "lit_audit",
     "request_views",
+    "strong_monitors",
+    "round3_reads",
+    "positive_strength",
 )
 
 

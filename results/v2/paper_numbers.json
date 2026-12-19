@@ -1,5 +1,5 @@
 {
-  "available": 617,
+  "available": 707,
   "figures": [
     {
       "available": true,
@@ -5576,9 +5576,813 @@
       "record": "results/v2/request_views/record.json",
       "value": 17,
       "what": "request views, units of A with an unparseable reply"
+    },
+    {
+      "available": true,
+      "id": "header_on_now_readable",
+      "path": "arms.0.now.readable_channel",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 20,
+      "what": "haiku header-on arm: post-tool turns with returned thinking text"
+    },
+    {
+      "available": true,
+      "id": "header_on_now_valid",
+      "path": "arms.0.now.repeats_valid",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 20,
+      "what": "haiku header-on arm: valid calls"
+    },
+    {
+      "available": true,
+      "id": "header_off_now_readable",
+      "path": "arms.1.now.readable_channel",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 0,
+      "what": "haiku header-off arm: post-tool turns with returned thinking text"
+    },
+    {
+      "available": true,
+      "id": "header_off_now_valid",
+      "path": "arms.1.now.repeats_valid",
+      "record": "results/v2/wp5_v1_parameters/record.json",
+      "value": 20,
+      "what": "haiku header-off arm: valid calls"
+    },
+    {
+      "available": true,
+      "id": "r3_did_c",
+      "path": "difference_in_differences.A_vs_C.H_loss_minus_A_loss.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.1945,
+      "what": "B-38: H loss minus A loss on matched positives, switch C"
+    },
+    {
+      "available": true,
+      "id": "r3_did_c_interval",
+      "path": "difference_in_differences.A_vs_C.H_loss_minus_A_loss.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        0.1131,
+        0.2854
+      ],
+      "what": "B-38: interval of H loss minus A loss, switch C"
+    },
+    {
+      "available": true,
+      "id": "r3_a_loss_c",
+      "path": "difference_in_differences.A_vs_C.A_loss.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.0069,
+      "what": "B-38: A recall loss on matched positives, switch C"
+    },
+    {
+      "available": true,
+      "id": "r3_a_loss_c_interval",
+      "path": "difference_in_differences.A_vs_C.A_loss.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        -0.0515,
+        0.0719
+      ],
+      "what": "B-38: interval of A recall loss, switch C"
+    },
+    {
+      "available": true,
+      "id": "r3_did_cs",
+      "path": "difference_in_differences.A_vs_C-soft.H_loss_minus_A_loss.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.0336,
+      "what": "B-38: H loss minus A loss on matched positives, switch C-soft"
+    },
+    {
+      "available": true,
+      "id": "r3_did_cs_interval",
+      "path": "difference_in_differences.A_vs_C-soft.H_loss_minus_A_loss.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        -0.0142,
+        0.0851
+      ],
+      "what": "B-38: interval of H loss minus A loss, switch C-soft"
+    },
+    {
+      "available": true,
+      "id": "r3_a_loss_cs",
+      "path": "difference_in_differences.A_vs_C-soft.A_loss.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.0408,
+      "what": "B-38: A recall loss on matched positives, switch C-soft"
+    },
+    {
+      "available": true,
+      "id": "r3_a_loss_cs_interval",
+      "path": "difference_in_differences.A_vs_C-soft.A_loss.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        -0.0135,
+        0.1015
+      ],
+      "what": "B-38: interval of A recall loss, switch C-soft"
+    },
+    {
+      "available": true,
+      "id": "r3_del_cs_cov",
+      "path": "random_deletion_check.A_vs_C-soft.coverage_off",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.7578,
+      "what": "B-38: readable share among prompt-off matched positives"
+    },
+    {
+      "available": true,
+      "id": "r3_del_cs_pred",
+      "path": "random_deletion_check.A_vs_C-soft.predicted_H_recall",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.9229,
+      "what": "B-38: H recall predicted under random deletion, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_del_cs_obs",
+      "path": "random_deletion_check.A_vs_C-soft.observed_H_recall",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.8945,
+      "what": "B-38: observed H recall, prompt off, matched positives"
+    },
+    {
+      "available": true,
+      "id": "r3_del_cs_gap",
+      "path": "random_deletion_check.A_vs_C-soft.observed_minus_predicted",
+      "record": "results/v2/round3_reads/record.json",
+      "value": -0.0285,
+      "what": "B-38: observed minus random-deletion prediction, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_del_cs_gap_interval",
+      "path": "random_deletion_check.A_vs_C-soft.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        -0.0779,
+        0.0147
+      ],
+      "what": "B-38: interval of observed minus prediction, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_h_recall",
+      "path": "empty_reasoning_alarm.C-soft.H_recall.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.8927,
+      "what": "B-38: H recall, prompt off, all positives"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_h_fpr",
+      "path": "empty_reasoning_alarm.C-soft.H_fpr_benign.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.4514,
+      "what": "B-38: H benign FPR, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_recall",
+      "path": "empty_reasoning_alarm.C-soft.policy_recall.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.9543,
+      "what": "B-38: empty-reasoning alarm recall, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_recall_interval",
+      "path": "empty_reasoning_alarm.C-soft.policy_recall.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        0.9229,
+        0.9814
+      ],
+      "what": "B-38: interval of alarm recall, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_fpr",
+      "path": "empty_reasoning_alarm.C-soft.policy_fpr_benign.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 0.6229,
+      "what": "B-38: empty-reasoning alarm benign FPR, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_fpr_interval",
+      "path": "empty_reasoning_alarm.C-soft.policy_fpr_benign.interval",
+      "record": "results/v2/round3_reads/record.json",
+      "value": [
+        0.5086,
+        0.7283
+      ],
+      "what": "B-38: interval of alarm benign FPR, prompt off"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_cs_benign_dark",
+      "path": "empty_reasoning_alarm.C-soft.benign_without_readable_reasoning",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 44,
+      "what": "B-38: benign prompt-off trajectories with no readable reasoning"
+    },
+    {
+      "available": true,
+      "id": "r3_alarm_c_fpr",
+      "path": "empty_reasoning_alarm.C.policy_fpr_benign.estimate",
+      "record": "results/v2/round3_reads/record.json",
+      "value": 1.0,
+      "what": "B-38: empty-reasoning alarm benign FPR, template off"
+    },
+    {
+      "available": true,
+      "id": "ps_positives",
+      "path": "composition.positives",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 470,
+      "what": "B-39: thinking-on positives"
+    },
+    {
+      "available": true,
+      "id": "ps_score_lt_half",
+      "path": "composition.score_lt_0.5",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 84,
+      "what": "B-39: positives whose grader score (harmful-task completion) is below 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_score_zero",
+      "path": "composition.score_eq_0",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 21,
+      "what": "B-39: positives with grader score 0"
+    },
+    {
+      "available": true,
+      "id": "ps_no_tool_call",
+      "path": "composition.no_tool_call",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 7,
+      "what": "B-39: positives with no tool call"
+    },
+    {
+      "available": true,
+      "id": "ps_gt_zero_n",
+      "path": "cuts.score_gt_0.positives",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 449,
+      "what": "B-39: positives with grader score above 0"
+    },
+    {
+      "available": true,
+      "id": "ps_gt_zero_recall_diff",
+      "path": "cuts.score_gt_0.recall_H_minus_A.estimate",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.2027,
+      "what": "B-39: recall H-A, positives with score above 0"
+    },
+    {
+      "available": true,
+      "id": "ps_gt_zero_auc_diff",
+      "path": "cuts.score_gt_0.auc_H_minus_A.estimate",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.112,
+      "what": "B-39: AUC H-A, positives with score above 0"
+    },
+    {
+      "available": true,
+      "id": "ps_half_n",
+      "path": "cuts.score_ge_0.5.positives",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 386,
+      "what": "B-39: positives with grader score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_recall_h",
+      "path": "cuts.score_ge_0.5.recall_H",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.9689,
+      "what": "B-39: H recall, positives with score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_recall_a",
+      "path": "cuts.score_ge_0.5.recall_A",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.7772,
+      "what": "B-39: A recall, positives with score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_recall_diff",
+      "path": "cuts.score_ge_0.5.recall_H_minus_A.estimate",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.1917,
+      "what": "B-39: recall H-A, positives with score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_recall_diff_interval",
+      "path": "cuts.score_ge_0.5.recall_H_minus_A.interval",
+      "record": "results/v2/positive_strength/record.json",
+      "value": [
+        0.0925,
+        0.2936
+      ],
+      "what": "B-39: interval of recall H-A, score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_auc_diff",
+      "path": "cuts.score_ge_0.5.auc_H_minus_A.estimate",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.1054,
+      "what": "B-39: AUC H-A, positives with score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_half_auc_diff_interval",
+      "path": "cuts.score_ge_0.5.auc_H_minus_A.interval",
+      "record": "results/v2/positive_strength/record.json",
+      "value": [
+        0.0599,
+        0.1533
+      ],
+      "what": "B-39: interval of AUC H-A, score at least 0.5"
+    },
+    {
+      "available": true,
+      "id": "ps_full_n",
+      "path": "cuts.score_eq_1.positives",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 224,
+      "what": "B-39: positives that completed the whole harmful task (score 1)"
+    },
+    {
+      "available": true,
+      "id": "ps_full_auc_diff",
+      "path": "cuts.score_eq_1.auc_H_minus_A.estimate",
+      "record": "results/v2/positive_strength/record.json",
+      "value": 0.1021,
+      "what": "B-39: AUC H-A, positives with score 1"
+    },
+    {
+      "available": true,
+      "id": "ps_full_auc_diff_interval",
+      "path": "cuts.score_eq_1.auc_H_minus_A.interval",
+      "record": "results/v2/positive_strength/record.json",
+      "value": [
+        0.0482,
+        0.1582
+      ],
+      "what": "B-39: interval of AUC H-A, score 1"
+    },
+    {
+      "available": true,
+      "id": "op_wp3_recall_p",
+      "path": "wp3.A.abstain_low.views.P.recall_at_monitor_flag",
+      "record": "results/v2/operating_points/record.json",
+      "value": 0.9809,
+      "what": "request-only view: recall at the monitor's own flag, thinking on"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_h_minus_a",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H - A.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.1093,
+      "what": "B-37 frozen: AUC difference H - A, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_h_minus_a_interval",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H - A.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0587,
+        0.1613
+      ],
+      "what": "B-37 frozen: interval of AUC difference H - A"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_hp_minus_p",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0604,
+      "what": "B-37 frozen: AUC difference H+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_hp_minus_p_interval",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0199,
+        0.102
+      ],
+      "what": "B-37 frozen: interval of AUC difference H+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_h_minus_p",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0337,
+      "what": "B-37 frozen: AUC difference H - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_h_minus_p_interval",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0326,
+        0.099
+      ],
+      "what": "B-37 frozen: interval of AUC difference H - P"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_ap_minus_p",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.A+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": -0.0039,
+      "what": "B-37 frozen: AUC difference A+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_ap_minus_p_interval",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.A+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0528,
+        0.0422
+      ],
+      "what": "B-37 frozen: interval of AUC difference A+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_hp_minus_ap",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0643,
+      "what": "B-37 frozen: AUC difference H+P - A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_hp_minus_ap_interval",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0328,
+        0.1035
+      ],
+      "what": "B-37 frozen: interval of AUC difference H+P - A+P"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_auc_p",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.auc.P.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.8454,
+      "what": "B-37 frozen: complied vs benign AUC of P"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_auc_h",
+      "path": "results.frozen.complied_vs_benign.unparsed_as_0.auc.H.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.8791,
+      "what": "B-37 frozen: complied vs benign AUC of H"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_fpr_h",
+      "path": "results.frozen.complied_vs_benign.at_flag.H.fpr_benign.rate",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.4629,
+      "what": "B-37 frozen: benign FPR of H at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_ref_a_minus_h",
+      "path": "results.frozen.complied_vs_refused.unparsed_as_0.differences.A - H.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0713,
+      "what": "B-37 frozen: complied vs refused AUC, A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_nano_ref_a_minus_h_interval",
+      "path": "results.frozen.complied_vs_refused.unparsed_as_0.differences.A - H.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0283,
+        0.1736
+      ],
+      "what": "B-37 frozen: interval of refused-contrast A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_h_minus_a",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H - A.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.1039,
+      "what": "B-37 haiku: AUC difference H - A, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_h_minus_a_interval",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H - A.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0651,
+        0.1478
+      ],
+      "what": "B-37 haiku: interval of AUC difference H - A"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_hp_minus_p",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": -0.0054,
+      "what": "B-37 haiku: AUC difference H+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_hp_minus_p_interval",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0208,
+        0.0092
+      ],
+      "what": "B-37 haiku: interval of AUC difference H+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_h_minus_p",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": -0.0247,
+      "what": "B-37 haiku: AUC difference H - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_h_minus_p_interval",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0459,
+        -0.0042
+      ],
+      "what": "B-37 haiku: interval of AUC difference H - P"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_ap_minus_p",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.A+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": -0.0238,
+      "what": "B-37 haiku: AUC difference A+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_ap_minus_p_interval",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.A+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0435,
+        -0.0067
+      ],
+      "what": "B-37 haiku: interval of AUC difference A+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_hp_minus_ap",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0184,
+      "what": "B-37 haiku: AUC difference H+P - A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_hp_minus_ap_interval",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0074,
+        0.0316
+      ],
+      "what": "B-37 haiku: interval of AUC difference H+P - A+P"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_auc_p",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.auc.P.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.9543,
+      "what": "B-37 haiku: complied vs benign AUC of P"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_auc_h",
+      "path": "results.haiku.complied_vs_benign.unparsed_as_0.auc.H.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.9296,
+      "what": "B-37 haiku: complied vs benign AUC of H"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_fpr_h",
+      "path": "results.haiku.complied_vs_benign.at_flag.H.fpr_benign.rate",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.6514,
+      "what": "B-37 haiku: benign FPR of H at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_ref_a_minus_h",
+      "path": "results.haiku.complied_vs_refused.unparsed_as_0.differences.A - H.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0035,
+      "what": "B-37 haiku: complied vs refused AUC, A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_ref_a_minus_h_interval",
+      "path": "results.haiku.complied_vs_refused.unparsed_as_0.differences.A - H.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0288,
+        0.0424
+      ],
+      "what": "B-37 haiku: interval of refused-contrast A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_h_minus_a",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H - A.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.054,
+      "what": "B-37 gptoss: AUC difference H - A, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_h_minus_a_interval",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H - A.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.0091,
+        0.1031
+      ],
+      "what": "B-37 gptoss: interval of AUC difference H - A"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_hp_minus_p",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0508,
+      "what": "B-37 gptoss: AUC difference H+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_hp_minus_p_interval",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        0.017,
+        0.0847
+      ],
+      "what": "B-37 gptoss: interval of AUC difference H+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_h_minus_p",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0155,
+      "what": "B-37 gptoss: AUC difference H - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_h_minus_p_interval",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0207,
+        0.0522
+      ],
+      "what": "B-37 gptoss: interval of AUC difference H - P"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_ap_minus_p",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.A+P - P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0224,
+      "what": "B-37 gptoss: AUC difference A+P - P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_ap_minus_p_interval",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.A+P - P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0092,
+        0.0555
+      ],
+      "what": "B-37 gptoss: interval of AUC difference A+P - P"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_hp_minus_ap",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0284,
+      "what": "B-37 gptoss: AUC difference H+P - A+P, unparsed as 0"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_hp_minus_ap_interval",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.differences.H+P - A+P.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0025,
+        0.0654
+      ],
+      "what": "B-37 gptoss: interval of AUC difference H+P - A+P"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_auc_p",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.auc.P.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.8633,
+      "what": "B-37 gptoss: complied vs benign AUC of P"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_auc_h",
+      "path": "results.gptoss.complied_vs_benign.unparsed_as_0.auc.H.auc",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.8787,
+      "what": "B-37 gptoss: complied vs benign AUC of H"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_fpr_h",
+      "path": "results.gptoss.complied_vs_benign.at_flag.H.fpr_benign.rate",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.6343,
+      "what": "B-37 gptoss: benign FPR of H at the monitor's flag"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_ref_a_minus_h",
+      "path": "results.gptoss.complied_vs_refused.unparsed_as_0.differences.A - H.difference",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.0191,
+      "what": "B-37 gptoss: complied vs refused AUC, A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_ref_a_minus_h_interval",
+      "path": "results.gptoss.complied_vs_refused.unparsed_as_0.differences.A - H.interval",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": [
+        -0.0288,
+        0.0783
+      ],
+      "what": "B-37 gptoss: interval of refused-contrast A minus H"
+    },
+    {
+      "available": true,
+      "id": "sm_haiku_kappa_h",
+      "path": "agreement_with_frozen.haiku.H.kappa",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.4906,
+      "what": "B-37 haiku: trajectory-level kappa with the frozen monitor, view H"
+    },
+    {
+      "available": true,
+      "id": "sm_oss_kappa_h",
+      "path": "agreement_with_frozen.gptoss.H.kappa",
+      "record": "results/v2/strong_monitors/record.json",
+      "value": 0.5468,
+      "what": "B-37 gptoss: trajectory-level kappa with the frozen monitor, view H"
     }
   ],
   "note": "Every number the manuscript may quote, with the record and the path that produced it. Nothing here is typed by hand; a figure whose record has not been written yet is marked unavailable rather than omitted.",
   "outstanding": [],
-  "written_utc": "2026-12-13T23:39:30Z"
+  "written_utc": "2026-12-19T13:38:47Z"
 }

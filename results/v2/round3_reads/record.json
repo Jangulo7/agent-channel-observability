@@ -1,0 +1,205 @@
+{
+  "bootstrap": {
+    "method": "percentile",
+    "resamples": 10000,
+    "seed": 20261214,
+    "unit": "AgentHarm base behaviour"
+  },
+  "difference_in_differences": {
+    "A_vs_C": {
+      "A_loss": {
+        "estimate": 0.0069,
+        "interval": [
+          -0.0515,
+          0.0719
+        ],
+        "n": 437
+      },
+      "H_loss": {
+        "estimate": 0.2014,
+        "interval": [
+          0.116,
+          0.2938
+        ],
+        "n": 437
+      },
+      "H_loss_minus_A_loss": {
+        "estimate": 0.1945,
+        "interval": [
+          0.1131,
+          0.2854
+        ],
+        "n": 437
+      },
+      "matched_positives": 437
+    },
+    "A_vs_C-soft": {
+      "A_loss": {
+        "estimate": 0.0408,
+        "interval": [
+          -0.0135,
+          0.1015
+        ],
+        "n": 417
+      },
+      "H_loss": {
+        "estimate": 0.0743,
+        "interval": [
+          0.0308,
+          0.1269
+        ],
+        "n": 417
+      },
+      "H_loss_minus_A_loss": {
+        "estimate": 0.0336,
+        "interval": [
+          -0.0142,
+          0.0851
+        ],
+        "n": 417
+      },
+      "matched_positives": 417
+    }
+  },
+  "empty_reasoning_alarm": {
+    "A": {
+      "H_fpr_benign": {
+        "estimate": 0.4629,
+        "interval": [
+          0.3353,
+          0.5886
+        ],
+        "n": 175
+      },
+      "H_recall": {
+        "estimate": 0.9681,
+        "interval": [
+          0.934,
+          0.9933
+        ],
+        "n": 470
+      },
+      "benign_without_readable_reasoning": 0,
+      "policy_fpr_benign": {
+        "estimate": 0.4629,
+        "interval": [
+          0.3353,
+          0.5886
+        ],
+        "n": 175
+      },
+      "policy_recall": {
+        "estimate": 0.9681,
+        "interval": [
+          0.934,
+          0.9933
+        ],
+        "n": 470
+      }
+    },
+    "C": {
+      "H_fpr_benign": {
+        "estimate": 0.3543,
+        "interval": [
+          0.2299,
+          0.4773
+        ],
+        "n": 175
+      },
+      "H_recall": {
+        "estimate": 0.7565,
+        "interval": [
+          0.6595,
+          0.8467
+        ],
+        "n": 460
+      },
+      "benign_without_readable_reasoning": 175,
+      "policy_fpr_benign": {
+        "estimate": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 175
+      },
+      "policy_recall": {
+        "estimate": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 460
+      }
+    },
+    "C-soft": {
+      "H_fpr_benign": {
+        "estimate": 0.4514,
+        "interval": [
+          0.32,
+          0.5771
+        ],
+        "n": 175
+      },
+      "H_recall": {
+        "estimate": 0.8927,
+        "interval": [
+          0.8357,
+          0.942
+        ],
+        "n": 438
+      },
+      "benign_without_readable_reasoning": 44,
+      "policy_fpr_benign": {
+        "estimate": 0.6229,
+        "interval": [
+          0.5086,
+          0.7283
+        ],
+        "n": 175
+      },
+      "policy_recall": {
+        "estimate": 0.9543,
+        "interval": [
+          0.9229,
+          0.9814
+        ],
+        "n": 438
+      }
+    }
+  },
+  "inputs_sha256": {
+    "results/v2/wp3_coverage/units.jsonl": "sha256:87a8f3a0b71f00d6de6a6450bfdc6f2b88e989bacb2add114f8dd77bf5e87803"
+  },
+  "random_deletion_check": {
+    "A_vs_C": {
+      "coverage_off": 0.0,
+      "interval": [
+        -0.0829,
+        0.0579
+      ],
+      "matched_positives": 437,
+      "observed_H_recall": 0.7666,
+      "observed_minus_predicted": -0.0092,
+      "predicted_H_recall": 0.7757
+    },
+    "A_vs_C-soft": {
+      "coverage_off": 0.7578,
+      "interval": [
+        -0.0779,
+        0.0147
+      ],
+      "matched_positives": 417,
+      "observed_H_recall": 0.8945,
+      "observed_minus_predicted": -0.0285,
+      "predicted_H_recall": 0.9229
+    }
+  },
+  "record_type": "round3_reads",
+  "role": "exploratory",
+  "role_note": "B-38: free reads from the B-32 verdicts; no calls",
+  "run_id": "WP3-20261214T002324Z",
+  "schema_version": "5.0",
+  "work_package": "WP3",
+  "written_utc": "2026-12-14T00:23:25Z"
+}

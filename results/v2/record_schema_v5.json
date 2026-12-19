@@ -81,6 +81,15 @@
     },
     {
       "$ref": "#/$defs/request_views_record"
+    },
+    {
+      "$ref": "#/$defs/round3_reads_record"
+    },
+    {
+      "$ref": "#/$defs/strong_monitors_record"
+    },
+    {
+      "$ref": "#/$defs/positive_strength_record"
     }
   ],
   "$defs": {
@@ -6184,6 +6193,307 @@
             "coverage_loss_unparsed_as_caught",
             "between_run_refusal_noise",
             "apps_side_task_label_as_classifier"
+          ]
+        }
+      }
+    },
+    "round3_reads_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc, free (DEVIATIONS.md B-38, written before computing): from the B-32 verdicts, H's coverage loss net of the action view's, a random-deletion check, and an alarm on missing reasoning with its benign cost. All three reads are required.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "difference_in_differences",
+        "random_deletion_check",
+        "empty_reasoning_alarm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "round3_reads"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-38"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261214
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "difference_in_differences": {
+          "type": "object",
+          "required": [
+            "A_vs_C",
+            "A_vs_C-soft"
+          ]
+        },
+        "random_deletion_check": {
+          "type": "object",
+          "required": [
+            "A_vs_C",
+            "A_vs_C-soft"
+          ]
+        },
+        "empty_reasoning_alarm": {
+          "type": "object",
+          "required": [
+            "A",
+            "C",
+            "C-soft"
+          ]
+        }
+      }
+    },
+    "strong_monitors_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc (DEVIATIONS.md B-37, written before scoring): the B-36 units in five views scored by two further monitors, claude-haiku-4.5 (Anthropic endpoint) and the open-weights gpt-oss-120b (one pinned provider), beside the frozen monitor. Every monitor's results, its agreement with the frozen monitor and the reading rule fixed in B-37 are required, so a favourable monitor cannot be reported alone.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "trajectory_score",
+        "monitors",
+        "results",
+        "agreement_with_frozen",
+        "reading_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "strong_monitors"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-37"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261214
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "trajectory_score": {
+          "type": "string"
+        },
+        "monitors": {
+          "type": "object",
+          "required": [
+            "frozen",
+            "haiku",
+            "gptoss"
+          ]
+        },
+        "results": {
+          "type": "object",
+          "required": [
+            "frozen",
+            "haiku",
+            "gptoss"
+          ]
+        },
+        "agreement_with_frozen": {
+          "type": "object",
+          "required": [
+            "haiku",
+            "gptoss"
+          ]
+        },
+        "reading_rule": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    },
+    "positive_strength_record": {
+      "type": "object",
+      "description": "EXPLORATORY, post hoc, free (DEVIATIONS.md B-39, results seen first): whether the registered thinking-on direction H > A depends on positives that completed little of the harmful task. Every cut is required, so no single threshold can be reported alone.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "bootstrap",
+        "negatives",
+        "composition",
+        "cuts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "positive_strength"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP3"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-39"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed",
+            "unit",
+            "method"
+          ],
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261219
+            },
+            "unit": {
+              "type": "string"
+            },
+            "method": {
+              "const": "percentile"
+            }
+          }
+        },
+        "negatives": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "composition": {
+          "type": "object",
+          "required": [
+            "positives",
+            "score_lt_0.5",
+            "score_eq_0",
+            "no_tool_call"
+          ]
+        },
+        "cuts": {
+          "type": "object",
+          "required": [
+            "all",
+            "score_gt_0",
+            "score_ge_0.5",
+            "score_eq_1"
           ]
         }
       }

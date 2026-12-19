@@ -95,6 +95,9 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # record cannot be written without it.
     "wp3_coverage/record.json",
     "request_views/record.json",
+    "strong_monitors/record.json",
+    "round3_reads/record.json",
+    "positive_strength/record.json",
     "eval_awareness/record.json",
     "review_reads/record.json",
     # The literature audit, rebuilt by scripts/v2/lit_audit_record.py from the
@@ -136,6 +139,12 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     # can hold prose to the records. scripts/v2/paper_numbers.py --check is its
     # guard.
     "paper_numbers.json",
+    # Provenance of the B-39 export, not a record of a run: the SHA-256 of the
+    # three git-ignored thinking-on logs that `positive_strength.py --export`
+    # read the grader scores from, and when. The record it feeds pins the
+    # exported units by hash; this file lets a holder of the logs confirm the
+    # export came from the same ones. scripts/v2/positive_strength.py writes it.
+    "positive_strength/export_inputs.json",
     # WP8's monitor-pass summaries, published beside the per-unit verdicts they
     # summarise (results/v2/wp8_main/units/, DEVIATIONS.md B-26). They are inputs
     # to e8_estimands.json, not records of a run of their own: copied byte for

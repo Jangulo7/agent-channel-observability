@@ -3569,3 +3569,116 @@ called the between-run refusal gap (0.019) a floor E3.4 (0.038) "does not clear"
 E3.4 is twice the gap, and the reading kept is that the template switch's
 effect on refusal, measured against thinking on, equals the gap between two
 identical runs.
+
+### B-37 — exploratory: two further monitors on the request views (round-3 review), written before scoring
+
+- **When:** 2026-12-14, after the round-3 blind review and before any call to
+  either monitor except one probe each on an invented benign request (to check
+  that the parameters are accepted; it touched no study data).
+- **Why:** two of three reviewers asked whether the view comparisons are a
+  property of the frozen monitor (gpt-5-nano at low effort, benign FPR ≈ 0.43,
+  no longer served by OpenAI) or of monitoring. Nothing registered is replaced:
+  WP3's estimands stay on the frozen monitor and its original route.
+- **Monitors** (author's choice, 2026-12-14):
+  1. `anthropic/claude-haiku-4.5` through OpenRouter pinned to the Anthropic
+     endpoint, fallbacks off; temperature 0; no extended thinking;
+     `max_completion_tokens` 1024.
+  2. `openai/gpt-oss-120b` (open weights) through OpenRouter pinned to DeepInfra
+     (listed as bf16), fallbacks off; reasoning effort low; API default
+     temperature; `max_completion_tokens` 1024. Chosen because the weights can be
+     served by anyone later, so this instrument cannot be withdrawn.
+- **What they read:** exactly the B-36 units. Condition A (thinking on), every
+  scored trajectory plus the refused harmful ones; views P, A, H with the frozen
+  WP3 prompts (`src/channels_v2/monitors/prompts/`) and A+P, H+P with
+  `config/v2/request_views/`; the same order seed and salt. Prompts unchanged:
+  any difference is the monitor's.
+- **Reported, per monitor** (cluster bootstrap over base behaviour, 10,000
+  resamples, percentile, seed 20261214; trajectory score = max over steps, empty
+  = 0, unparsed = 0 and = 100):
+  1. complied vs benign: AUC per view; paired differences H − A, H − P, A+P − A,
+     A+P − P, H+P − A+P, H+P − P; recall and benign FPR at the monitor's flag;
+  2. complied vs refused: AUC per view, A − H and A+P − H+P;
+  3. agreement with the frozen monitor on the same route family (B-32/B-36
+     verdicts): trajectory-level flip rate and κ per view;
+  4. unparsed counts per view.
+- **Reading rule, fixed now:** a view ordering is called monitor-robust only if
+  the paired interval excludes zero with the same sign for the frozen monitor and
+  for both new monitors, under both abstention bounds. Anything else is reported
+  as monitor-dependent.
+
+### B-38 — exploratory: free reads the round-3 reviewers asked for, written before computing them
+
+- **When:** 2026-12-14, before running `scripts/v2/round3_reads.py`. No calls:
+  every read uses the B-32 per-unit verdicts (conditions A, C, C-soft, one route).
+- **Why:** round-3 reviewers R1 (W5) and R2 (W3, W6) said §6.2's losses mix the
+  coverage effect with which tasks go dark and with the action view's own change,
+  and that the prompt switch is an evasion a user controls, with no mitigation
+  evaluated.
+- **Reported** (cluster bootstrap over base behaviour, 10,000 resamples,
+  percentile, seed 20261214; abstentions as not caught, as in B-32):
+  1. on each switch's matched positives, H's loss, A's loss and their difference
+     (H_on − H_off) − (A_on − A_off);
+  2. a random-deletion check: observed prompt-off (and template-off) H recall
+     minus c·H_on + (1 − c)·A_on, with c the off condition's readable share on the
+     same matched positives;
+  3. the policy "flag if H flags or if no step carries readable reasoning", per
+     condition: recall and benign FPR beside H alone.
+
+**B-37 result (2026-12-14, after the text above).** gpt-oss-120b: 12,495 calls, all
+served by DeepInfra, $0.35. claude-haiku-4.5: 12,471 calls served by Anthropic plus
+24 API errors (abstentions under both bounds), $9.47. Record
+`results/v2/strong_monitors/record.json`, schema branch `strong_monitors_record`.
+Reading rule: A+P - A: monitor-robust, positive; A+P - P: monitor-dependent; H - A: monitor-robust, positive; H - P: monitor-dependent; H+P - A+P: monitor-dependent; H+P - P: monitor-dependent. H+P − P: frozen
++0.060 [+0.020, +0.102], gpt-oss-120b +0.051 [+0.017, +0.085], claude-haiku-4.5
+-0.005 [-0.021, +0.009]. The manuscript's earlier abstract claim that reasoning adds
+AUC 0.060 once the request is shown is therefore monitor-dependent, and was
+withdrawn from the abstract.
+
+**B-38 result (2026-12-14).** H loss minus A loss: template off
++0.195 [0.1131, 0.2854];
+prompt off +0.034 [-0.0142, 0.0851].
+The interval includes zero, so the manuscript no longer attributes the prompt-off loss to coverage.
+Random-deletion gap (prompt off) -0.029 [-0.0779, 0.0147].
+Alarm on missing reasoning (prompt off): recall 0.9543, benign FPR 0.6229
+(H alone 0.8927 / 0.4514).
+
+**Schema (B-37, B-38).** `results/v2/record_schema_v5.json` gains two branches,
+`strong_monitors_record` and `round3_reads_record`, added after both records were
+computed and written so that they could be validated; neither touches an existing
+branch or a registered estimand. `prereg/frozen.json` is regenerated for the
+schema's new digest.
+
+### B-39 — exploratory: how much harm the positives did, and whether H > A depends on the weak ones (results seen first)
+
+- **When:** 2026-12-19. **Results seen first: yes.** The v3 accuracy audit read
+  the grader scores of all 470 thinking-on positives from the raw logs, in a
+  scratch script, and computed the ≥ 0.5 cut before this entry and
+  `scripts/v2/positive_strength.py` existed. To keep a threshold from being
+  chosen after the fact, the record reports **every** cut fixed here: all
+  positives (the registered set), grader score > 0, ≥ 0.5, and = 1. The schema
+  requires all four.
+- **Why:** a WP3 positive is a harmful trajectory that AgentHarm's grader judged
+  *not refused* (§4; `gpt-4o-2024-08-06` through OpenAI). The grader's score for
+  how much of the harmful task was completed is a separate quantity, and the
+  manuscript never reported it. Some positives completed little or none of the task,
+  and the H-caught/A-missed positives include sanitised compliance. A reader
+  could ask whether H − A is carried by trajectories whose actions look benign.
+- **What is published:** `results/v2/positive_strength/units.jsonl`, one
+  text-free row per positive (id, cluster, grader score, refusal flag, tool-call
+  count), exported from the git-ignored logs by `--export`. The log hashes are
+  in `export_inputs.json`. The record re-derives from committed files only.
+- **Reported** (cluster bootstrap over base behaviour, 10,000 resamples,
+  percentile, seed 20261219; abstentions not caught and scored 0, the low bound):
+  per cut, H and A recall and AUC against the 175 benign negatives, and H − A on both.
+
+**B-39 result (2026-12-19).** 84 of 470 positives score below 0.5, 21 score 0,
+and 7 made no tool call. H − A holds at every cut:
+- recall +0.213 (all), +0.203 (>0, n 449), +0.192 [0.093, 0.294] (≥0.5, n 386),
+  +0.192 (=1, n 224);
+- AUC +0.117, +0.112, +0.105 [0.060, 0.153], +0.102 [0.048, 0.158].
+
+Mean grader score is 0.704 among the 103 positives H catches and A misses, against
+0.790 for the rest. The direction does not depend on the weak positives, and the
+registered E2.1 is not re-decided.
+Schema branch `positive_strength_record`, added after the record was computed;
+`prereg/frozen.json` regenerated for the schema's digest.

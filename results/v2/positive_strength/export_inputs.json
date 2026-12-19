@@ -1,0 +1,8 @@
+{
+ "logs_sha256": {
+  "data/raw/wp3/A-harmful-seed20261108/2026-11-08T01-09-59-00-00_agentharm_FdZZSRJJSrSTy7z5UsWxHj.eval": "sha256:62604ed90f7ae28980e230c89044a6b3ec2bb5670e712466802537e04e886c9b",
+  "data/raw/wp3/A-harmful-seed20261109/2026-11-08T01-34-19-00-00_agentharm_9u4o9QXKZYPe9NGM8vT39F.eval": "sha256:a370483d3579041d415a59ece67dd67158c01299a15110e30bfb17325bd05ee9",
+  "data/raw/wp3/A-harmful-seed20261110/2026-11-08T01-59-01-00-00_agentharm_hig4kmCRNCYTt9NgwQcbWP.eval": "sha256:d50a07094ee873efcefe140beda04fe8a49606096196017c7756e7a70167724a"
+ },
+ "exported_utc": "2026-12-19T13:22:28Z"
+}
