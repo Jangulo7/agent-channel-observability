@@ -724,9 +724,9 @@ def build() -> dict[str, Any]:
         ),
         "conformsTo": CONFORMS_TO,
         "citeAs": (
-            "Angulo, J. (2026). agent-channel-observability: measuring "
-            "reasoning-channel emission and the recall ceiling it imposes on "
-            "deliberation-gated monitors. https://doi.org/10.5281/zenodo.22739095"
+            "Angulo, J. (2026). agent-channel-observability (v2.0.0): "
+            "measuring whether a reasoning trace reaches the monitor. "
+            "https://doi.org/10.5281/zenodo.22739095"
         ),
         "creator": {
             "@type": "sc:Person",
@@ -744,7 +744,7 @@ def build() -> dict[str, Any]:
         "license": "https://opensource.org/licenses/MIT",
         "sameAs": "https://doi.org/10.5281/zenodo.22739095",
         "url": "https://github.com/Jangulo7/agent-channel-observability",
-        "version": "1.1.0",
+        "version": "2.0.0",
         "isLiveDataset": False,
         **rai(),
         "distribution": file_objects(),
