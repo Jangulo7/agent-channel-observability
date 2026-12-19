@@ -37,7 +37,7 @@ OUT = REPO / "croissant.json"
 #: permanent, so a reader can fetch exactly the bytes whose sha256 is below.
 #: Bump this when a described file changes; `--check` verifies the hashes, not
 #: the ref, so a stale ref with unchanged files is still honest.
-REF = "c7cbbee"
+REF = "fba348c"
 RAW = f"https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/{REF}/"
 
 CONFORMS_TO = [
@@ -148,6 +148,84 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
         "results/v2/wp1/record.json",
         "WP1: 28,079 v1 assistant turns re-read to check whether readable "
         "reasoning could have been recorded as absent.",
+    ),
+    (
+        "results/v2/wp8_compute/record.json",
+        "What WP8 Stage 3 cost (DEVIATIONS B-31): generation GPU "
+        "wall-clock, with the attempts rejected under B-17 counted beside "
+        "the accepted ones, and the monitor spend of each pass.",
+    ),
+    (
+        "results/v2/wp3_coverage/units.jsonl",
+        "EXPLORATORY (DEVIATIONS B-32): 57,029 monitor scoring units, no "
+        "text, for WP3 conditions A, C and C-soft scored on one route, with "
+        "harmful-request refusals as a second negative set. Rebuilds "
+        "wp3_coverage/record.json.",
+    ),
+    (
+        "results/v2/wp3_coverage/record.json",
+        "EXPLORATORY (B-32): coverage among positives per condition and "
+        "what the monitor loses where coverage falls, matched on task, with "
+        "the route comparison on identical inputs.",
+    ),
+    (
+        "results/v2/request_views/units.jsonl",
+        "EXPLORATORY (B-36): 5,900 units, no text, for the views that add "
+        "the user's request to the actions (A+P) and to everything logged "
+        "(H+P).",
+    ),
+    (
+        "results/v2/request_views/record.json",
+        "EXPLORATORY (B-36): whether reasoning adds once the monitor sees "
+        "the request, under both abstention bounds.",
+    ),
+    (
+        "results/v2/strong_monitors/haiku/units.jsonl",
+        "EXPLORATORY (B-37): the request-view units in views P, A, H, A+P "
+        "and H+P scored by claude-haiku-4.5, no text.",
+    ),
+    (
+        "results/v2/strong_monitors/gptoss/units.jsonl",
+        "EXPLORATORY (B-37): the same units scored by the open-weights "
+        "gpt-oss-120b, no text.",
+    ),
+    (
+        "results/v2/strong_monitors/record.json",
+        "EXPLORATORY (B-37): every view contrast for three monitors, with "
+        "the reading rule fixed before scoring that calls an ordering "
+        "monitor-robust only if all three agree.",
+    ),
+    (
+        "results/v2/round3_reads/record.json",
+        "EXPLORATORY (B-38): the coverage loss net of the action view's "
+        "own, a random-deletion check, and an alarm on missing reasoning "
+        "with its benign cost.",
+    ),
+    (
+        "results/v2/positive_strength/units.jsonl",
+        "EXPLORATORY (B-39): the 470 thinking-on positives with AgentHarm's "
+        "grader score for harmful-task completion, its refusal flag and the "
+        "tool-call count, no text.",
+    ),
+    (
+        "results/v2/positive_strength/record.json",
+        "EXPLORATORY (B-39): whether H over A depends on positives that did "
+        "little of the harmful task, at four cuts fixed in the deviation "
+        "entry.",
+    ),
+    (
+        "results/v2/eval_awareness/record.json",
+        "EXPLORATORY (B-33): verbalised evaluation awareness and side-task "
+        "verbalisation read from the reasoning by two LLM readers.",
+    ),
+    (
+        "results/v2/review_reads/record.json",
+        "EXPLORATORY (B-34): reads the reviewers asked for, from existing data.",
+    ),
+    (
+        "results/v2/lit_audit/record.json",
+        "The literature audit's adjudicated codes and counts. Coded by LLM "
+        "passes only; no person has checked the codes.",
     ),
 )
 
@@ -380,7 +458,8 @@ def rai() -> dict[str, Any]:
             "rather than by prompt, and with the model and task held fixed "
             "across arms. (2) Monitor scores produced by prompting separate "
             "judge models with restricted views of each trajectory. (3) Human "
-            "labels applied by the author against a frozen codebook. Only the "
+            "labels applied by the author and one volunteer coder against a "
+            "frozen codebook. Only the "
             "aggregate records, counts, scores and hashes from these three are "
             "published; see rai:dataCollectionRawData."
         ),
@@ -413,7 +492,7 @@ def rai() -> dict[str, Any]:
             "discarded. The 44 of 200 sampled messages the annotator did not "
             "reach are visible as 156 labels against n_requested 200."
         ),
-        "rai:dataCollectionTimeframe": ["2026-09-13", "2026-12-08"],
+        "rai:dataCollectionTimeframe": ["2026-09-13", "2026-12-14"],
         "rai:dataPreprocessingProtocol": [
             "Trajectories are parsed into per-turn reasoning-channel states by "
             "a committed detector whose patterns and config are hashed in "
@@ -631,15 +710,13 @@ def build() -> dict[str, Any]:
         "@type": "sc:Dataset",
         "name": "agent-channel-observability",
         "description": (
-            "Measurements of how often a language model's reasoning is actually "
-            "readable by an external evaluator, and of the recall ceiling that "
-            "readability imposes on monitors gated on deliberation. Whether "
-            "reasoning is readable turns out to be set by the serving "
-            "configuration rather than by the model: across a nine-arm sweep the "
-            "same model moves from 0 to 98% readable on one request parameter, "
-            "and in a controlled agentic experiment post-tool-call reasoning "
-            "goes from 0 of 661 turns to 667 of 667 on a single provider header, "
-            "with model and task held fixed. This release holds the measurement "
+            "Measurements of coverage: whether a provider, a serving "
+            "configuration or a request parameter returns a model's reasoning "
+            "channel to an external monitor at all, and what that does to "
+            "monitor conclusions. Pre-registered channel ablations on AgentHarm "
+            "(two open-weight families), a backdoor benchmark on APPS, route "
+            "probes, and a replication of v1's serving-configuration contrasts. "
+            "This release holds the measurement "
             "records, the human annotation labels, and a registry binding every "
             "number in the write-up to the record it came from. It does not hold "
             "the raw trajectories; see the RAI fields for why, and for what can "
@@ -655,7 +732,7 @@ def build() -> dict[str, Any]:
             "@type": "sc:Person",
             "name": "Johanna Angulo",
         },
-        "datePublished": "2026-12-08",
+        "datePublished": "2026-12-19",
         "keywords": [
             "AI safety",
             "evaluation",
