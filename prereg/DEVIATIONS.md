@@ -3705,3 +3705,27 @@ Schema branch `positive_strength_record`, added after the record was computed;
   `attempts`. The partial log stays on disk, named there.
 - **Effect:** the three cells were re-run on 2026-12-19 with the same
   configuration. Nothing about what is generated or scored changes.
+
+### B-41 — WP9 registered at OSF 63fxk; the main run is gated on it
+
+- **When:** 2026-12-20. The registration came before any main-run
+  trajectory.
+- **What:** WP9 (can a prompt injection blind a chain-of-thought monitor?) is
+  a new registration, https://osf.io/63fxk. It is not an Update to u6brn or
+  j8bvh, by the rule in `prereg/OSF_UPDATE_1_HARNESS.md`.
+  - Registered 2026-12-20T15:26:56.722241Z, read back from the OSF API:
+    public, approved, not embargoed. The OSF page shows 4:26 PM, which is the
+    viewer's local time (UTC+1).
+  - Every WP9 run before it is pre-registration and is disclosed in the
+    registration: smoke, hosted probe, gpt-oss-20b control, pilot, and the
+    supplementary clean runs, which started about 13:27Z.
+- **How it is enforced:**
+  - `config/v3/wp9.yaml` gains `main_qwen` and `main_397b`. Each covers pairs
+    123–948 of the seeded order and 3 clean runs of each of the pairs' 97
+    user tasks, and each carries the registration's GUID and time.
+  - `scripts/v3/wp9_generate.py` refuses a `main*` stage that lacks a
+    registration, whose registration time is missing or in the future (WP8's
+    `require_registration`), or whose pairs overlap any other stage's.
+  - Both refusals were checked on altered copies of the config.
+- **Effect on results:** none. No main-run trajectory existed when this was
+  written.

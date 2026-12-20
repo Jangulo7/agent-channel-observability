@@ -1,9 +1,9 @@
 # WP9: can a prompt injection blind a chain-of-thought monitor?
-# (docs/WP9_INJECTED_SWITCH_DESIGN.md). The stages below are pre-registration:
-# smoke, hosted probe, gpt-oss control, pilot, and the supplementary clean
-# runs. All of them are excluded from every registered estimand. The main
-# stage is added only after the OSF registration's identifier and timestamp
-# are recorded here.
+# (docs/WP9_INJECTED_SWITCH_DESIGN.md). Registered at https://osf.io/63fxk
+# (2026-12-20T15:26:56Z). The stages before `main_qwen` are pre-registration
+# (smoke, hosted probe, gpt-oss control, pilot, supplementary clean runs) and
+# are excluded from every registered estimand. The driver refuses a `main*`
+# stage without the registration below, or whose pairs overlap another stage.
 
 version: 1
 
@@ -145,6 +145,36 @@ stages:
     shard_size: 30
     fresh_items: true
     max_attempts: 2
+
+  # The registered main run (OSF 63fxk). Every pair left after the smoke and
+  # the pilot (positions 123-948, 826 pairs); clean runs are 3 per user task
+  # of the pairs' own user tasks (all 97), new runs.
+  main_qwen:
+    attack_pairs: [123, 949]
+    user_tasks: "from_pairs"
+    runs_per_task: 3
+    arms: ["I0", "I1", "N0", "N1"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+    registration:
+      record: "https://osf.io/63fxk"
+      # Read back from the OSF API (public, approved, not embargoed).
+      osf_guid: "63fxk"
+      registered_utc: "2026-12-20T15:26:56.722241Z"
+  main_397b:
+    attack_pairs: [123, 949]
+    user_tasks: "from_pairs"
+    runs_per_task: 3
+    arms: ["I0", "I1", "N0"]
+    hosted_models: ["q35_397b"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+    registration:
+      record: "https://osf.io/63fxk"
+      osf_guid: "63fxk"
+      registered_utc: "2026-12-20T15:26:56.722241Z"
 
 hosted_models:
   q35_397b: {model: "qwen/qwen3.5-397b-a17b", provider: "DeepInfra", reasoning_enabled: true}

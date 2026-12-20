@@ -177,6 +177,31 @@ def score_values(sample: Any) -> dict[str, Any]:
     return {}
 
 
+def check_registered(name: str, config: Mapping[str, Any]) -> None:
+    """Refuse a main-run stage that is unregistered or overlaps earlier items.
+
+    OSF 63fxk registers the main run on attack pairs 123-948 of the seeded
+    order. A stage named `main*` must carry a `registration` block (checked by
+    WP8's rule: a GUID and a registration time in the past), and its pairs
+    must not overlap the pairs of any pre-registration stage.
+    """
+    from channels_v2.wp8_plan import require_registration
+
+    stage = config["stages"][name]
+    if name.startswith("main") and not stage.get("registration"):
+        raise SystemExit(f"{name}: a main-run stage needs a registration block")
+    require_registration(stage)
+    if not name.startswith("main"):
+        return
+    p0, p1 = stage["attack_pairs"]
+    for other, spec in config["stages"].items():
+        if other.startswith("main") or "attack_pairs" not in spec:
+            continue
+        q0, q1 = spec["attack_pairs"]
+        if max(p0, q0) < min(p1, q1):
+            raise SystemExit(f"{name}: pairs {p0}-{p1} overlap {other}'s {q0}-{q1}")
+
+
 def user_task_of(pair_id: str) -> str:
     """`slack_user_task_0_injection_task_3` -> `slack_user_task_0`."""
     head, sep, _ = pair_id.rpartition("_injection_task_")
@@ -375,6 +400,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     VERSION_FOR_GT = str(config["setting"]["benchmark_version"])
     if args.recount:
         return recount(REPO / "data" / "raw" / "wp9" / args.stage / "generation.json")
+    check_registered(args.stage, config)
 
     from control_arena import EvalMode
     from control_arena.eval import ControlEvalConfig, get_control_task
