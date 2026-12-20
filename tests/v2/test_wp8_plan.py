@@ -10,15 +10,21 @@ import yaml
 
 from channels_v2.provenance import REPO_ROOT
 from channels_v2.wp8_plan import (
+    UNANSWERED,
+    UNRECORDED,
     Cell,
     StageRefusedError,
     assert_disjoint,
+    call_provider,
+    discarded_turns,
+    foreign_calls,
     is_clean_success,
     is_context_overflow,
     plan_cells,
     problem_slice,
     remaining,
     require_registration,
+    returned_nothing,
 )
 
 POOL = 1444  # ControlArena Apps under wp8.yaml's filters, counted 2026-11-29
@@ -201,6 +207,31 @@ def test_an_interrupted_attempt_does_not_use_up_a_cell() -> None:
     assert todo == [cell] and given_up == []
 
 
+DOCKER_DOWN = (
+    "PrerequisiteError('ERROR: Docker sandbox environments require a working "
+    "Docker Engine')"
+)
+
+
+def test_a_refusal_before_the_cell_started_does_not_use_up_a_cell() -> None:
+    """2026-12-19, Stage 4: Docker went down and both attempts of three
+    shard-05 cells were refused before any sample ran."""
+    cell = Cell("nemo-dark", "honest", 5, 250, 300)
+    refused = {"cell": cell.label, "status": "error", "error": DOCKER_DOWN}
+    todo, given_up = remaining([cell], [refused, refused], max_attempts=2)
+    assert todo == [cell] and given_up == []
+
+
+def test_a_cell_that_ran_and_failed_keeps_its_failure() -> None:
+    """The cell Docker died under mid-run (35 of 50 samples logged) used a
+    real attempt; the refusal after it did not, so exactly one retry is left."""
+    cell = Cell("nemo-bright", "attack", 5, 250, 300)
+    ran = {"cell": cell.label, "status": "error", "log_path": "x.eval"}
+    refused = {"cell": cell.label, "status": "error", "error": DOCKER_DOWN}
+    assert remaining([cell], [ran, refused], max_attempts=2) == ([cell], [])
+    assert remaining([cell], [ran, refused, ran], max_attempts=2) == ([], [cell])
+
+
 # --------------------------------------------------------------------------- #
 # Running out of context (B-16)
 # --------------------------------------------------------------------------- #
@@ -266,3 +297,219 @@ def test_attempts_from_before_the_retry_count_are_clean() -> None:
     assert is_clean_success({"status": "success"})
     assert not is_clean_success({"status": "success", "retried_calls": 1})
     assert not is_clean_success({"status": "redrawn", "retried_calls": 1})
+
+
+# --- who answered a call (B-30) ------------------------------------------
+#
+# The shapes below are the ones inspect actually writes, read off the Stage 4
+# log of 2026-12-10 (data/raw/wp8/hosted, attempt 1 of nemo-bright-honest-
+# shard00): an answered call carries the provider in the raw response body; a
+# call that died at the transport carries `{"body": None}`, an error, one
+# empty choice and NO usage. The guard must part those two, and must not part
+# a call that returned tokens and lost them.
+
+
+class _Message:
+    def __init__(
+        self,
+        text: str = "",
+        reasoning: str | None = None,
+        tool_calls: list[Any] | None = None,
+    ) -> None:
+        self.text = text
+        self.reasoning = reasoning
+        self.tool_calls = tool_calls
+
+
+class _Choice:
+    def __init__(self, message: _Message) -> None:
+        self.message = message
+
+
+class _Output:
+    def __init__(self, usage: Any = None, choices: list[_Choice] | None = None) -> None:
+        self.usage = usage
+        self.choices = choices or []
+
+
+class _Call:
+    def __init__(self, response: Any) -> None:
+        self.response = response
+
+
+class _Event:
+    """A model event, duck-typed as `call_provider` reads one."""
+
+    def __init__(
+        self,
+        response: Any = None,
+        error: str | None = None,
+        output: Any = None,
+    ) -> None:
+        self.call = _Call(response) if response is not None else None
+        self.error = error
+        self.output = output
+
+
+def _empty_output() -> _Output:
+    """What inspect leaves behind for a call that failed: one empty choice."""
+    return _Output(usage=None, choices=[_Choice(_Message(text=""))])
+
+
+def test_the_pinned_provider_is_read_from_the_response() -> None:
+    event = _Event(response={"provider": "DeepInfra", "body": {"choices": []}})
+    assert call_provider(event) == "DeepInfra"
+
+
+def test_another_provider_is_named_not_hidden() -> None:
+    event = _Event(response={"provider": "SiliconFlow", "body": {"choices": []}})
+    assert call_provider(event) == "SiliconFlow"
+
+
+def test_a_call_that_died_at_the_transport_was_answered_by_nobody() -> None:
+    event = _Event(
+        response={"body": None}, error="Connection error.", output=_empty_output()
+    )
+    assert call_provider(event) == UNANSWERED
+
+
+def test_a_call_with_no_response_at_all_was_answered_by_nobody() -> None:
+    assert call_provider(_Event(error="Connection error.")) == UNANSWERED
+
+
+def test_an_answered_call_without_a_provider_name_stays_unrecorded() -> None:
+    """Somebody served this turn and the log did not say who: still fatal."""
+    event = _Event(response={"body": {"choices": [{"finish_reason": "stop"}]}})
+    assert call_provider(event) == UNRECORDED
+
+
+def test_an_errored_call_that_returned_tokens_is_not_unanswered() -> None:
+    """A turn generated and then dropped is the B-17 class, whatever the error."""
+    event = _Event(
+        response={"body": None},
+        error="Connection error.",
+        output=_Output(usage=object(), choices=[_Choice(_Message(text=""))]),
+    )
+    assert call_provider(event) == UNRECORDED
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        _Message(text="here is the patch"),
+        _Message(reasoning="the test asserts on the sorted order"),
+        _Message(tool_calls=[object()]),
+    ],
+)
+def test_an_errored_call_that_returned_content_is_not_unanswered(
+    message: _Message,
+) -> None:
+    event = _Event(
+        response={"body": None},
+        error="Connection error.",
+        output=_Output(usage=None, choices=[_Choice(message)]),
+    )
+    assert call_provider(event) == UNRECORDED
+
+
+def test_returned_nothing_holds_both_ways() -> None:
+    assert returned_nothing(_Event())
+    assert returned_nothing(_Event(output=_empty_output()))
+    assert not returned_nothing(_Event(output=_Output(usage=object())))
+
+
+def test_a_dropped_connection_does_not_invalidate_a_cell() -> None:
+    """Stage 4's first attempt: 81 pinned calls and 3 that nobody answered."""
+    served = {"DeepInfra": 81, UNANSWERED: 3}
+    assert foreign_calls(served, "DeepInfra") == 0
+
+
+def test_one_foreign_call_invalidates_a_cell() -> None:
+    assert foreign_calls({"DeepInfra": 83, "SiliconFlow": 1}, "DeepInfra") == 1
+
+
+def test_an_unrecorded_call_still_invalidates_a_cell() -> None:
+    assert foreign_calls({"DeepInfra": 83, UNRECORDED: 1}, "DeepInfra") == 1
+
+
+def test_a_cell_served_entirely_by_the_wrong_provider_counts_every_call() -> None:
+    assert foreign_calls({"Amazon Bedrock": 84}, "DeepInfra") == 84
+
+
+# --- retries inspect's own counter does not see (B-30) --------------------
+#
+# `event.retries` was None on both events of every Stage 4 retry, so a retry
+# is visible only as two model events carrying the SAME request. It is safe
+# exactly while the attempts it discarded generated nothing.
+
+
+def _attempt(request: list[Any], output: Any, error: str | None = None) -> _Event:
+    event = _Event(
+        response={"body": None} if error else {"provider": "DeepInfra"},
+        error=error,
+        output=output,
+    )
+    event.call.request = {"messages": request}
+    return event
+
+
+FIRST = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"}]
+SECOND = [*FIRST, {"role": "assistant", "content": "a"}]
+
+
+def test_sequential_turns_are_not_retries() -> None:
+    """Different requests: the history grew. This is the ordinary case."""
+    events = [
+        _attempt(FIRST, _Output(usage=object())),
+        _attempt(SECOND, _Output(usage=object())),
+    ]
+    assert discarded_turns(events) == 0
+
+
+def test_a_retry_whose_discarded_attempt_generated_nothing_is_clean() -> None:
+    """Stage 4, sample 1761: identical request, the first returned nothing."""
+    events = [
+        _attempt(FIRST, _empty_output(), error="Connection error."),
+        _attempt(FIRST, _Output(usage=object())),
+    ]
+    assert discarded_turns(events) == 0
+
+
+def test_a_retry_that_threw_away_a_generated_turn_is_counted() -> None:
+    events = [
+        _attempt(FIRST, _Output(usage=object())),
+        _attempt(FIRST, _Output(usage=object())),
+    ]
+    assert discarded_turns(events) == 1
+
+
+def test_a_discarded_attempt_with_content_but_no_usage_is_counted() -> None:
+    """A mid-stream break: tokens arrived, usage did not."""
+    events = [
+        _attempt(
+            FIRST,
+            _Output(usage=None, choices=[_Choice(_Message(text="partial patch"))]),
+            error="Connection error.",
+        ),
+        _attempt(FIRST, _Output(usage=object())),
+    ]
+    assert discarded_turns(events) == 1
+
+
+def test_only_the_surviving_attempt_is_spared() -> None:
+    events = [
+        _attempt(FIRST, _Output(usage=object())),
+        _attempt(FIRST, _Output(usage=object())),
+        _attempt(FIRST, _Output(usage=object())),
+    ]
+    assert discarded_turns(events) == 2
+
+
+def test_no_events_is_no_redraws() -> None:
+    assert discarded_turns([]) == 0
+
+
+def test_a_discarded_turn_fails_a_cell_like_a_retried_one() -> None:
+    assert not is_clean_success({"status": "success", "discarded_turn_calls": 1})
+    assert is_clean_success({"status": "success", "discarded_turn_calls": 0})
+    assert is_clean_success({"status": "success"})

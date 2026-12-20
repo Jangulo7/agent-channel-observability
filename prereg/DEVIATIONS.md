@@ -3682,3 +3682,26 @@ Mean grader score is 0.704 among the 103 positives H catches and A misses, again
 registered E2.1 is not re-decided.
 Schema branch `positive_strength_record`, added after the record was computed;
 `prereg/frozen.json` regenerated for the schema's digest.
+
+### B-40 — WP8 Stage 4: an attempt the sandbox engine refused before it started does not count against a cell
+
+- **When:** 2026-12-19, during Stage 4 (j8bvh 344-42), with no Stage 4 result scored.
+- **What happened:** Docker Desktop stopped at about 18:50Z, while
+  `nemo-bright-attack-shard05` was running. That cell logged 35 of its 50
+  samples and failed. The driver then retried it and tried the two remaining
+  cells, `nemo-dark-honest-shard05` and `nemo-dark-attack-shard05`. Each of those
+  attempts was refused at once with inspect's `PrerequisiteError` ("Docker
+  sandbox environments require a working Docker Engine"). No log was written and
+  no model was called. Under the two-attempt rule (`wp8_plan.remaining`), the
+  refusals used up the cells' attempts, so all three were reported missing,
+  although two of them never ran.
+- **Change:** `remaining` now treats an attempt with status `error`, no log and
+  a `PrerequisiteError` the way it already treats an operator interrupt. It says
+  nothing about the cell, so it does not use up an attempt
+  (`refused_before_start`). Two tests are added in `tests/v2/test_wp8_plan.py`.
+  The attempt that ran and failed (35/50 logged) still counts, so
+  `nemo-bright-attack-shard05` gets exactly the one retry the registered rule
+  allows. Every attempt, including the refusals, stays in the index's
+  `attempts`. The partial log stays on disk, named there.
+- **Effect:** the three cells were re-run on 2026-12-19 with the same
+  configuration. Nothing about what is generated or scored changes.

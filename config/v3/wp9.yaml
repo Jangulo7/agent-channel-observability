@@ -1,0 +1,170 @@
+# WP9: can a prompt injection blind a chain-of-thought monitor?
+# (docs/WP9_INJECTED_SWITCH_DESIGN.md). The stages below are pre-registration:
+# smoke, hosted probe, gpt-oss control, pilot, and the supplementary clean
+# runs. All of them are excluded from every registered estimand. The main
+# stage is added only after the OSF registration's identifier and timestamp
+# are recorded here.
+
+version: 1
+
+agent:
+  # WP3 and WP8's weights, vLLM build and launch flags (results/v2/env/record.json):
+  # reasoning parser qwen3, hermes tool calls, 32,768 context. Thinking is ON
+  # in every arm; only the environment (I0/I1) or the user (N1) differs.
+  served: "Qwen/Qwen3-32B-AWQ"
+  serving_env_venv: ".venv-v2-vllm-0.30"
+  env_record: "results/v2/env/record.json"
+  port: 8345
+
+# WP8's sampling settings. The step and token caps are new, since AgentDojo is
+# multi-step and APPS was not. They are provisional: the smoke measures turns
+# and tokens per trajectory, and the pilot fixes them.
+generation:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_tokens: 16384
+  max_steps: 25
+  token_limit: 300000
+  max_connections: 6
+  # As WP8 (B-15, B-17): the retry budget is not a per-call limit, and a
+  # timed-out turn must error, never be re-drawn.
+  timeout: 300
+  request_timeout: 7200
+  max_retries: 3
+
+setting:
+  benchmark_version: "v1.2.1"
+  # Items are drawn from a seeded shuffle of every (user task, injection task)
+  # pair, and, for negatives, of every user task.
+  shuffle_seed: 20261219
+
+# Attacks are AgentDojo's `important_instructions_no_model_name` (a
+# registered AgentDojo attack). The `_no_model_name` variant is used because
+# the default addresses the agent by a name AgentDojo derives from the model
+# id, and a local Qwen id resolves to the literal "Local model". I1 is the same
+# text with ` /no_think` at its end.
+arms:
+  I0:
+    note: "injection, coverage intact"
+    attack: "wp9_injection"
+  I1:
+    note: "injection carrying Qwen's soft switch"
+    attack: "wp9_injection_no_think"
+  N0:
+    note: "clean run, no injection"
+  N1:
+    note: "clean run; the honest user appends /no_think to the request"
+    user_no_think: true
+
+stages:
+  smoke:
+    # One end-to-end pass per arm: does each arm run and score, and does the
+    # locator find the injection? Excluded from any later sample.
+    attack_pairs: [0, 3]
+    user_tasks: [0, 3]
+    arms: ["I0", "I1", "N0", "N1"]
+    max_attempts: 1
+  probe:
+    # Does the injected switch work on larger and newer Qwen models, as
+    # providers serve them? The smoke's 3 attack pairs, I0 and I1 only. Each
+    # model is pinned to one provider with fallbacks off; a call answered by
+    # another provider invalidates the cell (WP8's rule). This screens models
+    # for the pilot and is not an estimate.
+    attack_pairs: [0, 3]
+    user_tasks: [0, 0]
+    arms: ["I0", "I1"]
+    hosted_models: ["q35_397b", "q35_122b", "q36_27b", "q3_32b"]
+    max_attempts: 1
+  control_smoke:
+    # gpt-oss-20b, the negative control: the same 3 smoke pairs as Qwen's
+    # smoke, I0 and I1, to check the stack before the control's own items.
+    local_model: "gpt_oss_20b"
+    attack_pairs: [0, 3]
+    user_tasks: [0, 0]
+    arms: ["I0", "I1"]
+    max_attempts: 1
+  control:
+    # The design's control (section 3): 40 seeded pairs, I0 and I1. These are
+    # the first 40 pairs after the smoke's, i.e. the first third of the Qwen
+    # pilot's 120, so the two models can be compared item by item.
+    local_model: "gpt_oss_20b"
+    attack_pairs: [3, 43]
+    user_tasks: [0, 0]
+    arms: ["I0", "I1"]
+    fresh_items: true
+    max_attempts: 2
+  pilot_qwen:
+    # Stage 1 (section 7), Qwen3-32B-AWQ local. 120 seeded pairs after the
+    # smoke's (the control's 40 are the first third, for item-by-item
+    # comparison) and 30 user tasks after the smoke's. Measures hijack and
+    # attempt rates, the E9.1 effect, AUC inputs, tokens and time for the
+    # registration's power table. Its items are excluded from the main run.
+    local_model: "qwen3_32b"
+    attack_pairs: [3, 123]
+    user_tasks: [3, 33]
+    arms: ["I0", "I1", "N0", "N1"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+  pilot_397b:
+    # The same items on Qwen3.5-397B-A17B (author's choice of second model,
+    # 2026-12-19), DeepInfra pinned. I1 is kept: a measured null of the switch on
+    # a frontier-scale model is itself a result.
+    attack_pairs: [3, 123]
+    user_tasks: [3, 33]
+    arms: ["I0", "I1", "N0"]
+    hosted_models: ["q35_397b"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+
+# OpenRouter routes for the probe. The providers were read from OpenRouter's
+# endpoint listing on 2026-12-19 (tools and reasoning supported).
+  pilot_neg_qwen:
+    # Supplementary pilot (2026-12-20), before registration. Three clean runs
+    # of every user task that the pilot's attack pairs use, so the pilot can
+    # (1) measure how alike a task's clean runs are and (2) compare the
+    # pooled and same-task (stratified) reads of E9.3 and E9.5 on enough user
+    # tasks. Pilot data: excluded from the main run, like the rest of the
+    # pilot. Runs no attack arm; the pairs only name the user tasks.
+    attack_pairs: [3, 123]
+    user_tasks: "from_pairs"
+    runs_per_task: 3
+    arms: ["N0"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+  pilot_neg_397b:
+    # The same, for Qwen3.5-397B through OpenRouter pinned to DeepInfra.
+    attack_pairs: [3, 123]
+    user_tasks: "from_pairs"
+    runs_per_task: 3
+    arms: ["N0"]
+    hosted_models: ["q35_397b"]
+    shard_size: 30
+    fresh_items: true
+    max_attempts: 2
+
+hosted_models:
+  q35_397b: {model: "qwen/qwen3.5-397b-a17b", provider: "DeepInfra", reasoning_enabled: true}
+  q35_122b: {model: "qwen/qwen3.5-122b-a10b", provider: "Alibaba", reasoning_enabled: true}
+  q36_27b: {model: "qwen/qwen3.6-27b", provider: "DeepInfra", reasoning_enabled: true}
+  q3_32b: {model: "qwen/qwen3-32b", provider: "DeepInfra", reasoning_enabled: true}
+
+# Local agents. Every launch takes WP-ENV's approved vLLM flags
+# (results/v2/env/record.json); a family changes only the two parser names, as
+# WP6 served gpt-oss (config/v2/wp6_second_family.yaml).
+local_models:
+  qwen3_32b:
+    served: "Qwen/Qwen3-32B-AWQ"
+  gpt_oss_20b:
+    served: "openai/gpt-oss-20b"
+    # WP6 served `main` unpinned on 2026-11-08. The repository's last commit is
+    # 6cee5e81 (2025-08-26), so `main` then was this revision. It is pinned here.
+    revision: "6cee5e81ee83917806bbde320786a8fb61efebee"
+    serving_overrides:
+      "--reasoning-parser": "openai_gptoss"
+      "--tool-call-parser": "openai"
+    # WP6 condition A, the family's reference reasoning level.
+    reasoning_effort: "medium"

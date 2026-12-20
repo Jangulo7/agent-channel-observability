@@ -71,6 +71,10 @@ class InspectCall:
     outcome: str
     detail: str | None
     utc: str | None
+    #: OpenRouter only: the cost it reported for the call (`usage.cost` in the
+    #: raw response) and the upstream provider that answered. None elsewhere.
+    reported_cost_usd: float | None = None
+    served_provider: str | None = None
 
 
 def _account_for(model: str) -> tuple[str, str]:
@@ -101,6 +105,16 @@ def inspect_calls(log: Any) -> Iterator[InspectCall]:
             usage = getattr(getattr(event, "output", None), "usage", None)
             error = getattr(event, "error", None)
             timestamp = getattr(event, "timestamp", None)
+            raw = getattr(getattr(event, "call", None), "response", None)
+            raw = raw if isinstance(raw, Mapping) else {}
+            # Read once and then narrow: calling `.get` twice leaves the value
+            # typed as possibly-None on the branch that uses it, which is what
+            # mypy --strict rejected.
+            usage_value = raw.get("usage")
+            raw_usage: Mapping[str, Any] = (
+                usage_value if isinstance(usage_value, Mapping) else {}
+            )
+            reported = raw_usage.get("cost") if account == "openrouter" else None
             yield InspectCall(
                 model=model,
                 account=account,
@@ -118,6 +132,12 @@ def inspect_calls(log: Any) -> Iterator[InspectCall]:
                     if timestamp is not None
                     else None
                 ),
+                reported_cost_usd=float(reported) if reported is not None else None,
+                served_provider=(
+                    str(raw["provider"])
+                    if account == "openrouter" and raw.get("provider")
+                    else None
+                ),
             )
 
 
@@ -127,6 +147,16 @@ def _cost_of(call: InspectCall, prices: Mapping[str, Any]) -> CallCost:
         return CallCost(
             cost_usd=0.0,
             source="self-hosted on the RTX 5090; no per-call charge",
+        )
+    if call.account == "openrouter" and call.reported_cost_usd is not None:
+        # §3: OpenRouter's own accounting is authoritative; it knows which
+        # upstream served the call and at what rate.
+        return CallCost(
+            cost_usd=call.reported_cost_usd,
+            source=f"openrouter usage accounting ({call.served_provider})",
+            prompt_tokens=call.prompt_tokens,
+            completion_tokens=call.completion_tokens,
+            reasoning_tokens=call.reasoning_tokens,
         )
     if call.account != "openai":
         return CallCost(

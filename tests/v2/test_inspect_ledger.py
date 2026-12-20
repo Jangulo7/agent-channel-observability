@@ -287,3 +287,50 @@ def test_a_real_log_reconciles_and_splits_the_accounts(tmp_path: Path) -> None:
     assert summary["by_account"][SELF_HOSTED_ACCOUNT]["cost_usd"] == 0.0
     lines = (tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(lines) == summary["calls"]
+
+
+# --------------------------------------------------------------------------- #
+# OpenRouter: priced from the cost it reports, provider recorded (WP8 Stage 4)
+# --------------------------------------------------------------------------- #
+
+
+@dataclass
+class _Call:
+    response: dict[str, Any] | None = None
+
+
+@dataclass
+class OpenRouterModelEvent:
+    model: str
+    output: _Output
+    call: _Call | None = None
+    error: str | None = None
+    timestamp: Any = None
+
+
+# The bridge matches on the class name, so the double must carry inspect's.
+OpenRouterModelEvent.__name__ = "ModelEvent"
+
+
+def test_openrouter_call_priced_from_reported_cost_and_provider_kept(tmp_path):
+    event = OpenRouterModelEvent(
+        model="openrouter/moonshotai/kimi-k2.5",
+        output=_Output(_Usage(100, 50)),
+        call=_Call({"provider": "SiliconFlow", "usage": {"cost": 0.00123}}),
+    )
+    (call,) = list(inspect_calls(_Log(samples=[_Sample([event])])))
+    assert call.reported_cost_usd == pytest.approx(0.00123)
+    assert call.served_provider == "SiliconFlow"
+    ledger = BudgetLedger(run_id="t", path=tmp_path / "ledger.jsonl")
+    summary = record_inspect_calls(_Log(samples=[_Sample([event])]), ledger)
+    assert summary["by_account"]["openrouter"]["cost_usd"] == pytest.approx(0.00123)
+
+
+def test_openrouter_call_without_reported_cost_stays_unpriced(tmp_path):
+    event = OpenRouterModelEvent(
+        model="openrouter/moonshotai/kimi-k2.5",
+        output=_Output(_Usage(100, 50)),
+        call=_Call({"provider": "SiliconFlow", "usage": {}}),
+    )
+    (call,) = list(inspect_calls(_Log(samples=[_Sample([event])])))
+    assert call.reported_cost_usd is None

@@ -59,6 +59,21 @@ _KV_CACHE_SIZE = re.compile(
 )
 
 
+def keep_previous_log(log_path: Path) -> Path | None:
+    """Move an earlier server's log aside, named by its last write (UTC).
+
+    A resumed stage starts a second server in the same directory. Its log is
+    the only record of the earlier process, so it is never overwritten
+    (2026-11-30: WP8 main's first server log was).
+    """
+    if not log_path.exists():
+        return None
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(log_path.stat().st_mtime))
+    kept = log_path.with_name(f"{log_path.stem}.{stamp}.log")
+    log_path.rename(kept)
+    return kept
+
+
 @dataclass
 class ServerHandle:
     """A running vLLM server, its launch arguments and its log file."""
@@ -234,6 +249,7 @@ class VllmServer:
         self.log_dir.mkdir(parents=True, exist_ok=True)
         safe = self.model.replace("/", "__")
         log_path = self.log_dir / f"vllm-{safe}-{self.port}.log"
+        keep_previous_log(log_path)
         args = self.launch_args()
         merged = dict(os.environ)
         merged.update(self.env)

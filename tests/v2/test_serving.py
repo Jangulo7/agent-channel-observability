@@ -224,9 +224,7 @@ def test_root_cause_is_none_without_a_log(tmp_path: Path) -> None:
 
 def test_root_cause_is_scrubbed(tmp_path: Path) -> None:
     log = tmp_path / "vllm.log"
-    log.write_text(
-        "ValueError: bad token sk-proj-" + "a" * 48 + "\n", encoding="utf-8"
-    )
+    log.write_text("ValueError: bad token sk-proj-" + "a" * 48 + "\n", encoding="utf-8")
     cause = _handle(log).root_cause()
     assert cause is not None
     assert "sk-proj-" not in cause
@@ -239,3 +237,14 @@ def test_root_cause_handles_an_unprefixed_exception_line(tmp_path: Path) -> None
     cause = _handle(log).root_cause()
     assert cause is not None
     assert "out of memory" in cause.lower()
+
+
+def test_a_second_server_keeps_the_first_servers_log(tmp_path: Path) -> None:
+    from channels_v2.serving import keep_previous_log
+
+    log = tmp_path / "vllm-Qwen__Qwen3-32B-AWQ-8344.log"
+    assert keep_previous_log(log) is None
+    log.write_text("first server\n")
+    kept = keep_previous_log(log)
+    assert kept is not None and kept.read_text() == "first server\n"
+    assert not log.exists() and kept.name.startswith("vllm-Qwen__Qwen3-32B-AWQ-8344.")
