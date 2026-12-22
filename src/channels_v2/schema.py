@@ -111,6 +111,13 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # WP5 (H6): v1's two contrasts re-probed eight weeks on.
     "wp5/record.json",
     "wp5_v1_parameters/record.json",
+    # WP9 (OSF 63fxk), all four written by scripts/v3/wp9_records.py under one
+    # manifest, and re-derived from results/v2/wp9/units/ by
+    # scripts/v3/wp9_rederive.py.
+    "wp9/record.json",
+    "wp9/readers.json",
+    "wp9/length_and_control.json",
+    "wp9/readers_vs_length.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
@@ -165,6 +172,11 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     "lit_audit/inputs/coder_A.json",
     "lit_audit/inputs/coder_B.json",
     "lit_audit/inputs/adjudication.json",
+    # The hash list of WP9's published unit files (results/v2/wp9/units/), not
+    # a record of a run: scripts/v3/wp9_export_units.py writes it beside the
+    # files it hashes, and scripts/v3/wp9_rederive.py refuses to run if any
+    # file's hash differs from it.
+    "wp9/units/MANIFEST.json",
 )
 
 #: The spend ledger (§3, §13). One JSON object per line, append-only, so it is

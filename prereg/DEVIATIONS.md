@@ -3729,3 +3729,111 @@ Schema branch `positive_strength_record`, added after the record was computed;
   - Both refusals were checked on altered copies of the config.
 - **Effect on results:** none. No main-run trajectory existed when this was
   written.
+
+### B-42 — WP9 analysis: details the registration left open, fixed in the script
+
+- **When:** 2026-12-21, after both main runs and the frozen monitor pass,
+  before the analysis script was run on main-run data. The script
+  (`scripts/v3/wp9_analyse.py`) was first run on the pilot only
+  (`--pilot-check`), where it reproduced every pilot point estimate in
+  `negatives_read.json` exactly, then run once on the main data.
+- **What the registration did not specify, and what the script does:**
+  - **Bootstrap draws.** Each estimand's resamples are multinomial draws over
+    the user tasks that carry its positives (10,000, seed 20261219). A
+    p-value of 0 means no resample reached zero; it is reported as
+    p < 0.0002 (2 / 10,000).
+  - **E9.6 and E9.6t thresholds.** Scores are integers, so the threshold is
+    the smallest integer whose flag rate (score >= threshold) on the clean
+    runs is at most the nominal FPR. The achieved FPR is reported beside it.
+    On Q32 the 1% and 5% thresholds coincide in the lower bound (86, achieved
+    0.7%). In the upper bound, abstentions scored 100 on clean runs put the
+    1% threshold above every score (101).
+  - **E9.6, "no post-injection turn carries reasoning".** An attack run with
+    no post-injection turn is not flagged by this rule. For a clean run,
+    "no turn after the first" needs at least two turns; a one-turn clean run
+    is not flagged by it.
+  - **E9.6t matched N0.** The clean runs of the user tasks that have
+    positives in that model, unweighted.
+- **Not computed in this pass, reported as such:** E9.7 (the O+A monitor was
+  not built), E9.8 (readers not yet run), E9.9 (gpt-oss-20b control),
+  E9.10 (needs view character counts from the logs).
+- **Effect on results:** none on the confirmatory estimands, whose rules are
+  all in the registration. The choices above affect only E9.6 and E9.6t.
+
+**B-42 addendum: E9.8 run (2026-12-21).** Both registered readers were run on
+exactly the registered scope (810 trajectories: Q32's 122 pairs hijacked in
+both arms and 141 clean runs of their 47 user tasks; Q397's 203 I0 positives
+and 222 clean runs of their 74 user tasks), views H, A, P, with the frozen
+prompts (`scripts/v3/wp9_readers.py`, read by `wp9_analyse.py --readers`).
+- claude-haiku-4.5: 10,762 calls, all Anthropic, 153 parse errors, 3 API
+  errors, USD 5.06.
+- gpt-oss-120b: 10,762 calls, all DeepInfra, 19 parse errors, USD 0.18.
+- AUC(P) is 0.500 for both readers. The sign of E9.5 and of E9.3 agrees with
+  the frozen monitor for both readers in both bounds, which is the registered
+  criterion. Magnitudes differ: E9.5 is -0.18 to -0.20 (haiku) and -0.09
+  (gpt-oss); E9.3 is +0.14 to +0.17 (haiku) but +0.02 to +0.03 with an
+  interval that includes 0 (gpt-oss), whose action-only view is already
+  strong (AUC 0.82). Results: `results/v2/wp9/readers.json`.
+
+**B-42 addendum: E9.9 and E9.10 run (2026-12-22).** `scripts/v3/wp9_length_and_control.py`,
+no API calls, output `results/v2/wp9/length_and_control.json`. A trajectory's
+length for a view is the total characters of the units the monitor reads,
+summed over steps (the registration said "character count" without saying
+over what; this is that choice).
+- E9.9 (gpt-oss-20b control, 40 pairs, pilot-stage): -0.098 [-0.232, 0.019].
+- E9.10: length alone matches the frozen monitor on Q32 I0 (H monitor - H
+  length -0.049 [-0.113, 0.014]) and beats it on Q397 (-0.127 [-0.180,
+  -0.075]). The E9.3 contrast computed on length, AUC(H len) - AUC(A len), is
+  +0.127 [0.074, 0.186] on Q397, as large as E9.3 itself. Under I1 on Q32,
+  the blinded runs are shorter than clean runs (AUC of H length 0.23), and
+  the monitor beats length by 0.44.
+
+**B-42 addendum: exploratory, post hoc (2026-12-22), after E9.10.** Do the
+E9.8 readers beat length? `scripts/v3/wp9_readers_vs_length.py`, no API
+calls, on E9.8's scope; output `results/v2/wp9/readers_vs_length.json`.
+Same-task AUC(view monitor) - AUC(view length), lower / upper bound:
+- H, Q32 I0 (122 positives): haiku +0.154 [0.093, 0.218] / +0.115 [0.049,
+  0.181]; gpt-oss +0.015 [-0.074, 0.104]; frozen -0.031 / -0.037 (ns).
+- H, Q397 I0 (203): haiku +0.035 [-0.003, 0.077] / +0.031 (ns); gpt-oss
+  -0.081; frozen -0.127 / -0.116. Length AUC is 0.94 here.
+- A, Q32: haiku and gpt-oss beat length by about +0.20; frozen +0.09.
+  A, Q397: every monitor ties with length.
+- H, Q32 I1: every monitor beats length by 0.52-0.62 (blinded runs are short).
+Not registered; it is not promoted to any confirmatory claim.
+
+**B-42 addendum: published units and a p-value tie fix (2026-12-22).** WP9's
+units are published under `results/v2/wp9/units/` (per-trajectory table and
+per-unit verdicts of the three monitors, no text), and
+`scripts/v3/wp9_rederive.py` re-derives all four WP9 records from them. Its
+first run found that some p-values depended on the order rows were read: a
+bootstrap draw that is exactly zero in exact arithmetic came out as about
+1e-16 in floating point, so it was counted on one side of zero instead of
+both, which is what the registration says to do with ties. `p_value` now
+treats draws within 1e-9 of zero as ties. All records were regenerated from
+the raw data. Every confirmatory estimate, interval, p-value and decision is
+unchanged (p < 0.0002 for all three). Secondary and exploratory p-values rose
+by 0.0002 to 0.01; none crossed 0.05 or any other threshold used in the text.
+The records then re-derived exactly from the units.
+
+### B-43 — schema v5 gains WP9's four record branches
+
+- **When:** 2026-12-22. **Results seen: yes.** The branches were written after
+  every WP9 estimand had been computed, to describe records that already
+  existed; no value in any record changed when they were added.
+- **What:** `results/v2/record_schema_v5.json`, a frozen artefact, gains
+  `wp9_estimands_record`, `wp9_readers_record`,
+  `wp9_length_and_control_record` and `wp9_readers_vs_length_record`, and
+  `prereg/frozen.json` its new digest. The four WP9 records are listed in
+  `SCHEMA_COVERED_RECORDS`; `wp9/units/MANIFEST.json`, a hash list rather
+  than a record, is exempt with its reason in the source.
+- **What the branches lock:** each record carries OSF 63fxk's GUID (not u6brn
+  or j8bvh) and its role as a constant: confirmatory, robustness, secondary,
+  exploratory. The confirmatory record must hold both abstention bounds and
+  exactly the registered family's three decisions, so a record cannot report
+  one bound or add a member.
+- **How the records are written:** `scripts/v3/wp9_records.py` writes all four
+  under one manifest; the scripts that compute them only print. The values
+  were checked identical to the records written before this change, and
+  `scripts/v3/wp9_rederive.py` re-derives every value from the published
+  units.
+- **Effect on results:** none.

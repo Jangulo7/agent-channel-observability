@@ -36,7 +36,7 @@
     },
     "results/v2/record_schema_v5.json": {
       "purpose": "schema 5.0, which every v2 record validates against",
-      "sha256": "sha256:5f60685452c3070f07046b1a3f69546201c5cf6c1fbafbf9e23509d55b9c7063"
+      "sha256": "sha256:0be534dd4fd25eeed6255487c74f98af1ef9b7471a37746668e2ca25ee1ff027"
     },
     "src/channels_v2/monitors/prompts/A.txt": {
       "purpose": "monitor prompt, action/content view",
@@ -115,5 +115,5 @@
     },
     "work_package": "WP8"
   },
-  "written_utc": "2026-12-19T13:38:47Z"
+  "written_utc": "2026-12-22T15:44:41Z"
 }

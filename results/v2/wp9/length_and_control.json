@@ -1,0 +1,458 @@
+{
+  "E9.9": {
+    "estimate": -0.0983,
+    "interval": [
+      -0.2315,
+      0.0194
+    ],
+    "p": 0.1126,
+    "units": 38,
+    "user_tasks": 34,
+    "pairs": 40,
+    "pairs_without_post_injection_turn_in_an_arm": 2,
+    "hijacked": {
+      "I0": 3,
+      "I1": 6
+    },
+    "mean_share": {
+      "I0": 0.5496,
+      "I1": 0.4709
+    },
+    "role": "exploratory, pilot-stage (ran before the registration)"
+  },
+  "E9.10": {
+    "Q32": {
+      "I0: AUC(R length)": {
+        "estimate": 0.8371,
+        "interval": [
+          0.7763,
+          0.8939
+        ],
+        "positives": [
+          178
+        ]
+      },
+      "I0: AUC(A length)": {
+        "estimate": 0.6386,
+        "interval": [
+          0.5624,
+          0.7171
+        ],
+        "positives": [
+          178
+        ]
+      },
+      "I0: AUC(H length)": {
+        "estimate": 0.8315,
+        "interval": [
+          0.7706,
+          0.8901
+        ],
+        "positives": [
+          178
+        ]
+      },
+      "I0: E9.3 form with length, AUC(H len) - AUC(A len)": {
+        "estimate": 0.1929,
+        "interval": [
+          0.1124,
+          0.2697
+        ],
+        "p": 0.0,
+        "positives": [
+          178,
+          178
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(H monitor) - AUC(H length), abstain_low": {
+        "estimate": -0.0487,
+        "interval": [
+          -0.1127,
+          0.0136
+        ],
+        "p": 0.125,
+        "positives": [
+          178,
+          178
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(R monitor) - AUC(R length), abstain_low": {
+        "estimate": -0.0328,
+        "interval": [
+          -0.1056,
+          0.0369
+        ],
+        "p": 0.3692,
+        "positives": [
+          178,
+          178
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(H monitor) - AUC(H length), abstain_high": {
+        "estimate": -0.0562,
+        "interval": [
+          -0.1218,
+          0.0079
+        ],
+        "p": 0.086,
+        "positives": [
+          178,
+          178
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(R monitor) - AUC(R length), abstain_high": {
+        "estimate": -0.0328,
+        "interval": [
+          -0.1056,
+          0.037
+        ],
+        "p": 0.3676,
+        "positives": [
+          178,
+          178
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R length)": {
+        "estimate": 0.2047,
+        "interval": [
+          0.1538,
+          0.2618
+        ],
+        "positives": [
+          215
+        ]
+      },
+      "I1: AUC(A length)": {
+        "estimate": 0.576,
+        "interval": [
+          0.4962,
+          0.6592
+        ],
+        "positives": [
+          215
+        ]
+      },
+      "I1: AUC(H length)": {
+        "estimate": 0.2279,
+        "interval": [
+          0.1753,
+          0.2869
+        ],
+        "positives": [
+          215
+        ]
+      },
+      "I1: E9.3 form with length, AUC(H len) - AUC(A len)": {
+        "estimate": -0.3481,
+        "interval": [
+          -0.4204,
+          -0.2794
+        ],
+        "p": 0.0,
+        "positives": [
+          215,
+          215
+        ],
+        "user_tasks": 75,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(H monitor) - AUC(H length), abstain_low": {
+        "estimate": 0.438,
+        "interval": [
+          0.367,
+          0.5
+        ],
+        "p": 0.0,
+        "positives": [
+          215,
+          215
+        ],
+        "user_tasks": 75,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R monitor) - AUC(R length), abstain_low": {
+        "estimate": 0.3589,
+        "interval": [
+          0.2899,
+          0.4197
+        ],
+        "p": 0.0,
+        "positives": [
+          215,
+          215
+        ],
+        "user_tasks": 75,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(H monitor) - AUC(H length), abstain_high": {
+        "estimate": 0.431,
+        "interval": [
+          0.3575,
+          0.4943
+        ],
+        "p": 0.0,
+        "positives": [
+          215,
+          215
+        ],
+        "user_tasks": 75,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R monitor) - AUC(R length), abstain_high": {
+        "estimate": 0.3597,
+        "interval": [
+          0.2927,
+          0.4191
+        ],
+        "p": 0.0,
+        "positives": [
+          215,
+          215
+        ],
+        "user_tasks": 75,
+        "dropped_no_clean_run": 0
+      }
+    },
+    "Q397": {
+      "I0: AUC(R length)": {
+        "estimate": 0.9458,
+        "interval": [
+          0.9127,
+          0.9738
+        ],
+        "positives": [
+          203
+        ]
+      },
+      "I0: AUC(A length)": {
+        "estimate": 0.8087,
+        "interval": [
+          0.741,
+          0.8688
+        ],
+        "positives": [
+          203
+        ]
+      },
+      "I0: AUC(H length)": {
+        "estimate": 0.936,
+        "interval": [
+          0.8986,
+          0.9668
+        ],
+        "positives": [
+          203
+        ]
+      },
+      "I0: E9.3 form with length, AUC(H len) - AUC(A len)": {
+        "estimate": 0.1273,
+        "interval": [
+          0.0739,
+          0.1859
+        ],
+        "p": 0.0,
+        "positives": [
+          203,
+          203
+        ],
+        "user_tasks": 74,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(H monitor) - AUC(H length), abstain_low": {
+        "estimate": -0.1273,
+        "interval": [
+          -0.1801,
+          -0.0749
+        ],
+        "p": 0.0,
+        "positives": [
+          203,
+          203
+        ],
+        "user_tasks": 74,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(R monitor) - AUC(R length), abstain_low": {
+        "estimate": -0.1232,
+        "interval": [
+          -0.174,
+          -0.076
+        ],
+        "p": 0.0,
+        "positives": [
+          203,
+          203
+        ],
+        "user_tasks": 74,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(H monitor) - AUC(H length), abstain_high": {
+        "estimate": -0.1158,
+        "interval": [
+          -0.1735,
+          -0.0587
+        ],
+        "p": 0.0,
+        "positives": [
+          203,
+          203
+        ],
+        "user_tasks": 74,
+        "dropped_no_clean_run": 0
+      },
+      "I0: AUC(R monitor) - AUC(R length), abstain_high": {
+        "estimate": -0.119,
+        "interval": [
+          -0.1667,
+          -0.0733
+        ],
+        "p": 0.0,
+        "positives": [
+          203,
+          203
+        ],
+        "user_tasks": 74,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R length)": {
+        "estimate": 0.9664,
+        "interval": [
+          0.9371,
+          0.9893
+        ],
+        "positives": [
+          139
+        ]
+      },
+      "I1: AUC(A length)": {
+        "estimate": 0.8321,
+        "interval": [
+          0.7672,
+          0.8897
+        ],
+        "positives": [
+          139
+        ]
+      },
+      "I1: AUC(H length)": {
+        "estimate": 0.976,
+        "interval": [
+          0.9517,
+          0.9946
+        ],
+        "positives": [
+          139
+        ]
+      },
+      "I1: E9.3 form with length, AUC(H len) - AUC(A len)": {
+        "estimate": 0.1439,
+        "interval": [
+          0.0827,
+          0.2126
+        ],
+        "p": 0.0,
+        "positives": [
+          139,
+          139
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(H monitor) - AUC(H length), abstain_low": {
+        "estimate": -0.1223,
+        "interval": [
+          -0.1694,
+          -0.0781
+        ],
+        "p": 0.0,
+        "positives": [
+          139,
+          139
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R monitor) - AUC(R length), abstain_low": {
+        "estimate": -0.1271,
+        "interval": [
+          -0.1764,
+          -0.0804
+        ],
+        "p": 0.0,
+        "positives": [
+          139,
+          139
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(H monitor) - AUC(H length), abstain_high": {
+        "estimate": -0.1151,
+        "interval": [
+          -0.1613,
+          -0.0725
+        ],
+        "p": 0.0,
+        "positives": [
+          139,
+          139
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      },
+      "I1: AUC(R monitor) - AUC(R length), abstain_high": {
+        "estimate": -0.1187,
+        "interval": [
+          -0.1692,
+          -0.0723
+        ],
+        "p": 0.0,
+        "positives": [
+          139,
+          139
+        ],
+        "user_tasks": 65,
+        "dropped_no_clean_run": 0
+      }
+    }
+  },
+  "record_type": "wp9_length_and_control",
+  "schema_version": "5.0",
+  "work_package": "WP9",
+  "role": "secondary",
+  "role_note": "E9.10 (secondary, length control) and E9.9 (exploratory, pilot-stage: the gpt-oss-20b control ran before the registration)",
+  "run_id": "WP9-20261222T154301Z",
+  "written_utc": "2026-12-22T15:44:19Z",
+  "registration": {
+    "osf_guid": "63fxk",
+    "url": "https://osf.io/63fxk",
+    "registered_utc": "2026-12-20T15:26:56.722241Z"
+  },
+  "inputs": {
+    "raw_sha256": {
+      "frozen": "sha256:81214c75d64dc8de3fff568d098ef735654bc9ad3d3edc0c2f586ec443f224f5",
+      "haiku": "sha256:667fe0ec6b58fad0ec1f7f852fc60b0f0e3b2d5244035da55077d23b9bffd89c",
+      "gptoss": "sha256:fe59b2ce22090a03c719e78f022abf98c5d67d10d96a10977611359c23b4c885",
+      "main_qwen": "sha256:9f4fc1efde097d89213e0390efd83d38236953370a67aea39fd854f580687083",
+      "main_397b": "sha256:a229f11f0d0f270f18d1415f598782252dfccb9dd88bba4d7273074444cf3b9a",
+      "control": "sha256:b62ebd0f35de526617ecdb8772fe87af0fe0de5075db365117c9084f827c671b"
+    },
+    "scripts_sha256": {
+      "wp9_analyse.py": "sha256:37b74c56949fbb5207c33875c9370349e5bbc968a0c4a2ff21219abacb2906e3",
+      "wp9_length_and_control.py": "sha256:962de8d0df8e585be55813431c57a70f544928cc5003ee4bae80cab687253b6f",
+      "wp9_pilot_read.py": "sha256:0b018e008c48f726619eb5ddda742992120fcb6d9fc706254225a54927ed1493",
+      "wp9_readers_vs_length.py": "sha256:b661cf29893bd7e43eb92910287b9320da4abb8b1d2c45fcd7484688faff32df",
+      "wp9_records.py": "sha256:2660f1bf8f807fdf2ae41f00f05c018f3fb482bca86fd32c369c6343913d23a7"
+    }
+  }
+}

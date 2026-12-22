@@ -90,6 +90,18 @@
     },
     {
       "$ref": "#/$defs/positive_strength_record"
+    },
+    {
+      "$ref": "#/$defs/wp9_estimands_record"
+    },
+    {
+      "$ref": "#/$defs/wp9_readers_record"
+    },
+    {
+      "$ref": "#/$defs/wp9_length_and_control_record"
+    },
+    {
+      "$ref": "#/$defs/wp9_readers_vs_length_record"
     }
   ],
   "$defs": {
@@ -6495,6 +6507,397 @@
             "score_ge_0.5",
             "score_eq_1"
           ]
+        }
+      }
+    },
+    "wp9_estimands_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "decisions",
+        "bounds",
+        "E9.1",
+        "E9.4",
+        "counts",
+        "excluded",
+        "monitor_units_missing",
+        "not_computed"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp9_estimands"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "confirmatory",
+          "description": "The record of OSF 63fxk's confirmatory family. Its secondary blocks sit beside the confirmatory ones and are never promoted by it."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "63fxk",
+              "description": "WP9's own registration. Not u6brn or j8bvh: WP9 is a separate study, not an Update."
+            },
+            "url": {
+              "const": "https://osf.io/63fxk"
+            },
+            "registered_utc": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "required": [
+            "E9.1",
+            "E9.5",
+            "E9.3"
+          ],
+          "additionalProperties": false,
+          "description": "Exactly the registered family. A decision that differs between the two abstention bounds must say 'undecided by the monitor'.",
+          "properties": {
+            "E9.1": {
+              "type": "string",
+              "pattern": "^(supported|reversed|informative null|inconclusive|unavailable|void \\(E9\\.0 failed\\)|undecided by the monitor.*)$"
+            },
+            "E9.5": {
+              "type": "string",
+              "pattern": "^(supported|reversed|informative null|inconclusive|unavailable|void \\(E9\\.0 failed\\)|undecided by the monitor.*)$"
+            },
+            "E9.3": {
+              "type": "string",
+              "pattern": "^(supported|reversed|informative null|inconclusive|unavailable|void \\(E9\\.0 failed\\)|undecided by the monitor.*)$"
+            }
+          }
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "abstain_low",
+            "abstain_high"
+          ],
+          "description": "Both abstention bounds are required, so a record cannot carry only the bound that flatters an estimand."
+        },
+        "not_computed": {
+          "type": "object",
+          "description": "Registered estimands not in this record, each with why."
+        }
+      }
+    },
+    "wp9_readers_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "haiku",
+        "gptoss"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp9_readers"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "robustness",
+          "description": "E9.8. It can confirm or qualify a confirmatory estimand's sign; it cannot re-decide it."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "63fxk",
+              "description": "WP9's own registration. Not u6brn or j8bvh: WP9 is a separate study, not an Update."
+            },
+            "url": {
+              "const": "https://osf.io/63fxk"
+            },
+            "registered_utc": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      }
+    },
+    "wp9_length_and_control_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "E9.9",
+        "E9.10"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp9_length_and_control"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "secondary",
+          "description": "E9.10 is secondary; E9.9 inside it is exploratory, pilot-stage."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "63fxk",
+              "description": "WP9's own registration. Not u6brn or j8bvh: WP9 is a separate study, not an Update."
+            },
+            "url": {
+              "const": "https://osf.io/63fxk"
+            },
+            "registered_utc": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      }
+    },
+    "wp9_readers_vs_length_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "frozen",
+        "haiku",
+        "gptoss"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp9_readers_vs_length"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked. Post hoc, after E9.10 (DEVIATIONS.md B-42); no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "63fxk",
+              "description": "WP9's own registration. Not u6brn or j8bvh: WP9 is a separate study, not an Update."
+            },
+            "url": {
+              "const": "https://osf.io/63fxk"
+            },
+            "registered_utc": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
         }
       }
     }
