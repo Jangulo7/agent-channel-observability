@@ -9,7 +9,8 @@ message: >-
   grader whose benign false-positive rates are reported beside every recall;
   the backdoor benchmark is near-single-shot code generation, its cross-arm
   contrast (E8.2) is unidentified, and its registered length control (E8.9)
-  is null; registered and exploratory results are labelled as such
+  is null; in the injected-switch study (WP9) the size of E9.3 depends on the
+  monitor and is matched by a length-only baseline; registered and exploratory results are labelled as such
   (prereg/DEVIATIONS.md); and the v1 peer-objection endpoints (C1-C3) were
   pre-specified, not independently pre-registered.
 type: software
@@ -23,7 +24,8 @@ abstract: >-
   provider, a serving configuration or a request parameter returns a
   reasoning channel at all, and what that does to monitor conclusions. It
   holds the pre-registered channel ablations on AgentHarm across two
-  open-weight model families, a backdoor benchmark on APPS, route probes and a
+  open-weight model families, a backdoor benchmark on APPS, a pre-registered
+  injected reasoning switch in AgentDojo prompt injections, route probes and a
   replication of v1's serving-configuration contrasts, with the per-unit
   monitor verdicts (no text), the human annotation labels, Croissant metadata,
   and a registry binding every number in the accompanying paper to the record
@@ -39,8 +41,8 @@ keywords:
   - monitor recall
   - Inspect
 license: MIT
-version: 2.0.0
-date-released: "2026-12-19"
+version: 2.1.0
+date-released: "2026-12-24"
 
 identifiers:
   - type: doi
