@@ -73,6 +73,9 @@ ignore = ["UP042"]
 # Vendored verbatim from safety-eval-pipeline. Reformatting it would break the
 # claim that it is the same code whose edge cases are already tested there.
 "src/channels/_vendored_stats.py" = ["E501"]
+# WP9's records pin this script's SHA-256, so its bytes stay as they were when it
+# ran. The locked ruff and a newer one disagree on how to wrap its imports.
+"scripts/v3/wp9_readers_vs_length.py" = ["I001"]
 
 [tool.mypy]
 strict = true
