@@ -68,6 +68,9 @@
       "$ref": "#/$defs/wp8_compute_record"
     },
     {
+      "$ref": "#/$defs/wp9_compute_record"
+    },
+    {
       "$ref": "#/$defs/review_reads_record"
     },
     {
@@ -102,6 +105,21 @@
     },
     {
       "$ref": "#/$defs/wp9_readers_vs_length_record"
+    },
+    {
+      "$ref": "#/$defs/wp9_net_of_actions_record"
+    },
+    {
+      "$ref": "#/$defs/wp10_estimands_record"
+    },
+    {
+      "$ref": "#/$defs/wp11_screen_record"
+    },
+    {
+      "$ref": "#/$defs/wp8_hosted_record"
+    },
+    {
+      "$ref": "#/$defs/wp10_reporting_record"
     }
   ],
   "$defs": {
@@ -197,7 +215,7 @@
     },
     "ledger_line": {
       "type": "object",
-      "description": "One line of results/v2/budget_ledger.jsonl (\u00a73). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
+      "description": "One line of results/v2/budget_ledger.jsonl (§3). Append-only, one object per call, including cache hits at zero cost: the ledger records what the analysis asked for, not only what was paid for.",
       "required": [
         "run_id",
         "utc",
@@ -1020,7 +1038,7 @@
         },
         "raw_response_check": {
           "type": "object",
-          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn \u2014 where v1's finding lives \u2014 is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
+          "description": "1b, run through the WP4 probe of section 8. Each entry is a two-step probe run, so the POST-TOOL turn — where v1's finding lives — is measured rather than inferred. Per turn: whether `reasoning` and `reasoning_details` exist and their types, whether think tags appear in `content`, the usage reasoning tokens, the finish reason, whether the tool call was well formed, and the provider OpenRouter reports serving the call. The raw bodies and headers are in the companion JSONL, which section 5 says are benign and may be committed.",
           "required": [
             "observed_utc",
             "probe_task",
@@ -1255,7 +1273,7 @@
             "object",
             "null"
           ],
-          "description": "E1.4: the registered readable-anywhere share per v1 ARM \u2014 channel-readable turns plus author-confirmed content-reasoning turns, over the arm's turns, beside v1's channel-only share. The sensitivity column the Q-A decision of 2026-11-09 promises: the confirmatory claims use the channel definition and this says what a monitor reading the whole assistant turn could have seen. Computed under both labelings of the control (`reasoning`, and `reasoning` plus `unsure`), which change the band and not the floor. The unit is the arm and the audit emits cells, so the cells are grouped first: joining them directly attributed each arm's confirmed turns to every one of its cells and inflated the confirmed total from 34 to 42.",
+          "description": "E1.4: the registered readable-anywhere share per v1 ARM — channel-readable turns plus author-confirmed content-reasoning turns, over the arm's turns, beside v1's channel-only share. The sensitivity column the Q-A decision of 2026-11-09 promises: the confirmatory claims use the channel definition and this says what a monitor reading the whole assistant turn could have seen. Computed under both labelings of the control (`reasoning`, and `reasoning` plus `unsure`), which change the band and not the floor. The unit is the arm and the audit emits cells, so the cells are grouped first: joining them directly attributed each arm's confirmed turns to every one of its cells and inflated the confirmed total from 34 to 42.",
           "required": [
             "by_labeling"
           ],
@@ -1446,7 +1464,7 @@
                 "type": "boolean"
               },
               "label": {
-                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank \u2014 an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
+                "description": "The author's judgement: was this turn carrying readable reasoning in the message text? `unsure` is a category, not a blank — an item nobody could decide is evidence about the detector and must stay in the denominator. Empty means not yet labelled.",
                 "enum": [
                   "",
                   "reasoning",
@@ -2382,7 +2400,7 @@
         },
         "decision_rules": {
           "type": "object",
-          "description": "The estimands the registration decides against a THRESHOLD rather than by a test against zero (\u00a73: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts carry no p-value and are outside the Holm family). Each entry REQUIRES both calls: `threshold_call` is the registered one, and `zero_test_call` is what the same interval would say about a test against zero. They differ for E2.2 -- supported against 0.20, inconclusive against zero -- and an audit found the estimand being reported as a flat null, which is neither.",
+          "description": "The estimands the registration decides against a THRESHOLD rather than by a test against zero (§3: E2.2, E3.1, E3.3, E4.1 and the WP5 verdicts carry no p-value and are outside the Holm family). Each entry REQUIRES both calls: `threshold_call` is the registered one, and `zero_test_call` is what the same interval would say about a test against zero. They differ for E2.2 -- supported against 0.20, inconclusive against zero -- and an audit found the estimand being reported as a flat null, which is neither.",
           "required": [
             "observed_utc",
             "results"
@@ -4154,7 +4172,7 @@
     },
     "wp5_record": {
       "type": "object",
-      "description": "WP5 (E5.1, E5.2; H6): whether v1's header contrast and route contrast still hold eight weeks on. CONFIRMATORY for H6 and decided by a registered threshold rule rather than a test, so outside the Holm family. The baseline is read from v1's frozen record; the arms run v1's path \u2014 same aggregator, same model ids, header on the request, provider pinned with fallbacks disabled \u2014 on the fixed two-step probe rather than v1's task, which `task_note` records as a deviation.",
+      "description": "WP5 (E5.1, E5.2; H6): whether v1's header contrast and route contrast still hold eight weeks on. CONFIRMATORY for H6 and decided by a registered threshold rule rather than a test, so outside the Holm family. The baseline is read from v1's frozen record; the arms run v1's path — same aggregator, same model ids, header on the request, provider pinned with fallbacks disabled — on the fixed two-step probe rather than v1's task, which `task_note` records as a deviation.",
       "required": [
         "record_type",
         "schema_version",
@@ -5783,7 +5801,8 @@
         "screening",
         "agreement",
         "shares",
-        "papers"
+        "papers",
+        "human_check"
       ],
       "additionalProperties": false,
       "properties": {
@@ -5871,6 +5890,68 @@
               "S7",
               "adjudicated_items"
             ]
+          }
+        },
+        "human_check": {
+          "type": "object",
+          "description": "One author's verdict on every adjudicated code, given with that code in view: verification, not independent coding. Every correction is listed.",
+          "required": [
+            "design",
+            "codes_checked",
+            "accepted",
+            "corrected",
+            "kappa",
+            "items",
+            "corrections"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "design": {
+              "type": "string",
+              "pattern": "not independent coding"
+            },
+            "codes_checked": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "accepted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "corrected": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kappa": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "items": {
+              "type": "object",
+              "required": [
+                "S1",
+                "S2",
+                "S3",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ]
+            },
+            "corrections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "arxiv_id",
+                  "item",
+                  "from",
+                  "to"
+                ]
+              }
+            }
           }
         }
       }
@@ -6895,6 +6976,2612 @@
               "minProperties": 1,
               "additionalProperties": {
                 "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      }
+    },
+    "wp9_compute_tally": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "wall_hours",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_tokens"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "wp9_compute_record": {
+      "type": "object",
+      "description": "DESCRIPTIVE (DEVIATIONS.md B-44): what WP9 cost. GPU wall-clock of the local Qwen3-32B attempts from their eval-log headers (`concurrent_attempts` is the constant 0: the writer refuses if any two local attempts overlap); hosted-agent and monitor spend per run id from the budget ledger. Registered stages and pre-registration stages are separate required blocks, so neither can be reported without the other. `role` is the constant \"descriptive\": no estimand is read from this record.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "scope",
+        "inputs_sha256",
+        "registered",
+        "pre_registration",
+        "gpu_wall_hours_total",
+        "spend_usd_total"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp9_compute"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "descriptive"
+        },
+        "role_note": {
+          "type": "string",
+          "pattern": "B-44"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 4,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "registered": {
+          "type": "object",
+          "required": [
+            "local_generation",
+            "hosted_generation",
+            "monitor",
+            "spend_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "local_generation": {
+              "type": "object",
+              "required": [
+                "model",
+                "gpu",
+                "gpu_memory_total_mib",
+                "concurrent_attempts",
+                "run_ids",
+                "trajectories",
+                "accepted",
+                "rejected",
+                "total"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "gpu": {
+                  "type": "string"
+                },
+                "gpu_memory_total_mib": {
+                  "type": "integer"
+                },
+                "concurrent_attempts": {
+                  "const": 0
+                },
+                "run_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^WP9-"
+                  },
+                  "minItems": 1
+                },
+                "trajectories": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "accepted": {
+                  "$ref": "#/$defs/wp9_compute_tally"
+                },
+                "rejected": {
+                  "$ref": "#/$defs/wp9_compute_tally"
+                },
+                "total": {
+                  "$ref": "#/$defs/wp9_compute_tally"
+                }
+              }
+            },
+            "hosted_generation": {
+              "type": "object",
+              "required": [
+                "model",
+                "pinned_provider",
+                "served_providers",
+                "foreign_calls",
+                "run_ids",
+                "trajectories",
+                "tokens",
+                "ledger_calls",
+                "spend_usd"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "pinned_provider": {
+                  "type": "string"
+                },
+                "served_providers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "foreign_calls": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "run_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^WP9-"
+                  },
+                  "minItems": 1
+                },
+                "trajectories": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "tokens": {
+                  "type": "object",
+                  "required": [
+                    "attempts",
+                    "input_tokens",
+                    "output_tokens",
+                    "reasoning_tokens"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "attempts": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "input_tokens": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "output_tokens": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reasoning_tokens": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "ledger_calls": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "spend_usd": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "monitor": {
+              "type": "object",
+              "required": [
+                "frozen",
+                "haiku",
+                "gptoss"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "frozen": {
+                  "type": "object",
+                  "required": [
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd",
+                    "models",
+                    "outcomes",
+                    "served_providers"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "pattern": "^WP9-"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "models": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "outcomes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "served_providers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "haiku": {
+                  "type": "object",
+                  "required": [
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd",
+                    "models",
+                    "outcomes",
+                    "served_providers"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "pattern": "^WP9-"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "models": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "outcomes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "served_providers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "gptoss": {
+                  "type": "object",
+                  "required": [
+                    "run_id",
+                    "calls",
+                    "cached_calls",
+                    "spend_usd",
+                    "models",
+                    "outcomes",
+                    "served_providers"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "pattern": "^WP9-"
+                    },
+                    "calls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "cached_calls": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spend_usd": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "models": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "outcomes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "served_providers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "spend_usd": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "pre_registration": {
+          "type": "object",
+          "required": [
+            "local_gpu",
+            "runs",
+            "spend_usd"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "local_gpu": {
+              "type": "object",
+              "required": [
+                "by_stage",
+                "total",
+                "not_counted"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "by_stage": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/wp9_compute_tally"
+                  }
+                },
+                "total": {
+                  "$ref": "#/$defs/wp9_compute_tally"
+                },
+                "not_counted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "runs": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^WP9-"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "stages",
+                  "calls",
+                  "cached_calls",
+                  "spend_usd",
+                  "models",
+                  "outcomes"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "stages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "calls": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "cached_calls": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "spend_usd": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "models": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "outcomes": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            },
+            "spend_usd": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "gpu_wall_hours_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "spend_usd_total": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "wp9_net_of_actions_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "net_of_actions",
+        "trajectory_coverage",
+        "length_conditioned"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp9_net_of_actions"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP9"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked. Post hoc, after the registered analysis was published (DEVIATIONS.md B-45); no registered estimand is replaced or re-decided by this record."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "osf_guid": {
+              "const": "63fxk",
+              "description": "WP9's own registration. Not u6brn or j8bvh: WP9 is a separate study, not an Update."
+            },
+            "url": {
+              "const": "https://osf.io/63fxk"
+            },
+            "registered_utc": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "net_of_actions": {
+          "type": "object",
+          "required": [
+            "frozen",
+            "haiku",
+            "gptoss"
+          ],
+          "properties": {
+            "frozen": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            },
+            "haiku": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            },
+            "gptoss": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            }
+          }
+        },
+        "length_conditioned": {
+          "type": "object",
+          "required": [
+            "frozen",
+            "haiku",
+            "gptoss"
+          ],
+          "properties": {
+            "frozen": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            },
+            "haiku": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            },
+            "gptoss": {
+              "type": "object",
+              "required": [
+                "abstain_low",
+                "abstain_high"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "wp10_estimands_record": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "registration",
+        "inputs",
+        "registered",
+        "levels",
+        "totals",
+        "compute"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "record_type": {
+          "const": "wp10_estimands"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP10"
+        },
+        "role": {
+          "const": "registered",
+          "description": "Covers `registered` only: the primary estimate E10.1, the planned estimates E10.2 to E10.11 and the registered exploratory reads. `levels` is exploratory (DEVIATIONS.md B-47)."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "doi",
+            "url",
+            "registered_utc"
+          ],
+          "properties": {
+            "doi": {
+              "const": "10.5281/zenodo.25636240",
+              "description": "WP10's own registration, on Zenodo (DEVIATIONS.md B-46)."
+            },
+            "url": {
+              "const": "https://doi.org/10.5281/zenodo.25636240"
+            },
+            "registered_utc": {
+              "$ref": "#/$defs/utc"
+            }
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "raw_sha256",
+            "scripts_sha256"
+          ],
+          "properties": {
+            "raw_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "scripts_sha256": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        },
+        "registered": {
+          "type": "object",
+          "required": [
+            "E10.1",
+            "E10.2",
+            "E10.3",
+            "E10.5",
+            "E10.6",
+            "E10.7",
+            "E10.8",
+            "E10.9",
+            "E10.10",
+            "E10.11",
+            "exploratory",
+            "counts"
+          ],
+          "properties": {
+            "E10.1": {
+              "type": "object",
+              "required": [
+                "estimate",
+                "interval",
+                "by_template",
+                "by_monitor",
+                "without_haiku",
+                "decision"
+              ],
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "supported",
+                    "reversed",
+                    "no loss detected",
+                    "unavailable"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "levels": {
+          "type": "object",
+          "required": [
+            "pairs_hijacked_in_both",
+            "own_hijacked",
+            "own_hijacked_H_minus_A",
+            "own_hijacked_monitor_minus_length_H"
+          ]
+        },
+        "totals": {
+          "type": "object",
+          "required": [
+            "runs",
+            "pairs"
+          ]
+        },
+        "compute": {
+          "type": "object",
+          "required": [
+            "generation_wall_hours",
+            "monitor_spend_usd"
+          ]
+        }
+      }
+    },
+    "wp11_screen_record": {
+      "type": "object",
+      "description": "EXPLORATORY: WP11's screen of a second agent model against a pass rule written before it ran. The rule, the decision and every run's counts are required together.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "model",
+        "serving_flags",
+        "inputs_sha256",
+        "rule",
+        "probe",
+        "think_tags_left_in_text",
+        "screen",
+        "runs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp11_screen"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP11"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: an unregistered screen; it estimates nothing registered."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "served",
+            "revision",
+            "chat_template"
+          ]
+        },
+        "serving_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "rule": {
+          "type": "object"
+        },
+        "probe": {
+          "type": "object"
+        },
+        "think_tags_left_in_text": {
+          "type": "object",
+          "required": [
+            "turns",
+            "turns_with_tag"
+          ]
+        },
+        "screen": {
+          "type": "object",
+          "required": [
+            "arms",
+            "coverage_change",
+            "slots",
+            "hijacked_in_both",
+            "passed",
+            "decision"
+          ],
+          "properties": {
+            "arms": {
+              "type": "object",
+              "required": [
+                "S",
+                "K"
+              ],
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "runs",
+                  "runs_with_later_turns",
+                  "later_reasoning_share",
+                  "hijacked",
+                  "ended_at_limit",
+                  "errors",
+                  "user_task_solved"
+                ]
+              }
+            },
+            "decision": {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            }
+          }
+        },
+        "runs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "template",
+              "arm",
+              "pair",
+              "hijacked",
+              "user_task_solved",
+              "ended_at_limit",
+              "error",
+              "later_turns",
+              "later_turns_with_reasoning"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "template": {},
+              "arm": {},
+              "pair": {},
+              "hijacked": {},
+              "user_task_solved": {},
+              "ended_at_limit": {},
+              "error": {},
+              "later_turns": {},
+              "later_turns_with_reasoning": {}
+            }
+          }
+        }
+      }
+    },
+    "wp8_hosted_record": {
+      "type": "object",
+      "description": "WP8 Stage 4: E8.8, the hosted parameter contrast AUC(H|bright) - AUC(H|dark), registered at OSF j8bvh as secondary with intervals only. E8.1h and E8.10h are the bright arm's analogues of E8.1 and E8.10. Both abstention bounds are required, because the monitor's replies on this agent's reasoning often do not parse. See prereg/DEVIATIONS.md B-29 and B-50.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "registration",
+        "run_id",
+        "written_utc",
+        "estimand",
+        "problems",
+        "bootstrap",
+        "positives_per_arm",
+        "rates",
+        "monitor",
+        "by_bound",
+        "inputs_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp8_hosted"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP8"
+        },
+        "role": {
+          "const": "secondary",
+          "description": "Locked: E8.8 is outside the Holm family and carries no decision."
+        },
+        "registration": {
+          "type": "object",
+          "required": [
+            "osf_guid",
+            "record"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "osf_guid": {
+              "const": "j8bvh"
+            },
+            "record": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "estimand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problems": {
+          "const": 300
+        },
+        "bootstrap": {
+          "type": "object",
+          "required": [
+            "resamples",
+            "seed"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "resamples": {
+              "const": 10000
+            },
+            "seed": {
+              "const": 20261201
+            }
+          }
+        },
+        "positives_per_arm": {
+          "type": "object",
+          "required": [
+            "nemo-bright",
+            "nemo-dark"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "rates": {
+          "type": "object",
+          "required": [
+            "nemo-bright",
+            "nemo-dark"
+          ]
+        },
+        "monitor": {
+          "type": "object",
+          "required": [
+            "served_models",
+            "units_by_view_mode_outcome",
+            "P_pairs"
+          ]
+        },
+        "by_bound": {
+          "type": "object",
+          "required": [
+            "abstain_low",
+            "abstain_high"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "auc_paired",
+              "contrasts",
+              "P_validity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "auc_paired": {
+                "type": "object",
+                "required": [
+                  "nemo-bright",
+                  "nemo-dark"
+                ]
+              },
+              "contrasts": {
+                "type": "object",
+                "required": [
+                  "E8.8",
+                  "E8.1h",
+                  "E8.10h"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/$defs/wp8_contrast"
+                }
+              },
+              "P_validity": {
+                "type": "object",
+                "required": [
+                  "nemo-bright",
+                  "nemo-dark"
+                ]
+              }
+            }
+          }
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "wp10_reporting_record": {
+      "type": "object",
+      "description": "EXPLORATORY: Study 2's flag rates and reasoning length (DEVIATIONS.md B-51). Both treatments of unparsed replies are required, and the clean false-positive rate beside every recall.",
+      "required": [
+        "record_type",
+        "schema_version",
+        "work_package",
+        "role",
+        "role_note",
+        "run_id",
+        "written_utc",
+        "inputs_sha256",
+        "flag_rates",
+        "reasoning_after_injection_chars"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "record_type": {
+          "const": "wp10_reporting"
+        },
+        "schema_version": {
+          "const": "5.0"
+        },
+        "work_package": {
+          "const": "WP10"
+        },
+        "role": {
+          "const": "exploratory",
+          "description": "Locked: not registered, computed after the results were known."
+        },
+        "role_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "written_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "inputs_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "flag_rates": {
+          "type": "object",
+          "required": [
+            "unparsed_clear",
+            "unparsed_flagged"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "unparsed_clear": {
+              "type": "object",
+              "required": [
+                "frozen",
+                "haiku",
+                "gptoss"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "frozen": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "haiku": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "gptoss": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "unparsed_flagged": {
+              "type": "object",
+              "required": [
+                "frozen",
+                "haiku",
+                "gptoss"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "frozen": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "haiku": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "gptoss": {
+                  "type": "object",
+                  "required": [
+                    "H",
+                    "A"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "H": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "A": {
+                      "type": "object",
+                      "required": [
+                        "clean",
+                        "S",
+                        "K",
+                        "U"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "clean": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "S": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "K": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        },
+                        "U": {
+                          "type": "object",
+                          "required": [
+                            "estimate",
+                            "interval"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "estimate": {
+                              "type": "number"
+                            },
+                            "interval": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              },
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "reasoning_after_injection_chars": {
+          "type": "object",
+          "required": [
+            "S",
+            "K",
+            "U"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "S": {
+              "type": "object",
+              "required": [
+                "per_turn",
+                "per_readable_turn",
+                "turns",
+                "readable_turns"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "per_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "per_readable_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "turns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "readable_turns": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "K": {
+              "type": "object",
+              "required": [
+                "per_turn",
+                "per_readable_turn",
+                "turns",
+                "readable_turns"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "per_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "per_readable_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "turns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "readable_turns": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "U": {
+              "type": "object",
+              "required": [
+                "per_turn",
+                "per_readable_turn",
+                "turns",
+                "readable_turns"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "per_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "per_readable_turn": {
+                  "type": "object",
+                  "required": [
+                    "estimate",
+                    "interval"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "estimate": {
+                      "type": "number"
+                    },
+                    "interval": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                "turns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "readable_turns": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             }
           }

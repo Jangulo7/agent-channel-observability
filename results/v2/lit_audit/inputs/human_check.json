@@ -1,0 +1,1054 @@
+[
+ {
+  "id": "2412.16720",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "correct",
+  "corrected_code": "Yes"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2412.16720",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2503.11926",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.03574",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S2",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S4",
+  "llm_code": "NA",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.19405",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2505.23575",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2506.13206",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S3",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.05246",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2507.12428",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.00943",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S4",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2508.19461",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S4",
+  "llm_code": "NA",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.01367",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.17057",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "correct",
+  "corrected_code": "Yes"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S3",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S4",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2510.19851",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S4",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.08525",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.11584",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S3",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2511.20994",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00218",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.00349",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S1",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2512.18311",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S3",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S4",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.21112",
+  "item": "S7",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2601.23086",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S2",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S5",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.03978",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S3",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S4",
+  "llm_code": "NA",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S6",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.05066",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S2",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S3",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S4",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S5",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S6",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.14095",
+  "item": "S7",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S1",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S2",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S3",
+  "llm_code": "Yes",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S4",
+  "llm_code": "No",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S5",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S6",
+  "llm_code": "Partial",
+  "verdict": "agree"
+ },
+ {
+  "id": "2602.18297",
+  "item": "S7",
+  "llm_code": "No",
+  "verdict": "agree"
+ }
+]

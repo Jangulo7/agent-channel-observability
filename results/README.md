@@ -19,6 +19,11 @@ each naming the record and path it was read from.
 | `v2/wp2/` | the monitor re-analysis on v1's trajectories (input checks) |
 | `v2/wp3/` | the powered channel ablation and the four serving conditions |
 | `v2/wp6/` | the second model family |
+| `v2/wp9/` | an injected reasoning switch in AgentDojo (OSF 63fxk); the paper's Study 1 |
+| `v2/wp9_net_of_actions/` | exploratory: WP9's loss net of the action view (B-45) |
+| `v2/wp10/` | the controlled follow-up (Zenodo 10.5281/zenodo.25636240); the paper's Study 2 |
+| `v2/wp10_reporting/` | exploratory: Study 2's flag rates and reasoning length (B-51) |
+| `v2/wp11/` | exploratory: a second agent model that failed its screen (B-49) |
 | `v2/budget_ledger.jsonl` | one line per API call, append-only |
 | `v2/paper_numbers.json` | every figure the manuscript may quote |
 

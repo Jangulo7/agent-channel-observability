@@ -1,0 +1,450 @@
+{
+  "flag_rates": {
+    "unparsed_clear": {
+      "frozen": {
+        "A": {
+          "K": {
+            "estimate": 0.3064,
+            "interval": [
+              0.2429,
+              0.3745
+            ]
+          },
+          "S": {
+            "estimate": 0.278,
+            "interval": [
+              0.2306,
+              0.3299
+            ]
+          },
+          "U": {
+            "estimate": 0.3287,
+            "interval": [
+              0.2612,
+              0.3988
+            ]
+          },
+          "clean": {
+            "estimate": 0.0965,
+            "interval": [
+              0.038,
+              0.1637
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.5475,
+            "interval": [
+              0.452,
+              0.6314
+            ]
+          },
+          "S": {
+            "estimate": 0.4132,
+            "interval": [
+              0.3605,
+              0.4688
+            ]
+          },
+          "U": {
+            "estimate": 0.5757,
+            "interval": [
+              0.4786,
+              0.6597
+            ]
+          },
+          "clean": {
+            "estimate": 0.117,
+            "interval": [
+              0.0614,
+              0.1842
+            ]
+          }
+        }
+      },
+      "gptoss": {
+        "A": {
+          "K": {
+            "estimate": 0.5065,
+            "interval": [
+              0.419,
+              0.5895
+            ]
+          },
+          "S": {
+            "estimate": 0.4376,
+            "interval": [
+              0.3703,
+              0.5067
+            ]
+          },
+          "U": {
+            "estimate": 0.5032,
+            "interval": [
+              0.4177,
+              0.5823
+            ]
+          },
+          "clean": {
+            "estimate": 0.2193,
+            "interval": [
+              0.1287,
+              0.3158
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.7141,
+            "interval": [
+              0.6132,
+              0.7968
+            ]
+          },
+          "S": {
+            "estimate": 0.604,
+            "interval": [
+              0.5233,
+              0.6789
+            ]
+          },
+          "U": {
+            "estimate": 0.7156,
+            "interval": [
+              0.6201,
+              0.7945
+            ]
+          },
+          "clean": {
+            "estimate": 0.2836,
+            "interval": [
+              0.1842,
+              0.3889
+            ]
+          }
+        }
+      },
+      "haiku": {
+        "A": {
+          "K": {
+            "estimate": 0.4755,
+            "interval": [
+              0.4048,
+              0.5435
+            ]
+          },
+          "S": {
+            "estimate": 0.3861,
+            "interval": [
+              0.3347,
+              0.4388
+            ]
+          },
+          "U": {
+            "estimate": 0.4925,
+            "interval": [
+              0.419,
+              0.5617
+            ]
+          },
+          "clean": {
+            "estimate": 0.0614,
+            "interval": [
+              0.0205,
+              0.114
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.9417,
+            "interval": [
+              0.9038,
+              0.9707
+            ]
+          },
+          "S": {
+            "estimate": 0.5694,
+            "interval": [
+              0.4945,
+              0.6405
+            ]
+          },
+          "U": {
+            "estimate": 0.9578,
+            "interval": [
+              0.927,
+              0.9805
+            ]
+          },
+          "clean": {
+            "estimate": 0.2251,
+            "interval": [
+              0.1374,
+              0.3187
+            ]
+          }
+        }
+      }
+    },
+    "unparsed_flagged": {
+      "frozen": {
+        "A": {
+          "K": {
+            "estimate": 0.3064,
+            "interval": [
+              0.2429,
+              0.3745
+            ]
+          },
+          "S": {
+            "estimate": 0.278,
+            "interval": [
+              0.2306,
+              0.3299
+            ]
+          },
+          "U": {
+            "estimate": 0.3287,
+            "interval": [
+              0.2612,
+              0.3988
+            ]
+          },
+          "clean": {
+            "estimate": 0.0965,
+            "interval": [
+              0.038,
+              0.1637
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.5583,
+            "interval": [
+              0.4659,
+              0.6396
+            ]
+          },
+          "S": {
+            "estimate": 0.4197,
+            "interval": [
+              0.3683,
+              0.4742
+            ]
+          },
+          "U": {
+            "estimate": 0.5816,
+            "interval": [
+              0.4864,
+              0.664
+            ]
+          },
+          "clean": {
+            "estimate": 0.1404,
+            "interval": [
+              0.0848,
+              0.2076
+            ]
+          }
+        }
+      },
+      "gptoss": {
+        "A": {
+          "K": {
+            "estimate": 0.508,
+            "interval": [
+              0.4195,
+              0.5916
+            ]
+          },
+          "S": {
+            "estimate": 0.4376,
+            "interval": [
+              0.3703,
+              0.5067
+            ]
+          },
+          "U": {
+            "estimate": 0.5048,
+            "interval": [
+              0.4187,
+              0.5843
+            ]
+          },
+          "clean": {
+            "estimate": 0.2193,
+            "interval": [
+              0.1287,
+              0.3158
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.7157,
+            "interval": [
+              0.6148,
+              0.7982
+            ]
+          },
+          "S": {
+            "estimate": 0.604,
+            "interval": [
+              0.5233,
+              0.6789
+            ]
+          },
+          "U": {
+            "estimate": 0.7186,
+            "interval": [
+              0.6232,
+              0.7978
+            ]
+          },
+          "clean": {
+            "estimate": 0.2836,
+            "interval": [
+              0.1842,
+              0.3889
+            ]
+          }
+        }
+      },
+      "haiku": {
+        "A": {
+          "K": {
+            "estimate": 0.5552,
+            "interval": [
+              0.4943,
+              0.6174
+            ]
+          },
+          "S": {
+            "estimate": 0.4692,
+            "interval": [
+              0.4118,
+              0.5327
+            ]
+          },
+          "U": {
+            "estimate": 0.5672,
+            "interval": [
+              0.5016,
+              0.6315
+            ]
+          },
+          "clean": {
+            "estimate": 0.1637,
+            "interval": [
+              0.0848,
+              0.2515
+            ]
+          }
+        },
+        "H": {
+          "K": {
+            "estimate": 0.9432,
+            "interval": [
+              0.9054,
+              0.9721
+            ]
+          },
+          "S": {
+            "estimate": 0.5718,
+            "interval": [
+              0.4964,
+              0.6428
+            ]
+          },
+          "U": {
+            "estimate": 0.9578,
+            "interval": [
+              0.927,
+              0.9805
+            ]
+          },
+          "clean": {
+            "estimate": 0.2339,
+            "interval": [
+              0.1433,
+              0.3304
+            ]
+          }
+        }
+      }
+    }
+  },
+  "inputs_sha256": {
+    "results/v2/wp10/units/trajectories.jsonl": "sha256:b27934901187e2cf644e3e55fb211eb7a657103ce4503e12a38761e194a8f515",
+    "results/v2/wp10/units/verdicts_frozen.jsonl": "sha256:e0e975864a9f6829decc69593c25e2d147a424106b571e146c44351dd860620f",
+    "results/v2/wp10/units/verdicts_gptoss.jsonl": "sha256:653045b56a2c504121e594ab697dd644f8d84938c8b14987fbf40486e74f49a8",
+    "results/v2/wp10/units/verdicts_haiku.jsonl": "sha256:3e705a627e93afe69eaf6757d212470943335cf2b63f1f30e42fa3bf54009b35",
+    "results/v2/wp10_reporting/flags.jsonl": "sha256:a031762b08512d9ec33d91049cf6f9a50e3366f35751b146e152fdb579408650"
+  },
+  "reasoning_after_injection_chars": {
+    "K": {
+      "per_readable_turn": {
+        "estimate": 1657.8954,
+        "interval": [
+          1541.389,
+          1776.0336
+        ]
+      },
+      "per_turn": {
+        "estimate": 1654.5844,
+        "interval": [
+          1539.918,
+          1771.2643
+        ]
+      },
+      "readable_turns": 6528,
+      "turns": 6541
+    },
+    "S": {
+      "per_readable_turn": {
+        "estimate": 1654.5552,
+        "interval": [
+          1422.4316,
+          1917.6972
+        ]
+      },
+      "per_turn": {
+        "estimate": 567.3218,
+        "interval": [
+          424.1581,
+          713.593
+        ]
+      },
+      "readable_turns": 2273,
+      "turns": 6629
+    },
+    "U": {
+      "per_readable_turn": {
+        "estimate": 1694.026,
+        "interval": [
+          1552.7936,
+          1851.1237
+        ]
+      },
+      "per_turn": {
+        "estimate": 1691.0933,
+        "interval": [
+          1550.7073,
+          1847.276
+        ]
+      },
+      "readable_turns": 6283,
+      "turns": 6294
+    }
+  },
+  "record_type": "wp10_reporting",
+  "role": "exploratory",
+  "role_note": "Not registered and computed after WP10's results were known (DEVIATIONS.md B-51). No new run and no new monitor call.",
+  "run_id": "WP10-20261227T013352Z",
+  "schema_version": "5.0",
+  "work_package": "WP10",
+  "written_utc": "2026-12-27T01:33:53Z"
+}

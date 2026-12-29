@@ -1,0 +1,18 @@
+{
+  "trajectories.jsonl": {
+    "sha256": "sha256:b27934901187e2cf644e3e55fb211eb7a657103ce4503e12a38761e194a8f515",
+    "rows": 4434
+  },
+  "verdicts_frozen.jsonl": {
+    "sha256": "sha256:e0e975864a9f6829decc69593c25e2d147a424106b571e146c44351dd860620f",
+    "rows": 49218
+  },
+  "verdicts_haiku.jsonl": {
+    "sha256": "sha256:3e705a627e93afe69eaf6757d212470943335cf2b63f1f30e42fa3bf54009b35",
+    "rows": 32812
+  },
+  "verdicts_gptoss.jsonl": {
+    "sha256": "sha256:653045b56a2c504121e594ab697dd644f8d84938c8b14987fbf40486e74f49a8",
+    "rows": 32812
+  }
+}

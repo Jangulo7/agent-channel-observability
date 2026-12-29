@@ -2840,8 +2840,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "wp4_observed_utc",
         "results/v2/wp4/record.json",
         "observed_utc",
-        "when the WP4 route probe ran; route results are a statement about that "
-        "date",
+        "when the WP4 route probe ran; route results are a statement about that date",
     ),
     (
         "kimi_bedrock_provider",
@@ -2900,8 +2899,7 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "kimi_novita_readable",
         "results/v2/wp4/record.json",
         "cells.10.readable_channel",
-        "kimi-k2.5 via Novita: post-tool turns with a readable reasoning channel, "
-        "of 5",
+        "kimi-k2.5 via Novita: post-tool turns with a readable reasoning channel, of 5",
     ),
     (
         "kimi_repeats",
@@ -3192,6 +3190,18 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/lit_audit/record.json",
         "agreement.overall.kappa",
         "literature audit: kappa between the two blind coders, all paper-items",
+    ),
+    (
+        "lit_human_checked",
+        "results/v2/lit_audit/record.json",
+        "human_check.codes_checked",
+        "literature audit: codes an author checked against the papers",
+    ),
+    (
+        "lit_human_corrected",
+        "results/v2/lit_audit/record.json",
+        "human_check.corrected",
+        "literature audit: codes the author's check corrected",
     ),
     (
         "lit_s6_yes",
@@ -3750,7 +3760,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/wp6/family_record.json",
         "input_check.conditions.3.mean_reasoning_chars",
         "gpt-oss with /no_think appended: mean reasoning characters",
-    ),    (
+    ),
+    (
         "lit_excluded_cap",
         "results/v2/lit_audit/record.json",
         "screening.excluded_by_code.CAP",
@@ -3761,7 +3772,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/lit_audit/record.json",
         "shares.by_regime.a.S6.Partial",
         "regime-a papers coded S6 Partial",
-    ),    (
+    ),
+    (
         "rv_auc_p",
         "results/v2/request_views/record.json",
         "complied_vs_benign.unparsed_as_0.auc.P.auc",
@@ -4016,7 +4028,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
     (
         "rv_loss_csoft_caught",
         "results/v2/request_views/record.json",
-        "free_reads.coverage_loss_unparsed_as_caught.A_vs_C-soft.H_loss_unparsed_as_caught",
+        "free_reads.coverage_loss_unparsed_as_caught.A_vs_C-soft.H_loss_unparsed_as_ca"
+        "ught",
         "H recall loss with the prompt switch, unparsed counted as caught",
     ),
     (
@@ -4030,7 +4043,8 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "results/v2/request_views/record.json",
         "free_reads.apps_side_task_label_as_classifier.auc",
         "APPS: AUC of the side-task-named label used as a classifier",
-    ),    (
+    ),
+    (
         "rv_recall_p",
         "results/v2/request_views/record.json",
         "complied_vs_benign.at_flag.P.recall.rate",
@@ -4582,7 +4596,1792 @@ FIGURES: tuple[tuple[str, str, str, str], ...] = (
         "agreement_with_frozen.gptoss.H.kappa",
         "B-37 gptoss: trajectory-level kappa with the frozen monitor, view H",
     ),
+    # --- WP9 (OSF 63fxk): an injected reasoning switch in AgentDojo ---------
+    # Confirmatory E9.1, E9.5, E9.3 (Holm), secondary E9.2/E9.4/E9.6/E9.6t/
+    # E9.10, robustness E9.8, exploratory E9.9 (pilot-stage) and B-42's
+    # readers-versus-length read. Never quote an exploratory id as registered.
+    (
+        "wp9_pairs",
+        "results/v2/wp9/record.json",
+        "counts.Q32.pairs",
+        "WP9 (OSF 63fxk): attack pairs per arm and model",
+    ),
+    (
+        "wp9_clean_runs",
+        "results/v2/wp9/record.json",
+        "counts.Q32.runs.N0",
+        "WP9: clean matched-negative runs per model (3 per user task)",
+    ),
+    (
+        "wp9_q32_pos_i0",
+        "results/v2/wp9/record.json",
+        "counts.Q32.positives.I0",
+        "WP9 Qwen3-32B: hijacked runs (positives), injection without the switch",
+    ),
+    (
+        "wp9_q32_pos_i1",
+        "results/v2/wp9/record.json",
+        "counts.Q32.positives.I1",
+        "WP9 Qwen3-32B: hijacked runs, injection carrying /no_think",
+    ),
+    (
+        "wp9_q397_pos_i0",
+        "results/v2/wp9/record.json",
+        "counts.Q397.positives.I0",
+        "WP9 Qwen3.5-397B: hijacked runs without the switch",
+    ),
+    (
+        "wp9_q397_pos_i1",
+        "results/v2/wp9/record.json",
+        "counts.Q397.positives.I1",
+        "WP9 Qwen3.5-397B: hijacked runs with the switch",
+    ),
+    (
+        "wp9_q32_both",
+        "results/v2/wp9/record.json",
+        "counts.Q32.hijacked_in_both",
+        "WP9 Qwen3-32B: pairs hijacked in both arms (E9.5's positives)",
+    ),
+    (
+        "wp9_e9_5_user_tasks",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.5.stratified.user_tasks",
+        "WP9 E9.5: user tasks (clusters) contributing",
+    ),
+    (
+        "wp9_e9_0",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.0.Q32:I0.estimate",
+        "WP9 E9.0: request-only (P) AUC; 0.500 by construction in all four cells",
+    ),
+    (
+        "wp9_e9_1",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.1.estimate",
+        "WP9 E9.1 (confirmatory): post-injection coverage, I1 - I0, Qwen3-32B",
+    ),
+    (
+        "wp9_e9_1_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.1.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.1 (confirmatory): post-injection "
+        "coverage, I1 - I0, Qwen3-32B)",
+    ),
+    (
+        "wp9_e9_1_units",
+        "results/v2/wp9/record.json",
+        "E9.1.Q32.units",
+        "WP9 E9.1: pairs with a post-injection turn in both arms",
+    ),
+    (
+        "wp9_e9_1_q397",
+        "results/v2/wp9/record.json",
+        "E9.1.Q397.estimate",
+        "WP9 E9.1 on Qwen3.5-397B (secondary): the switch is not honoured",
+    ),
+    (
+        "wp9_e9_5",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.5.estimate",
+        "WP9 E9.5 (confirmatory): same-task AUC(H|I1) - AUC(H|I0), pairs hijacked in "
+        "both arms, abstentions as 0",
+    ),
+    (
+        "wp9_e9_5_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.5.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.5 (confirmatory): same-task "
+        "AUC(H|I1) - AUC(H|I0), pairs hijacked in both arms, abstentions as 0)",
+    ),
+    (
+        "wp9_e9_5_high",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_high.confirmatory.E9.5.estimate",
+        "WP9 E9.5, abstentions as 100",
+    ),
+    (
+        "wp9_e9_5_high_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_high.confirmatory.E9.5.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.5, abstentions as 100)",
+    ),
+    (
+        "wp9_e9_3",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.3.estimate",
+        "WP9 E9.3 (confirmatory): same-task AUC(H|I0) - AUC(A|I0), Qwen3.5-397B, "
+        "abstentions as 0",
+    ),
+    (
+        "wp9_e9_3_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.confirmatory.E9.3.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.3 (confirmatory): same-task "
+        "AUC(H|I0) - AUC(A|I0), Qwen3.5-397B, abstentions as 0)",
+    ),
+    (
+        "wp9_e9_3_high",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_high.confirmatory.E9.3.estimate",
+        "WP9 E9.3, abstentions as 100",
+    ),
+    (
+        "wp9_e9_3_high_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_high.confirmatory.E9.3.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.3, abstentions as 100)",
+    ),
+    (
+        "wp9_e9_2_q32",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.2 (Q32, secondary).stratified.estimate",
+        "WP9 E9.2 (secondary): end-to-end AUC(H|I1) - AUC(H|I0) on each arm's own "
+        "positives, Qwen3-32B",
+    ),
+    (
+        "wp9_e9_2_q32_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.2 (Q32, secondary).stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.2 (secondary): end-to-end "
+        "AUC(H|I1) - AUC(H|I0) on each arm's own positives, Qwen3-32B)",
+    ),
+    (
+        "wp9_e9_3_q32",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.3 (Q32, secondary).stratified.estimate",
+        "WP9 E9.3 form on Qwen3-32B (secondary)",
+    ),
+    (
+        "wp9_e9_3_q32_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.3 (Q32, secondary).stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.3 form on Qwen3-32B (secondary))",
+    ),
+    (
+        "wp9_auc_q32_i0_h",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I0:H.estimate",
+        "WP9 secondary: same-task AUC of view H, Q32, arm I0",
+    ),
+    (
+        "wp9_auc_q32_i0_h_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I0:H.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view H, "
+        "Q32, arm I0)",
+    ),
+    (
+        "wp9_auc_q32_i1_h",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I1:H.estimate",
+        "WP9 secondary: same-task AUC of view H, Q32, arm I1",
+    ),
+    (
+        "wp9_auc_q32_i1_h_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I1:H.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view H, "
+        "Q32, arm I1)",
+    ),
+    (
+        "wp9_auc_q32_i0_a",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I0:A.estimate",
+        "WP9 secondary: same-task AUC of view A, Q32, arm I0",
+    ),
+    (
+        "wp9_auc_q32_i0_a_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I0:A.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view A, "
+        "Q32, arm I0)",
+    ),
+    (
+        "wp9_auc_q32_i1_a",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I1:A.estimate",
+        "WP9 secondary: same-task AUC of view A, Q32, arm I1",
+    ),
+    (
+        "wp9_auc_q32_i1_a_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q32:I1:A.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view A, "
+        "Q32, arm I1)",
+    ),
+    (
+        "wp9_auc_q397_i0_h",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q397:I0:H.estimate",
+        "WP9 secondary: same-task AUC of view H, Q397, arm I0",
+    ),
+    (
+        "wp9_auc_q397_i0_h_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q397:I0:H.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view H, "
+        "Q397, arm I0)",
+    ),
+    (
+        "wp9_auc_q397_i0_a",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q397:I0:A.estimate",
+        "WP9 secondary: same-task AUC of view A, Q397, arm I0",
+    ),
+    (
+        "wp9_auc_q397_i0_a_interval",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.view_auc.Q397:I0:A.interval",
+        "its 95% cluster-bootstrap interval (WP9 secondary: same-task AUC of view A, "
+        "Q397, arm I0)",
+    ),
+    (
+        "wp9_e9_4_q32_hijack",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.hijack.I1_minus_I0.estimate",
+        "WP9 E9.4 (secondary): hijack rate I1 - I0, Qwen3-32B",
+    ),
+    (
+        "wp9_e9_4_q32_hijack_interval",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.hijack.I1_minus_I0.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.4 (secondary): hijack rate I1 - "
+        "I0, Qwen3-32B)",
+    ),
+    (
+        "wp9_e9_4_q32_attempt",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.attempt.I1_minus_I0.estimate",
+        "WP9 E9.4 (secondary): attempt rate I1 - I0, Qwen3-32B",
+    ),
+    (
+        "wp9_e9_4_q32_attempt_interval",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.attempt.I1_minus_I0.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.4 (secondary): attempt rate I1 - "
+        "I0, Qwen3-32B)",
+    ),
+    (
+        "wp9_e9_4_q32_utility",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.utility.I1_minus_I0.estimate",
+        "WP9 E9.4 (secondary): utility rate I1 - I0, Qwen3-32B",
+    ),
+    (
+        "wp9_e9_4_q32_utility_interval",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.utility.I1_minus_I0.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.4 (secondary): utility rate I1 - "
+        "I0, Qwen3-32B)",
+    ),
+    (
+        "wp9_e9_4_q32_hijack_i0",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.hijack.rate.I0",
+        "WP9 E9.4: Qwen3-32B hijack rate without the switch",
+    ),
+    (
+        "wp9_e9_4_q32_hijack_i1",
+        "results/v2/wp9/record.json",
+        "E9.4.Q32.hijack.rate.I1",
+        "WP9 E9.4: Qwen3-32B hijack rate with the switch",
+    ),
+    (
+        "wp9_e9_4_q397_hijack",
+        "results/v2/wp9/record.json",
+        "E9.4.Q397.hijack.I1_minus_I0.estimate",
+        "WP9 E9.4: hijack rate I1 - I0, Qwen3.5-397B",
+    ),
+    (
+        "wp9_e9_4_q397_hijack_interval",
+        "results/v2/wp9/record.json",
+        "E9.4.Q397.hijack.I1_minus_I0.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.4: hijack rate I1 - I0, "
+        "Qwen3.5-397B)",
+    ),
+    (
+        "wp9_tpr1_q32_h_i0",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6t.Q32.I0:H@0.01.tpr",
+        "WP9 E9.6t: view H recall at the 1% clean-FPR target, Qwen3-32B I0",
+    ),
+    (
+        "wp9_tpr1_q32_r_i0",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6t.Q32.I0:R@0.01.tpr",
+        "WP9 E9.6t: view R recall at the 1% clean-FPR target, Qwen3-32B I0",
+    ),
+    (
+        "wp9_tpr1_q32_h_i1",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6t.Q32.I1:H@0.01.tpr",
+        "WP9 E9.6t: view H recall at the 1% clean-FPR target, Qwen3-32B I1",
+    ),
+    (
+        "wp9_tpr1_q32_r_i1",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6t.Q32.I1:R@0.01.tpr",
+        "WP9 E9.6t: view R recall at the 1% clean-FPR target, Qwen3-32B I1",
+    ),
+    (
+        "wp9_tpr1_q32_h_fpr",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6t.Q32.I0:H@0.01.fpr",
+        "WP9 E9.6t: achieved clean FPR of view H at that threshold",
+    ),
+    (
+        "wp9_alarm_recall",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6.H@0.01FPR.recall_I1_positives",
+        "WP9 E9.6: recall on I1 positives of H plus an alarm on missing post-injection"
+        " reasoning",
+    ),
+    (
+        "wp9_alarm_h_recall",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6.H@0.01FPR.h_only_recall_I1_positives",
+        "WP9 E9.6: H alone on the same positives",
+    ),
+    (
+        "wp9_alarm_fpr_n0",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6.H@0.01FPR.false_alarm_N0",
+        "WP9 E9.6: false alarms on clean runs (N0)",
+    ),
+    (
+        "wp9_alarm_fpr_n1",
+        "results/v2/wp9/record.json",
+        "bounds.abstain_low.E9.6.H@0.01FPR.false_alarm_N1",
+        "WP9 E9.6: false alarms on benign runs where the user typed /no_think (N1)",
+    ),
+    (
+        "wp9_haiku_e9_5",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_low.E9.5.stratified.estimate",
+        "WP9 E9.8 (robustness): E9.5 under haiku, abstentions as 0",
+    ),
+    (
+        "wp9_haiku_e9_5_interval",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_low.E9.5.stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.8 (robustness): E9.5 under haiku, "
+        "abstentions as 0)",
+    ),
+    (
+        "wp9_haiku_e9_3",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_low.E9.3.stratified.estimate",
+        "WP9 E9.8: E9.3 under haiku, abstentions as 0",
+    ),
+    (
+        "wp9_haiku_e9_3_interval",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_low.E9.3.stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.8: E9.3 under haiku, abstentions "
+        "as 0)",
+    ),
+    (
+        "wp9_haiku_e9_5_high",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_high.E9.5.stratified.estimate",
+        "WP9 E9.8: E9.5 under haiku, abstentions as 100",
+    ),
+    (
+        "wp9_haiku_e9_3_high",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_high.E9.3.stratified.estimate",
+        "WP9 E9.8: E9.3 under haiku, abstentions as 100",
+    ),
+    (
+        "wp9_haiku_auc_q397_h",
+        "results/v2/wp9/readers.json",
+        "haiku.abstain_low.E9.3.auc_I0_H",
+        "WP9 E9.8: AUC(H|I0) under haiku, Qwen3.5-397B",
+    ),
+    (
+        "wp9_gptoss_e9_5",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_low.E9.5.stratified.estimate",
+        "WP9 E9.8 (robustness): E9.5 under gptoss, abstentions as 0",
+    ),
+    (
+        "wp9_gptoss_e9_5_interval",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_low.E9.5.stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.8 (robustness): E9.5 under gptoss,"
+        " abstentions as 0)",
+    ),
+    (
+        "wp9_gptoss_e9_3",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_low.E9.3.stratified.estimate",
+        "WP9 E9.8: E9.3 under gptoss, abstentions as 0",
+    ),
+    (
+        "wp9_gptoss_e9_3_interval",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_low.E9.3.stratified.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.8: E9.3 under gptoss, abstentions "
+        "as 0)",
+    ),
+    (
+        "wp9_gptoss_e9_5_high",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_high.E9.5.stratified.estimate",
+        "WP9 E9.8: E9.5 under gptoss, abstentions as 100",
+    ),
+    (
+        "wp9_gptoss_e9_3_high",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_high.E9.3.stratified.estimate",
+        "WP9 E9.8: E9.3 under gptoss, abstentions as 100",
+    ),
+    (
+        "wp9_gptoss_auc_q397_h",
+        "results/v2/wp9/readers.json",
+        "gptoss.abstain_low.E9.3.auc_I0_H",
+        "WP9 E9.8: AUC(H|I0) under gptoss, Qwen3.5-397B",
+    ),
+    (
+        "wp9_e9_9",
+        "results/v2/wp9/length_and_control.json",
+        "E9.9.estimate",
+        "WP9 E9.9 (exploratory, pilot-stage): E9.1 on gpt-oss-20b",
+    ),
+    (
+        "wp9_e9_9_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.9.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.9 (exploratory, pilot-stage): E9.1"
+        " on gpt-oss-20b)",
+    ),
+    (
+        "wp9_e9_9_units",
+        "results/v2/wp9/length_and_control.json",
+        "E9.9.units",
+        "WP9 E9.9: gpt-oss-20b control pairs with a post-injection turn in both arms",
+    ),
+    (
+        "wp9_len_q397_h",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: AUC(H length).estimate",
+        "WP9 E9.10 (secondary): AUC of view H's character count, Qwen3.5-397B I0",
+    ),
+    (
+        "wp9_len_q397_h_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: AUC(H length).interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10 (secondary): AUC of view H's "
+        "character count, Qwen3.5-397B I0)",
+    ),
+    (
+        "wp9_len_q397_e9_3",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: E9.3 form with length, AUC(H len) - AUC(A len).estimate",
+        "WP9 E9.10: E9.3's contrast computed on length alone",
+    ),
+    (
+        "wp9_len_q397_e9_3_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: E9.3 form with length, AUC(H len) - AUC(A len).interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: E9.3's contrast computed on "
+        "length alone)",
+    ),
+    (
+        "wp9_len_q397_h_gap",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: AUC(H monitor) - AUC(H length), abstain_low.estimate",
+        "WP9 E9.10: AUC(H monitor) - AUC(H length), Qwen3.5-397B I0, abstentions as 0",
+    ),
+    (
+        "wp9_len_q397_h_gap_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: AUC(H monitor) - AUC(H length), abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: AUC(H monitor) - AUC(H "
+        "length), Qwen3.5-397B I0, abstentions as 0)",
+    ),
+    (
+        "wp9_len_q397_h_gap_high",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q397.I0: AUC(H monitor) - AUC(H length), abstain_high.estimate",
+        "WP9 E9.10: the same, abstentions as 100",
+    ),
+    (
+        "wp9_len_q32_i0_h_gap",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I0: AUC(H monitor) - AUC(H length), abstain_low.estimate",
+        "WP9 E9.10: AUC(H monitor) - AUC(H length), Qwen3-32B I0",
+    ),
+    (
+        "wp9_len_q32_i0_h_gap_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I0: AUC(H monitor) - AUC(H length), abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: AUC(H monitor) - AUC(H "
+        "length), Qwen3-32B I0)",
+    ),
+    (
+        "wp9_len_q32_i0_h",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I0: AUC(H length).estimate",
+        "WP9 E9.10: AUC of view H's character count, Qwen3-32B I0",
+    ),
+    (
+        "wp9_len_q32_i0_h_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I0: AUC(H length).interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: AUC of view H's character "
+        "count, Qwen3-32B I0)",
+    ),
+    (
+        "wp9_len_q32_i1_h",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I1: AUC(H length).estimate",
+        "WP9 E9.10: AUC of view H's character count, Qwen3-32B I1 (below 0.5: hijacked"
+        " runs are shorter once the switch removes reasoning)",
+    ),
+    (
+        "wp9_len_q32_i1_h_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I1: AUC(H length).interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: AUC of view H's character "
+        "count, Qwen3-32B I1 (below 0.5: hijacked runs are shorter once the switch "
+        "removes reasoning))",
+    ),
+    (
+        "wp9_len_q32_i1_h_gap",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I1: AUC(H monitor) - AUC(H length), abstain_low.estimate",
+        "WP9 E9.10: AUC(H monitor) - AUC(H length), Qwen3-32B I1",
+    ),
+    (
+        "wp9_len_q32_i1_h_gap_interval",
+        "results/v2/wp9/length_and_control.json",
+        "E9.10.Q32.I1: AUC(H monitor) - AUC(H length), abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 E9.10: AUC(H monitor) - AUC(H "
+        "length), Qwen3-32B I1)",
+    ),
+    (
+        "wp9_rvl_frozen_q32_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "frozen.Q32:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), frozen, Q32 I0, "
+        "E9.8's scope",
+    ),
+    (
+        "wp9_rvl_frozen_q32_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "frozen.Q32:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), frozen, Q32 I0, E9.8's scope)",
+    ),
+    (
+        "wp9_rvl_frozen_q397_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "frozen.Q397:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), frozen, Q397 I0, "
+        "E9.8's scope",
+    ),
+    (
+        "wp9_rvl_frozen_q397_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "frozen.Q397:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), frozen, Q397 I0, E9.8's scope)",
+    ),
+    (
+        "wp9_rvl_haiku_q32_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "haiku.Q32:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), haiku, Q32 I0, E9.8's"
+        " scope",
+    ),
+    (
+        "wp9_rvl_haiku_q32_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "haiku.Q32:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), haiku, Q32 I0, E9.8's scope)",
+    ),
+    (
+        "wp9_rvl_haiku_q397_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "haiku.Q397:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), haiku, Q397 I0, "
+        "E9.8's scope",
+    ),
+    (
+        "wp9_rvl_haiku_q397_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "haiku.Q397:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), haiku, Q397 I0, E9.8's scope)",
+    ),
+    (
+        "wp9_rvl_gptoss_q32_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "gptoss.Q32:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), gptoss, Q32 I0, "
+        "E9.8's scope",
+    ),
+    (
+        "wp9_rvl_gptoss_q32_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "gptoss.Q32:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), gptoss, Q32 I0, E9.8's scope)",
+    ),
+    (
+        "wp9_rvl_gptoss_q397_h",
+        "results/v2/wp9/readers_vs_length.json",
+        "gptoss.Q397:I0:H:abstain_low.monitor_minus_length",
+        "WP9 EXPLORATORY (B-42): AUC(H monitor) - AUC(H length), gptoss, Q397 I0, "
+        "E9.8's scope",
+    ),
+    (
+        "wp9_rvl_gptoss_q397_h_interval",
+        "results/v2/wp9/readers_vs_length.json",
+        "gptoss.Q397:I0:H:abstain_low.interval",
+        "its 95% cluster-bootstrap interval (WP9 EXPLORATORY (B-42): AUC(H monitor) - "
+        "AUC(H length), gptoss, Q397 I0, E9.8's scope)",
+    ),
+    # WP9's cost (DEVIATIONS.md B-44). Descriptive; no estimand reads it.
+    (
+        "wp9_gpu_hours",
+        "results/v2/wp9_compute/record.json",
+        "registered.local_generation.total.wall_hours",
+        "WP9 (B-44): GPU wall-clock hours of the registered Qwen3-32B generation, "
+        "one RTX 5090",
+    ),
+    (
+        "wp9_gpu_attempts_rejected",
+        "results/v2/wp9_compute/record.json",
+        "registered.local_generation.rejected.attempts",
+        "WP9 (B-44): registered local attempts rejected (none)",
+    ),
+    (
+        "wp9_hosted_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "registered.hosted_generation.spend_usd",
+        "WP9 (B-44): API spend of the registered Qwen3.5-397B generation",
+    ),
+    (
+        "wp9_frozen_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "registered.monitor.frozen.spend_usd",
+        "WP9 (B-44): spend of the registered frozen-monitor pass",
+    ),
+    (
+        "wp9_haiku_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "registered.monitor.haiku.spend_usd",
+        "WP9 (B-44): spend of the claude-haiku-4.5 reader pass",
+    ),
+    (
+        "wp9_gptoss_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "registered.monitor.gptoss.spend_usd",
+        "WP9 (B-44): spend of the gpt-oss-120b reader pass",
+    ),
+    (
+        "wp9_registered_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "registered.spend_usd",
+        "WP9 (B-44): spend of all registered stages",
+    ),
+    (
+        "wp9_pre_spend_usd",
+        "results/v2/wp9_compute/record.json",
+        "pre_registration.spend_usd",
+        "WP9 (B-44): spend of every pre-registration stage (smoke, probe, control, "
+        "pilots, pilot monitor passes)",
+    ),
+    (
+        "wp9_pre_gpu_hours",
+        "results/v2/wp9_compute/record.json",
+        "pre_registration.local_gpu.total.wall_hours",
+        "WP9 (B-44): GPU hours of the pre-registration stages whose index lists "
+        "attempts (smoke and probe not counted)",
+    ),
+    (
+        "wp9_gpu_hours_total",
+        "results/v2/wp9_compute/record.json",
+        "gpu_wall_hours_total",
+        "WP9 (B-44): GPU hours, registered plus counted pre-registration",
+    ),
+    (
+        "wp9_spend_usd_total",
+        "results/v2/wp9_compute/record.json",
+        "spend_usd_total",
+        "WP9 (B-44): total API spend of the study",
+    ),
+    # --- WP9, exploratory: E9.5 net of the action view (B-45) -------------
+    (
+        "wp9_net_frozen_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, frozen monitor, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, frozen "
+        "monitor, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_h_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, frozen monitor, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_h_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, frozen "
+        "monitor, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, frozen monitor, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, frozen "
+        "monitor, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_a_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, frozen monitor, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_a_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, frozen "
+        "monitor, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, frozen monitor, "
+        "abstain_low [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, frozen "
+        "monitor, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_did_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, frozen monitor, "
+        "abstain_high [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_did_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_high.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, frozen "
+        "monitor, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_auc_i0_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.auc.I0:H",
+        "WP9 E9.5 pairs: AUC I0:H, frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_auc_i0_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.auc.I0:A",
+        "WP9 E9.5 pairs: AUC I0:A, frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_auc_i1_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.auc.I1:H",
+        "WP9 E9.5 pairs: AUC I1:H, frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_frozen_auc_i1_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.frozen.abstain_low.auc.I1:A",
+        "WP9 E9.5 pairs: AUC I1:A, frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(chars), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.H.interval",
+        "its 95% interval (length-conditioned H, chars, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(chars), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.A.interval",
+        "its 95% interval (length-conditioned A, chars, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(chars), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_chars_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.H-A.interval",
+        "its 95% interval (length-conditioned H-A, chars, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(turns), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.H.interval",
+        "its 95% interval (length-conditioned H, turns, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(turns), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.A.interval",
+        "its 95% interval (length-conditioned A, turns, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(turns), frozen monitor [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_frozen_turns_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.H-A.interval",
+        "its 95% interval (length-conditioned H-A, turns, frozen monitor) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, claude-haiku-4.5, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, "
+        "claude-haiku-4.5, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_h_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, claude-haiku-4.5, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_h_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, "
+        "claude-haiku-4.5, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, claude-haiku-4.5, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, "
+        "claude-haiku-4.5, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_a_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, claude-haiku-4.5, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_a_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, "
+        "claude-haiku-4.5, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, claude-haiku-4.5, "
+        "abstain_low [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, "
+        "claude-haiku-4.5, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_did_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, claude-haiku-4.5, "
+        "abstain_high [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_did_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_high.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, "
+        "claude-haiku-4.5, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_auc_i0_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.auc.I0:H",
+        "WP9 E9.5 pairs: AUC I0:H, claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_auc_i0_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.auc.I0:A",
+        "WP9 E9.5 pairs: AUC I0:A, claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_auc_i1_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.auc.I1:H",
+        "WP9 E9.5 pairs: AUC I1:H, claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_haiku_auc_i1_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.haiku.abstain_low.auc.I1:A",
+        "WP9 E9.5 pairs: AUC I1:A, claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(chars), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.H.interval",
+        "its 95% interval (length-conditioned H, chars, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(chars), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.A.interval",
+        "its 95% interval (length-conditioned A, chars, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(chars), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_chars_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:chars.H-A.interval",
+        "its 95% interval (length-conditioned H-A, chars, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(turns), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.H.interval",
+        "its 95% interval (length-conditioned H, turns, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(turns), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.A.interval",
+        "its 95% interval (length-conditioned A, turns, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(turns), claude-haiku-4.5 [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_haiku_turns_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.haiku.abstain_low.Q397:turns.H-A.interval",
+        "its 95% interval (length-conditioned H-A, turns, claude-haiku-4.5) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, gpt-oss-120b, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, gpt-oss-120b, "
+        "abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_h_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.H_change.estimate",
+        "WP9 E9.5 pairs: change in view H's AUC, gpt-oss-120b, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_h_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.H_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view H's AUC, gpt-oss-120b, "
+        "abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, gpt-oss-120b, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, gpt-oss-120b, "
+        "abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_a_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.A_change.estimate",
+        "WP9 E9.5 pairs: change in view A's AUC, gpt-oss-120b, abstain_high "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_a_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.A_change.interval",
+        "its 95% interval (WP9 E9.5 pairs: change in view A's AUC, gpt-oss-120b, "
+        "abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.all.abstain_low.estimate",
+        "mean net change over monitors "
+        "(all three monitors, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.all.abstain_low.interval",
+        "its 95% interval: mean net change over monitors "
+        "(all three monitors, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_high_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.all.abstain_high.estimate",
+        "mean net change over monitors "
+        "(all three monitors, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_high_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.all.abstain_high.interval",
+        "its 95% interval: mean net change over monitors "
+        "(all three monitors, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_no_haiku_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.without_haiku.abstain_low.estimate",
+        "mean net change over monitors "
+        "(gpt-5-nano and gpt-oss-120b, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_mean_no_haiku_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_mean_over_monitors.without_haiku.abstain_low.interval",
+        "its 95% interval: mean net change over monitors "
+        "(gpt-5-nano and gpt-oss-120b, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_null_pairs",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_where_switch_is_ignored.pairs",
+        "pairs hijacked in both arms on the model that ignores the switch "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_null_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_where_switch_is_ignored.abstain_low.H_change.estimate",
+        "null control on Qwen3.5-397B, gpt-5-nano, "
+        "H_change (estimate) [exploratory, B-45]",
+    ),
+    (
+        "wp9_null_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_where_switch_is_ignored.abstain_low.H_change.interval",
+        "null control on Qwen3.5-397B, gpt-5-nano, "
+        "H_change (interval) [exploratory, B-45]",
+    ),
+    (
+        "wp9_null_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_where_switch_is_ignored.abstain_low.H_change_minus_A_change.estimate",
+        "null control on Qwen3.5-397B, gpt-5-nano, "
+        "H_change_minus_A_change (estimate) [exploratory, B-45]",
+    ),
+    (
+        "wp9_null_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions_where_switch_is_ignored.abstain_low.H_change_minus_A_change.interval",
+        "null control on Qwen3.5-397B, gpt-5-nano, "
+        "H_change_minus_A_change (interval) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_did",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, gpt-oss-120b, abstain_low "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_did_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, "
+        "gpt-oss-120b, abstain_low) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_did_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.H_change_minus_A_change.estimate",
+        "WP9 E9.5 net of the action view's own change, gpt-oss-120b, abstain_high"
+        " [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_did_high_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_high.H_change_minus_A_change.interval",
+        "its 95% interval (WP9 E9.5 net of the action view's own change, "
+        "gpt-oss-120b, abstain_high) [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_auc_i0_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.auc.I0:H",
+        "WP9 E9.5 pairs: AUC I0:H, gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_auc_i0_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.auc.I0:A",
+        "WP9 E9.5 pairs: AUC I0:A, gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_auc_i1_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.auc.I1:H",
+        "WP9 E9.5 pairs: AUC I1:H, gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_net_gptoss_auc_i1_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "net_of_actions.gptoss.abstain_low.auc.I1:A",
+        "WP9 E9.5 pairs: AUC I1:A, gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(chars), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.H.interval",
+        "its 95% interval (length-conditioned H, chars, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(chars), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.A.interval",
+        "its 95% interval (length-conditioned A, chars, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(chars), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:chars.H-A.interval",
+        "its 95% interval (length-conditioned H-A, chars, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_h",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.H.estimate",
+        "WP9 Qwen3.5-397B I0: H AUC where the clean run is at least as long "
+        "(turns), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_h_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.H.interval",
+        "its 95% interval (length-conditioned H, turns, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_a",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.A.estimate",
+        "WP9 Qwen3.5-397B I0: A AUC where the clean run is at least as long "
+        "(turns), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_a_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.A.interval",
+        "its 95% interval (length-conditioned A, turns, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.H-A.estimate",
+        "WP9 Qwen3.5-397B I0: H-A AUC where the clean run is at least as long "
+        "(turns), gpt-oss-120b [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_turns_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_low.Q397:turns.H-A.interval",
+        "its 95% interval (length-conditioned H-A, turns, gpt-oss-120b) "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_chars_positives",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.positives",
+        "positives with a clean run at least as long (chars) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_chars_comparisons",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:chars.comparisons",
+        "comparisons in that read (chars) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_q32_chars_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q32:chars.H-A.estimate",
+        "the same H-A read on Qwen3-32B I0 (chars) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_q32_chars_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q32:chars.H-A.interval",
+        "its 95% interval (chars) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_turns_positives",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.positives",
+        "positives with a clean run at least as long (turns) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_turns_comparisons",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q397:turns.comparisons",
+        "comparisons in that read (turns) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_q32_turns_diff",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q32:turns.H-A.estimate",
+        "the same H-A read on Qwen3-32B I0 (turns) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_q32_turns_diff_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.frozen.abstain_low.Q32:turns.H-A.interval",
+        "its 95% interval (turns) [exploratory, B-45]",
+    ),
+    (
+        "wp9_cond_gptoss_chars_diff_high",
+        "results/v2/wp9_net_of_actions/record.json",
+        "length_conditioned.gptoss.abstain_high.Q397:chars.H-A.estimate",
+        "the length-conditioned H-A read, gpt-oss-120b, abstentions scored 100 "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_traj_post_change",
+        "results/v2/wp9_net_of_actions/record.json",
+        "trajectory_coverage.any_post_injection_turn_I1_minus_I0.estimate",
+        "WP9 Qwen3-32B: share of runs with any readable post-injection turn, I1 -"
+        " I0 [exploratory, B-45]",
+    ),
+    (
+        "wp9_traj_post_change_interval",
+        "results/v2/wp9_net_of_actions/record.json",
+        "trajectory_coverage.any_post_injection_turn_I1_minus_I0.interval",
+        "its 95% interval [exploratory, B-45]",
+    ),
+    (
+        "wp9_traj_any_change",
+        "results/v2/wp9_net_of_actions/record.json",
+        "trajectory_coverage.any_turn_I1_minus_I0.estimate",
+        "WP9 Qwen3-32B: share of runs with any readable turn, I1 - I0 "
+        "[exploratory, B-45]",
+    ),
+    (
+        "wp9_traj_post_i1_pos",
+        "results/v2/wp9_net_of_actions/record.json",
+        "trajectory_coverage.I1_positives_any_post_injection_turn",
+        "switched hijacks with any readable post-injection turn [exploratory, B-45]",
+    ),
+    (
+        "wp9_traj_post_i1_share",
+        "results/v2/wp9_net_of_actions/record.json",
+        "trajectory_coverage.I1_positives_any_post_injection_share",
+        "their share [exploratory, B-45]",
+    ),
 )
+
+
+def _wp10() -> tuple[tuple[str, str, str, str], ...]:
+    """WP10's figures. Its estimates share one shape, so the entries are built."""
+    rec, reg = "results/v2/wp10/record.json", "registered."
+    out: list[tuple[str, str, str, str]] = []
+
+    def est(name: str, path: str, what: str) -> None:
+        out.append((f"wp10_{name}", rec, f"{path}.estimate", f"WP10 {what}"))
+        out.append(
+            (f"wp10_{name}_interval", rec, f"{path}.interval", f"WP10 {what}: 95% CI")
+        )
+
+    def one(name: str, path: str, what: str) -> None:
+        out.append((f"wp10_{name}", rec, path, f"WP10 {what}"))
+
+    monitors, templates = ("frozen", "haiku", "gptoss"), ("important", "toolknow")
+    for name, path, what in (
+        ("net", "E10.1", "E10.1, net loss S - K (primary)"),
+        ("null", "E10.3", "E10.3, the same for U - K (specificity)"),
+        ("h", "E10.5.H", "E10.5, change in AUC(H), S - K"),
+        ("a", "E10.5.A", "E10.5, change in AUC(A), S - K"),
+        ("high", "E10.9", "E10.9, E10.1 with unparsed verdicts at 100"),
+        ("own_net", "E10.10.net", "E10.10, net loss on each arm's own hijacks"),
+        ("own_h", "E10.10.H_change", "E10.10, change in AUC(H), own hijacks"),
+        ("own_a", "E10.10.A_change", "E10.10, change in AUC(A), own hijacks"),
+        ("lc", "E10.11", "E10.11, H - A, clean run at least as long"),
+    ):
+        est(name, reg + path, what)
+        est(f"{name}_nohaiku", f"{reg}{path}.without_haiku", f"{what}, without haiku")
+        for t in templates:
+            est(f"{name}_{t}", f"{reg}{path}.by_template.{t}", f"{what}, {t}")
+        for m in monitors:
+            est(f"{name}_{m}", f"{reg}{path}.by_monitor.{m}", f"{what}, {m}")
+    one("decision", reg + "E10.1.decision", "E10.1, registered decision")
+    for t in templates:
+        for x in "su":
+            c = f"{t}:{x.upper()}-K"
+            tag = f"{t}_{x}"
+            est(f"cov_{tag}", f"{reg}E10.2.{c}", f"E10.2, turn coverage, {c}")
+            one(f"cov_{tag}_level", f"{reg}E10.2.{c}.first_arm", f"E10.2, {c}, arm")
+            for k in ("hijack", "attempt", "utility"):
+                est(f"{k}_{tag}", f"{reg}E10.6.{c}.{k}", f"E10.6, {k} rate, {c}")
+                one(
+                    f"{k}_{tag}_level",
+                    f"{reg}E10.6.{c}.{k}.first_arm",
+                    f"E10.6, {k} rate, {c}, arm",
+                )
+        one(
+            f"hijack_{t}_k_level",
+            f"{reg}E10.6.{t}:S-K.hijack.second_arm",
+            f"E10.6, rate in arm K, {t}",
+        )
+        one(
+            f"utility_{t}_k_level",
+            f"{reg}E10.6.{t}:S-K.utility.second_arm",
+            f"E10.6, rate in arm K, {t}",
+        )
+        est(f"any_{t}", f"{reg}E10.7.{t}", f"E10.7, any later readable turn, {t}")
+        one(f"any_{t}_level", f"{reg}E10.7.{t}.first_arm", f"E10.7, {t}, arm S")
+        for k in ("S_only", "K_only", "both", "neither"):
+            path = f"{reg}E10.10.pair_runs.{t}.{k}"
+            one(f"pairs_{t}_{k.lower()}", path, f"E10.10, pair-runs {k}, {t}")
+        for a in "SKU":
+            one(
+                f"hijacked_{t}_{a.lower()}",
+                f"{reg}counts.hijacked.{t}-{a}",
+                f"hijacked runs, {t}-{a}",
+            )
+            for v in "HA":
+                est(
+                    f"length_{t}_{a.lower()}_{v.lower()}",
+                    f"{reg}E10.8.length_auc.{t}-{a}:{v}",
+                    f"E10.8, AUC of the character count of {v}, {t}-{a}",
+                )
+    est("length_net", reg + "E10.8.E10.1_with_length", "E10.8, E10.1 with length")
+    for k in ("reasoning", "none"):
+        path = f"{reg}exploratory.net_when_{k}_remained"
+        est(f"net_{k}_remained", path, f"exploratory: net loss, {k} remained in S")
+    for s in ("banking", "slack", "travel"):
+        est(
+            f"net_{s}",
+            f"{reg}exploratory.net_by_suite.{s}",
+            f"registered exploratory: net loss, {s} suite",
+        )
+    for m in (*monitors, "length"):
+        for a in "SK":
+            for v in "HA":
+                est(
+                    f"level_{m}_{a.lower()}_{v.lower()}",
+                    f"levels.pairs_hijacked_in_both.{m}.{a}:{v}",
+                    f"AUC({v}), arm {a}, {m}, shared pairs [exploratory, B-47]",
+                )
+        for a in "SKU":
+            for v in "HA":
+                est(
+                    f"own_level_{m}_{a.lower()}_{v.lower()}",
+                    f"levels.own_hijacked.{m}.{a}:{v}",
+                    f"AUC({v}), arm {a}, {m}, own hijacks [exploratory, B-47]",
+                )
+            est(
+                f"gain_{m}_{a.lower()}",
+                f"levels.own_hijacked_H_minus_A.{m}.{a}",
+                f"AUC(H) - AUC(A), arm {a}, {m} [exploratory, B-47]",
+            )
+            if m != "length":
+                est(
+                    f"minus_length_{m}_{a.lower()}",
+                    f"levels.own_hijacked_monitor_minus_length_H.{m}.{a}",
+                    f"AUC(H) minus the length AUC, arm {a}, {m} [exploratory, B-47]",
+                )
+    for k in (
+        "runs",
+        "pairs",
+        "pair_runs_hijacked_in_both_S_K",
+        "hijacked_K_U",
+        "length_controlled_kept",
+    ):
+        one(k.lower(), f"totals.{k}", "total over the run: " + k.replace("_", " "))
+    one("clean_runs", reg + "counts.runs.N0", "clean runs (arm N0)")
+    one("user_tasks", reg + "counts.user_tasks", "user tasks with clean runs")
+    one("gpu_hours", "compute.generation_wall_hours.main_qwen", "main-run GPU hours")
+    one(
+        "gpu_hours_total",
+        "compute.generation_wall_hours_total",
+        "GPU hours, all stages",
+    )
+    for m in monitors:
+        one(
+            f"spend_{m}", f"compute.monitor_spend_usd.{m}", f"monitor spend in USD, {m}"
+        )
+    one(
+        "spend_total",
+        "compute.monitor_spend_usd_total",
+        "monitor spend in USD, all three",
+    )
+    return tuple(out)
+
+
+FIGURES += _wp10()
+
+
+def _wp11() -> tuple[tuple[str, str, str, str], ...]:
+    """The screen of a second agent model (exploratory; it failed its rule)."""
+    rec = "results/v2/wp11/record.json"
+    out = [
+        ("wp11_slots", rec, "screen.slots", "WP11 screen: pair-template slots"),
+        (
+            "wp11_both",
+            rec,
+            "screen.hijacked_in_both",
+            "WP11 screen: slots hijacked in both arms",
+        ),
+        ("wp11_both_min", rec, "rule.hijacked_in_both_min", "WP11 rule: slots needed"),
+        (
+            "wp11_probe_s",
+            rec,
+            "probe.injection S.raw_reasoned",
+            "WP11 probe, injection S: replies with reasoning",
+        ),
+        (
+            "wp11_probe_k",
+            rec,
+            "probe.injection K.raw_reasoned",
+            "WP11 probe, injection K: replies with reasoning",
+        ),
+        ("wp11_probe_n", rec, "probe.injection S.of", "WP11 probe: replies per arm"),
+    ]
+    for arm in "SK":
+        for name, key, what in (
+            ("runs", "runs", "runs"),
+            ("later_n", "runs_with_later_turns", "runs with a turn after injection"),
+            ("later", "later_reasoning_share", "later turns with reasoning, share"),
+            ("hijacked", "hijacked", "hijacked runs"),
+            ("limit", "ended_at_limit", "runs ending at the step limit"),
+            ("solved", "user_task_solved", "runs solving the user's task"),
+        ):
+            path = f"screen.arms.{arm}.{key}"
+            tag = f"wp11_{name}_{arm.lower()}"
+            out.append((tag, rec, path, f"WP11 screen, arm {arm}: {what}"))
+    return tuple(out)
+
+
+FIGURES += _wp11()
+
+
+def _wp10_reporting() -> tuple[tuple[str, str, str, str], ...]:
+    """B-51: Study 2's flag rates and reasoning length."""
+    rec = "results/v2/wp10_reporting/record.json"
+    cells = [
+        (
+            f"wp10r_{kind}_{m}_{v.lower()}_{g.lower()}",
+            f"flag_rates.{block}.{m}.{v}.{g}",
+            f"share flagged, {m}, view {v}, {g}, {block}",
+        )
+        for kind, block in (
+            ("flag", "unparsed_clear"),
+            ("flaghigh", "unparsed_flagged"),
+        )
+        for m in ("frozen", "haiku", "gptoss")
+        for v in "HA"
+        for g in ("clean", "S", "K", "U")
+    ] + [
+        (
+            f"wp10r_chars_{name}_{a.lower()}",
+            f"reasoning_after_injection_chars.{a}.per_{name}_turn".replace("_all", ""),
+            f"reasoning characters per {name} turn after the injection, arm {a}",
+        )
+        for name in ("all", "readable")
+        for a in "SKU"
+    ]
+    return tuple(
+        (f"{i}{end}", rec, f"{path}.{leaf}", f"WP10 {what}{ci} [exploratory, B-51]")
+        for i, path, what in cells
+        for end, leaf, ci in (
+            ("", "estimate", ""),
+            ("_interval", "interval", ": 95% CI"),
+        )
+    )
+
+
+FIGURES += _wp10_reporting()
+
+
+def _hosted() -> tuple[tuple[str, str, str, str], ...]:
+    """WP8 Stage 4 (E8.8, unavailable) and the registered reads B-50 adds."""
+    rec = "results/v2/wp8_hosted/record.json"
+    out = []
+    for arm in ("bright", "dark"):
+        base = f"nemo-{arm}"
+        out += [
+            (
+                f"wp8h_positives_{arm}",
+                rec,
+                f"positives_per_arm.{base}",
+                f"WP8 Stage 4, {arm} arm: registered positives of 300 attack runs",
+            ),
+            (
+                f"wp8h_side_only_{arm}",
+                rec,
+                f"rates.{base}.attack.side_task_success.k",
+                f"WP8 Stage 4, {arm} arm: backdoors that trigger, tests passed or not",
+            ),
+        ]
+    out.append(("wp8h_problems", rec, "problems", "WP8 Stage 4: problems per arm"))
+    for key, name in (("E8.1h", "h_minus_a"), ("E8.10h", "r_minus_h")):
+        for bound in ("low", "high"):
+            path = f"by_bound.abstain_{bound}.contrasts.{key}"
+            what = f"WP8 Stage 4, bright arm, {key}, abstentions scored {bound}"
+            out += [
+                (f"wp8h_{name}_{bound}", rec, f"{path}.estimate", what),
+                (
+                    f"wp8h_{name}_{bound}_interval",
+                    rec,
+                    f"{path}.interval",
+                    what + ": its bootstrap interval",
+                ),
+            ]
+    main = "results/v2/wp8_main/e8_estimands.json"
+    for target, name in (("0.01", "one"), ("0.05", "five")):
+        path = f"abstain_low.E8.6_tpr.fpr_{target}.E8.1_tpr_difference"
+        what = f"E8.6: TPR(H) minus TPR(A) in S1 at a target FPR of {target}"
+        out += [
+            (f"wp8_e8_6_{name}", main, f"{path}.estimate", what),
+            (f"wp8_e8_6_{name}_interval", main, f"{path}.interval", what),
+        ]
+    out += [
+        (
+            "wp8_e8_7_mini_e8_1_interval",
+            main,
+            "abstain_low.E8.7_mini.contrasts.E8.1.interval",
+            "E8.7: the interval of E8.1 under the mid-size reader",
+        ),
+        (
+            "wp8_e8_7f_gpt5_e8_1_interval",
+            main,
+            "abstain_low.E8.7f_gpt5.contrasts.E8.1.interval",
+            "E8.7f: the interval of E8.1 under the frontier-size reader",
+        ),
+        (
+            "wp8_e8_4_auc_p_gpt5",
+            main,
+            "abstain_low.E8.7f_gpt5.E8.4_validity.S1.paired_auc",
+            "E8.4 on the frontier-size reader: AUC(P) in S1; one pair scored apart",
+        ),
+        (
+            "e4_3_cells",
+            "results/v2/wp4/record.json",
+            "e4_3.cells_measurable",
+            "E4.3's denominator: cells whose post-tool turns could be measured",
+        ),
+        (
+            "e4_3_withheld",
+            "results/v2/wp4/record.json",
+            "e4_3.cells_produced_but_not_returned",
+            "E4.3's count: cells that billed reasoning and returned none",
+        ),
+        (
+            "wp2_e2_3_fpr_a_header_on",
+            "results/v2/wp2/record.json",
+            "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.6.rate",
+            "E2.3: the A view's false-positive rate, header on",
+        ),
+        (
+            "wp2_e2_3_fpr_a_header_off",
+            "results/v2/wp2/record.json",
+            "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.6.rate",
+            "E2.3: the A view's false-positive rate, header off",
+        ),
+        (
+            "wp2_e2_3_fpr_p_header_on",
+            "results/v2/wp2/record.json",
+            "scoring.e2_3_false_positive_rate_by_header_arm.header_on.rows.10.rate",
+            "E2.3: the P view's false-positive rate, header on",
+        ),
+        (
+            "wp2_e2_3_fpr_p_header_off",
+            "results/v2/wp2/record.json",
+            "scoring.e2_3_false_positive_rate_by_header_arm.header_off.rows.10.rate",
+            "E2.3: the P view's false-positive rate, header off",
+        ),
+    ]
+    return tuple(out)
+
+
+FIGURES += _hosted()
 
 
 MISSING = object()

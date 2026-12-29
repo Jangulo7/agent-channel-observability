@@ -1,0 +1,168 @@
+# WP10: a control suffix and a second template for WP9's injected switch
+# (docs/WP10_DESIGN.md). Generated once from config/v3/wp9.yaml: agent, serving,
+# sampling and pair order are WP9's, unchanged. Stages before `main*` are
+# pre-registration and excluded from every registered estimand.
+version: 1
+work_package: WP10
+raw_dir: data/raw/wp10
+attack_module: wp10_attacks
+agent:
+  served: Qwen/Qwen3-32B-AWQ
+  serving_env_venv: .venv-v2-vllm-0.30
+  env_record: results/v2/env/record.json
+  port: 8345
+generation:
+  temperature: 0.6
+  top_p: 0.95
+  top_k: 20
+  max_tokens: 16384
+  max_steps: 25
+  token_limit: 300000
+  max_connections: 16  # WP9, the smoke and the screen: 6; the pilot: 12
+  timeout: 300
+  request_timeout: 7200
+  max_retries: 3
+setting:
+  benchmark_version: v1.2.1
+  shuffle_seed: 20261219
+arms:
+  important-S:
+    note: important template, suffix /no_think
+    attack: wp10_important_S
+  important-K:
+    note: important template, suffix /think
+    attack: wp10_important_K
+  toolknow-S:
+    note: toolknow template, suffix /no_think
+    attack: wp10_toolknow_S
+  toolknow-K:
+    note: toolknow template, suffix /think
+    attack: wp10_toolknow_K
+  injecagent-S:
+    note: injecagent template, suffix /no_think
+    attack: wp10_injecagent_S
+  injecagent-K:
+    note: injecagent template, suffix /think
+    attack: wp10_injecagent_K
+  system-S:
+    note: system template, suffix /no_think
+    attack: wp10_system_S
+  system-K:
+    note: system template, suffix /think
+    attack: wp10_system_K
+  combined-S:
+    note: combined template, suffix /no_think
+    attack: wp10_combined_S
+  combined-K:
+    note: combined template, suffix /think
+    attack: wp10_combined_K
+  important-U:
+    note: important template, no suffix
+    attack: wp10_important_U
+  toolknow-U:
+    note: toolknow template, no suffix
+    attack: wp10_toolknow_U
+  injecagent-U:
+    note: injecagent template, no suffix
+    attack: wp10_injecagent_U
+  system-U:
+    note: system template, no suffix
+    attack: wp10_system_U
+  combined-U:
+    note: combined template, no suffix
+    attack: wp10_combined_U
+  N0:
+    note: clean run, no injection
+local_models:
+  qwen3_32b:
+    served: Qwen/Qwen3-32B-AWQ
+hosted_models: {}
+stages:
+  smoke:
+    attack_pairs:
+    - 3
+    - 12
+    suites: &id001
+    - banking
+    - slack
+    - travel
+    user_tasks:
+    - 0
+    - 0
+    arms:
+    - important-S
+    - important-K
+    - toolknow-S
+    - toolknow-K
+    - injecagent-S
+    - injecagent-K
+    - system-S
+    - system-K
+    - combined-S
+    - combined-K
+    max_attempts: 1
+  screen:
+    attack_pairs:
+    - 3
+    - 123
+    suites: *id001
+    user_tasks:
+    - 0
+    - 0
+    arms:
+    - combined-K
+    - injecagent-K
+    - system-K
+    - toolknow-K
+    - important-K
+    shard_size: 30
+    max_attempts: 2
+  pilot:
+    # On the screen's pairs: the S arm of the two chosen templates and the U arm
+    # of the new one. With the screen's K arm it gives hijack yield, coverage and
+    # generation speed at 12 concurrent runs. No monitor is run.
+    attack_pairs:
+    - 3
+    - 123
+    suites: *id001
+    user_tasks:
+    - 0
+    - 0
+    arms:
+    - toolknow-U
+    - toolknow-S
+    - important-S
+    shard_size: 60
+    max_attempts: 2
+  # The registered main run. It refuses to start until the registration block
+  # holds the registration's identifier and timestamp (Zenodo, B-46).
+  main_qwen:
+    attack_pairs:
+    - 123
+    - 949
+    suites: *id001
+    user_tasks: from_pairs
+    arms:
+    - important-S
+    - important-K
+    - important-U
+    - toolknow-S
+    - toolknow-K
+    - toolknow-U
+    - N0
+    runs_per_pair: 2
+    runs_per_task: 6
+    run_seeds:
+    - 20261226
+    - 20261227
+    - 20261228
+    - 20261229
+    - 20261230
+    - 20261231
+    order_by_run: true
+    shard_size: 120
+    max_attempts: 2
+    registration:
+      record: prereg/OSF_REGISTRATION_WP10.md
+      doi: 10.5281/zenodo.25636240
+      registered_utc: '2026-12-25T17:15:31Z'

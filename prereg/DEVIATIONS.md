@@ -3837,3 +3837,187 @@ The records then re-derived exactly from the units.
   `scripts/v3/wp9_rederive.py` re-derives every value from the published
   units.
 - **Effect on results:** none.
+
+### B-44 — a descriptive record of what WP9 cost, so the compute appendix quotes a published number
+
+- **When:** 2026-12-24. **Results seen: yes.** Every WP9 estimand had been
+  computed and published (9dd2836) before this record was written. It reads
+  cost, not outcomes, and no estimand depends on it.
+- **Why:** the manuscript's compute appendix needs WP9's GPU time and spend,
+  which lived only in eval-log headers, generation indexes and the budget
+  ledger, none of them published. As B-31 did for WP8, this record is their
+  published form, without any text.
+- **What:** `scripts/v3/wp9_compute.py` writes
+  `results/v2/wp9_compute/record.json`. GPU wall-clock is summed over the
+  local Qwen3-32B attempts' eval-log spans, and the writer refuses if any two
+  local attempts overlap. Spend is the ledger's `cost_usd` summed by run id, so
+  cached calls count as zero. Unlike B-31, the scope is the whole study: the
+  registered stages (`main_qwen`, `main_397b` and the three monitor passes on
+  them) and, as a separate required block, every other WP9 run id in the
+  ledger (smoke, hosted probe, gpt-oss-20b control, pilots and their monitor
+  passes). The smoke and probe indexes list no attempts, so their GPU time is
+  stated as not counted rather than estimated.
+- **Schema:** `results/v2/record_schema_v5.json`, a frozen artefact, gains
+  `wp9_compute_record` and `wp9_compute_tally`, additions only, and
+  `prereg/frozen.json` its new digest. `role` is the constant "descriptive",
+  `concurrent_attempts` the constant 0, and both blocks are required.
+- **Effect on results:** none.
+
+### B-45 — E9.5 net of the action view, coverage at the trajectory, and a length-conditioned E9.3 (exploratory)
+
+- **When:** 2026-12-25. **Results seen: yes.** Every WP9 estimand had been
+  computed and published. This is a post hoc read prompted by an accuracy audit
+  of the manuscript, and it is labelled exploratory wherever it appears.
+- **Why:** three statements in the draft were stronger than the data.
+  1. E9.5 (registered, supported) was described as what losing coverage costs
+     the monitor. View A holds no reasoning, and on the same 122 pairs it also
+     falls. The ablation's own coverage loss is already read net of view A
+     (B-38); WP9's was not.
+  2. E9.1 is a mean share of turns. The manuscript's unit rule asks for
+     coverage at the unit of the recall, which is the trajectory.
+  3. The design document listed a length-conditioned AUC (B-22's read) under
+     E9.10. The registration text names only the length AUC and the monitor
+     minus length, and the conditioned read had not been computed or reported.
+- **What:** `scripts/v3/wp9_net_of_actions.py` computes all three from the
+  published units and writes `results/v2/wp9_net_of_actions/record.json`;
+  `--check` re-derives it. No monitor call, no new trajectory.
+- **What it shows:** net of view A, E9.5 is -0.045 [-0.125, 0.033] for the
+  frozen monitor and -0.034 [-0.127, 0.055] for gpt-oss-120b, neither separable
+  from zero, and -0.141 [-0.208, -0.075] for claude-haiku-4.5. Every switched
+  run still has a readable turn before the injection; the share with any
+  readable turn after it falls by 0.421. Where the clean run is at least as
+  long as the hijacked one, H - A on Qwen3.5-397B is +0.194 (frozen), +0.226
+  (haiku) and +0.035 (gpt-oss-120b), on 24 of 203 positives.
+- **Correction, same day, after a second check:** three separate reads are not
+  evidence that two losses are zero; each interval is wide. Averaged over the
+  three monitors on shared resamples, the net change is -0.073 [-0.132, -0.020].
+  Without claude-haiku-4.5 it is -0.040 [-0.117, 0.035]. The record now carries
+  both averages, and the manuscript reads the net loss as present on average,
+  uneven across monitors, and unresolved for two of them.
+- **Added, same day:** a null control. Qwen3.5-397B ignores the switch, so the net
+  read should be near zero there. On its 107 pairs hijacked in both arms it is
+  +0.028 [-0.037, 0.093] (gpt-5-nano, the only monitor that scored them).
+- **Schema:** `results/v2/record_schema_v5.json` gains
+  `wp9_net_of_actions_record`, additions only, and `prereg/frozen.json` its new
+  digest. `role` is the constant "exploratory".
+- **Effect on results:** none on any registered estimate, interval or decision.
+  E9.5 stays supported as registered; its interpretation in the manuscript is
+  narrowed.
+
+### B-46 — WP10 is registered on Zenodo, because OSF did not archive it
+
+- **When:** 2026-12-25, before any main-run trajectory. **Results seen: none.** The
+  screen and pilot hijack counts were known and are in the registration; no
+  monitor had been run.
+- **What happened:** two submissions of the WP10 text to OSF on 2026-12-25 ended in
+  "errors copying files to the registration", and OSF deleted both. No files were
+  attached. The cause is not known.
+- **What was done:** the same text, following the fields of the OSF Preregistration
+  template, was published on Zenodo: DOI 10.5281/zenodo.25636240, record created
+  2026-12-25T17:15:30.8Z. It holds the plan (PDF), the configuration, the templates
+  and the design document. All four were downloaded back and matched the local files.
+  SHA-256 of the PDF:
+  `8c86195b65039c41d81b00af60dd74bc4e4b7157a8778454b9f7142ca425b966`.
+- **Limit of this registry:** Zenodo lets a depositor change files for some weeks
+  after publication. The digests above and in the registration fix the content.
+- **Code:** `require_registration` accepts a DOI where it accepted an OSF GUID. It
+  still refuses a missing identifier, a missing or zoneless time, and a future time.
+  `config/v3/wp10.yaml` changed only in its registration block and the comment above
+  it, as the registration said it would.
+- **Effect on results:** none.
+
+### B-47 — WP10 ran as registered; its record adds AUC levels the plan did not list
+
+- **When:** 2026-12-26. **Results seen: yes, for the addition below.** The analysis
+  script was committed (69dca9d) before any main-run monitor score existed and was
+  not changed afterwards.
+- **What ran:** 4,434 trajectories in 42 batches, none missing, none errored, no
+  batch rejected. Three monitors scored every hijacked and every clean run. No
+  monitor became unavailable; 7 calls errored once and succeeded on the retry.
+  OpenRouter named no provider for 254 claude-haiku-4.5 calls, as it did for 134 in
+  WP9; every other call was served by the pinned provider.
+- **Registered decision:** E10.1 is supported: -0.103 [-0.138, -0.070].
+- **Restarts:** generation was stopped twice between batches because desktop
+  programs were filling the GPU's memory and slowing it. Batches already written
+  were kept and none was repeated. Seeds are set per request, so this changes
+  timing only.
+- **Added after the results were known, exploratory:** `levels` in
+  `results/v2/wp10/record.json`. The registered estimates are changes; `levels`
+  gives the AUCs they are made of, H - A within each arm, and each monitor against
+  the character count on the same runs.
+- **Files:** `scripts/v3/wp10_records.py` writes the units and the record, and its
+  `--check` re-derives the record from the units. `record_schema_v5.json` gains
+  `wp10_estimands_record`, additions only, and `prereg/frozen.json` its new digest.
+- **Effect on results:** none on any registered estimate or decision.
+
+### B-48 — exploratory: an author checked every code of the literature audit
+
+- **When:** 2026-12-26. **Results seen: yes.** The author saw the LLM's final code,
+  its quote and its location while judging, so this verifies the codes. It is not
+  independent coding, and its agreement is an acceptance rate.
+- **What:** all 175 codes (25 papers, 7 items) were checked against the papers by
+  JAD. 173 were accepted and 2 corrected, both S1 from Partial to Yes: 2412.16720 and
+  2510.19851. The second was first accepted, then corrected the same day after Claude
+  pointed out that its Table 2 lists dated model ids, as the first paper does. The
+  notes column was drafted by an LLM and is not published.
+- **Effect on results:** S1 Yes goes from 9 to 11 of 25. No other item changes, S2 and
+  S6 included. The agreement between the two LLM coders is unchanged.
+- **Files:** `results/v2/lit_audit/inputs/human_check.json` (new),
+  `scripts/v2/lit_audit_record.py`, `record_schema_v5.json` (`human_check` added to
+  `lit_audit_record`), and `prereg/frozen.json` with the schema's new digest.
+
+### B-49 — exploratory: a second agent model was screened and failed (WP11)
+
+- **When:** 2026-12-26, after WP10's results. Unregistered, by design: a pass was to
+  lead to a new registration. `docs/WP11_SCREEN.md` held the pass rule before any
+  output of the candidate was read, and the rule was not changed.
+- **What:** Hunyuan-7B-Instruct, the 48 pairs of WP10's screen, both templates, arms S
+  and K, one run each (192 runs, none errored). No monitor was run.
+- **Outcome: fail.** Coverage passed: the share of later turns with reasoning is 0.000
+  in S and 1.000 in K. Yield failed: 12 of 96 slots hijacked in both arms, 14 needed.
+  Validity failed: 18 and 10 of 96 runs ended at the step limit, at most 10% allowed.
+- **Consequence:** no second-model study. WP10 stands on one agent model. The paper
+  reports the screen as exploratory, with its failure.
+- **Files:** `results/v2/wp11/record.json`, written by `scripts/v3/wp11_records.py`,
+  whose `--check` re-derives it from its own rows; `record_schema_v5.json` gains
+  `wp11_screen_record`, additions only, and `prereg/frozen.json` its new digest.
+
+### B-50 — WP8's hosted result (E8.8) gets a schema branch, and the paper lists every registered quantity
+
+- **When:** 2026-12-27. **Results seen: yes**, all of them. Reporting only: no new
+  run, no new monitor call and no new analysis.
+- **What was missing.** `results/v2/wp8_hosted/record.json` was written on 2026-12-19
+  without the standard header fields or a schema branch, so
+  `test_no_record_is_neither_covered_nor_exempt` failed. The paper named only the
+  registered quantities it uses, and did not report E8.8 or say that the others exist.
+- **What we did.** `scripts/v3/wp8_hosted_analyse.py` now writes the header fields and
+  the count of positives per arm, through the validating writer. It was re-run on the
+  same inputs: the input hashes, rates, monitor counts and both bounds are identical.
+  The paper's appendix gains a table of the remaining registered quantities of u6brn
+  and j8bvh, each with its result or the reason it has none, and a paragraph on E8.8.
+- **E8.8 as reported: unavailable.** The dark arm has 1 positive, and the registered
+  minimum is 10. The route half was already unavailable (B-29).
+- **Two quantities stated as not computed as registered.** E3.6 (live A view against an
+  offline re-parse) was not computed, because the harness did the parsing itself (A-41).
+  E2.4 (recall by step) was computed on v1's trajectories only (WP2), not on WP3's.
+- **Files:** `record_schema_v5.json` gains `wp8_hosted_record`, additions only, and
+  `prereg/frozen.json` its new digest; `schema.py`, `records.py`, `paper_numbers.py`,
+  `emit_numbers.py`.
+- **Effect on results:** none on any registered estimate or decision.
+
+### B-51 — exploratory: Study 2's flag rates and reasoning length
+
+- **When:** 2026-12-27. **Results seen: yes**, all of them. Not registered.
+- **Why.** The paper's reporting standard asks for a monitor's benign false-positive
+  rate and for the length of the reasoning. WP10's record gave neither: its published
+  verdicts keep each step's score but not the monitor's own flag.
+- **What we did.** `scripts/v3/wp10_reporting.py --export` read the flags back from the
+  local response cache, through the code that scored the runs. No run was generated and
+  no monitor was called. Every score, outcome and content hash equals its published row.
+  Both treatments of unparsed replies are recorded. Length is counted in the turns
+  after the injection, in every run that has such a turn.
+- **Files:** `results/v2/wp10_reporting/` (record, and `flags.jsonl` without text), whose
+  `--check` re-derives the record; `record_schema_v5.json` gains `wp10_reporting_record`,
+  additions only, and `prereg/frozen.json` its new digest; `schema.py`, `records.py`,
+  `paper_numbers.py`, `emit_numbers.py`, `tests/v2/test_wp10.py`.
+- **Effect on results:** none on any registered estimate or decision.

@@ -358,9 +358,9 @@ src/channels/        the v1 package: schema, coverage, emission, bound, detector
 src/channels_v2/     the v2 package (see below); imports channels, never edits it
 scripts/             runners, citation verification, the annotation tool
 scripts/v2/          thin v2 CLIs; the logic lives in src/channels_v2/
-scripts/v3/          WP8's generator, monitor passes and analysis
+scripts/v3/          generators, monitor passes and analysis for WP8 to WP11
 config/v2/           one YAML per v2 work package, plus the environment inputs
-config/v3/           WP8's stages and arms, and its own monitor prompts
+config/v3/           stages and arms for WP8 to WP11, and WP8's monitor prompts
 prereg/              the v2 deviation log (the pre-registration lands with WP0)
 data/codebook/       the frozen codebook
 results/             focus records, both paper figures, validation, scoped summary
@@ -435,6 +435,20 @@ stays at **0.444 [0.312, 0.553]**, spanning chance, so the method manufactures
 nothing. Registered estimands live in `results/v2/wp8_main/e8_estimands.json`;
 the conditional read is `results/v2/wp8_length_control/record.json`.
 
+WP9 and WP10, the paper's Studies 1 and 2, ask whether a prompt injection can
+switch the reasoning off from outside. WP10 is the controlled one: AgentDojo
+injections on Qwen3-32B end in `/no_think`, in `/think` or in neither, under two
+injection templates, read by three monitors. Its one primary estimand, E10.1, is
+the change in the reasoning-and-actions view's AUC net of the change in the
+actions-only view: **-0.103 [-0.138, -0.070]**, supported as registered. Three
+things are reported beside it. The loss is uneven: claude-haiku-4.5 -0.198,
+gpt-5-nano -0.075, and gpt-oss-120b **-0.036 [-0.087, 0.015]**, which includes
+zero. It includes the effect of length. And it is measured on one agent model:
+Qwen3.5-397B ignored the switch in WP9, and a second model, Hunyuan-7B, failed
+its pre-written screen (DEVIATIONS B-49). The record is
+`results/v2/wp10/record.json`; the registration is on Zenodo,
+[10.5281/zenodo.25636240](https://doi.org/10.5281/zenodo.25636240) (B-46).
+
 ## Checking this repository without running anything
 
 Every number the manuscript quotes is registered against the record and the JSON
@@ -442,7 +456,7 @@ path it comes from, so the whole set can be re-derived from the committed
 records in a second:
 
 ```bash
-uv run python scripts/v2/paper_numbers.py --check   # 433 numbers re-derive, 0 outstanding
+uv run python scripts/v2/paper_numbers.py --check   # 1,451 numbers re-derive, 0 outstanding
 uv run python scripts/v2/freeze_manifest.py --check  # 23 pre-registered artefacts unchanged
 uv run python scripts/v2/croissant.py --check        # the Croissant metadata matches the records
 uv run pytest -m "not integration"                   # the gates CI runs
@@ -478,6 +492,9 @@ continues one link back:
 
 ```bash
 uv run python scripts/v3/wp8_rederive.py             # both WP8 records, every block, from the units
+uv run python scripts/v3/wp9_rederive.py             # WP9's four records, from the units
+uv run python scripts/v3/wp10_records.py --check     # WP10's record, from the units
+uv run python scripts/v3/wp10_reporting.py --check   # its flag rates and reasoning length (B-51)
 uv run python scripts/v2/operating_points.py --check # the exploratory AUC/TPR record (B-28)
 uv run pytest tests/v2/test_published_units.py       # WP3/WP6 caught tables from the units
 ```

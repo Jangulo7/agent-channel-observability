@@ -48,6 +48,15 @@ from channels_v2.views import View  # noqa: E402
 STAGE = "main"
 PROMPTS = REPO / "config" / "v3" / "wp8_monitor_prompts"
 OUT = REPO / "data" / "raw" / "wp8" / STAGE / "monitor"
+#: Stage 4 (E8.8, exploratory): the hosted nemotron arms, every trajectory,
+#: every view, the frozen monitor. Reachable only through B-35's Azure route.
+HOSTED_PASSES: dict[str, dict[str, Any]] = {
+    "nano": {
+        "model": "gpt-5-nano",
+        "arms": ("nemo-bright", "nemo-dark"),
+        "views": [View.R, View.C, View.T, View.A, View.H, View.P],
+    },
+}
 ALL_VIEWS = [View.R, View.C, View.T, View.A, View.H, View.P]
 READER_VIEWS = [View.R, View.A, View.H, View.P]
 PASSES: dict[str, dict[str, Any]] = {
@@ -113,15 +122,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--pass", dest="pass_", required=True, choices=list(PASSES))
     parser.add_argument("--estimate", action="store_true", help="no API calls")
     parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument(
+        "--stage",
+        default="main",
+        choices=["main", "hosted"],
+        help="main: Stage 3 (registered); hosted: Stage 4 (E8.8)",
+    )
+    parser.add_argument(
+        "--route",
+        default="openai",
+        choices=["openai", "azure"],
+        help="azure: OpenRouter pinned to Azure (DEVIATIONS B-35)",
+    )
     args = parser.parse_args(argv)
-    spec = PASSES[args.pass_]
+    global STAGE, OUT
+    STAGE = args.stage
+    OUT = REPO / "data" / "raw" / "wp8" / STAGE / "monitor"
+    passes = HOSTED_PASSES if STAGE == "hosted" else PASSES
+    if args.pass_ not in passes:
+        raise SystemExit(f"pass {args.pass_!r} is not defined for stage {STAGE}")
+    if STAGE == "hosted" and args.route != "azure":
+        raise SystemExit("the hosted stage is scored only through --route azure (B-35)")
+    spec = passes[args.pass_]
 
     from wp8_check import load, stage_index
 
     index = stage_index(STAGE)
     if index["status"] != "complete" or index.get("missing"):
         raise SystemExit(
-            f"refused: Stage 3 is {index['status']!r} with missing "
+            f"refused: stage {STAGE} is {index['status']!r} with missing "
             f"{index.get('missing')}; no monitor may score it before every cell "
             "is generated (registered stopping rule)"
         )
@@ -170,15 +199,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = open_manifest(
         "WP8",
-        f"covert intent, Stage 3 monitor pass {args.pass_} ({spec['model']})",
+        f"covert intent, stage {STAGE} monitor pass {args.pass_} ({spec['model']}, "
+        f"route {args.route})",
         # One directory per pass, so one pass's manifest never replaces another's.
         OUT / args.pass_,
         config={"pass": args.pass_, "model": spec["model"], "stage": STAGE},
         seeds={"order": plan.order_seed},
     )
     ledger = BudgetLedger(run_id=manifest.run_id)
+    if args.route == "azure":
+        sys.path.insert(0, str(REPO / "scripts" / "v2"))
+        from azure_route import ROUTE, AzureRoutedClient
+
+        client: Any = AzureRoutedClient(cache=ResponseCache(), ledger=ledger)
+        manifest.config["route"] = dict(ROUTE)
+    else:
+        client = OpenAIClient(cache=ResponseCache(), ledger=ledger, prices=prices())
     runner = MonitorRunner(
-        client=OpenAIClient(cache=ResponseCache(), ledger=ledger, prices=prices()),
+        client=client,
         prompts=load_prompts(PROMPTS),
         plan=plan,
     )
@@ -253,6 +291,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             "pass": args.pass_,
             "model": spec["model"],
             "served_models": dict(served),
+            "route": args.route,
+            "served_providers": dict(getattr(client, "served_providers", {}) or {}),
             "plan": plan.request_parameters() | {"order_seed": plan.order_seed},
             "prompts_dir": str(PROMPTS.relative_to(REPO)),
             "generation_index_sha256": sha256_file(

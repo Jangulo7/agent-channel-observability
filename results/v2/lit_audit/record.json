@@ -37,10 +37,62 @@
       "raw": 0.863
     }
   },
+  "human_check": {
+    "accepted": 173,
+    "codes_checked": 175,
+    "corrected": 2,
+    "corrections": [
+      {
+        "arxiv_id": "2412.16720",
+        "from": "Partial",
+        "item": "S1",
+        "to": "Yes"
+      },
+      {
+        "arxiv_id": "2510.19851",
+        "from": "Partial",
+        "item": "S1",
+        "to": "Yes"
+      }
+    ],
+    "design": "verification with the LLM's code in view, not independent coding",
+    "items": {
+      "S1": {
+        "accepted": 23,
+        "kappa": 0.834
+      },
+      "S2": {
+        "accepted": 25,
+        "kappa": 1.0
+      },
+      "S3": {
+        "accepted": 25,
+        "kappa": 1.0
+      },
+      "S4": {
+        "accepted": 25,
+        "kappa": 1.0
+      },
+      "S5": {
+        "accepted": 25,
+        "kappa": 1.0
+      },
+      "S6": {
+        "accepted": 25,
+        "kappa": 1.0
+      },
+      "S7": {
+        "accepted": 25,
+        "kappa": 1.0
+      }
+    },
+    "kappa": 0.982
+  },
   "inputs_sha256": {
     "results/v2/lit_audit/inputs/adjudication.json": "sha256:3e94a372c593f233b46345eccd1b94c5a90ec6f24528c8f773edadac87c3c4ea",
     "results/v2/lit_audit/inputs/coder_A.json": "sha256:620bdc51c2865ae4a1d551eb6919b60bef5e8c2a242e2b456a6f873c8dda1c4c",
     "results/v2/lit_audit/inputs/coder_B.json": "sha256:63390914d3d9696d4a068866822fc8841fe6fa8c5ebfd300d9984ee48ec7a5ae",
+    "results/v2/lit_audit/inputs/human_check.json": "sha256:29ad2325da9a4d4b0ded1d0484f0baba7f8656c0db29b6e512c4d3a3e8558c9f",
     "results/v2/lit_audit/inputs/screening.json": "sha256:683b4417f4d2795e1d0b035fa2da485403fc3ae98807ab99c1f357329955082d"
   },
   "items": {
@@ -54,7 +106,7 @@
   },
   "papers": [
     {
-      "S1": "Partial",
+      "S1": "Yes",
       "S2": "No",
       "S3": "No",
       "S4": "No",
@@ -215,7 +267,7 @@
       "regime": "a"
     },
     {
-      "S1": "Partial",
+      "S1": "Yes",
       "S2": "No",
       "S3": "Yes",
       "S4": "Partial",
@@ -395,8 +447,8 @@
   ],
   "record_type": "lit_audit",
   "role": "exploratory",
-  "role_note": "Protocol fixed 2026-12-13 before coding. Two blind LLM coders per paper, adjudication by a third LLM pass against the source; inclusion screened by one LLM screener. The 25 included papers are the earliest 25 eligible by arXiv v1 date (cut 2026-02-20), a convenience cut, not a sample.",
-  "run_id": "LIT-20261213T202234Z",
+  "role_note": "Protocol fixed 2026-12-13 before coding. Two blind LLM coders per paper, adjudication by a third LLM pass against the source; inclusion screened by one LLM screener. One author then verified every code with the LLM's code in view (not independent coding). The 25 included papers are the earliest 25 eligible by arXiv v1 date (cut 2026-02-20), a convenience cut, not a sample.",
+  "run_id": "LIT-20261226T193823Z",
   "schema_version": "5.0",
   "screening": {
     "excluded": 421,
@@ -417,16 +469,16 @@
       "S1": {
         "NA": 0,
         "No": 0,
-        "Partial": 16,
-        "Yes": 9,
+        "Partial": 14,
+        "Yes": 11,
         "yes_or_partial_wilson": [
           0.867,
           1.0
         ],
-        "yes_share": 0.36,
+        "yes_share": 0.44,
         "yes_wilson": [
-          0.202,
-          0.555
+          0.267,
+          0.629
         ]
       },
       "S2": {
@@ -526,16 +578,16 @@
         "S1": {
           "NA": 0,
           "No": 0,
-          "Partial": 11,
-          "Yes": 7,
+          "Partial": 10,
+          "Yes": 8,
           "yes_or_partial_wilson": [
             0.824,
             1.0
           ],
-          "yes_share": 0.389,
+          "yes_share": 0.444,
           "yes_wilson": [
-            0.203,
-            0.614
+            0.246,
+            0.663
           ]
         },
         "S2": {
@@ -742,16 +794,16 @@
         "S1": {
           "NA": 0,
           "No": 0,
-          "Partial": 4,
-          "Yes": 2,
+          "Partial": 3,
+          "Yes": 3,
           "yes_or_partial_wilson": [
             0.61,
             1.0
           ],
-          "yes_share": 0.333,
+          "yes_share": 0.5,
           "yes_wilson": [
-            0.097,
-            0.7
+            0.188,
+            0.812
           ]
         },
         "S2": {
@@ -851,16 +903,16 @@
       "S1": {
         "NA": 0,
         "No": 0,
-        "Partial": 12,
-        "Yes": 8,
+        "Partial": 10,
+        "Yes": 10,
         "yes_or_partial_wilson": [
           0.839,
           1.0
         ],
-        "yes_share": 0.4,
+        "yes_share": 0.5,
         "yes_wilson": [
-          0.219,
-          0.613
+          0.299,
+          0.701
         ]
       },
       "S2": {
@@ -957,5 +1009,5 @@
     }
   },
   "work_package": "LIT",
-  "written_utc": "2026-12-13T20:22:34Z"
+  "written_utc": "2026-12-26T19:38:23Z"
 }

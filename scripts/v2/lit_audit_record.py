@@ -8,7 +8,10 @@ and its location in the paper, so each one can be checked against the source):
 
 * `screening.json`: every record the search returned, with its decision and reason;
 * `coder_A.json`, `coder_B.json`: the two blind codings of the 25 included papers;
-* `adjudication.json`: the third pass's decision on each disagreement.
+* `adjudication.json`: the third pass's decision on each disagreement;
+* `human_check.json`: one author's verdict (JAD) on each adjudicated code, given
+  2026-12-26 with that code and its quote in view. It is verification, not a third
+  independent coding, so its agreement is an acceptance rate.
 
 Writes `results/v2/lit_audit/record.json`: agreement (raw and Cohen's kappa, per item
 and over all paper-items), per-item shares with Wilson intervals overall, without the
@@ -16,7 +19,8 @@ five papers included on the broad reading of I1, and by access regime, and each
 paper's final codes. Free; no API call.
 
 The adjudicated codes start from coder A's and replace every disputed (paper, item)
-with the decision; the run refuses to write if any disagreement lacks one. One
+with the decision, then apply the author's corrections; the run refuses to write if
+any disagreement lacks a decision or any code lacks the author's verdict. One
 regime code was disputed (2412.16720: A mixed, B a) and is decided a, because the
 authors generate and read the trace themselves; that API users see a summary does
 not change what the monitor result read.
@@ -92,6 +96,50 @@ def load(name: str) -> dict[str, dict[str, Any]]:
     return {row["id"]: row for row in rows}
 
 
+def check_by_author(final: dict[str, dict[str, Any]], ids: list[str]) -> dict[str, Any]:
+    """Count the author's verdicts and apply the corrections to `final` in place."""
+    rows = json.loads((INPUTS / "human_check.json").read_text(encoding="utf-8"))
+    verdicts = {(r["id"], r["item"]): r for r in rows}
+    if len(verdicts) != len(rows) or set(verdicts) != {
+        (i, item) for i in ids for item in ITEMS
+    }:
+        raise SystemExit("the author's check does not cover each code exactly once")
+    items: dict[str, Any] = {}
+    corrections = []
+    every: tuple[list[str], list[str]] = ([], [])
+    for item in ITEMS:
+        llm = [code(final[i], item) for i in ids]
+        for i, was in zip(ids, llm, strict=True):
+            row = verdicts[(i, item)]
+            if code({item: {"code": row["llm_code"]}}, item) != was:
+                raise SystemExit(f"{i} {item}: the checked code is not the final code")
+            if row["verdict"] == "agree":
+                continue
+            new = row.get("corrected_code")
+            if row["verdict"] != "correct" or new not in CODES or new == was:
+                raise SystemExit(f"{i} {item}: unusable verdict")
+            final[i][item] = {"code": new}
+            corrections.append({"arxiv_id": i, "item": item, "from": was, "to": new})
+        person = [code(final[i], item) for i in ids]
+        k = kappa(llm, person)
+        items[item] = {
+            "accepted": sum(x == y for x, y in zip(llm, person, strict=True)),
+            "kappa": None if k is None else round(k, 3),
+        }
+        every[0].extend(llm)
+        every[1].extend(person)
+    k = kappa(*every)
+    return {
+        "design": "verification with the LLM's code in view, not independent coding",
+        "codes_checked": len(rows),
+        "accepted": len(rows) - len(corrections),
+        "corrected": len(corrections),
+        "kappa": None if k is None else round(k, 3),
+        "items": items,
+        "corrections": corrections,
+    }
+
+
 def build() -> dict[str, Any]:
     a, b = load("coder_A.json"), load("coder_B.json")
     if set(a) != set(b):
@@ -138,6 +186,7 @@ def build() -> dict[str, Any]:
         final[i][item] = {"code": d["decision"]}
     for i, (regime, _) in REGIME_DECISIONS.items():
         final[i]["regime"] = regime
+    human = check_by_author(final, ids)
     regime_disputes = sorted(i for i in ids if a[i].get("regime") != b[i].get("regime"))
     if regime_disputes != sorted(REGIME_DECISIONS):
         raise SystemExit(f"undecided regime disputes: {regime_disputes}")
@@ -167,6 +216,7 @@ def build() -> dict[str, Any]:
             "coder_A.json",
             "coder_B.json",
             "adjudication.json",
+            "human_check.json",
         )
     }
     return {
@@ -177,9 +227,10 @@ def build() -> dict[str, Any]:
         "role_note": (
             "Protocol fixed 2026-12-13 before coding. Two blind LLM coders per "
             "paper, adjudication by a third LLM pass against the source; inclusion "
-            "screened by one LLM screener. The 25 included papers are the earliest "
-            "25 eligible by arXiv v1 date (cut 2026-02-20), a convenience cut, not "
-            "a sample."
+            "screened by one LLM screener. One author then verified every code "
+            "with the LLM's code in view (not independent coding). The 25 included "
+            "papers are the earliest 25 eligible by arXiv v1 date (cut 2026-02-20), "
+            "a convenience cut, not a sample."
         ),
         "run_id": "",
         "written_utc": utc_now(),
@@ -191,6 +242,7 @@ def build() -> dict[str, Any]:
             "excluded_by_code": dict(sorted(excluded.items())),
         },
         "agreement": agreement,
+        "human_check": human,
         "shares": {
             "all": shares(ids),
             "without_broad_reading": shares([i for i in ids if i not in BROAD]),

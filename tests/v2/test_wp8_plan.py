@@ -112,6 +112,16 @@ def test_a_stage_without_its_registration_is_refused() -> None:
         require_registration(unfiled)
 
 
+def test_a_doi_alone_or_in_the_future_is_refused() -> None:
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+    doi = {"osf_guid": None, "doi": "10.5281/zenodo.1", "registered_utc": None}
+    with pytest.raises(StageRefusedError, match="OSF registration"):
+        require_registration({"registration": doi}, now)
+    late = doi | {"registered_utc": "2026-12-02T00:00:00Z"}
+    with pytest.raises(StageRefusedError, match="future"):
+        require_registration({"registration": late}, now)
+
+
 def test_a_registration_in_the_future_or_without_a_zone_is_refused() -> None:
     now = datetime(2026, 12, 1, tzinfo=UTC)
     future = {
@@ -132,6 +142,8 @@ def test_a_filed_registration_lets_the_stage_run() -> None:
         "registration": {"osf_guid": "abcde", "registered_utc": "2026-11-30T09:00:00Z"}
     }
     require_registration(filed, now)
+    doi = {"doi": "10.5281/zenodo.1", "registered_utc": "2026-11-30T09:00:00Z"}
+    require_registration({"registration": doi}, now)
     require_registration({"problems": 2}, now)  # pilot-type stages need none
 
 

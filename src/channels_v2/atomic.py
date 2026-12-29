@@ -40,8 +40,18 @@ def write_json_atomic(payload: Mapping[str, Any], path: Path) -> Path:
     rename so that a power loss cannot leave the rename visible while the data
     is not.
     """
+    return write_text_atomic(canonical_json(payload), path)
+
+
+def write_text_atomic(text: str, path: Path) -> Path:
+    """Write `text` to `path` atomically. Returns `path`.
+
+    The same dance as `write_json_atomic`, for the artefacts that are not JSON:
+    `scripts/v2/emit_numbers.py` writes a LaTeX macro file the manuscript
+    inputs. A half-written macro file is worse than a missing one, because
+    LaTeX will compile most of it and silently drop the last number.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = canonical_json(payload)
     # mkstemp rather than NamedTemporaryFile: the file must OUTLIVE this block so
     # that os.replace can rename it into place, which `delete=False` expresses
     # only by negation. The fd is wrapped in a context manager so a write error

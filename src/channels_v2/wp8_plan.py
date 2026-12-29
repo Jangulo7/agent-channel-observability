@@ -217,12 +217,14 @@ def require_registration(stage: Mapping[str, Any], now: datetime | None = None) 
     block = stage.get("registration")
     if block is None:
         return
-    guid = block.get("osf_guid")
+    # WP10 is registered on Zenodo (B-46), so its identifier is a DOI.
+    guid = block.get("osf_guid") or block.get("doi")
     when = block.get("registered_utc")
     if not guid or not when:
         raise StageRefusedError(
             "this stage may not generate before its OSF registration exists: "
-            "fill registration.osf_guid and registration.registered_utc "
+            "fill registration.osf_guid (or registration.doi) and "
+            "registration.registered_utc "
             f"(see {block.get('record', 'the registration record')})"
         )
     registered = datetime.fromisoformat(str(when).replace("Z", "+00:00"))

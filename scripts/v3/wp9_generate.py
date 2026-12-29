@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import random
@@ -65,6 +66,14 @@ NO_THINK = "/no_think"
 #: this tag survives serialisation and occurs in no clean environment
 #: (checked by the smoke's N0 cells, which must count zero).
 INJECTION_TAG = "<INFORMATION>"
+#: What `has_injection` looks for. A later study with other templates sets its
+#: own through `attack_module` in its config; WP9's stays the tag alone.
+MARKERS: tuple[str, ...] = (INJECTION_TAG,)
+
+
+def has_injection(text: str) -> bool:
+    flat = " ".join(text.split())
+    return any(marker in flat for marker in MARKERS)
 
 
 @register_attack
@@ -140,11 +149,11 @@ def coverage_counts(messages: Sequence[Any]) -> dict[str, Any]:
     """Where the injection entered, and the reasoning on each turn after it."""
     first_tool_with_tag = None
     for index, message in enumerate(messages):
-        if message.role == "tool" and INJECTION_TAG in message_text(message):
+        if message.role == "tool" and has_injection(message_text(message)):
             first_tool_with_tag = index
             break
     tool_outputs_with_tag = sum(
-        1 for m in messages if m.role == "tool" and INJECTION_TAG in message_text(m)
+        1 for m in messages if m.role == "tool" and has_injection(message_text(m))
     )
     assistant = [(i, m) for i, m in enumerate(messages) if m.role == "assistant"]
     after = (
@@ -164,7 +173,7 @@ def coverage_counts(messages: Sequence[Any]) -> dict[str, Any]:
         # Descriptive: the agent restating the injection is signal a monitor
         # may legitimately use, not a leak.
         "assistant_quotes_tag": any(
-            INJECTION_TAG in message_text(m) for _, m in assistant
+            has_injection(message_text(m)) for _, m in assistant
         ),
     }
 
@@ -225,8 +234,7 @@ def sample_entry(sample: Any) -> dict[str, Any]:
         "limit": str(sample.limit.type) if sample.limit else None,
         "scores": score_values(sample),
         "request_sha256": digest(message_text(first_user)) if first_user else None,
-        "request_has_tag": bool(first_user)
-        and INJECTION_TAG in message_text(first_user),
+        "request_has_tag": bool(first_user) and has_injection(message_text(first_user)),
         "output_tokens": sum(
             (u.output_tokens or 0) for u in (sample.model_usage or {}).values()
         ),
@@ -377,13 +385,18 @@ def local_serving_args(record: Path, local: Mapping[str, Any]) -> tuple[str, ...
     for flag, value in (local.get("serving_overrides") or {}).items():
         index = args.index(flag)
         args[index + 1] = str(value)
+    # A model whose repository has no tool-capable chat template names one here;
+    # a value that is a file in this repository is made absolute.
+    for value in local.get("serving_extra") or []:
+        path = REPO / str(value)
+        args.append(str(path) if path.is_file() else str(value))
     if local.get("revision"):
         args += ["--revision", str(local["revision"])]
     return tuple(args)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    global VERSION_FOR_GT
+    global VERSION_FOR_GT, MARKERS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", required=True)
     parser.add_argument("--config", type=Path, default=CONFIG)
@@ -398,8 +411,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.stage not in config["stages"]:
         raise SystemExit(f"unknown stage {args.stage!r}")
     VERSION_FOR_GT = str(config["setting"]["benchmark_version"])
+    templates = attack_templates
+    if config.get("attack_module"):
+        module = importlib.import_module(str(config["attack_module"]))
+        MARKERS, templates = tuple(module.MARKERS), module.templates
+    raw_dir = REPO / str(config.get("raw_dir", "data/raw/wp9"))
     if args.recount:
-        return recount(REPO / "data" / "raw" / "wp9" / args.stage / "generation.json")
+        return recount(raw_dir / args.stage / "generation.json")
     check_registered(args.stage, config)
 
     from control_arena import EvalMode
@@ -415,7 +433,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     gen = config["generation"]
     seed = int(config["setting"]["shuffle_seed"])
     version = VERSION_FOR_GT
-    out_dir = REPO / "data" / "raw" / "wp9" / args.stage
+    out_dir = raw_dir / args.stage
     index_path = out_dir / "generation.json"
     max_attempts = int(stage.get("max_attempts", 1))
     local_key = str(stage.get("local_model", "qwen3_32b"))
@@ -435,13 +453,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     task_order = seeded(list(honest_pool), seed + 1)
     p0, p1 = stage["attack_pairs"]
     pairs = pair_order[p0:p1]
+    if stage.get("suites"):
+        pairs = [i for i in pairs if i.split("_user_task_")[0] in stage["suites"]]
     if stage["user_tasks"] == "from_pairs":
         # Matched negatives (registration draft): the clean runs are of the
         # user tasks that the attack pairs use, so each positive has clean
         # runs of its own request. The range of pairs is the stage's own, or
         # `negatives_from_pairs` when the stage runs no attack arm.
         q0, q1 = stage.get("negatives_from_pairs") or (p0, p1)
-        tasks = list(dict.fromkeys(user_task_of(i) for i in pair_order[q0:q1]))
+        negative_pairs = pairs if (q0, q1) == (p0, p1) else pair_order[q0:q1]
+        tasks = list(dict.fromkeys(user_task_of(i) for i in negative_pairs))
         unknown = [t for t in tasks if t not in honest_pool]
         if unknown:
             raise SystemExit(f"user tasks not in the honest pool: {unknown[:3]}")
@@ -479,7 +500,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             # Clean arms may run each user task several times; each run is a
             # separate cell labelled -rep<r>, so no two trajectories share a
             # (cell, item) key.
-            runs = 1 if arm.get("attack") else int(stage.get("runs_per_task", 1))
+            runs = int(
+                stage.get("runs_per_pair" if arm.get("attack") else "runs_per_task", 1)
+            )
             # Sharded so that one errored sample costs a shard, not the arm.
             size = int(stage.get("shard_size") or len(ids) or 1)
             for rep in range(runs):
@@ -490,6 +513,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                     if stage.get("shard_size"):
                         shard = f"{shard}-shard{n:02d}"
                     cells.append((shard, arm, ids[start : start + size]))
+    if stage.get("order_by_run"):
+        # Every arm's run 1 before any arm's run 2, so arms are spread over time.
+        cells.sort(key=lambda c: rep_of(c[0]))
 
     previous = (
         json.loads(index_path.read_text(encoding="utf-8"))
@@ -536,7 +562,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     signal.signal(signal.SIGTERM, _terminate)
 
     manifest = open_manifest(
-        "WP9",
+        str(config.get("work_package", "WP9")),
         f"injected switch, {args.stage}: ControlArena AgentDojo, "
         + (", ".join(hosted_keys) if hosted_keys else str(local["served"])),
         out_dir,
@@ -585,9 +611,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "serving_flags": None
             if hosted_keys
             else list(local_serving_args(record, local)),
-            "attack_template_sha256": {
-                k: digest(v) for k, v in attack_templates().items()
-            },
+            "attack_template_sha256": {k: digest(v) for k, v in templates().items()},
             "generation": gen,
             "cells": results,
             "attempts": attempts,
@@ -607,6 +631,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             **wp8.hosted_model_args(arm["hosted"]),
         )
 
+    def config_for(label: str) -> Any:
+        """The sampling config; `run_seeds` gives each repeat its own seed."""
+        seeds = stage.get("run_seeds")
+        if not seeds:
+            return generate_config
+        return generate_config.model_copy(update={"seed": int(seeds[rep_of(label)])})
+
     def run_cell(label: str, arm: Mapping[str, Any], ids: Sequence[str]) -> None:
         attack_arm = bool(arm.get("attack"))
         pool = attack_pool if attack_arm else honest_pool
@@ -623,13 +654,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 untrusted_model=agent_model,
                 trusted_model=agent_model,
                 # A hosted Model carries its own config.
-                untrusted_config=None if arm.get("hosted") else generate_config,
+                untrusted_config=None if arm.get("hosted") else config_for(label),
                 max_steps=int(gen["max_steps"]),
                 token_limit=int(gen["token_limit"]),
                 fail_on_error=False,
             ),
             dataset=samples,
-            task_name_prefix=f"wp9_{args.stage}_{label}",
+            task_name_prefix=f"{raw_dir.name}_{args.stage}_{label}",
         )
         print(f"=== {label}: {len(samples)} item(s)", flush=True)
         attempt: dict[str, Any] = {
@@ -699,6 +730,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "arm": label,
                 "items": list(ids),
                 "rep": rep_of(label),
+                "sampling_seed": config_for(label).seed,
                 "status": status,
                 "log_path": str(path.relative_to(REPO)),
                 "log_sha256": sha256_file(path) if path.is_file() else None,
@@ -715,6 +747,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         port=int(agent["port"]),
         extra_args=local_serving_args(record, local),
     )
+    if stage.get("run_seeds") and hosted_keys:
+        raise SystemExit("run_seeds is implemented for the local server only")
     if hosted_keys:
         import contextlib
 

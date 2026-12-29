@@ -1,0 +1,301 @@
+{
+  "gpu_wall_hours_total": 11.82,
+  "inputs_sha256": {
+    "data/raw/wp9/control/generation.json": "sha256:b62ebd0f35de526617ecdb8772fe87af0fe0de5075db365117c9084f827c671b",
+    "data/raw/wp9/control_smoke/generation.json": "sha256:e53b4d55d630ad807d0c2f0e5dbba777df4d900d1a835e852274c4d253a49992",
+    "data/raw/wp9/main_397b/generation.json": "sha256:a229f11f0d0f270f18d1415f598782252dfccb9dd88bba4d7273074444cf3b9a",
+    "data/raw/wp9/main_qwen/generation.json": "sha256:9f4fc1efde097d89213e0390efd83d38236953370a67aea39fd854f580687083",
+    "data/raw/wp9/monitor/main_qwen+main_397b.summary.json": "sha256:0585dad5876e182f95cdd67f9743e5e67e255bfe7e2e5802e0135fb6eb139fd1",
+    "data/raw/wp9/monitor/pilot_neg_qwen+pilot_neg_397b.summary.json": "sha256:708456e61405e1fb6d1f407b02886d3ee53f0e9827b59d47a514f04c04ce21e0",
+    "data/raw/wp9/monitor/pilot_qwen+pilot_397b.summary.json": "sha256:dd0708e9652ea59937e45e1acb6e4608c1f541ac4ca6e5e911b94a842a650eca",
+    "data/raw/wp9/monitor/readers_gptoss.summary.json": "sha256:e6f41f42afd144525b97f05e426490b12f059ac4a8f604612167b3444cec9368",
+    "data/raw/wp9/monitor/readers_haiku.summary.json": "sha256:b772a2033b716f35a1a671d4dc0b29ed3eedf97553c614a2aa1cc4de8cd4f70b",
+    "data/raw/wp9/pilot_397b/generation.json": "sha256:dedc2147d01e0b39e6c985889e6603edb202806cd5116c430eb6b0bb9bb52ee0",
+    "data/raw/wp9/pilot_neg_397b/generation.json": "sha256:7bb0d58da3ec98847f5c69df04f174a890d9231f17c0a79e060edee8f695c7cf",
+    "data/raw/wp9/pilot_neg_qwen/generation.json": "sha256:7aac70b08bcfb76d03a6a4b2133ced5650f107703919d4a03ab9e5877611fa2a",
+    "data/raw/wp9/pilot_qwen/generation.json": "sha256:059f3161585aeff968c3f3f94da815cf05d896cd58bc88f21ee3df3e81c25083",
+    "data/raw/wp9/probe/generation.json": "sha256:11bccfc3968fd03ac5100075f6fe5555d5713a93294be3ff0feb547d7078d039",
+    "data/raw/wp9/smoke/generation.json": "sha256:aa19b3bd218d83f9b8cda16abe99b8f3020283570f10396524f3473cc00a670f"
+  },
+  "pre_registration": {
+    "local_gpu": {
+      "by_stage": {
+        "control": {
+          "attempts": 2,
+          "input_tokens": 1679314,
+          "output_tokens": 58806,
+          "reasoning_tokens": 0,
+          "wall_hours": 0.03
+        },
+        "control_smoke": {
+          "attempts": 2,
+          "input_tokens": 52430,
+          "output_tokens": 3050,
+          "reasoning_tokens": 0,
+          "wall_hours": 0.0
+        },
+        "pilot_neg_qwen": {
+          "attempts": 9,
+          "input_tokens": 5493380,
+          "output_tokens": 470962,
+          "reasoning_tokens": 399922,
+          "wall_hours": 0.62
+        },
+        "pilot_qwen": {
+          "attempts": 10,
+          "input_tokens": 8374791,
+          "output_tokens": 639232,
+          "reasoning_tokens": 542768,
+          "wall_hours": 0.89
+        }
+      },
+      "not_counted": [
+        "smoke",
+        "probe"
+      ],
+      "total": {
+        "attempts": 23,
+        "input_tokens": 15599915,
+        "output_tokens": 1172050,
+        "reasoning_tokens": 942690,
+        "wall_hours": 1.54
+      }
+    },
+    "runs": {
+      "WP9-20261219T201840Z": {
+        "cached_calls": 0,
+        "calls": 64,
+        "models": {
+          "openai-api/vllmlocal/Qwen/Qwen3-32B-AWQ": 64
+        },
+        "outcomes": {
+          "ok": 64
+        },
+        "spend_usd": 0.0,
+        "stages": [
+          "smoke"
+        ]
+      },
+      "WP9-20261219T203047Z": {
+        "cached_calls": 0,
+        "calls": 88,
+        "models": {
+          "openrouter/qwen/qwen3-32b": 6,
+          "openrouter/qwen/qwen3.5-122b-a10b": 32,
+          "openrouter/qwen/qwen3.5-397b-a17b": 26,
+          "openrouter/qwen/qwen3.6-27b": 24
+        },
+        "outcomes": {
+          "api_error": 6,
+          "ok": 82
+        },
+        "spend_usd": 0.18,
+        "stages": [
+          "probe"
+        ]
+      },
+      "WP9-20261219T203938Z": {
+        "cached_calls": 0,
+        "calls": 19,
+        "models": {
+          "openai-api/vllmlocal/openai/gpt-oss-20b": 19
+        },
+        "outcomes": {
+          "ok": 19
+        },
+        "spend_usd": 0.0,
+        "stages": [
+          "control_smoke"
+        ]
+      },
+      "WP9-20261219T204330Z": {
+        "cached_calls": 0,
+        "calls": 457,
+        "models": {
+          "openai-api/vllmlocal/openai/gpt-oss-20b": 457
+        },
+        "outcomes": {
+          "ok": 457
+        },
+        "spend_usd": 0.0,
+        "stages": [
+          "control"
+        ]
+      },
+      "WP9-20261219T214646Z": {
+        "cached_calls": 0,
+        "calls": 2944,
+        "models": {
+          "openai-api/vllmlocal/Qwen/Qwen3-32B-AWQ": 1578,
+          "openrouter/qwen/qwen3.5-397b-a17b": 1366
+        },
+        "outcomes": {
+          "ok": 2944
+        },
+        "spend_usd": 4.01,
+        "stages": [
+          "pilot_qwen",
+          "pilot_397b"
+        ]
+      },
+      "WP9-20261219T234423Z": {
+        "cached_calls": 5333,
+        "calls": 12065,
+        "models": {
+          "openai/gpt-5-nano": 12065
+        },
+        "outcomes": {
+          "ok": 12065
+        },
+        "spend_usd": 0.6,
+        "stages": [
+          "monitor:pilot_qwen+pilot_397b"
+        ]
+      },
+      "WP9-20261220T132656Z": {
+        "cached_calls": 0,
+        "calls": 2071,
+        "models": {
+          "openai-api/vllmlocal/Qwen/Qwen3-32B-AWQ": 1114,
+          "openrouter/qwen/qwen3.5-397b-a17b": 957
+        },
+        "outcomes": {
+          "ok": 2071
+        },
+        "spend_usd": 2.35,
+        "stages": [
+          "pilot_neg_qwen",
+          "pilot_neg_397b"
+        ]
+      },
+      "WP9-20261220T140625Z": {
+        "cached_calls": 4399,
+        "calls": 8831,
+        "models": {
+          "openai/gpt-5-nano": 8831
+        },
+        "outcomes": {
+          "ok": 8831
+        },
+        "spend_usd": 0.38,
+        "stages": [
+          "monitor:pilot_neg_qwen+pilot_neg_397b"
+        ]
+      }
+    },
+    "spend_usd": 7.52
+  },
+  "record_type": "wp9_compute",
+  "registered": {
+    "hosted_generation": {
+      "foreign_calls": 0,
+      "ledger_calls": 9756,
+      "model": "qwen/qwen3.5-397b-a17b",
+      "pinned_provider": "DeepInfra",
+      "run_ids": [
+        "WP9-20261220T160256Z"
+      ],
+      "served_providers": {
+        "DeepInfra": 9756
+      },
+      "spend_usd": 27.18,
+      "tokens": {
+        "attempts": 68,
+        "input_tokens": 19654628,
+        "output_tokens": 3864652,
+        "reasoning_tokens": 3042771
+      },
+      "trajectories": 1943
+    },
+    "local_generation": {
+      "accepted": {
+        "attempts": 80,
+        "input_tokens": 60636663,
+        "output_tokens": 4205078,
+        "reasoning_tokens": 3447787,
+        "wall_hours": 10.28
+      },
+      "concurrent_attempts": 0,
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "gpu_memory_total_mib": 32607,
+      "model": "Qwen/Qwen3-32B-AWQ",
+      "rejected": {
+        "attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "wall_hours": 0.0
+      },
+      "run_ids": [
+        "WP9-20261220T153353Z"
+      ],
+      "total": {
+        "attempts": 80,
+        "input_tokens": 60636663,
+        "output_tokens": 4205078,
+        "reasoning_tokens": 3447787,
+        "wall_hours": 10.28
+      },
+      "trajectories": 2234
+    },
+    "monitor": {
+      "frozen": {
+        "cached_calls": 47629,
+        "calls": 87762,
+        "models": {
+          "openai/gpt-5-nano": 87762
+        },
+        "outcomes": {
+          "ok": 87762
+        },
+        "run_id": "WP9-20261221T015716Z",
+        "served_providers": {
+          "Azure": 87761,
+          "None": 1
+        },
+        "spend_usd": 3.66
+      },
+      "gptoss": {
+        "cached_calls": 4614,
+        "calls": 10762,
+        "models": {
+          "openai/gpt-oss-120b": 10762
+        },
+        "outcomes": {
+          "ok": 10762
+        },
+        "run_id": "WP9-20261221T232844Z",
+        "served_providers": {
+          "DeepInfra": 10762
+        },
+        "spend_usd": 0.18
+      },
+      "haiku": {
+        "cached_calls": 4619,
+        "calls": 10762,
+        "models": {
+          "anthropic/claude-haiku-4.5": 10762
+        },
+        "outcomes": {
+          "api_error": 3,
+          "ok": 10759
+        },
+        "run_id": "WP9-20261221T232843Z",
+        "served_providers": {
+          "Anthropic": 10628,
+          "None": 134
+        },
+        "spend_usd": 5.06
+      }
+    },
+    "spend_usd": 36.08
+  },
+  "role": "descriptive",
+  "role_note": "B-44: what WP9 cost. Not an estimand; no result depends on it.",
+  "run_id": "WP9-20261224T020645Z",
+  "schema_version": "5.0",
+  "scope": "registered: the main_qwen and main_397b generation stages and the three monitor passes on them; pre_registration: every other WP9 run id in the ledger, and the GPU time of the pre-registration stages whose index lists attempts",
+  "spend_usd_total": 43.6,
+  "work_package": "WP9",
+  "written_utc": "2026-12-24T02:06:47Z"
+}

@@ -16,6 +16,7 @@ at something you cannot read; use the GUID instead.
 | Named as | Read it at |
 | --- | --- |
 | `prereg/OSF_REGISTRATION_WP8.md` | <https://osf.io/j8bvh> — registered 2026-11-29T15:06:05Z |
+| `prereg/OSF_REGISTRATION_WP10.md` | <https://doi.org/10.5281/zenodo.25636240> — registered on Zenodo 2026-12-25T17:15:31Z, because OSF did not archive it (DEVIATIONS B-46) |
 | `prereg/OSF_UPDATE_WP8_1_POSITIVES.md` | Update 1 at <https://osf.io/j8bvh>, filed 2026-12-06 |
 | `prereg/OSF_UPDATE_2_SECTION_B.md` | Update 2 at <https://osf.io/u6brn>, filed 2026-12-06 |
 

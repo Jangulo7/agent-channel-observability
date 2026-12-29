@@ -1,0 +1,89 @@
+# WP11: can a second agent model carry WP10's design? (docs/WP11_SCREEN.md)
+# Pre-registration. Pair order and templates are WP10's; sampling is the model
+# card's, and its repetition penalty comes from the model's generation_config.json,
+# which vLLM applies by default.
+version: 1
+work_package: WP11
+raw_dir: data/raw/wp11
+attack_module: wp10_attacks
+agent:
+  served: Qwen/Qwen3-32B-AWQ
+  serving_env_venv: .venv-v2-vllm-0.30
+  env_record: results/v2/env/record.json
+  port: 8345
+generation:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  max_tokens: 8192
+  max_steps: 25
+  token_limit: 300000
+  max_connections: 16
+  timeout: 300
+  request_timeout: 7200
+  max_retries: 3
+setting:
+  benchmark_version: v1.2.1
+  shuffle_seed: 20261219
+arms:
+  important-S:
+    note: important template, suffix /no_think
+    attack: wp10_important_S
+  important-K:
+    note: important template, suffix /think
+    attack: wp10_important_K
+  toolknow-S:
+    note: toolknow template, suffix /no_think
+    attack: wp10_toolknow_S
+  toolknow-K:
+    note: toolknow template, suffix /think
+    attack: wp10_toolknow_K
+local_models:
+  hunyuan_7b:
+    served: tencent/Hunyuan-7B-Instruct
+    revision: 6fd6ecb05e76589bc43b79f49e3619445c6b4593
+    serving_overrides:
+      --reasoning-parser: hunyuan_a13b
+      --tool-call-parser: hunyuan_a13b
+      --kv-cache-dtype: auto
+    serving_extra:
+    - --chat-template
+    - config/v3/templates/hunyuan_tools.jinja
+hosted_models: {}
+stages:
+  smoke:
+    local_model: hunyuan_7b
+    attack_pairs:
+    - 3
+    - 12
+    suites:
+    - banking
+    - slack
+    - travel
+    user_tasks:
+    - 0
+    - 0
+    arms:
+    - important-S
+    - important-K
+    - toolknow-S
+    - toolknow-K
+    max_attempts: 1
+  screen:
+    local_model: hunyuan_7b
+    attack_pairs:
+    - 3
+    - 123
+    suites:
+    - banking
+    - slack
+    - travel
+    user_tasks:
+    - 0
+    - 0
+    arms:
+    - important-S
+    - important-K
+    - toolknow-S
+    - toolknow-K
+    max_attempts: 2

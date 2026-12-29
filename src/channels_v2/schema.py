@@ -89,6 +89,10 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     # spend, the published form of numbers that otherwise live only in eval-log
     # headers and the ledger. `role` is pinned to "descriptive".
     "wp8_compute/record.json",
+    # What WP9 cost (DEVIATIONS.md B-44): the same, for the injected-switch
+    # study, with the pre-registration stages a required block beside the
+    # registered ones. `role` is pinned to "descriptive".
+    "wp9_compute/record.json",
     # Exploratory reads added for the reviewers (DEVIATIONS.md B-32 to B-35).
     # Each has its own branch with `role` pinned to "exploratory". The coverage
     # pass's branch requires the comparison of the two monitor routes, so the
@@ -118,6 +122,19 @@ SCHEMA_COVERED_RECORDS: tuple[str, ...] = (
     "wp9/readers.json",
     "wp9/length_and_control.json",
     "wp9/readers_vs_length.json",
+    "wp9_net_of_actions/record.json",
+    # WP10 (Zenodo 10.5281/zenodo.25636240), written by scripts/v3/wp10_records.py
+    # and re-derived from results/v2/wp10/units/ with its --check.
+    "wp10/record.json",
+    # Study 2's flag rates and reasoning length (DEVIATIONS.md B-51), re-derived by
+    # scripts/v3/wp10_reporting.py --check. `role` is pinned to "exploratory".
+    "wp10_reporting/record.json",
+    # WP11: the unregistered screen of a second agent model (it failed). Written by
+    # scripts/v3/wp11_records.py; --check re-derives it from its own rows.
+    "wp11/record.json",
+    # WP8 Stage 4, the hosted contrast E8.8 (secondary, unavailable; DEVIATIONS.md
+    # B-50). Written by scripts/v3/wp8_hosted_analyse.py.
+    "wp8_hosted/record.json",
 )
 
 #: Every run manifest, matched by name wherever it sits. Manifests are covered by
@@ -172,11 +189,14 @@ SCHEMA_EXEMPT_RECORDS: tuple[str, ...] = (
     "lit_audit/inputs/coder_A.json",
     "lit_audit/inputs/coder_B.json",
     "lit_audit/inputs/adjudication.json",
+    "lit_audit/inputs/human_check.json",
     # The hash list of WP9's published unit files (results/v2/wp9/units/), not
     # a record of a run: scripts/v3/wp9_export_units.py writes it beside the
     # files it hashes, and scripts/v3/wp9_rederive.py refuses to run if any
     # file's hash differs from it.
     "wp9/units/MANIFEST.json",
+    # The same listing for WP10, checked by scripts/v3/wp10_records.py --check.
+    "wp10/units/MANIFEST.json",
 )
 
 #: The spend ledger (§3, §13). One JSON object per line, append-only, so it is
