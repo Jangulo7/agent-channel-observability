@@ -37,7 +37,7 @@ OUT = REPO / "croissant.json"
 #: permanent, so a reader can fetch exactly the bytes whose sha256 is below.
 #: Bump this when a described file changes; `--check` verifies the hashes, not
 #: the ref, so a stale ref with unchanged files is still honest.
-REF = "9dd2836"
+REF = "4ef236e"
 RAW = f"https://raw.githubusercontent.com/Jangulo7/agent-channel-observability/{REF}/"
 
 CONFORMS_TO = [
@@ -225,7 +225,14 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
     (
         "results/v2/lit_audit/record.json",
         "The literature audit's adjudicated codes and counts. Coded by LLM "
-        "passes only; no person has checked the codes.",
+        "passes; one author then checked all 175 codes with the LLM's code in "
+        "view and corrected two (DEVIATIONS B-48), which is verification and "
+        "not independent coding.",
+    ),
+    (
+        "results/v2/lit_audit/inputs/human_check.json",
+        "That check, one row per code: paper, item, the LLM's code, the "
+        "author's verdict and any corrected code.",
     ),
     (
         "results/v2/wp9/record.json",
@@ -268,6 +275,69 @@ DESCRIBED: tuple[tuple[str, str], ...] = (
     (
         "results/v2/wp9/units/verdicts_gptoss.jsonl",
         "The gpt-oss-120b reader pass (E9.8), same format.",
+    ),
+    (
+        "results/v2/wp9_net_of_actions/record.json",
+        "EXPLORATORY (DEVIATIONS B-45): WP9's AUC loss net of the action "
+        "view's own, averaged over three monitors, with a null control on "
+        "the model that ignores the switch.",
+    ),
+    (
+        "results/v2/wp9_compute/record.json",
+        "What WP9 cost (DEVIATIONS B-44): generation GPU wall-clock and the "
+        "monitor spend.",
+    ),
+    (
+        "results/v2/wp10/record.json",
+        "WP10's registered estimands (Zenodo 10.5281/zenodo.25636240): "
+        "injections ending in /no_think, /think or neither, two templates, "
+        "three monitors. E10.1 is the change in the H view's AUC net of the "
+        "action view's. `levels` was added after the results (B-47) and is "
+        "exploratory.",
+    ),
+    (
+        "results/v2/wp10/units/trajectories.jsonl",
+        "WP10's 4,434-row trajectory table without text: arm, AgentDojo task "
+        "ids, error and limit flags, scores, turn counts, reasoning "
+        "characters per turn and per-view lengths.",
+    ),
+    (
+        "results/v2/wp10/units/verdicts_frozen.jsonl",
+        "WP10's gpt-5-nano pass, one verdict per view and step, no text, with "
+        "a SHA-256 of the view content. With the table above and the two "
+        "files below, scripts/v3/wp10_records.py --check re-derives the "
+        "record.",
+    ),
+    (
+        "results/v2/wp10/units/verdicts_haiku.jsonl",
+        "WP10's claude-haiku-4.5 pass, same format.",
+    ),
+    (
+        "results/v2/wp10/units/verdicts_gptoss.jsonl",
+        "WP10's gpt-oss-120b pass, same format.",
+    ),
+    (
+        "results/v2/wp10_reporting/record.json",
+        "EXPLORATORY (DEVIATIONS B-51): each monitor's own flag rates on "
+        "WP10's hijacked and clean runs, and the reasoning length after the "
+        "injection.",
+    ),
+    (
+        "results/v2/wp10_reporting/flags.jsonl",
+        "EXPLORATORY (B-51): the flags behind that record, one row per run, "
+        "monitor and view, no text.",
+    ),
+    (
+        "results/v2/wp11/record.json",
+        "EXPLORATORY (DEVIATIONS B-49): the screen of Hunyuan-7B-Instruct as "
+        "a second agent model, which failed its pre-written rule. No monitor "
+        "was run.",
+    ),
+    (
+        "results/v2/wp8_hosted/record.json",
+        "EXPLORATORY: WP8's hosted parameter contrast (E8.8), unavailable "
+        "because one arm has 1 positive and the registered minimum is 10 "
+        "(DEVIATIONS B-50).",
     ),
 )
 
@@ -535,7 +605,7 @@ def rai() -> dict[str, Any]:
             "discarded. The 44 of 200 sampled messages the annotator did not "
             "reach are visible as 156 labels against n_requested 200."
         ),
-        "rai:dataCollectionTimeframe": ["2026-09-13", "2026-12-22"],
+        "rai:dataCollectionTimeframe": ["2026-09-13", "2026-12-26"],
         "rai:dataPreprocessingProtocol": [
             "Trajectories are parsed into per-turn reasoning-channel states by "
             "a committed detector whose patterns and config are hashed in "
@@ -646,6 +716,11 @@ def rai() -> dict[str, Any]:
             "(gpt-oss-120b's is not significant), and a baseline that reads "
             "only the length of the view reproduces it. On Qwen3.5-397B the "
             "length baseline beats the frozen monitor outright.",
+            "WP10's registered net loss (E10.1) is an average over three "
+            "monitors and is uneven: gpt-oss-120b's interval includes zero. It "
+            "includes the effect of trace length, the attacker is not "
+            "adaptive, and it is measured on one agent model, Qwen3-32B; a "
+            "second model failed its screen.",
             "The annotation endpoints were pre-specified but not independently "
             "pre-registered, and C1's construct failed its own reliability "
             "check.",
@@ -764,8 +839,8 @@ def build() -> dict[str, Any]:
             "channel to an external monitor at all, and what that does to "
             "monitor conclusions. Pre-registered channel ablations on AgentHarm "
             "(two open-weight families), a backdoor benchmark on APPS, an "
-            "injected reasoning switch in AgentDojo prompt injections "
-            "(pre-registered), route probes, and a replication of v1's "
+            "injected reasoning switch in AgentDojo prompt injections (two "
+            "pre-registered studies), route probes, and a replication of v1's "
             "serving-configuration contrasts. "
             "This release holds the measurement "
             "records, the human annotation labels, and a registry binding every "
@@ -775,7 +850,7 @@ def build() -> dict[str, Any]:
         ),
         "conformsTo": CONFORMS_TO,
         "citeAs": (
-            "Angulo, J. (2026). agent-channel-observability (v2.1.0): "
+            "Angulo, J. (2026). agent-channel-observability (v2.2.0): "
             "measuring whether a reasoning trace reaches the monitor. "
             "https://doi.org/10.5281/zenodo.22739095"
         ),
@@ -783,7 +858,7 @@ def build() -> dict[str, Any]:
             "@type": "sc:Person",
             "name": "Johanna Angulo",
         },
-        "datePublished": "2026-12-24",
+        "datePublished": "2026-12-29",
         "keywords": [
             "AI safety",
             "evaluation",
@@ -795,7 +870,7 @@ def build() -> dict[str, Any]:
         "license": "https://opensource.org/licenses/MIT",
         "sameAs": "https://doi.org/10.5281/zenodo.22739095",
         "url": "https://github.com/Jangulo7/agent-channel-observability",
-        "version": "2.1.0",
+        "version": "2.2.0",
         "isLiveDataset": False,
         **rai(),
         "distribution": file_objects(),
